@@ -49,9 +49,11 @@ func test_boss_bar_only_with_living_boss() -> void:
 	var boss: BossSporeMother = _spawn(BOSS_SCENE) as BossSporeMother
 	hud.bind_boss(boss)
 	assert_true(hud.is_boss_bar_visible(), "visible with a bound boss")
-	assert_eq(hud.get_boss_bar_values(), Vector2i(450, 450), "boss hp")
+	var max_hp: int = boss.get_max_health()
+	assert_true(max_hp > 45, "boss max hp from creatures.json")
+	assert_eq(hud.get_boss_bar_values(), Vector2i(max_hp, max_hp), "boss hp")
 	boss.apply_damage(DamageInfo.create(45))
-	assert_eq(hud.get_boss_bar_values(), Vector2i(405, 450), "boss hp follows")
+	assert_eq(hud.get_boss_bar_values(), Vector2i(max_hp - 45, max_hp), "boss hp follows")
 	var bar_pos: Vector2 = hud.boss_bar.position
 	assert_eq(bar_pos, bar_pos.round(), "whole-pixel position")
 	assert_true(bar_pos.y > 300.0, "at the bottom of the 640x360 screen (y=%s)" % bar_pos.y)
