@@ -31,6 +31,9 @@ A részletes jogosultságok és szabályok a **`docs/AGENT_RULES.md`** fájlban 
 2. **Bontás:** bontsd agentekre szabott feladatokra (`docs/templates/TASK_SPEC.md`). Jelöld, mi futhat párhuzamosan.
 3. **Delegálás:** az egymástól független feladatokat egyszerre indítsd. A kódot módosító, párhuzamosan futó agentek
    `isolation: "worktree"` beállítással dolgozzanak, hogy ne írják felül egymás munkáját.
+   **A `qa-engineer` agentet MINDIG explicit `isolation: "worktree"` paraméterrel indítsd.** A frontmatterben megadott
+   `isolation` nem garantált: 2026-11-29-én a QA a fő checkoutban futott. A QA eredményét mindig a
+   `tools/ci/qa_integration_gate.py` kapuval ellenőrizd integrálás előtt.
 4. **Integrálás:** fésüld össze az eredményeket, és futtasd a `tools/ci/run_all_checks.sh` szkriptet.
 5. **QA-kapu:** minden játékmenetet érintő változtatás után a QA Engineer ellenőrizzen.
 6. **Dokumentálás:** a Technical Writer frissítse a `PROJECT_STATUS.md`-t és a `DEVLOG.md`-t.
