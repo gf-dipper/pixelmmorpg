@@ -43,12 +43,14 @@ pixelmmorpg/
 ├── game/                     # Godot projekt
 │   ├── project.godot
 │   ├── scenes/               # .tscn
-│   │   ├── main.tscn         # boot: betölti a kezdő jelenetet (Main.load_world)
-│   │   ├── entities/         # player.tscn (később ellenségek, NPC-k)
+│   │   ├── main.tscn         # boot: elindítja a GameFlow-t (vagy --dev-scene esetén egy tesztszobát)
+│   │   ├── entities/         # player.tscn, npc.tscn (később ellenségek)
+│   │   ├── world/            # location.tscn (a futásidőben épített helyszín váza)
 │   │   └── dev/              # fejlesztői tesztjelenetek (movement_test.tscn) – nem játéktartalom
 │   ├── scripts/
-│   │   ├── core/             # main.gd, json_data.gd, physics_layers.gd
+│   │   ├── core/             # main.gd, game_flow.gd, dev_args.gd, json_data.gd, physics_layers.gd
 │   │   ├── systems/          # tiszta logika: direction4, four_dir_input, movement_model, character_sprite_loader
+│   │   ├── world/            # pályaépítés és világ: map_data, tileset_def, world_builder, world_data, location, npc, párbeszéd, propok
 │   │   ├── entities/         # vékony Node-ok: player.gd
 │   │   ├── dev/              # a fejlesztői jelenetek szkriptjei
 │   │   └── ui/
@@ -166,11 +168,71 @@ A harcértékek (HP, sebzés, cooldownok) később ugyanide kerülnek.
   hiányzik, a másikra esik vissza.
 
 ### 9.4 Boot és fejlesztői tesztszoba
-- `scenes/main.tscn` + `scripts/core/main.gd`: a `Main` a tartós gyökér, a `load_world(scene_path) -> Node` cseréli a
-  világ-jelenetet (jel: `world_loaded(world)`). Most a `START_SCENE` = `res://scenes/dev/movement_test.tscn`.
+- `scenes/main.tscn` + `scripts/core/main.gd`: a `Main` a tartós gyökér, a `load_world(scene_path) -> Node` és a
+  `set_world(node)` cseréli a világot (jel: `world_loaded(world)`). Indításkor a `start_game()` egy `GameFlow`-t tesz be
+  (lásd 9.6). A fejlesztői tesztszobák a `-- --dev-scene=movement_test` (vagy `combat_test`, vagy `res://…tscn`) kapcsolóval
+  indulnak.
 - `scenes/dev/movement_test.tscn`: kódból rajzolt padló 32×32-es rácsvonalakkal (`dev_grid_floor.gd`, 30×20 tile),
   szegélyfalak és néhány akadály `StaticBody2D`-ként a `world` rétegen (`movement_test_room.gd`), `Entities` (y-sort) alatt
   a játékos. Nem játéktartalom; a valódi pályák a `game/data/world/` adataiból épülnek majd.
+
+### 9.6 Világ és játékfolyam (TASK-M1-P3, LP-W)
+
+A helyszínek **futásidőben** épülnek a World Designer adataiból (`game/data/world/`: `locations.json`, `legend.json`,
+`maps/<id>.txt`, `creatures.json`, `npcs.json`). A kód nem tartalmaz pályát vagy párbeszédszöveget (A-005).
+
+| Osztály / fájl | Feladat |
+|---|---|
+| `MapData` (`scripts/world/map_data.gd`) | Tiszta adat, Node nélkül. Az ASCII és a legend betöltése (`from_text`, `load_file`, `for_location`), méret-validálás a `size_tiles` ellen (a hibák az `errors` listába kerülnek, nincs összeomlás), `glyph_at`, `semantic_at`, `is_walkable`, `is_trigger`, `find_glyph`, `zones(glyph)` (a 4-szomszédos azonos jelek egy zónát alkotnak), `reachable_from` (BFS), `arrival(glyph)`, `terrain_glyph_at` (a jelölők alatti talaj: `P` → út; `N`, `<`, `>`, `S` → út, ha van út-szomszédjuk, különben talaj; `E`, `L`, `B`, `W` → talaj). Segédek: `cell_feet` (a talppont a tile-on: x+16, y+24), `cell_center`, `pixel_to_cell`, `row_runs`. |
+| `TilesetDef` (`scripts/world/tileset_def.gd`) | A `game/assets/tiles/<biome>/<biome>_tiles.json` olvasása a szerződés (M1_INTERFACES 3.) szerint. Lista = variánsok, determinisztikus választással (`variant_hash(x, y, salt)`, platformfüggetlen egész hash). 9-slice = a négy oldalszomszéd alapján (`slice_key(up, down, left, right)`); hiányzó kulcs esetén `c`. Csoportok a szomszédszabályhoz: az ajtó a ház része (`house` + `house_door`), a híd nem vágja ketté a vizet (`water` + `bridge`); a pálya széle „azonosnak” számít. Tiszta függvény: `atlas_for(map, x, y) -> Vector2i` (`NONE`, ha a cellára nem kell objektum-tile), `ground_atlas_for(x, y)`. `create_placeholder(biome)`: kódból generált palettás atlasz (`placeholder_tile_painter.gd`, a `studio_base.hex` színeivel, biomonként eltérő talajjal). |
+| `WorldBuilder` (`scripts/world/world_builder.gd`) | Futásidejű `TileSet`: a 0. forrás a biom PNG-je (ha van), az 1. forrás a placeholder atlasz (mindig megvan, szemantikánkénti tartalék, figyelmeztetéssel). Két `TileMapLayer`: **Ground** (minden cellán a biom talaja) és **World** (út, dekor, víz, fal, fa, ház, akadály). Minden nem járható cella teljes tile-os ütközőt kap a `world` fizikai rétegen, **alternatív tile-lal** (így ugyanaz az atlasz-tile ütközővel és anélkül is használható). A tile nélküli blokkoló cella (az `S` szentély) átlátszó ütköző tile-t kap. Tesztsegéd: `cell_has_collision(layer, cell)`. |
+| `WorldData` (`scripts/world/world_data.gd`) | A JSON-ok beolvasása: `location(id)`, `creature(id)`, `npcs_in(id)`, `respawn_location_id()` (`respawn_point: true`), `map_for(id)` (gyorsítótárral), `scene_for_creature(entry)`: `enemy`/`elite` → `res://scenes/entities/enemy.tscn`, `boss` → `res://scenes/entities/boss_<id>.tscn`. |
+| `Location` (`scenes/world/location.tscn`, `scripts/world/location.gd`) | Egy helyszín. Gyerekei: `Ground`, `World` (tile-ok), `FloorProps` (győzelmi portál), `Entities` (**y-sort**: játékos, NPC-k, lények, szentély), `Triggers`. `setup(entry, world, {"defeated": [...], "portal_active": bool})`; a tartalom a `_ready`-ben épül, így a lény-jelenetek `_ready`-je a `configure()` előtt lefut. Trigger-zónák (`Area2D`, réteg: `trigger`, maszk: `player`, soronként összevont téglalapokkal): kijáratok (`exit_entered(connection)`), portál (`portal_entered`), boss-aréna (`arena_entered`: azok a járható cellák, amelyek 2 tile-nál messzebb vannak minden `<`/`>` cellától). Lények: spawn-jelenként egy példány; ha a jelenet nincs meg, `placeholder_creature.gd` (a szerződés felülete: `configure`, `activate`, `died`, `health_changed`, és teszthez `kill()`). Jelek: `boss_died`, `creature_died`. |
+| NPC (`scenes/entities/npc.tscn`, `scripts/world/npc.gd`) | `configure(npcs.json bejegyzés)`, a talppont a `spawn_tile`-on. Sprite: az `npc_<id>` asset (előbb a közös betöltővel, majd egy helyi, „csak down sor” olvasóval), különben kódból rajzolt placeholder. Kis ütköző a `world` rétegen (nem lehet átsétálni rajta), `InteractArea` az `interactable` rétegen (egy későbbi játékos-szenzorhoz). `can_interact(pos)`: 40 px-en belül. „[E]” jelzés a feje fölött. |
+| Párbeszéd | `DialogueState` (tiszta: `start`, `advance`, `close`; jelek: `line_changed`, `finished`) + `dialogue_box.gd` (`CanvasLayer`, egész pixeles doboz a 640×360-as vásznon, palettaszínek, élsimítás nélküli betű a `PixelUi` segítségével). Párbeszéd alatt `player.input_enabled = false`. |
+| Propok | `WorldProps`: `respawn_shrine.png` (64×64, a 2×2-es `S` blokk, az origó az alján a y-sorthoz), `victory_portal.png` (64×32: inaktív és aktív kocka). Hiányzó PNG esetén kódból rajzolt placeholder. `victory_portal.gd`: `set_active`, `is_active`. |
+| `GameFlow` (`scripts/core/game_flow.gd`) | A futás állapota és a játékmenet. A tartós `Player` példány a helyszínek között átkerül (a HP és a többi állapot megmarad, LOC-004). A HUD-ot (`res://scenes/ui/hud.tscn`, ha létezik) példányosítja: `bind_player`, az arénába lépéskor `bind_boss`. Párbeszéd és „Győzelem!” felirat. Lásd lent. |
+| `DevArgs` (`scripts/core/dev_args.gd`) | A fejlesztői és QA-kapcsolók tiszta értelmezője (lásd lent). |
+
+**Játékfolyam (GameFlow):**
+- Indulás: a `respawn_point: true` helyszínen (Lámpásvölgy), a `P`-n. A kamera határa a pálya pixelmérete (`Player.set_camera_limits`).
+- Helyszínváltás: a kijárat-zónába lépve (deferred hívással, a fizikai callbackon kívül) betölti a célt, és a cél `arrive_via`
+  zónája melletti első járható, nem trigger tile-ra teszi a játékost (a zóna közepétől indulva, a pálya közepe felé eső oldalt
+  előnyben részesítve), befelé nézve. Így nem pattan vissza (LOC-005). Egyszerre csak egy váltás fut. A lények újratöltéskor újraéledenek.
+- Halál (`Player.died`, ha létezik): `RESPAWN_DELAY` = 1,5 s múlva betölti a Lámpásvölgyet, a játékost a `P`-re teszi, majd
+  meghívja a `player.respawn(pos)`-t (ha létezik). Nincs veszteség (D-014). A várakozás alatti ismételt `died` nem duplázódik.
+- Boss: az arénába lépve `boss.activate()`. A `died` jelére `defeated_bosses[id] = true` (a futás végéig megmarad), és a portál
+  aktív lesz. Újratöltéskor a legyőzött boss nem jelenik meg, a portál aktív marad. A portálba lépve (csak aktív állapotban) a
+  `W` kapcsolat céljára kerül (`lantern_hollow`, `P`), és 6 s-ig „Győzelem!” felirat látszik (`victory` jel).
+- Interakció: az `interact` (E) akció a legközelebbi, 40 px-en belüli NPC-vel párbeszédet indít, majd soronként léptet.
+- A harc-API-t (LP-C) **duck-typinggal** használja (`has_signal`/`has_method`), így harc nélkül is fut.
+  Jelek: `location_changed(id)`, `player_respawned(pos)`, `boss_defeated(id)`, `victory()`.
+
+**Fejlesztői és QA-kapcsolók** (a `--` utáni felhasználói argumentumok, `OS.get_cmdline_user_args()`):
+
+| Kapcsoló | Hatás |
+|---|---|
+| `--start-location=<id>` | Ezen a helyszínen indul (ismeretlen id esetén a városban, figyelmeztetéssel). Az alapértelmezett belépési pont a `P`, ha nincs, a `<` zóna. |
+| `--spawn=<x>,<y>` | Erre a tile-ra kerül (ha nem járható, a belépési pontra, figyelmeztetéssel). |
+| `--boss-defeated` | Minden boss legyőzöttnek számít (a portál aktív, a boss nem jelenik meg). |
+| `--dialogue=<npc_id>` | Indításkor megnyitja az NPC párbeszédét (képernyőképhez). |
+| `--dev-scene=<név vagy res://…>` | A játék helyett egy fejlesztői tesztszoba (`movement_test`, `combat_test` vagy egy `.tscn` útvonal). |
+| `--qa-screenshot=<abszolút útvonal.png>` | N képkocka után elmenti a **640×360-as belső** képet PNG-be, majd kilép (ablakos futás kell). |
+| `--qa-frames=<n>` | A képernyőkép előtti képkockák száma (alapértelmezés: 30). |
+
+Példa (képernyőkép a Spórakriptáról, xvfb-vel):
+```
+xvfb-run -a -s "-screen 0 1280x720x24" godot --path game --rendering-driver opengl3 --resolution 1280x720 \
+  -- --start-location=spore_crypt --spawn=20,27 --qa-screenshot=/tmp/crypt.png --qa-frames=20
+```
+A 2×-es és 3×-os ablakkép (RND-006 – RND-010) ellenőrzéséhez a teljes ablakot külső eszközzel kell rögzíteni (például
+`import -window root` az xvfb kijelzőn), mert a `--qa-screenshot` a skálázás előtti belső képet menti.
+
+**Tesztek:** `test_world_map_data.gd` (a 4 valódi térkép: méret, egyetlen `P`, kapcsolatok, spawnok, NPC-k, BFS-elérhetőség,
+belépési pontok), `test_tileset_def.gd` (9-slice, variáns-determinizmus, placeholder), `test_world_builder.gd` (ütközés pontosan
+a nem járható cellákon, valódi tileset PNG + JSON használata, szemantikánkénti tartalék), `test_game_flow.gd` (a helyszínlánc
+oda-vissza, valódi trigger és tile-ütközés fizikai frame-ekkel, halál → újraéledés a `P`-n, aréna, a portál csak a boss halála
+után aktív, párbeszéd, kapcsolók, `main.tscn` boot), `test_world_misc.gd` (`DevArgs`, `DialogueState`, NPC-jelenet, lény-placeholder).
 
 ## 10. Változásnapló
 
@@ -178,3 +240,4 @@ A harcértékek (HP, sebzés, cooldownok) később ugyanide kerülnek.
 |---|---|---|
 | 2026-11-29 | Az első verzió: projektváz, pixel-perfect beállítások, tesztkeretrendszer, CI | Koordinátor (M0) |
 | 2026-11-29 | TASK-M1-P1: Input Map (7. pont), fizikai réteg konvenció (8. pont), mozgásrendszer (`Direction4`, `FourDirInput`, `MovementModel`, `Player`), `CharacterSpriteLoader` placeholderrel, pixel-perfect kamera, `Main.load_world`, fejlesztői tesztszoba, `data/player.json`. A tesztrunner az első frame-ben indul és `await`-eli a teszteket (jelenettesztek valódi fizikai frame-ekkel). Autoload nem lett felvéve. | Lead Programmer |
+| 2026-11-29 | TASK-M1-P3 (LP-W): „Világ és játékfolyam” (9.6): `MapData`, `TilesetDef` + placeholder atlasz, `WorldBuilder` (TileMapLayer, futásidejű TileSet, ütközés alternatív tile-lal), `WorldData`, `Location`, NPC és párbeszéd, propok, `GameFlow` (helyszínváltás, halál → újraéledés, boss-aréna, győzelmi portál), `DevArgs` kapcsolók és `--qa-screenshot`. A `main.tscn` a `GameFlow`-t indítja, a tesztszobák a `--dev-scene` kapcsolóval érhetők el (a `test_player.gd` boot-tesztje a `test_game_flow.gd`-be került). Új mappák: `scenes/world/`, `scripts/world/`. Autoload nem lett felvéve. | Lead Programmer (LP-W) |

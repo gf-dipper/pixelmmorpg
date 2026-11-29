@@ -153,13 +153,6 @@ func test_collides_with_room_obstacle() -> void:
 	assert_true(player.global_position.x > 170.0, "walked up to the obstacle, x=%s" % player.global_position.x)
 
 
-func test_main_boots_into_movement_room() -> void:
-	var packed: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
-	var main: Node = packed.instantiate()
-	_add(main)
-	assert_not_null(main.get_node_or_null("MovementTest/Entities/Player"), "main loads the test room with a player")
-
-
 # --- helpers ---------------------------------------------------------------
 
 func _spawn_player() -> Player:
