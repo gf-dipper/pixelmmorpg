@@ -15,7 +15,7 @@
       "role": "enemy",
       "location": "whispering_wilds",
       "also_in": ["spore_crypt"],
-      "balance_status": "proposal",
+      "balance_status": "final",
       "hp": 30,
       "damage": 12,
       "move_speed": 55,

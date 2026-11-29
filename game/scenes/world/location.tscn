@@ -6,8 +6,10 @@
 script = ExtResource("1_location")
 
 [node name="Ground" type="TileMapLayer" parent="."]
+z_index = -10
 
 [node name="World" type="TileMapLayer" parent="."]
+z_index = -10
 
 [node name="FloorProps" type="Node2D" parent="."]
 

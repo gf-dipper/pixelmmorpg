@@ -3,7 +3,7 @@
 - **Súlyosság:** S3 (egy dokumentált harci visszajelzés és egy Art Bible-szabály hiányzik minden valódi helyszínen; a játék
   végigjátszható, nincs összeomlás, a sprite-alapú telegraph-ok olvashatók maradnak – a CD szerint „könnyű volt rájönni a
   szörnyek támadására”)
-- **Állapot:** Nyitott
+- **Állapot:** Javítva – a QA reprója FIXED (koordinátori integrációs javítás, 2026-11-29)
 - **Terület:** grafika / megjelenítés – `scenes/entities/boss_spore_mother.tscn`, `scenes/entities/enemy.tscn`,
   `scenes/entities/player.tscn` (`z_index = -1`), `scenes/world/location.tscn` (`Ground`/`World` `TileMapLayer`, `z_index = 0`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q6, GFX-011 / ANI-007 ellenőrzés)
@@ -75,3 +75,9 @@ Az NPC-k árnyéka (nincs `Shadow` csomópontjuk) az ART_BIBLE 5. pont egységes
 - Commit: …
 - Regressziós teszt: …
 - QA-ellenőrzés: …
+
+
+## Javítás (koordinátor)
+- `game/scenes/world/location.tscn`: a `Ground` és a `World` TileMapLayer `z_index = -10` (a dev-szobák padlójával egyezően), így a −1-es talajszintű vizuálok (boss-gyűrű, lény-telegraph, árnyékok) a tile-rétegek fölé kerülnek.
+- Regressziós teszt: `game/tests/unit/test_bugfix_0007_ground_layers.gd`.
+- Ellenőrzés: `bash tools/qa/run_e2e.sh` → `repro_bug_0007_ground_visuals_below_tilemap.gd: exit 0 - BUG-0007 FIXED`; `run_all_checks.sh` 280/280; xvfb-kép a Micéliumszentélyről: a slam-gyűrű látható.
