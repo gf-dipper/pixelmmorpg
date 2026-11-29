@@ -1,0 +1,10 @@
+{
+  "palette": "art/palettes/studio_base.hex",
+  "assets_root": "game/assets",
+  "rules": [
+    {"path": "game/assets/characters", "grid": 64, "description": "Character sprite sheets: 64x64 frames, rows=direction (down,left,right,up)"},
+    {"path": "game/assets/tiles", "grid": 32, "description": "Tilesets: 32x32 tiles"},
+    {"path": "game/assets/props", "grid": 16, "description": "Props: sizes in multiples of 16"},
+    {"path": "game/assets/ui", "grid": 1, "description": "UI: palette and binary alpha only"}
+  ]
+}

@@ -1,0 +1,87 @@
+# PixelMMORPG – provisional base palette (M0). One RRGGBB per line, '#' lines are comments.
+# Ramps go dark -> light. Owner: Art Director. Changes are logged in docs/ART_BIBLE.md 9.
+# Neutrals / outlines
+0d0b14
+1c1826
+2e2a3d
+4a4560
+6e6a85
+9d99b0
+cfcbdc
+f4f1f8
+# Skin
+3b2128
+6b3a3a
+a35d4f
+d68f72
+f0b896
+fde0c8
+# Hair – warm brown/blonde
+2a1a1f
+55302a
+8a5233
+c4843f
+e8bd62
+# Hair – cool (anime accents: blue/purple/silver)
+1f1d45
+35408a
+4f74c4
+7fb0e8
+b9dcf7
+# Metal – steel
+232633
+3e4458
+66708a
+9aa6bd
+d3dbe8
+# Metal – gold/brass
+3d2614
+7a4f1c
+b88a2e
+e6c25a
+fff0a8
+# Foliage
+0f2419
+1d4027
+2f6633
+4f8f3c
+80b84a
+bfe07a
+# Earth / path
+2b1d17
+4d3324
+75523a
+a07a55
+c9a77c
+# Stone
+1e2226
+383e44
+5b636a
+848d93
+b3bbbe
+# Wood
+2a170f
+4f2c19
+7a4625
+a86a3a
+# Water
+0c1c3a
+14386b
+1f61a3
+3a93d1
+78c6ee
+c4ecfa
+# Cloth / accents – red
+3a0f1d
+70182b
+b0283a
+e0513e
+# Cloth / accents – violet
+2d1640
+53296e
+8545a3
+# Magic / FX
+3fd1c4
+a8fff2
+ff9ec7
+ffffff

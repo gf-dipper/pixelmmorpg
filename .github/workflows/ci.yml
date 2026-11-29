@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT_INSTALL_DIR: ${{ github.workspace }}/.godot-bin
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install Pillow
+
+      - name: Cache Godot
+        uses: actions/cache@v4
+        with:
+          path: .godot-bin
+          key: godot-4.7.2-stable-linux-x86_64
+
+      - name: Install Godot 4.7.2 Stable (checksum-verified)
+        run: echo "GODOT_BIN=$(bash tools/setup_godot.sh | tail -n 1)" >> "$GITHUB_ENV"
+
+      - name: Run all checks
+        run: bash tools/ci/run_all_checks.sh
