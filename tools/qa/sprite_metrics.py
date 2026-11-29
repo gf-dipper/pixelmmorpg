@@ -14,7 +14,15 @@ sheet it references and measures each 64x64 frame against the Art Bible (docs/AR
   * sheet size vs. the size implied by the JSON (frames x frame width, directions x frame height).
 
 Hard rules (exit code 1):  sheet size mismatch, missing/unreadable sheet, empty frame,
-|foot offset| > 2 px, height outside 40..56 px.
+|foot offset| > 2 px, height outside the allowed range.
+
+Height range is data-driven (TASK-M1-Q2): tools/qa/sprite_metrics_rules.json (or --rules FILE).
+  * "default": humanoid range (40..56 px), used by every id without an override (e.g. future npc_*),
+  * "ids": {"<id>": {"height": [min, max], "reason": ...}}  per-character override,
+  * "exceptions": [{"id", "animation", "frames": [i, ...], "height", "reason"}]  explicit per-frame ranges.
+  Precedence: exception > id override > default. The character id is the metadata "id" key, else the file stem.
+  Foot offset, empty frame and sheet size checks are NOT configurable. The report shows the rule used per frame.
+  A malformed rules file is a usage error (exit 2).
 Soft findings (warnings, exit code 0): centre offset > 4 px, bottom-edge jitter > 1 px, other jitter > 3 px.
 
 Accepted metadata (key aliases are tolerated so the tool works with the Art Director's final schema):
@@ -31,7 +39,8 @@ Sheet paths are resolved relative to the JSON file, then the repo root; "res://"
 
 Usage:
   python3 tools/qa/sprite_metrics.py game/assets/characters/player/player.json [more.json ...] [--json]
-  python3 tools/qa/sprite_metrics.py            # scans game/assets/characters/*/*.json
+  python3 tools/qa/sprite_metrics.py            # scans game/assets/characters/*/*.json (effects are not scanned)
+  python3 tools/qa/sprite_metrics.py --rules my_rules.json ...
 Exit code 0 = no hard violation, 1 = hard violation, 2 = usage/metadata error.
 """
 from __future__ import annotations
@@ -55,7 +64,8 @@ DEFAULT_FRAME = (64, 64)
 
 # Hard limits (task TASK-M1-Q1, ART_BIBLE 2./6.)
 FOOT_TOLERANCE = 2
-HEIGHT_MIN, HEIGHT_MAX = 40, 56
+HEIGHT_MIN, HEIGHT_MAX = 40, 56  # built-in humanoid default, used when no rules file is given to analyse()
+DEFAULT_RULES = Path(__file__).resolve().parent / "sprite_metrics_rules.json"
 # Soft limits (warnings only)
 CENTER_WARN = 4
 BOTTOM_JITTER_WARN = 1
@@ -64,6 +74,150 @@ EDGE_JITTER_WARN = 3
 
 class MetadataError(Exception):
     pass
+
+
+class RulesError(Exception):
+    pass
+
+
+# ----------------------------------------------------------------------------- height rules
+
+
+@dataclass(frozen=True)
+class HeightRule:
+    label: str  # e.g. "default", "id:sporeling", "exc:player/death[4]"
+    min: int
+    max: int
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class HeightException:
+    id: str
+    animation: str
+    frames: tuple[int, ...]
+    rule: HeightRule
+
+
+def _height_range(value: object, where: str) -> tuple[int, int]:
+    if not (isinstance(value, list) and len(value) == 2
+            and all(isinstance(v, int) and not isinstance(v, bool) for v in value)):
+        raise RulesError(f"{where}: 'height' must be [min, max] integers, got {value!r}")
+    lo, hi = value
+    if not 1 <= lo <= hi:
+        raise RulesError(f"{where}: 'height' needs 1 <= min <= max, got {value!r}")
+    return lo, hi
+
+
+def _reason(entry: dict, where: str, required: bool = True) -> str:
+    reason = entry.get("reason", "")
+    if not isinstance(reason, str) or (required and not reason.strip()):
+        raise RulesError(f"{where}: a non-empty 'reason' string is required")
+    return reason
+
+
+def _check_keys(entry: object, allowed: set[str], required: set[str], where: str) -> dict:
+    if not isinstance(entry, dict):
+        raise RulesError(f"{where}: must be an object")
+    unknown = set(entry) - allowed
+    if unknown:
+        raise RulesError(f"{where}: unknown key(s) {sorted(unknown)}")
+    missing = required - set(entry)
+    if missing:
+        raise RulesError(f"{where}: missing key(s) {sorted(missing)}")
+    return entry
+
+
+class HeightRules:
+    """Height range lookup: explicit exception > id override > default."""
+
+    def __init__(self, default: HeightRule, ids: dict[str, HeightRule] | None = None,
+                 exceptions: list[HeightException] | None = None, source: str = "built-in") -> None:
+        self.default = default
+        self.ids = ids or {}
+        self.exceptions = exceptions or []
+        self.source = source
+
+    @classmethod
+    def builtin(cls) -> "HeightRules":
+        return cls(HeightRule("default", HEIGHT_MIN, HEIGHT_MAX, "built-in humanoid range"))
+
+    @classmethod
+    def from_dict(cls, data: object, source: str = "<dict>") -> "HeightRules":
+        top = _check_keys(data, {"schema_version", "_comment", "default", "ids", "exceptions"},
+                          {"schema_version", "default"}, "rules")
+        if top["schema_version"] != 1:
+            raise RulesError(f"rules: unsupported schema_version {top['schema_version']!r} (expected 1)")
+        d = _check_keys(top["default"], {"height", "reason", "_comment"}, {"height"}, "default")
+        lo, hi = _height_range(d["height"], "default")
+        default = HeightRule("default", lo, hi, _reason(d, "default", required=False))
+
+        ids: dict[str, HeightRule] = {}
+        raw_ids = top.get("ids", {})
+        if not isinstance(raw_ids, dict):
+            raise RulesError("ids: must be an object {id: {height, reason}}")
+        for cid, entry in raw_ids.items():
+            where = f"ids.{cid}"
+            e = _check_keys(entry, {"height", "reason", "_comment"}, {"height", "reason"}, where)
+            lo, hi = _height_range(e["height"], where)
+            ids[cid] = HeightRule(f"id:{cid}", lo, hi, _reason(e, where))
+
+        exceptions: list[HeightException] = []
+        seen: dict[tuple[str, str, int], int] = {}
+        raw_exc = top.get("exceptions", [])
+        if not isinstance(raw_exc, list):
+            raise RulesError("exceptions: must be a list")
+        for n, entry in enumerate(raw_exc):
+            where = f"exceptions[{n}]"
+            e = _check_keys(entry, {"id", "animation", "frames", "height", "reason", "_comment"},
+                            {"id", "animation", "frames", "height", "reason"}, where)
+            if not (isinstance(e["id"], str) and e["id"] and isinstance(e["animation"], str) and e["animation"]):
+                raise RulesError(f"{where}: 'id' and 'animation' must be non-empty strings")
+            frames = e["frames"]
+            if not (isinstance(frames, list) and frames
+                    and all(isinstance(i, int) and not isinstance(i, bool) and i >= 0 for i in frames)):
+                raise RulesError(f"{where}: 'frames' must be a non-empty list of frame indices (no wildcard)")
+            for i in frames:
+                key = (e["id"], e["animation"], i)
+                if key in seen:
+                    raise RulesError(f"{where}: {e['id']}/{e['animation']}[{i}] already covered by "
+                                     f"exceptions[{seen[key]}]")
+                seen[key] = n
+            lo, hi = _height_range(e["height"], where)
+            label = f"exc:{e['id']}/{e['animation']}[{','.join(str(i) for i in frames)}]"
+            exceptions.append(HeightException(e["id"], e["animation"], tuple(frames),
+                                              HeightRule(label, lo, hi, _reason(e, where))))
+        return cls(default, ids, exceptions, source)
+
+    @classmethod
+    def load(cls, path: Path) -> "HeightRules":
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            raise RulesError(f"{path}: {exc}") from exc
+        try:
+            return cls.from_dict(data, str(path))
+        except RulesError as exc:
+            raise RulesError(f"{path}: {exc}") from exc
+
+    def lookup(self, char_id: str, animation: str, index: int) -> HeightRule:
+        for exc in self.exceptions:
+            if exc.id == char_id and exc.animation == animation and index in exc.frames:
+                return exc.rule
+        return self.ids.get(char_id, self.default)
+
+    def stale_exceptions(self, char_id: str, animations: dict[str, int]) -> list[str]:
+        """Exceptions for char_id that name an animation/frame the metadata does not have."""
+        out = []
+        for exc in self.exceptions:
+            if exc.id != char_id:
+                continue
+            n = animations.get(exc.animation)
+            if n is None:
+                out.append(f"{exc.rule.label}: animation '{exc.animation}' not in metadata")
+            elif any(i >= n for i in exc.frames):
+                out.append(f"{exc.rule.label}: frame index out of range (animation has {n} frames)")
+        return out
 
 
 @dataclass
@@ -77,6 +231,8 @@ class FrameMetrics:
     width: int | None = None
     foot_offset: int | None = None
     center_offset: float | None = None
+    height_rule: str | None = None  # label of the height rule applied to this frame
+    height_range: list[int] | None = None  # [min, max] of that rule
 
 
 @dataclass
@@ -102,6 +258,8 @@ class MirrorReport:
 @dataclass
 class SheetReport:
     metadata: str
+    character_id: str = ""
+    rules_source: str = ""
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     frames: list[FrameMetrics] = field(default_factory=list)
@@ -171,7 +329,10 @@ def parse_metadata(meta: dict) -> dict:
         if not isinstance(file, str) or not isinstance(frames, int) or frames <= 0:
             raise MetadataError(f"animation '{name}' needs a sheet file and a positive frame count")
         animations.append((name, file, frames))
-    return {"frame": frame, "pivot": pivot, "directions": directions, "animations": animations}
+    char_id = meta.get("id")
+    if char_id is not None and not (isinstance(char_id, str) and char_id):
+        raise MetadataError(f"'id' must be a non-empty string: {char_id!r}")
+    return {"frame": frame, "pivot": pivot, "directions": directions, "animations": animations, "id": char_id}
 
 
 def resolve_sheet(file: str, meta_path: Path, root: Path) -> Path:
@@ -210,12 +371,17 @@ def mirror_compare(left: Image.Image, right: Image.Image) -> tuple[bool, float]:
     return same == len(a), same / len(a)
 
 
-def analyse(meta_path: Path, root: Path = ROOT) -> SheetReport:
-    report = SheetReport(metadata=str(meta_path))
+def analyse(meta_path: Path, root: Path = ROOT, rules: HeightRules | None = None) -> SheetReport:
+    rules = rules or HeightRules.builtin()
+    report = SheetReport(metadata=str(meta_path), rules_source=rules.source)
     try:
         meta = parse_metadata(json.loads(meta_path.read_text(encoding="utf-8")))
     except (OSError, json.JSONDecodeError, MetadataError, TypeError, ValueError) as exc:
         raise MetadataError(f"{meta_path}: {exc}") from exc
+    char_id = meta["id"] or meta_path.stem
+    report.character_id = char_id
+    for stale in rules.stale_exceptions(char_id, {name: n for name, _, n in meta["animations"]}):
+        report.warnings.append(f"unused height exception {stale}")
     fw, fh = meta["frame"]
     px, py = meta["pivot"]
     directions: list[str] = meta["directions"]
@@ -255,9 +421,11 @@ def analyse(meta_path: Path, root: Path = ROOT) -> SheetReport:
                     if abs(fm.foot_offset) > FOOT_TOLERANCE:
                         report.errors.append(f"{tag}: foot row y={b}, pivot y={py} -> offset {fm.foot_offset:+d} px "
                                              f"(limit +-{FOOT_TOLERANCE})")
-                    if not HEIGHT_MIN <= fm.height <= HEIGHT_MAX:
+                    rule = rules.lookup(char_id, name, col)
+                    fm.height_rule, fm.height_range = rule.label, [rule.min, rule.max]
+                    if not rule.min <= fm.height <= rule.max:
                         report.errors.append(f"{tag}: character height {fm.height} px outside "
-                                             f"{HEIGHT_MIN}..{HEIGHT_MAX}")
+                                             f"{rule.min}..{rule.max} (rule {rule.label})")
                     if abs(fm.center_offset) > CENTER_WARN:
                         report.warnings.append(f"{tag}: horizontal centre offset {fm.center_offset:+.1f} px "
                                                f"(> {CENTER_WARN})")
@@ -297,15 +465,18 @@ def analyse(meta_path: Path, root: Path = ROOT) -> SheetReport:
 
 
 def format_report(rep: SheetReport) -> str:
-    lines = [f"== {rep.metadata}"]
-    lines.append(f"{'frame':<22} {'bbox (l,t,r,b)':<18} {'h':>3} {'w':>3} {'foot':>5} {'cx':>6}")
+    lines = [f"== {rep.metadata}", f"id: {rep.character_id}   height rules: {rep.rules_source}"]
+    lines.append(f"{'frame':<26} {'bbox (l,t,r,b)':<18} {'h':>3} {'w':>3} {'foot':>5} {'cx':>6}  "
+                 f"{'h range':<8} height rule")
     for fm in rep.frames:
         tag = f"{fm.animation}/{fm.direction}[{fm.index}]"
         if fm.empty:
-            lines.append(f"{tag:<22} {'EMPTY':<18}")
+            lines.append(f"{tag:<26} {'EMPTY':<18}")
             continue
         bbox = ",".join(str(v) for v in fm.bbox or [])
-        lines.append(f"{tag:<22} {bbox:<18} {fm.height:>3} {fm.width:>3} {fm.foot_offset:>+5d} {fm.center_offset:>+6.1f}")
+        hr = "..".join(str(v) for v in fm.height_range or [])
+        lines.append(f"{tag:<26} {bbox:<18} {fm.height:>3} {fm.width:>3} {fm.foot_offset:>+5d} "
+                     f"{fm.center_offset:>+6.1f}  {hr:<8} {fm.height_rule}")
     if rep.jitter:
         lines.append("")
         lines.append(f"{'jitter (px spread)':<22} {'left':>5} {'top':>5} {'right':>5} {'bottom':>6} {'height':>6}")
@@ -335,7 +506,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("metadata", nargs="*", type=Path, help="character metadata JSON file(s)")
     parser.add_argument("--json", action="store_true", help="machine-readable output")
     parser.add_argument("--root", type=Path, default=ROOT, help="repository root (for path resolution)")
+    parser.add_argument("--rules", type=Path, default=DEFAULT_RULES,
+                        help=f"height rules JSON (default: {DEFAULT_RULES.relative_to(ROOT)})")
     args = parser.parse_args(argv)
+
+    try:
+        rules = HeightRules.load(args.rules)
+    except RulesError as exc:
+        print(f"ERROR: bad height rules: {exc}", file=sys.stderr)
+        return 2
 
     files: list[Path] = list(args.metadata)
     if not files:
@@ -348,14 +527,14 @@ def main(argv: list[str] | None = None) -> int:
     reports: list[SheetReport] = []
     try:
         for f in files:
-            reports.append(analyse(f, args.root))
+            reports.append(analyse(f, args.root, rules))
     except MetadataError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
     ok = all(r.ok for r in reports)
     if args.json:
-        print(json.dumps({"reports": [to_dict(r) for r in reports], "ok": ok}, indent=2))
+        print(json.dumps({"reports": [to_dict(r) for r in reports], "ok": ok, "rules": rules.source}, indent=2))
     else:
         print("\n\n".join(format_report(r) for r in reports))
     return 0 if ok else 1

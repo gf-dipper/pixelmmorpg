@@ -112,7 +112,7 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 | GFX-002 | Sheet mérete = JSON | `player.json` | `python3 tools/qa/sprite_metrics.py game/assets/characters/player/player.json` | nincs „metadata implies” hiba (idle 256×256, walk 384×256) | P | P1 | Eszköz kész, asset jövőbeli |
 | GFX-003 | Nincs üres kocka | mint fent | mint fent | nincs „empty frame” | P | P1 | Eszköz kész |
 | GFX-004 | Talppont a pivoton | mint fent | mint fent | minden kockán \|legalsó opaque sor − 60\| ≤ 2 px | P | P1 | Eszköz kész |
-| GFX-005 | Karaktermagasság | mint fent | mint fent | 40–56 px (kemény), cél 44–52 px (ART_BIBLE 2., figyelmeztetés a jelentésben) | P | P1 | Eszköz kész |
+| GFX-005 | Karaktermagasság | mint fent | mint fent | humanoid: 40–56 px (kemény), cél 44–52 px (ART_BIBLE 2.); lények és fekvő/guggoló pózok: a `tools/qa/sprite_metrics_rules.json` szerinti tartomány (6.1) | P | P1 | Eszköz kész |
 | GFX-006 | Vízszintes középre igazítás | mint fent | mint fent | befoglaló doboz közepe − 32 ≤ 4 px (figyelmeztetés) | P | P2 | Eszköz kész |
 | GFX-007 | Jitter egy animáción belül | mint fent | mint fent, jitter-táblázat | a talpsor ugrálása ≤ 1 px; a többi él ≤ 3 px (figyelmeztetés; a walk ciklus fej-bobja megengedett) | P | P2 | Eszköz kész |
 | GFX-008 | left ↔ right tükrözés | mint fent | mint fent, mirror sor | jelentés: azonos kockák aránya, pixelegyezés. Nem hiba; ha a `left` nem tükör, ellenőrizni, hogy szándékos aszimmetria-e (ART_BIBLE 2.) | P | P3 | Eszköz kész |
@@ -261,7 +261,7 @@ python3 tools/qa/sprite_metrics.py game/assets/characters/player/player.json --j
 python3 tools/qa/sprite_metrics.py                                              # minden game/assets/characters/*/*.json
 ```
 - Kemény szabály (exit 1): sheet-méret ≠ JSON, hiányzó/olvashatatlan sheet, üres kocka, |talppont − pivot y| > 2 px,
-  magasság 40–56 px-en kívül. Figyelmeztetés: középeltérés > 4 px, talpsor-jitter > 1 px, egyéb él-jitter > 3 px.
+  magasság a kockára érvényes tartományon kívül (lásd a szabályfájlt lent). Figyelmeztetés: középeltérés > 4 px, talpsor-jitter > 1 px, egyéb él-jitter > 3 px.
   A left ↔ right tükrözés csak jelentés. Exit 2: hibás metadata. Ha nincs metadata, exit 0 („nothing to check”).
 - **Mérési definíciók:** opaque = alfa > 0. Talppont = a legalsó opaque sor indexe (0-tól); eltérés = ez − pivot y.
   Középeltérés = (bal + jobb + 1) / 2 − pivot x. Ha a talajárnyék a sprite része (ART_BIBLE 5.), a legalsó sor az árnyék alja.
@@ -269,6 +269,19 @@ python3 tools/qa/sprite_metrics.py                                              
   `pivot` (`[32,60]` vagy `{x,y}`), `directions` (alapértelmezés: down, left, right, up), `animations` (objektum vagy lista;
   kulcsok: `file`/`sheet`/`path`/`texture`/`image` és `frames`/`frame_count`/`columns`). Útvonal: a JSON-hoz relatív,
   a repó gyökeréhez relatív, vagy `res://`.
+- **Magasság-szabályfájl (TASK-M1-Q2):** `tools/qa/sprite_metrics_rules.json` (más fájl: `--rules <útvonal>`). Csak a
+  magasság-tartomány konfigurálható; a talppont-, üreskocka- és lapméret-ellenőrzés mindenre kemény marad. Sorrend kockánként:
+  explicit kivétel (`exceptions`: `id` + `animation` + `frames` indexlista, helyettesítő karakter nincs) > azonosítónkénti
+  felülírás (`ids`) > alapértelmezés (`default`, humanoid 40–56 px). Az azonosító a metadata `id` kulcsa, ennek híján a
+  fájlnév (`player.json` → `player`). Felülírás nélküli id-re (pl. a később érkező `npc_*`) az alapértelmezés vonatkozik;
+  a `player` álló animációi is ezt kapják, egyetlen kivétele a `death[4]` (fekvés). Minden felülíráshoz és kivételhez kötelező
+  a `reason`. A kivételek tartománya a mért min–max ±2 px, az id-felülírásoké az ART_BIBLE 6.5 briefje kis ráhagyással
+  (`sporeling` 26–34, `crypt_sporeling` 39–48, `spore_mother` 85–93). A jelentés minden kockánál kiírja az érvényes
+  tartományt és a szabály címkéjét (`default`, `id:<id>`, `exc:<id>/<anim>[i,…]`; `--json`: `height_rule`, `height_range`).
+  Nem létező animációra/kockára mutató kivétel figyelmeztetést ad. Hibás szabályfájl (szintaxis, ismeretlen kulcs, hiányzó
+  `reason`, min > max, átfedő kivétel, hiányzó fájl) → exit 2. Az argumentum nélküli futás csak a
+  `game/assets/characters/*/*.json` fájlokat vizsgálja, az effekteket (`game/assets/effects/`) nem.
+  Új lénynél vagy pózváltozásnál: `--json` mérés, majd a szabályfájl bővítése indoklással, QA-review-val.
 
 ### 6.2 `tools/qa/screenshot_check.py` (RND-006 – RND-010)
 
@@ -398,8 +411,8 @@ a kitérési arány figyelembevételével; kimenet táblázat + `--json`, exit 1
 | Parancs | Mit fed |
 |---|---|
 | `bash tools/ci/run_all_checks.sh` | stúdió, eszköztesztek, asset- és adatvalidálás, Godot-tesztek |
-| `python3 -m unittest discover -s tools/qa/tests` | a QA-eszközök unit tesztjei (**jelenleg nincs bekötve a CI-be**) |
-| `python3 tools/qa/sprite_metrics.py` | minden karakter metadata (GFX-002 – GFX-008) (**jelenleg nincs bekötve**) |
+| `python3 -m unittest discover -s tools/qa/tests` | a QA-eszközök unit tesztjei (a `run_all_checks.sh` futtatja) |
+| `python3 tools/qa/sprite_metrics.py` | minden karakter metadata (GFX-002 – GFX-008) (a `run_all_checks.sh` futtatja, szabályfájl: `tools/qa/sprite_metrics_rules.json`) |
 
 **Javaslat (Lead Programmer, `tools/ci/run_all_checks.sh`):**
 ```bash

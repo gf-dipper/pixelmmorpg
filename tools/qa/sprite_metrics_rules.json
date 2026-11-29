@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "_comment": [
+    "Height rules for tools/qa/sprite_metrics.py (TASK-M1-Q2). Only the HEIGHT check is configurable here;",
+    "foot offset, empty frames and sheet size stay hard rules for every frame.",
+    "Lookup order per frame: exception (id + animation + frame index) > id override > default.",
+    "Character id = metadata 'id' key if present, else the metadata file stem (player.json -> player).",
+    "Ids without an override (e.g. future npc_*) use the humanoid default.",
+    "Exception ranges are the measured min/max of the named frames (all directions) +-2 px.",
+    "Every override and exception needs a 'reason'. Measurements: tools/qa/sprite_metrics.py --json, 2026-11-29."
+  ],
+  "default": {
+    "height": [40, 56],
+    "reason": "Standing humanoid on the 64x64 canvas (ART_BIBLE 2., 6.); target 44-52 px."
+  },
+  "ids": {
+    "sporeling": {
+      "height": [26, 34],
+      "reason": "Knee-high mushroom, ART_BIBLE 6.5 brief 28-32 px (measured idle/walk 28-29) +-2 px for squash/stretch."
+    },
+    "crypt_sporeling": {
+      "height": [39, 48],
+      "reason": "Elite mushroom, ART_BIBLE 6.5 brief 40-44 px (measured idle/walk 41-42); upper +4 px for charge lean and stunned stars."
+    },
+    "spore_mother": {
+      "height": [85, 93],
+      "reason": "Boss on 128x128 canvas, pivot (64,120); ART_BIBLE 6.5 idle 88 px (measured idle/move 88-89, volley 88-91) +-~5%."
+    }
+  },
+  "exceptions": [
+    {
+      "id": "player", "animation": "death", "frames": [4], "height": [17, 24],
+      "reason": "Lying pose, figure rotated 90 deg (ART_BIBLE 6.3); measured 19-22 px."
+    },
+
+    {
+      "id": "sporeling", "animation": "windup", "frames": [0], "height": [22, 30],
+      "reason": "Crouch telegraph, stem 3-4 px shorter (ART_BIBLE 6.5); measured 24 px."
+    },
+    {
+      "id": "sporeling", "animation": "attack", "frames": [1], "height": [21, 35],
+      "reason": "Strike squash (down/up) and lunge stretch (side); measured 23-33 px."
+    },
+    {
+      "id": "sporeling", "animation": "hurt", "frames": [1], "height": [32, 39],
+      "reason": "Recoil stretch; measured 34-37 px."
+    },
+    {
+      "id": "sporeling", "animation": "death", "frames": [2, 3], "height": [17, 24],
+      "reason": "Collapsing / collapsed body; measured 19-22 px."
+    },
+
+    {
+      "id": "crypt_sporeling", "animation": "windup", "frames": [0], "height": [34, 40],
+      "reason": "Crouch telegraph; measured 36 px."
+    },
+    {
+      "id": "crypt_sporeling", "animation": "charge_windup", "frames": [0, 1], "height": [35, 40],
+      "reason": "Roots dug in, leaning back (ART_BIBLE 6.5); measured 37-38 px."
+    },
+    {
+      "id": "crypt_sporeling", "animation": "attack", "frames": [1], "height": [32, 50],
+      "reason": "Strike squash (down/up) and lunge stretch (side); measured 34-48 px."
+    },
+    {
+      "id": "crypt_sporeling", "animation": "hurt", "frames": [0], "height": [36, 49],
+      "reason": "Recoil, body tilts (direction dependent); measured 38-47 px."
+    },
+    {
+      "id": "crypt_sporeling", "animation": "hurt", "frames": [1], "height": [46, 53],
+      "reason": "Recoil stretch; measured 48-51 px."
+    },
+    {
+      "id": "crypt_sporeling", "animation": "death", "frames": [0], "height": [36, 49],
+      "reason": "Death stagger, same pose family as hurt[0]; measured 38-47 px."
+    },
+    {
+      "id": "crypt_sporeling", "animation": "death", "frames": [1], "height": [35, 39],
+      "reason": "Sinking; measured 37 px."
+    },
+    {
+      "id": "crypt_sporeling", "animation": "death", "frames": [2, 3], "height": [23, 31],
+      "reason": "Collapsing / collapsed body; measured 25-29 px."
+    },
+
+    {
+      "id": "spore_mother", "animation": "slam_windup", "frames": [0, 1, 2], "height": [91, 105],
+      "reason": "Rises 4/9/13 px on the root mass (ART_BIBLE 6.5); measured 93/99/103 px."
+    },
+    {
+      "id": "spore_mother", "animation": "volley_windup", "frames": [0, 1, 2], "height": [92, 102],
+      "reason": "Cap inflates, orbs grow on the rim (ART_BIBLE 6.5); measured 94/97/100 px."
+    },
+    {
+      "id": "spore_mother", "animation": "slam", "frames": [0, 1], "height": [72, 86],
+      "reason": "Wide flat cap on impact (ART_BIBLE 6.5); measured 74/82 px."
+    },
+    {
+      "id": "spore_mother", "animation": "hurt", "frames": [1], "height": [101, 105],
+      "reason": "Recoil stretch; measured 103 px."
+    },
+    {
+      "id": "spore_mother", "animation": "death", "frames": [1, 2, 3], "height": [73, 84],
+      "reason": "Sinking; measured 79/82/75 px."
+    },
+    {
+      "id": "spore_mother", "animation": "death", "frames": [4, 5], "height": [40, 49],
+      "reason": "Collapsed remains; measured 42/47 px."
+    }
+  ]
+}
