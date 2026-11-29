@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/boss_spore_mother.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/combat/ground_shadow.gd" id="2_shadow"]
+[ext_resource type="Script" path="res://scripts/combat/slam_telegraph.gd" id="3_ring"]
+[ext_resource type="Script" path="res://scripts/combat/volley_telegraph.gd" id="4_orbs"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="6_hitbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 16.0
+
+[node name="BossSporeMother" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_boss")
+
+[node name="FeetCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_feet")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="SlamTelegraph" type="Node2D" parent="Visual"]
+z_index = -1
+script = ExtResource("3_ring")
+
+[node name="Shadow" type="Node2D" parent="Visual"]
+z_index = -1
+script = ExtResource("2_shadow")
+size = Vector2i(64, 14)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual"]
+centered = false
+offset = Vector2(-64, -120)
+
+[node name="VolleyTelegraph" type="Node2D" parent="Visual"]
+script = ExtResource("4_orbs")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+
+[node name="SlamHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("6_hitbox")

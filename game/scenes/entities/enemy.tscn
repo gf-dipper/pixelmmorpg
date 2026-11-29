@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/ground_shadow.gd" id="2_shadow"]
+[ext_resource type="Script" path="res://scripts/combat/charge_telegraph.gd" id="3_telegraph"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="5_hitbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 6.0
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_enemy")
+
+[node name="FeetCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_feet")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Shadow" type="Node2D" parent="Visual"]
+z_index = -1
+script = ExtResource("2_shadow")
+size = Vector2i(22, 6)
+
+[node name="Telegraph" type="Node2D" parent="Visual"]
+z_index = -1
+script = ExtResource("3_telegraph")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual"]
+centered = false
+offset = Vector2(-32, -60)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("5_hitbox")

@@ -5,6 +5,8 @@ extends RefCounted
 ##   {"frame_size": [64, 64], "pivot": [32, 60], "directions": ["down", "left", "right", "up"],
 ##    "animations": {"walk": {"file": "player_walk.png", "frames": 6, "fps": 10, "loop": true}, ...}}
 ## One sheet per animation: rows = directions (in the "directions" order), columns = frames.
+## "directions" may list a subset (M1_INTERFACES 2.: e.g. the boss only has ["down"]); it must contain
+## "down", and every missing direction reuses the "down" row. "loop": false is honoured (death, attack).
 ## Animation names in the result: "<animation>_<direction>", e.g. "walk_down".
 ##
 ## Use with an AnimatedSprite2D whose `centered` is false and `offset` = result.offset, so the
@@ -144,8 +146,12 @@ static func _add_sheet_animation(frames: SpriteFrames, anim_name: String, spec: 
 		errors.append("animation '%s': sheet %dx%d smaller than required %dx%d" % [
 			anim_name, texture.get_width(), texture.get_height(), needed.x, needed.y])
 		return
-	for row: int in rows.size():
-		var anim: StringName = StringName(Direction4.animation_name(anim_name, rows[row]))
+	for dir: int in Direction4.ALL:
+		# Missing directions fall back to the "down" row (validated to exist).
+		var row: int = rows.find(dir)
+		if row < 0:
+			row = rows.find(Direction4.Dir.DOWN)
+		var anim: StringName = StringName(Direction4.animation_name(anim_name, dir))
 		frames.add_animation(anim)
 		frames.set_animation_speed(anim, fps)
 		frames.set_animation_loop(anim, loop)
@@ -156,7 +162,7 @@ static func _add_sheet_animation(frames: SpriteFrames, anim_name: String, spec: 
 			frames.add_frame(anim, atlas)
 
 
-## Returns Direction4 values in sheet row order, or [] on error (all four directions required).
+## Returns Direction4 values in sheet row order, or [] on error ("down" required, others optional).
 static func _read_direction_rows(definition: Dictionary, errors: PackedStringArray) -> Array[int]:
 	var rows: Array[int] = []
 	var raw: Variant = definition.get("directions", Direction4.NAMES)
@@ -169,8 +175,8 @@ static func _read_direction_rows(definition: Dictionary, errors: PackedStringArr
 			errors.append("invalid or duplicate direction '%s'" % str(entry))
 			return [] as Array[int]
 		rows.append(dir)
-	if rows.size() != Direction4.ALL.size():
-		errors.append("'directions' must list all four directions")
+	if not rows.has(Direction4.Dir.DOWN):
+		errors.append("'directions' must contain 'down' (missing directions reuse the down row)")
 		return [] as Array[int]
 	return rows
 

@@ -156,7 +156,8 @@ A harcértékek (HP, sebzés, cooldownok) később ugyanide kerülnek.
  "animations": {"idle": {"file": "player_idle.png", "frames": 4, "fps": 4, "loop": true},
                 "walk": {"file": "player_walk.png", "frames": 6, "fps": 10, "loop": true}}}
 ```
-- Animációnként egy sheet: sorok = irányok (a `directions` sorrendjében, mind a 4 kötelező), oszlopok = kockák.
+- Animációnként egy sheet: sorok = irányok (a `directions` sorrendjében), oszlopok = kockák. A `directions` lehet részhalmaz,
+  de a `down` kötelező: a hiányzó irányok a `down` sort kapják (a boss csak `["down"]`, M1_INTERFACES 2.). A `"loop": false` érvényes (pl. `death`).
 - Eredmény (`CharacterSpriteLoader.LoadResult`): `frames: SpriteFrames` (animációnevek: `<animacio>_<irany>`, pl. `walk_down`),
   `offset = -pivot` (`AnimatedSprite2D.centered = false` mellett a pivot pontosan a Node origójára esik), `frame_size`,
   `pivot`, `is_placeholder`, `errors`.
@@ -175,6 +176,84 @@ A harcértékek (HP, sebzés, cooldownok) később ugyanide kerülnek.
 - `scenes/dev/movement_test.tscn`: kódból rajzolt padló 32×32-es rácsvonalakkal (`dev_grid_floor.gd`, 30×20 tile),
   szegélyfalak és néhány akadály `StaticBody2D`-ként a `world` rétegen (`movement_test_room.gd`), `Entities` (y-sort) alatt
   a játékos. Nem játéktartalom; a valódi pályák a `game/data/world/` adataiból épülnek majd.
+
+### 9.5 Harc (TASK-M1-P2, LP-C)
+Valós idejű akcióharc (GDD 5.1, D-013), tab-target nincs. Ugyanaz az elv, mint a mozgásnál (A-006): **bemenet → szándék
+(`CombatIntent`) → tiszta szimuláció `step(delta)`-val → állapot → vékony Node (fizika, megjelenítés)**. Minden logikai osztály
+jelenetfa és `Input` nélkül, rögzített `delta`-val tesztelhető (QA 7.1).
+
+**Komponensek** (`scripts/combat/`, `scripts/ai/`):
+
+| Osztály | Fájl | Feladat |
+|---|---|---|
+| `DamageInfo` | `combat/damage_info.gd` | Egy találat: `amount`, `source`, `source_id`, `direction` (egységvektor, a támadótól el), `knockback` (px). |
+| `Health` | `combat/health.gd` | `max_hp`, `hp`, `invulnerable_time` (+ tartós `invulnerable`), `apply_damage(info) -> bool` (halott/sérthetetlen → `false`), `grant_invulnerability(s)` (csak hosszabbít), `reset()`, `step(delta)`. Jelek: `damaged(info, current)`, `health_changed(current, maximum)`, `died()` (egyszer). |
+| `AttackTimeline` | `combat/attack_timeline.gd` | Állapotgép: **IDLE → WINDUP → ACTIVE → RECOVERY → COOLDOWN → IDLE**. A maradék idő átkerül a következő fázisba (pontos tickszám). `cooldown` = két támadás **kezdete** közötti minimum (start-to-start). `start()`, `step()`, `cancel()`, `skip_to_recovery()`, `is_active()`, `is_busy()` (= mozgás zárva), `cooldown_remaining()`, `phase_progress()`. Jelek: `phase_changed`, `activated`, `deactivated`. |
+| `DodgeModel` | `combat/dodge_model.gd` | Kitérés: rögzített irány, `speed × duration` út, start-to-start `cooldown`. Az i-frame-et a tulajdonos adja (`Health.grant_invulnerability(duration)`). |
+| `CombatIntent` | `combat/combat_intent.gd` | Tickenkénti szándék: `move` (Direction4), `attack` (tartva = ismétlés cooldownonként), `dodge` (él). |
+| `PlayerCombatModel` | `combat/player_combat_model.gd` | A játékos harca tisztán: `step(intent, delta) -> velocity`. Állapot: `normal`/`attack`/`dodge`/`hurt`/`dead`. A támadás iránya az indításkor lenyomott irány, egyébként a `facing`; támadás alatt a mozgás és a fordulás zárva (`MovementModel.locked`). Sérülés: villanás, `stagger_time` alatt hátralökés, `invulnerable_time` i-frame. `receive_hit(info)`, `respawn()`. |
+| `CombatGeometry` | `combat/combat_geometry.gd` | Hitbox-elhelyezés: a `[szélesség, mélység]` méret lefelé néző lényre értendő, balra/jobbra a tengelyek felcserélődnek; `origin: "front"` = a test elülső szélétől indul; domináns tengely szerinti irány. |
+| `Hurtbox` | `combat/hurtbox.gd` | Külön `Area2D` (nem a mozgási ütköző), a tulajdonos testrétegén (`player`/`enemy`), csak `monitorable`. `accept_hit: Callable` dönt (i-frame, halál), jel: `hit_received(info)`. `enabled = false` → minden találat elutasítva. |
+| `Hitbox` | `combat/hitbox.gd` | Támadási `Area2D` a `player_attack`/`enemy_attack` rétegen, maszk: az ellenfél testrétege (`set_team`). Az alakzat mindig engedélyezett, az `active` kapuz: **aktiváláskor azonnal** és utána minden fizikai tickben sebzi az átfedő hurtboxokat, aktiválásonként egyszer; az elutasított találatot (i-frame) a következő tickben újrapróbálja. `push_from_center` az AoE-hoz. Jel: `hit_landed`. |
+| `Projectile` | `combat/projectile.gd` | Egyenes lövedék a talajsíkon (a gömb 12 px-rel feljebb rajzolva, árnyékkal): `enemy_attack` réteg, a `player` hurtboxot találja egyszer, i-frame-en átrepül. A `world` rétegen (fal, oszlop, tilemap) **alakzat-lekérdezéssel** ütközik, és eltűnik; `projectile_range` px vagy `active_time` s után is. Jel: `finished(reason)`: `hit`/`wall`/`range`. |
+| `EnemyBrain` | `ai/enemy_brain.gd` | Közönséges lény AI-ja (lásd lent). |
+| `BossBrain` | `ai/boss_brain.gd` | A Spóraanya AI-ja (lásd lent). |
+| `CreatureDb` | `combat/creature_db.gd` | `find(id)`, `load_entries()` a `data/world/creatures.json`-ból (csak olvas). |
+| `CombatFx`, `GroundShadow`, `SlashEffect`, `SlamTelegraph` | `combat/*.gd`, `combat/flash.gdshader` | Megjelenítés: villanó shader (a sprite alfája bináris marad), animáció-visszaesés, palettaszínek; motor rajzolta talajárnyék (félig átlátszó pixel-ellipszis); kardív (`assets/effects/slash`, hiányában kódból rajzolt ív); boss-gyűrű. |
+
+**Ellenség-AI (`EnemyBrain`)** – `step(delta, self_pos, target_pos, has_target, line_clear) -> velocity`:
+`IDLE ⇄ PATROL` (a spawn körül, `patrol_radius`, rögzített magú RNG: `creature_id.hash()`) → `CHASE` (célpont `aggro_range`-en
+belül) → `WINDUP` (telegraph, irány rögzítve) → `ATTACK` (hitbox él) → `RECOVERY` → `CHASE`. Roham (`charge`): `WINDUP` →
+`ATTACK` (egyenes vonal `charge_speed`-del, `charge_distance`-ig vagy falig) → `STUNNED` (= `recovery`, ütési ablak).
+`RETURN` (leash): ha a célpont vagy a lény a spawntól `leash_range`-nél messzebb van, visszamegy, majd `IDLE`.
+Választás: `attack_range`-en belül a `melee_arc`; különben a `charge`, ha a táv a `use_when_distance` ablakban van, a célpont
+egy vonalban (merőleges eltérés ≤ 12 px) és a vonal szabad (a Node sugárral ellenőrzi a `world` rétegen). Ha a roham-ablakban
+nincs egy vonalban, a kisebbik tengelyen igazodik. A windup hossza az attack `windup` mezője (ennek hiányában a lény
+`telegraph_time`-ja). **Lény `attack_cooldown`: szünet a támadás vége (recovery) és a következő windup között.**
+
+**Boss-AI (`BossBrain`)**: `DORMANT` → `activate()` → `IDLE` (a játékos felé fordul, lassan felé sodródik, de a spawntól
+`aggro_range / 2`-nél messzebb nem; `attack_cooldown` szünet) → `WINDUP` → `ATTACK` → `RECOVERY` → `IDLE`. Mintaválasztás
+(`choose_attack(distance)`): az első támadás, amelynek `use_when_distance` ablaka tartalmazza a távot (zárt intervallum, az
+adatsorrend szerint: 96 px még csapás); ha egyik sem, a legközelebbi ablakú. `slam_aoe`: kör-hitbox a talpponton, sugár =
+`hitbox.size[0]`, a `SlamTelegraph` gyűrű **ugyanebből az értékből**, a kitöltés a windup alatt középről kifelé nő.
+`projectile`: a windup végén `projectile_count` lövedék `spread_deg` legyezőben a játékos **kioldáskori** helyzetére; a boss
+ACTIVE fázisa ilyenkor egyetlen pillanat, az `active_time` a lövedék élettartama.
+
+**Jelenetek és API** (a `GameFlow`/LP-W hívja):
+
+| Jelenet | API | Jelek |
+|---|---|---|
+| `scenes/entities/player.tscn` (`Player`) | `respawn(at_position)` (teljes HP, élő, D-014: nincs veszteség), `is_dead()`, `get_health()`, `get_max_health()`, `is_invulnerable()`, `attack_hitbox_active()`, `cooldown_remaining()`, `get_state_name()`, `apply_damage(info)`, `input_enabled`, `external_intent` / `external_attack` / `external_dodge`, `simulate_intent(intent, delta)` (a régi `simulate(intent, delta)` megmaradt) | `died()`, `health_changed(current, maximum)`, `damaged(amount)`, `respawned()`, `attack_started(dir)`, `dodge_started(dir)`, `facing_changed`, `moving_changed` |
+| `scenes/entities/enemy.tscn` (`Enemy`) | `configure(creature)` (add_child előtt vagy után), `set_spawn(at)` (alapértelmezés: a pozíció az első tickben), `ai_enabled`, `is_dead()`, `get_health()`, `get_state_name()`, `is_telegraphing()`, `apply_damage(info)` | `died(creature_id)` (a halál pillanatában; a Node a halál-animáció után `queue_free`), `health_changed`, `damaged(amount)`, `state_changed(name)` |
+| `scenes/entities/boss_spore_mother.tscn` (`BossSporeMother`) | `configure(creature)` (nélküle a `creatures.json` `spore_mother`-ét tölti), `activate()` (egy találat is felébreszti), `is_active()`, `is_dead()`, `get_health()`, `get_display_name()`, `choose_pattern(distance)`, `slam_radius()`, `projectile_parent` (alapértelmezés: a szülő Node) | `died(creature_id)`, `health_changed(current, maximum)`, `damaged`, `activated()`, `state_changed(name)` |
+| `scenes/ui/hud.tscn` (`Hud`, `CanvasLayer`, layer 10) | `bind_player(player)`, `bind_boss(boss)` (`null` → rejtve; a boss halálakor magától eltűnik), `show_damage_number(world_pos, amount, on_player)`. A kötés az `add_child` előtt is működik. | – |
+
+- Csoportok: `player` (a Player maga veszi fel; a lények innen keresik a célpontot), `enemies`, `bosses`, `hud`. A sebzésszámot a
+  lények a `hud` csoporton át kérik (`CombatFx.show_damage_number`), így nincs szükség HUD-referenciára, és HUD nélkül sem hibáznak.
+- Rétegek (8. pont): Player test `player` (maszk `world+enemy`), Player hurtbox `player`, Player hitbox `player_attack` → `enemy`;
+  lény teste `enemy` (maszk `world+player+enemy`), hurtbox `enemy`, hitbox/lövedék `enemy_attack` → `player` (+ `world` a lövedéknél).
+  A halott lény teste réteg nélküli (nem blokkol).
+- Hurtbox-geometria: Player 12×20 téglalap, alja a talpponton; lény/boss: kör `hurtbox.size[0]` sugárral, a középpont `(0, -r)`.
+  A Player hitboxa 28×20, a középpontja a test közepétől 20 px-re a nézési irányban; a slash effekt ugyanide kerül.
+- Megjelenítés: a sérülés fehér villanás (shader, 0,1 s), utána bináris villogás az i-frame alatt; a telegraph sárgás pulzálás
+  (lény, boss), a roham irányát szaggatott porcsík jelzi, a kábulás lila árnyalat. A hiányzó animáció visszaesik
+  (pl. `hurt` → `idle`, `charge` → `attack` → `walk`, halál nélkül sötét árnyalat + villogás). Placeholder-sprite esetén a lények
+  színezést kapnak (spórás vörös, kriptaspórás lila, boss zöld és 2× egész skála), hogy megkülönböztethetők legyenek.
+- HUD: minden kódból rajzolva, egész pixeleken, `HudPixelFont` (3×5-ös bitmap betűk, ékezet → alapbetű), nincs élsimított font.
+  Játékos HP-sáv bal felül, boss HP-sáv a név alatt alul középen, sebzésszám 2× skálán, 0,7 s alatt 14 px-t emelkedik, a végén villog.
+
+**Adatmezők** – `game/data/player.json` (LP-C, a QA hangolja): `move_speed` 120, `max_hp` 100, `hurtbox_size` [12, 20],
+`attack.{damage 10, windup 0.1, active_time 0.12, recovery 0.08, cooldown 0.35, hitbox_size [28, 20], hitbox_offset 20, knockback 6}`,
+`dodge.{duration 0.25, speed 160, cooldown 0.8}`, `hurt.{invulnerable_time 0.4, knockback 4, stagger_time 0.15, flash_time 0.1}`.
+A `creatures.json`-ból (World Designer) használt mezők: `id`, `name`, `hp`, `damage`, `move_speed`, `patrol_speed`, `patrol_radius`,
+`attack_cooldown`, `aggro_range`, `leash_range`, `attack_range`, `telegraph_time`, `hurtbox.size`, `attacks[]`: `id`, `pattern`
+(`melee_arc`/`charge`/`slam_aoe`/`projectile`), `damage`, `windup`, `active_time`, `recovery`, `hitbox.{shape,size,origin}`,
+`use_when_distance`, `charge_speed`, `charge_distance`, `projectile_count`, `spread_deg`, `projectile_speed`, `projectile_range`,
+opcionálisan `knockback` (px; hiányában lény 4, csapás 6, lövedék 4).
+
+**Fejlesztői harc-tesztszoba:** `scenes/dev/combat_test.tscn` (`scripts/dev/combat_test_room.gd`): 44×26 tile-os szoba, játékos,
+2 spórás, 1 kriptaspórás, a Spóraanya egy 4 oszlopos arénában (fal választja el, 4 tile-os nyílással), HUD. A boss 260 px-en belül
+ébred; a lények 5 s, a játékos 1,5 s múlva újraéled. Nem játéktartalom, a `main.tscn` nem tölti be (közvetlenül futtatható).
 
 ### 9.6 Világ és játékfolyam (TASK-M1-P3, LP-W)
 
@@ -241,3 +320,4 @@ után aktív, párbeszéd, kapcsolók, `main.tscn` boot), `test_world_misc.gd` (
 | 2026-11-29 | Az első verzió: projektváz, pixel-perfect beállítások, tesztkeretrendszer, CI | Koordinátor (M0) |
 | 2026-11-29 | TASK-M1-P1: Input Map (7. pont), fizikai réteg konvenció (8. pont), mozgásrendszer (`Direction4`, `FourDirInput`, `MovementModel`, `Player`), `CharacterSpriteLoader` placeholderrel, pixel-perfect kamera, `Main.load_world`, fejlesztői tesztszoba, `data/player.json`. A tesztrunner az első frame-ben indul és `await`-eli a teszteket (jelenettesztek valódi fizikai frame-ekkel). Autoload nem lett felvéve. | Lead Programmer |
 | 2026-11-29 | TASK-M1-P3 (LP-W): „Világ és játékfolyam” (9.6): `MapData`, `TilesetDef` + placeholder atlasz, `WorldBuilder` (TileMapLayer, futásidejű TileSet, ütközés alternatív tile-lal), `WorldData`, `Location`, NPC és párbeszéd, propok, `GameFlow` (helyszínváltás, halál → újraéledés, boss-aréna, győzelmi portál), `DevArgs` kapcsolók és `--qa-screenshot`. A `main.tscn` a `GameFlow`-t indítja, a tesztszobák a `--dev-scene` kapcsolóval érhetők el (a `test_player.gd` boot-tesztje a `test_game_flow.gd`-be került). Új mappák: `scenes/world/`, `scripts/world/`. Autoload nem lett felvéve. | Lead Programmer (LP-W) |
+| 2026-11-29 | TASK-M1-P2 (LP-C): harc (9.5) – `Health`, `AttackTimeline`, `DodgeModel`, `Hitbox`/`Hurtbox`, `Projectile`, `PlayerCombatModel`, `EnemyBrain`, `BossBrain`; Player támadás/kitérés/sérülés/halál/`respawn`; `enemy.tscn`, `boss_spore_mother.tscn`, `hud.tscn`, `combat_test.tscn`; `player.json` harcértékek. A `CharacterSpriteLoader` elfogad `down`-t tartalmazó irány-részhalmazt (9.3). Autoload nem lett felvéve. | Lead Programmer |

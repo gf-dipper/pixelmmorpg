@@ -1,3 +1,26 @@
 {
-  "move_speed": 120
+  "move_speed": 120,
+  "max_hp": 100,
+  "hurtbox_size": [12, 20],
+  "attack": {
+    "damage": 10,
+    "windup": 0.1,
+    "active_time": 0.12,
+    "recovery": 0.08,
+    "cooldown": 0.35,
+    "hitbox_size": [28, 20],
+    "hitbox_offset": 20,
+    "knockback": 6
+  },
+  "dodge": {
+    "duration": 0.25,
+    "speed": 160,
+    "cooldown": 0.8
+  },
+  "hurt": {
+    "invulnerable_time": 0.4,
+    "knockback": 4,
+    "stagger_time": 0.15,
+    "flash_time": 0.1
+  }
 }

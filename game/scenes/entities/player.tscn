@@ -1,9 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/entities/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/combat/ground_shadow.gd" id="2_shadow"]
+[ext_resource type="Script" path="res://scripts/combat/slash_effect.gd" id="3_slash"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="5_hitbox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(12, 20)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
@@ -17,9 +24,33 @@ shape = SubResource("RectangleShape2D_feet")
 
 [node name="Visual" type="Node2D" parent="."]
 
+[node name="Shadow" type="Node2D" parent="Visual"]
+z_index = -1
+script = ExtResource("2_shadow")
+size = Vector2i(18, 6)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual"]
 centered = false
 offset = Vector2(-32, -60)
+
+[node name="SlashEffect" type="Node2D" parent="Visual"]
+script = ExtResource("3_slash")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+script = ExtResource("5_hitbox")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 top_level = true

@@ -119,9 +119,24 @@ func test_too_small_sheet_is_skipped() -> void:
 
 func test_invalid_directions_rejected() -> void:
 	var result: CharacterSpriteLoader.LoadResult = CharacterSpriteLoader.build_from_definition(
-		{"directions": ["down", "left"], "animations": {"walk": {"file": "x.png", "frames": 1, "fps": 1}}}, ROOT)
-	assert_eq(result.frames, null, "incomplete directions -> no frames")
+		{"directions": ["left", "up"], "animations": {"walk": {"file": "x.png", "frames": 1, "fps": 1}}}, ROOT)
+	assert_eq(result.frames, null, "directions without 'down' -> no frames")
 	assert_false(result.errors.is_empty(), "error reported")
+
+
+func test_down_only_directions_fill_all_four() -> void:
+	_write_sheet("testguy_slam.png", 3, 1)
+	_write_json({"frame_size": [64, 64], "pivot": [32, 60], "directions": ["down"],
+		"animations": {"slam": {"file": "testguy_slam.png", "frames": 3, "fps": 6, "loop": false}}})
+	var result: CharacterSpriteLoader.LoadResult = CharacterSpriteLoader.load_character(NAME, ROOT)
+	assert_false(result.is_placeholder, "down-only sheet is usable")
+	for dir: int in Direction4.ALL:
+		var anim: StringName = StringName(Direction4.animation_name("slam", dir))
+		assert_true(result.frames.has_animation(anim), "%s exists" % anim)
+		assert_eq(result.frames.get_frame_count(anim), 3, "%s has 3 frames" % anim)
+	assert_false(result.frames.get_animation_loop(&"slam_left"), "loop false honoured")
+	var atlas: AtlasTexture = result.frames.get_frame_texture(&"slam_up", 1) as AtlasTexture
+	assert_eq(atlas.region.position, Vector2(64, 0), "missing direction reuses the down row")
 
 
 # --- helpers ---------------------------------------------------------------
