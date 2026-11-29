@@ -1,0 +1,16 @@
+# Extension palette: mycelium / spore glow (docs/ART_BIBLE.md 4). Max 24 colours. Owner: Art Director.
+# Valid only in the folders listed under "extra_palettes" in tools/art/asset_rules.json:
+#   game/assets/characters/crypt_sporeling, game/assets/characters/spore_mother, game/assets/effects/spore_orb
+# Bioluminescent green (dark = cold teal, light = warm yellow-green)
+0f2a22
+1b4a38
+2a7a4e
+46b866
+7fea8e
+c6ffc8
+# Dusty mauve (Spore Mother cap; between the base neutrals and the violet cloth ramp)
+2a1a33
+47304f
+6b4a6e
+91708f
+b897b0

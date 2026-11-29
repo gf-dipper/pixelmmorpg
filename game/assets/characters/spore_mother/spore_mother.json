@@ -1,0 +1,63 @@
+{
+  "frame_size": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    120
+  ],
+  "directions": [
+    "down"
+  ],
+  "animations": {
+    "idle": {
+      "file": "spore_mother_idle.png",
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "move": {
+      "file": "spore_mother_move.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "slam_windup": {
+      "file": "spore_mother_slam_windup.png",
+      "frames": 3,
+      "fps": 3,
+      "loop": false
+    },
+    "slam": {
+      "file": "spore_mother_slam.png",
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "volley_windup": {
+      "file": "spore_mother_volley_windup.png",
+      "frames": 3,
+      "fps": 4,
+      "loop": false
+    },
+    "volley": {
+      "file": "spore_mother_volley.png",
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "hurt": {
+      "file": "spore_mother_hurt.png",
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "death": {
+      "file": "spore_mother_death.png",
+      "frames": 6,
+      "fps": 6,
+      "loop": false
+    }
+  }
+}

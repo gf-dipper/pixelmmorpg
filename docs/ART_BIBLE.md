@@ -2,7 +2,7 @@
 
 > **Tulajdonos:** Art Director. A „Rögzített döntések” csak CD-jóváhagyással módosíthatók.
 > **Ellenőrzés:** `python3 tools/art/validate_assets.py` (szabályok: `tools/art/asset_rules.json`)
-> **Utolsó frissítés:** 2026-11-29 (M1.B1 karakterprototípus)
+> **Utolsó frissítés:** 2026-11-29 (M1.C3 harci grafika: játékos-harcanimációk, kardív, lények, boss)
 
 ## 1. Stílus röviden
 
@@ -82,6 +82,83 @@ hogy a hatalmas világ ismétlődés nélkül, gazdaságosan felépíthető legy
   1 px-es sel-out körvonalat kap** (4-szomszédság, a ramp legsötétebb árnyalata), így az egymást takaró testrészek is elválnak.
   Determinisztikus: ugyanabból a forrásból bájtra azonos PNG készül.
 - CD-áttekintő lap: `python3 tools/art/make_character_review.py <nev>` → `art/review/<nev>_proto_review.png`.
+- Harci pózok: a `build_character.py` a `tools/art/character_combat.py` modullal építi az `attack`, `dodge`, `hurt` és `death` lapokat
+  (6.3). Harci áttekintő lapok: `python3 tools/art/make_combat_review.py`.
+
+### 6.3 Harci animációk – játékos (M1.C3)
+
+A test a 64×64-es vásznon marad, a kardív külön effekt (6.4; a B1-es javaslat (b) változata, lásd `docs/specs/M1_INTERFACES.md` 2. pont).
+
+| Animáció | Kockák | FPS | Loop | Tartalom |
+|---|---|---|---|---|
+| `attack` | 4 | 18 | nem | 0: felhúzás (kard a jobb váll fölött/mögött) · 1: suhintás · 2: átlendülés (ez illik az aktív hitboxhoz) · 3: visszatérés. 4 kocka 18 fps-sel = 0,22 s (0,1 s felkészülés + 0,12 s aktív). |
+| `dodge` | 4 | 16 | nem | Guggolásos dash: 0 elrugaszkodás, 1–2 dash (törzsdőlés, sebességvonalak a mozgás mögött), 3 felállás. 4 kocka 16 fps-sel = 0,25 s (az i-frame ideje). |
+| `hurt` | 2 | 8 | nem | Hátrahőkölés és oldalra billenő felsőtest, összeszorított szem (`down`), kitárt karok. A fehér villanást a motor adja. |
+| `death` | 5 | 8 | **nem** | 0 megtántorodás · 1 megrogyó térd · 2 térdelés, csukott szem · 3 eldőlés · 4 fekvés (a teljes figura 90°-kal elforgatva, veszteségmentesen). |
+
+- **Kard:** a jobb kézben (`down`: a képernyő bal oldali karja, `up`: a jobb oldali, oldalnézet: a közeli kar). A `left` a `right` tükre,
+  így ott a kard a közeli (bal) kézben van; a tükrözés elfogadott (6.1). Támadás közben a hüvely üres (külön `*_sheath` alkatrész).
+- **Póz-szerkezet:** a fej/törzs és a lábak a meglévő, kézzel rajzolt alkatrészek. Csak a szabadon mozgó részek generáltak: a karok
+  vállból induló, 3 px széles törött vonalak a rig sávjaival (a fény felőli oldal világos), a kard „tiszta” pixelmeredekségű (0, 1:2, 1:1,
+  2:1) Bresenham-vonal markolattal, keresztvassal és 2 px-es pengével, a dőlés nyírás (shear), a térdhajlítás sor-összenyomás.
+  A `idle` és `walk` lapok bájtra változatlanok maradtak.
+- **Mérések** (`tools/qa/sprite_metrics.py`): a talp minden kockán az 58–59. sorban van, a magasság 40–56 px között marad (a fej fölé
+  emelt kard és a sebességvonalak is a vásznon belül maradnak, y ≥ 4). **Kivétel:** `death[4]` (fekvés) 19–22 px magas. A QA-szabály
+  álló figurára vonatkozik, ez a hiba várható. A fegyver és a sebességvonalak miatt a bbox széle és közepe ugrál (csak figyelmeztetés).
+
+### 6.4 Harci effektek (`game/assets/effects/`)
+
+| Effekt | Vászon | Pivot | Sorok × kockák | FPS / loop | Megjegyzés |
+|---|---|---|---|---|---|
+| `slash` (kardív) | 64×64 | (32,32) = a hitbox közepe | 4 irány (down, left, right, up) × 4 | 18 / nem | 0 csík · 1 suhintás · 2 teljes ív (= aktív hitbox) · 3 foszló vég. Az ív egy, a pivot mögött 21 px-re lévő középpontú gyűrű része, így a nézési irányba domborodik. Színek: fehér él → `a8fff2` → `3fd1c4` → `4f74c4` belső perem, a farok hűlő acél (`d3dbe8`, `9aa6bd`). A sepregetés iránya követi a testanimációt (`down`: balról jobbra, `up`: jobbról balra, oldalt: fentről lefelé). Animációnév: `slash`. |
+| `spore_orb` (boss-lövedék) | 16×16 | (8,8) | 1 (`down`) × 4 | 10 / igen | Pulzáló, izzó gömb (r ≈ 4–5 px, a hitbox r = 6) két keringő spórával. Csak az `ext_mycelium` zöldjeit használja. Animációnév: `fly`. |
+
+- **Elhelyezési javaslat (LP-C):** a `slash` pivotja a hitbox közepe (talppont + 20 px a nézési irányba). A review-mock ezen felül
+  **18 px-rel feljebb** rajzolja, hogy az ív kardmagasságban legyen, ne a talajon. Ez csak rajzolási eltolás, a hitbox marad.
+  Az `attack` n. kockájához a `slash` n. kockája tartozik (azonos 18 fps).
+- Szabály: `game/assets/effects` 16-os rács, alappaletta; `effects/spore_orb`: alappaletta + `ext_mycelium`.
+- Generátor: `python3 tools/art/build_effects.py [--preview]`.
+
+### 6.5 Lények (M1)
+
+| `<id>` | Vászon / pivot | Magasság | Animációk (kockák @ fps, ✔ = loop, ✗ = nem loopol) |
+|---|---|---|---|
+| `sporeling` (Spórás) | 64×64 / (32,60) | **28–29 px** (brief: 28–32) | `idle` 4@4 ✔ · `walk` 4@8 ✔ · `windup` 2@4 ✔ · `attack` 3@12 ✗ · `hurt` 2@8 ✗ · `death` 4@8 ✗ |
+| `crypt_sporeling` (Kriptaspórás) | 64×64 / (32,60) | **41 px** (brief: 40–44) | mint a `sporeling` (de `windup` 2@5), plusz `charge_windup` 2@5 ✔ *(extra)* · `charge` 2@10 ✔ · `stunned` 2@4 ✔ |
+| `spore_mother` (Spóraanya, boss) | **128×128** / (64,120), csak `down` | **88 px** (idle), 103 px a `slam_windup` csúcsán | `idle` 4@4 ✔ · `move` 4@6 ✔ *(extra)* · `slam_windup` 3@3 ✗ · `slam` 3@12 ✗ · `volley_windup` 3@4 ✗ · `volley` 2@8 ✗ · `hurt` 2@8 ✗ · `death` 6@6 ✗ |
+
+- **A boss 128×128-as vászna a D-007 alóli kivétel: CD-jóváhagyásra vár, ideiglenesen ezzel dolgozunk** (`M1_INTERFACES.md` 2. pont).
+- A nem loopoló animációk az utolsó kockán állnak meg (a windupok így a csúcspózt tartják a windup végéig).
+- **Telegraphok** (GDD 5.1 – jól olvasható jelzés):
+  - `sporeling.windup`: lekuporodás (a tönk 3–4 px-rel rövidebb, a kalap szélesebb), és a kalap felvillan: a 0. kocka rózsaszínes, az 1.
+    kocka fehér kalap fehér pöttyökkel és 4 szikrával. 2 kocka 4 fps-sel = 0,5 s; loopol, így hosszabb windupnál pulzál.
+  - `crypt_sporeling.charge_windup`: beássa a gyökérlábait (szétterpesztve), hátradől, a lemezei zölden felizzanak (`7fea8e` → `c6ffc8`),
+    és por száll a lábainál. Az irányt jelző porcsíkot a motor rajzolja (iránytól függ). A `charge` 2 kockás futás előredőléssel és
+    sebességvonalakkal, a `stunned` kábult imbolygás x-szemekkel és keringő arany csillagokkal (jól látszik az ütési ablak).
+  - `spore_mother.slam_windup`: 4/9/13 px-rel felemelkedik a gyökértömegén, a pöttyök zöldről fehérre izzanak, a kalap kivilágosodik,
+    a maszk szája kinyílik. A becsapódás (`slam`) széles, lapos kalap porfelhővel és talajrepedésekkel. **A 64 px-es talajgyűrűt a motor
+    rajzolja** (a hitboxhoz igazítva), nem a sprite.
+  - `spore_mother.volley_windup`: a kalap felfúvódik, és három gömb nő a peremén (bal, korona, jobb), a 3. kockán a `spore_orb`
+    méretével. A `volley` 0. kockája zöld kitörés ugyanott: ekkor kell a lövedékeket indítani.
+- **Lény-pipeline:** `python3 tools/art/build_creature.py <id> [--preview]`. Forrás: `art/source/characters/<id>/<id>_parts.txt`
+  (legend, rámpák és a kézzel rajzolt részletek: szemek, gyökérlábak, csontszilánkok, a boss maszkarca 4 változatban, mini-spórások,
+  részecskék) és `<id>_rig.json` (a parametrikus gomba méretei, a pöttyök és repedések elrendezése, gyökerek, animációlista).
+  A kalap (árnyalt kupola + perem + lemezek + pöttyök), a tönk és a boss gyökerei/törzse kockánként generálódnak, így ugyanaz a dizájn
+  nyúlhat, lapulhat, dőlhet és villanhat. Minden réteg ugyanazt az 1 px-es sel-out körvonalat kapja, mint a játékos. A `left` a `right`
+  tükre. A boss rajzolója: `tools/art/creature_boss.py`. Determinisztikus (bájtra azonos PNG-k).
+- **QA-mérés:** a `sprite_metrics.py` magasság-szabálya (40–56 px) humanoidokra van hangolva. Ezért a `sporeling` minden kockája
+  (28–29 px), a `crypt_sporeling` guggoló- és halálkockái, valamint a boss minden kockája „height” hibát ad. **Ez várható, a QA-eszköz
+  nem módosul.** Más kemény hiba (talppont, üres kocka, lapméret) nincs.
+
+### 6.6 Kiegészítő paletta: `ext_mycelium` (11 szín)
+
+| Csoport | Színek | Használat |
+|---|---|---|
+| Biolumineszcens zöld | `0f2a22` `1b4a38` `2a7a4e` `46b866` `7fea8e` `c6ffc8` | Kriptaspórás lemezei, szemei, spórái; Spóraanya pöttyei, maszk-szemei, micéliumszálai; `spore_orb` |
+| Poros mályva | `2a1a33` `47304f` `6b4a6e` `91708f` `b897b0` | A Spóraanya kalapja (az alappaletta semleges és lila rámpája között) |
+
+Hozzárendelve (`tools/art/asset_rules.json` → `extra_palettes`): `game/assets/characters/crypt_sporeling`,
+`game/assets/characters/spore_mother`, `game/assets/effects/spore_orb`. A sötét árnyalatok hidegek (kékeszöld, lila), a fények melegek (sárgászöld).
 
 ## 7. Környezet és tilesetek
 
@@ -108,6 +185,18 @@ hogy a hatalmas világ ismétlődés nélkül, gazdaságosan felépíthető legy
 | Játékos animáció-metaadat | `game/assets/characters/player/player.json` | Kész | Art Director | 2026-11-29 |
 | Játékos forrás (pixeltérképek, rig) | `art/source/characters/player/` | Kész | Art Director | 2026-11-29 |
 | CD-áttekintő lap (nem játékasset) | `art/review/player_proto_review.png` | Kész | Art Director | 2026-11-29 |
+| Játékos – attack (4 irány × 4 kocka, 18 fps) | `game/assets/characters/player/player_attack.png` | Kész (M1.C3), CD-áttekintésre | Art Director | 2026-11-29 |
+| Játékos – dodge (4 × 4, 16 fps) | `game/assets/characters/player/player_dodge.png` | Kész (M1.C3) | Art Director | 2026-11-29 |
+| Játékos – hurt (4 × 2, 8 fps) | `game/assets/characters/player/player_hurt.png` | Kész (M1.C3) | Art Director | 2026-11-29 |
+| Játékos – death (4 × 5, 8 fps, loop nélkül) | `game/assets/characters/player/player_death.png` | Kész (M1.C3) | Art Director | 2026-11-29 |
+| Kardív-effekt (4 × 4, 64×64, pivot 32,32) | `game/assets/effects/slash/slash.png`, `slash.json` | Kész | Art Director | 2026-11-29 |
+| Spóragömb-lövedék (1 × 4, 16×16) | `game/assets/effects/spore_orb/spore_orb.png`, `spore_orb.json` | Kész | Art Director | 2026-11-29 |
+| Spórás (6 animáció, 4 irány) | `game/assets/characters/sporeling/` | Kész | Art Director | 2026-11-29 |
+| Kriptaspórás (9 animáció, 4 irány) | `game/assets/characters/crypt_sporeling/` | Kész | Art Director | 2026-11-29 |
+| Spóraanya – boss (8 animáció, csak `down`, 128×128) | `game/assets/characters/spore_mother/` | Kész; **a vászonméret CD-jóváhagyásra vár** | Art Director | 2026-11-29 |
+| Lény-források (pixeltérképek, rigek) | `art/source/characters/{sporeling,crypt_sporeling,spore_mother}/` | Kész | Art Director | 2026-11-29 |
+| Generátorok | `tools/art/character_combat.py`, `build_creature.py`, `creature_boss.py`, `build_effects.py`, `make_combat_review.py` | Kész | Art Director | 2026-11-29 |
+| CD-áttekintő lapok (nem játékasset) | `art/review/combat_player_review.png`, `art/review/creatures_review.png` | Kész | Art Director | 2026-11-29 |
 
 ### Karakterprototípus-validálás (M1.B1, 2026-11-29)
 
@@ -152,3 +241,4 @@ Paletta: csak `studio_base.hex` (32 szín a 71-ből), bináris alfa, színes sel
 | Dátum | Változás | Indoklás |
 |---|---|---|
 | 2026-11-29 | Ideiglenes alappaletta létrehozása | M0 – a pipeline teszteléséhez |
+| 2026-11-29 | Új kiegészítő paletta: `art/palettes/ext_mycelium.hex` (11 szín: 6 biolumineszcens zöld, 5 poros mályva), csak a Kriptaspórás, a Spóraanya és a `spore_orb` mappájában | A spóra-izzáshoz és a micélium-fényhez az alappalettában nincs megfelelő zöld izzás és mályva kalapszín (6.6) |

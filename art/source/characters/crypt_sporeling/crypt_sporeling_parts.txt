@@ -1,0 +1,176 @@
+# Crypt sporeling (Kriptaspórás) - legend, ramps and hand-drawn details. Same rig as the sporeling, scaled up.
+# Built by: python3 tools/art/build_creature.py crypt_sporeling
+# Digits 1-6 are the bioluminescent greens of art/palettes/ext_mycelium.hex (allowed in this folder only).
+
+# --- legend -------------------------------------------------------------------------------------
+# cap: dark grey-violet (base neutral ramp); w/W only appear in the windup flash
+legend A 1c1826 cap
+legend a 2e2a3d cap
+legend C 4a4560 cap
+legend c 6e6a85 cap
+legend S 9d99b0 cap
+legend w cfcbdc cap
+legend W f4f1f8 cap
+legend k 0d0b14 crack
+# bioluminescent green (ext_mycelium)
+legend 2 1b4a38 glow
+legend 3 2a7a4e glow
+legend 4 46b866 glow
+legend 5 7fea8e glow
+legend 6 c6ffc8 glow
+# bone fragments
+legend h 6e6a85 bone
+legend e cfcbdc bone
+legend f f4f1f8 bone
+# stem (lighter grey-violet than the cap)
+legend O 1c1826 stem
+legend o 2e2a3d stem
+legend q 4a4560 stem
+legend Q 6e6a85 stem
+# thick root legs
+legend K 2b1d17 root
+legend M 4d3324 root
+legend m 75523a root
+legend l a07a55 root
+# particles (raw): green spores, dust, speed lines
+legend p 46b866 puff
+legend P c6ffc8 puff
+legend u a07a55 dust
+legend U c9a77c dust
+legend s 9d99b0 speed
+legend t cfcbdc speed
+# stunned stars (gold)
+legend Z 3d2614 star
+legend y b88a2e star
+legend g e6c25a star
+legend G fff0a8 star
+
+ramp cap   A a C c S w W
+ramp crack k k
+ramp glow  2 3 4 5 6
+ramp bone  h e f
+ramp stem  O o q Q
+ramp root  K M m l
+ramp puff  3 p P
+ramp dust  M u U
+ramp speed s s t
+ramp star  Z y g G
+
+# --- eyes (glowing green beads) -----------------------------------------------------------------
+part eyes_down 0 0
+65......65
+55......55
+end
+
+part eyes_down_hurt 0 0
+5........5
+.55....55.
+end
+
+part eyes_down_closed 0 0
+..........
+55......55
+end
+
+part eyes_down_x 0 0
+5.5....5.5
+.5......5.
+5.5....5.5
+end
+
+part eye_side 0 0
+65
+55
+end
+
+part eye_side_hurt 0 0
+5.
+.5
+end
+
+part eye_side_closed 0 0
+..
+55
+end
+
+part eye_side_x 0 0
+5.5
+.5.
+5.5
+end
+
+# --- thick root legs ----------------------------------------------------------------------------
+part leg_front 0 0
+.lmM.
+.lmM.
+.lmMM
+llmMM
+lmmMM
+lmmmM
+end
+
+part leg_side 0 0
+.lmM..
+.lmM..
+.lmMM.
+llmMM.
+lmmmMM
+lmmmMM
+end
+
+# --- bone fragments stuck in the cap ------------------------------------------------------------
+part bone_a 0 0
+f...
+ef..
+.ef.
+..ee
+end
+
+part bone_b 0 0
+..f
+.fe
+fe.
+e..
+end
+
+part bone_c 0 0
+.ff.
+feef
+end
+
+# --- FX particles -------------------------------------------------------------------------------
+part puff_big 0 0
+.pp.
+pPPp
+pPPp
+.pp.
+end
+
+part puff_small 0 0
+.p.
+pPp
+.p.
+end
+
+part puff_dot 0 0
+P
+end
+
+part dust 0 0
+.uu.
+uUUu
+end
+
+part sparkle 0 0
+..6..
+..5..
+65W56
+..5..
+..6..
+end
+
+part star 0 0
+.g.
+gGg
+.g.
+end

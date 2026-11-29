@@ -1,0 +1,25 @@
+{
+  "frame_size": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    32
+  ],
+  "pivot_note": "centre of the attack hitbox; the arc bulges in the facing direction",
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "animations": {
+    "slash": {
+      "file": "slash.png",
+      "frames": 4,
+      "fps": 18,
+      "loop": false
+    }
+  }
+}

@@ -25,6 +25,30 @@
       "frames": 6,
       "fps": 10,
       "loop": true
+    },
+    "attack": {
+      "file": "player_attack.png",
+      "frames": 4,
+      "fps": 18,
+      "loop": false
+    },
+    "dodge": {
+      "file": "player_dodge.png",
+      "frames": 4,
+      "fps": 16,
+      "loop": false
+    },
+    "hurt": {
+      "file": "player_hurt.png",
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "death": {
+      "file": "player_death.png",
+      "frames": 5,
+      "fps": 8,
+      "loop": false
     }
   }
 }

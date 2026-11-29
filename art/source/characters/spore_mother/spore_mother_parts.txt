@@ -1,0 +1,195 @@
+# Spore Mother (Spóraanya, boss) - legend, ramps and hand-drawn details. 128x128 canvas (D-007 exception,
+# CD approval pending), pivot (64,120), ground row 119. Built by: python3 tools/art/build_creature.py spore_mother
+# Cap, trunk and roots are generated from spore_mother_rig.json (tools/art/creature_boss.py); the mask face,
+# the decorative mini sporelings and the particles are drawn here.
+# Digits 1-6 and A-E are colours of art/palettes/ext_mycelium.hex (allowed only in this folder).
+
+# --- legend -------------------------------------------------------------------------------------
+# cap: dusty mauve (ext_mycelium)
+legend A 2a1a33 cap
+legend B 47304f cap
+legend C 6b4a6e cap
+legend D 91708f cap
+legend E b897b0 cap
+legend k 0d0b14 crack
+# bioluminescent green (ext_mycelium) + white core
+legend 1 0f2a22 glow
+legend 2 1b4a38 glow
+legend 3 2a7a4e glow
+legend 4 46b866 glow
+legend 5 7fea8e glow
+legend 6 c6ffc8 glow
+legend W ffffff glow
+# pale mask face
+legend O 4a4560 mask
+legend o 9d99b0 mask
+legend q cfcbdc mask
+legend Q f4f1f8 mask
+# roots and trunk (wood ramp + earth highlight)
+legend K 2a170f root
+legend M 4f2c19 root
+legend m 7a4625 root
+legend l a86a3a root
+legend L c9a77c root
+# decorative mini sporelings
+legend x 3a0f1d mini
+legend d 70182b mini
+legend r b0283a mini
+legend R e0513e mini
+legend c fde0c8 mini
+legend n 9d99b0 ministem
+legend N f4f1f8 ministem
+# dust (slam) and spores (raw particles)
+legend v 75523a dust
+legend u a07a55 dust
+legend U c9a77c dust
+legend p 46b866 puff
+legend P c6ffc8 puff
+
+ramp cap      A B C D E
+ramp crack    k k
+ramp glow     1 2 3 4 5 6 W
+ramp mask     O o q Q
+ramp root     K M m l L
+ramp mini     x d r R c
+ramp ministem O n N
+ramp dust     v u U
+ramp puff     3 p P
+
+# --- mask face (18 x 17, hangs under the cap rim; top rows are covered by the rim) ----------------
+part face 0 0
+...qQQQQQQQQQQq...
+..qQQQQQQQQQQQQq..
+.qQQQQQQQQQQQQQQo.
+.qQkkkkQQQQkkkkqo.
+.qkk56kkQQkk65kko.
+.qkk55kkQQkk55kko.
+.qQkkkkQQQQkkkkoo.
+..qQQQQQqqQQQQQo..
+..qQQQQQqoQQQQQo..
+..oqQQQQQQQQQQqo..
+...oqQQQQQQQQqoo..
+...oqQQkkkkQQqo...
+....oqQQQQQQqo....
+.....oqQQQQqo.....
+......oqQQqo......
+.......oqqo.......
+........oo........
+end
+
+part face_roar 0 0
+...qQQQQQQQQQQq...
+..qQQQQQQQQQQQQq..
+.qQQQQQQQQQQQQQQo.
+.qQkkkkQQQQkkkkqo.
+.qkk66kkQQkk66kko.
+.qkk66kkQQkk66kko.
+.qQkkkkQQQQkkkkoo.
+..qQQQQQqqQQQQQo..
+..qQQQQQqoQQQQQo..
+..oqQQkkkkkkQQqo..
+...oqkkkkkkkkqoo..
+...oqkk5kk5kkqo...
+....oqkkkkkkqo....
+.....oqkkkkqo.....
+......oqQQqo......
+.......oqqo.......
+........oo........
+end
+
+part face_hurt 0 0
+...qQQQQQQQQQQq...
+..qQQQQQQQQQQQQq..
+.qQQQQQQQQQQQQQQo.
+.qQQkkkQQQQkkkQqo.
+.qkkk65kQQk56kkko.
+.qQkkkkQQQQkkkkoo.
+.qQQQQQQQQQQQQQoo.
+..qQQQQQqqQQQQQo..
+..qQQQQQqoQQQQQo..
+..oqQQQQQQQQQQqo..
+...oqQkkkkkkQqoo..
+...oqkkkkkkkkqo...
+....oqQQQQQQqo....
+.....oqQQQQqo.....
+......oqQQqo......
+.......oqqo.......
+........oo........
+end
+
+part face_dead 0 0
+...qQQQQQQQQQQq...
+..qQQQQQQQQQQQQq..
+.qQQQQQQQQQQQQQQo.
+.qQkkkkQQQQkkkkqo.
+.qkkkkkkQQkkkkkko.
+.qkkkkkkQQkkkkkko.
+.qQkkkkQQQQkkkkoo.
+..qQQQQQqqQQQQQo..
+..qQQQQQqoQQQQQo..
+..oqQQQQQQQQQQqo..
+...oqQQQQQQQQqoo..
+...oqQkkkkkkQqo...
+....oqQQQQQQqo....
+.....oqQQQQqo.....
+......oqQQqo......
+.......oqqo.......
+........oo........
+end
+
+# --- decorative mini sporelings sprouting on the roots ------------------------------------------
+part mini 0 0
+.rRr.
+rRcRr
+ddddd
+.NNn.
+.NNn.
+end
+
+part mini_small 0 0
+.rR.
+rRcr
+dddd
+.Nn.
+end
+
+# --- particles ----------------------------------------------------------------------------------
+part puff_big 0 0
+.pp.
+pPPp
+pPPp
+.pp.
+end
+
+part puff_small 0 0
+.p.
+pPp
+.p.
+end
+
+part puff_dot 0 0
+P
+end
+
+part dust_big 0 0
+..uuu...
+.uUUUuu.
+uUUUUUUu
+vuuuuuuv
+end
+
+part dust_small 0 0
+.uu.
+uUUu
+vuuv
+end
+
+part burst 0 0
+...W...
+...6...
+.5.5.5.
+W65W56W
+.5.5.5.
+...6...
+...W...
+end

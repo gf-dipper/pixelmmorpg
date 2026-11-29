@@ -3,6 +3,10 @@
   "assets_root": "game/assets",
   "rules": [
     {"path": "game/assets/characters", "grid": 64, "description": "Character sprite sheets: 64x64 frames, rows=direction (down,left,right,up)"},
+    {"path": "game/assets/characters/crypt_sporeling", "grid": 64, "extra_palettes": ["art/palettes/ext_mycelium.hex"], "description": "Crypt sporeling: 64x64 frames, base + mycelium glow palette"},
+    {"path": "game/assets/characters/spore_mother", "grid": 128, "extra_palettes": ["art/palettes/ext_mycelium.hex"], "description": "Boss: 128x128 frames (D-007 exception, CD approval pending), base + mycelium glow palette"},
+    {"path": "game/assets/effects", "grid": 16, "description": "Effects (slash arcs, projectiles): sizes in multiples of 16, base palette"},
+    {"path": "game/assets/effects/spore_orb", "grid": 16, "extra_palettes": ["art/palettes/ext_mycelium.hex"], "description": "Spore Mother projectile: 16x16 frames, base + mycelium glow palette"},
     {"path": "game/assets/tiles", "grid": 32, "description": "Tilesets: 32x32 tiles"},
     {"path": "game/assets/props", "grid": 16, "description": "Props: sizes in multiples of 16"},
     {"path": "game/assets/ui", "grid": 1, "description": "UI: palette and binary alpha only"}

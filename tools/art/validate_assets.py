@@ -119,7 +119,8 @@ def collect_assets(root: Path, rules: list[dict]) -> list[Path]:
         folder = root / rule["path"]
         if folder.is_dir():
             found.extend(sorted(folder.rglob("*.png")))
-    return found
+    # nested rules (e.g. characters + characters/<id>) cover the same files: check each file once
+    return sorted(set(found))
 
 
 def run(root: Path, rules_path: Path, files: list[Path] | None = None) -> list[Result]:

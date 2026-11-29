@@ -1,0 +1,53 @@
+{
+  "_comment": "Spore Mother boss rig for tools/art/creature_boss.py. 128x128 canvas, pivot (64,120), ground row 119. Only the 'down' row is drawn (M1_INTERFACES 2). cap: see sporeling_rig.json; droop = how much lower the cap edge hangs at the sides (px). roots: [start_dx, end_dx, ctrl_dx, ctrl_dy, thickness, layer] relative to the trunk base (layer 0 = behind the trunk, 1 = in front). minis: decorative sporelings [part, x, y]. threads: mycelium strands hanging from the rim [u, length].",
+  "builder": "boss",
+  "canvas": 128,
+  "pivot": [64, 120],
+  "directions": ["down"],
+  "scale": 1.0,
+  "ext_palettes": ["art/palettes/ext_mycelium.hex"],
+  "rim_y": 62,
+  "cap": {"rx": 50, "ry": 29, "lip": 4, "droop": 9, "spec": [-0.48, 0.72, 2.6]},
+  "trunk": {"bottom": 108, "w_top": 13, "w_mid": 11, "w_base": 17},
+  "ramps": {
+    "cap": ["B", "C", "C", "D"],
+    "spec_char": "E",
+    "flash1": ["C", "D", "D", "E"],
+    "flash2": ["C", "D", "E", "E"],
+    "spot": ["4", "5"],
+    "spot_glow": [["4", "5"], ["5", "6"], ["6", "W"], ["W", "W"]],
+    "spot_flash": ["6", "W"],
+    "rim": "A",
+    "gill": "3",
+    "gill_flare": ["4", "5"],
+    "stem": ["M", "m", "l"],
+    "dead_cap": ["A", "B", "B", "C"],
+    "crack": "k"
+  },
+  "spots": [[-0.62, 0.42, 3.4], [-0.2, 0.74, 4.2], [0.3, 0.55, 3.6], [0.7, 0.3, 2.8], [-0.86, 0.12, 2.0],
+            [0.05, 0.32, 2.2], [-0.42, 0.18, 2.0], [0.52, 0.82, 2.4], [0.88, 0.08, 1.6], [-0.36, 0.95, 1.6],
+            [0.18, 0.9, 1.4], [-0.75, 0.62, 1.4]],
+  "cracks": [],
+  "death_cracks": [
+    [[[0.02, 1.0], [-0.06, 0.78], [0.04, 0.6], [-0.04, 0.4], [0.02, 0.2]], [[0.45, 0.8], [0.55, 0.55], [0.75, 0.45]]],
+    [[[0.02, 1.0], [-0.06, 0.78], [0.04, 0.6], [-0.04, 0.4], [0.02, 0.2], [0.0, 0.0]], [[0.45, 0.8], [0.55, 0.55], [0.75, 0.45], [0.9, 0.2]],
+     [[-0.4, 0.85], [-0.5, 0.6], [-0.7, 0.5], [-0.75, 0.25]], [[-0.04, 0.6], [-0.25, 0.5]]]
+  ],
+  "roots": [
+    [-10, -46, -30, 2, 7, 0], [10, 46, 30, 2, 7, 0], [-4, -22, -10, 6, 6, 0], [4, 24, 12, 6, 6, 0],
+    [-14, -38, -26, 8, 8, 1], [14, 40, 28, 8, 8, 1], [-6, -14, -10, 10, 7, 1], [7, 15, 11, 10, 7, 1],
+    [-16, -56, -38, 9, 5, 1], [16, 56, 38, 9, 5, 1], [0, 2, 1, 9, 6, 1]
+  ],
+  "minis": [["mini", 23, 106], ["mini_small", 98, 108], ["mini_small", 40, 112]],
+  "threads": [[-0.92, 7], [-0.7, 5], [-0.45, 9], [0.42, 6], [0.66, 10], [0.9, 6]],
+  "animations": {
+    "idle": {"frames": 4, "fps": 4, "loop": true},
+    "move": {"frames": 4, "fps": 6, "loop": true},
+    "slam_windup": {"frames": 3, "fps": 3, "loop": false},
+    "slam": {"frames": 3, "fps": 12, "loop": false},
+    "volley_windup": {"frames": 3, "fps": 4, "loop": false},
+    "volley": {"frames": 2, "fps": 8, "loop": false},
+    "hurt": {"frames": 2, "fps": 8, "loop": false},
+    "death": {"frames": 6, "fps": 6, "loop": false}
+  }
+}

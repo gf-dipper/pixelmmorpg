@@ -1,0 +1,54 @@
+{
+  "frame_size": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    60
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "animations": {
+    "idle": {
+      "file": "sporeling_idle.png",
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "file": "sporeling_walk.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "windup": {
+      "file": "sporeling_windup.png",
+      "frames": 2,
+      "fps": 4,
+      "loop": true
+    },
+    "attack": {
+      "file": "sporeling_attack.png",
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "hurt": {
+      "file": "sporeling_hurt.png",
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "death": {
+      "file": "sporeling_death.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    }
+  }
+}

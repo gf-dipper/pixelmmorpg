@@ -1,0 +1,128 @@
+# Sporeling (Spórás) - palette legend, ramps and hand-drawn detail parts.
+# Built by: python3 tools/art/build_creature.py sporeling
+# The cap, stem and spots are shaped by the generator from sporeling_rig.json (parametric mushroom, so the same
+# design can squash, stretch and lean frame by frame); the parts below are the hand-drawn details placed on it.
+# Format: see art/source/characters/player/player_parts.txt. Part origins are (0,0): the generator places them.
+
+# --- legend -------------------------------------------------------------------------------------
+# cap: rust red (base palette red ramp + warm skin highlight)
+legend D 3a0f1d cap
+legend d 70182b cap
+legend r b0283a cap
+legend R e0513e cap
+legend S f0b896 cap
+# telegraph flash (windup): pink/white FX
+legend 9 ff9ec7 flash
+legend w ffffff flash
+# cream spots
+legend C fde0c8 spot
+legend c d68f72 spot
+# gills under the rim
+legend X 3b2128 gill
+legend Z 6b3a3a gill
+legend g a35d4f gill
+# pale stem (cool neutral ramp)
+legend O 4a4560 stem
+legend o 9d99b0 stem
+legend q cfcbdc stem
+legend Q f4f1f8 stem
+# eyes
+legend E 0d0b14 eye
+legend W f4f1f8 eye
+# root legs (earth ramp)
+legend K 2b1d17 root
+legend M 4d3324 root
+legend m 75523a root
+legend l a07a55 root
+# spores / dust (raw particles, no outline)
+legend p cfcbdc puff
+legend P fde0c8 puff
+legend u c9a77c puff
+
+ramp cap   D d r R S
+ramp flash d r R 9 w
+ramp spot  c c C
+ramp gill  X Z g
+ramp stem  O o q Q
+ramp eye   E E W
+ramp root  K M m l
+ramp puff  u p P
+
+# --- eyes (2 beads under the cap rim, highlight upper left) --------------------------------------
+part eyes_down 0 0
+WE....WE
+EE....EE
+end
+
+part eyes_down_hurt 0 0
+E......E
+.EE..EE.
+end
+
+part eyes_down_closed 0 0
+........
+EE....EE
+end
+
+part eye_side 0 0
+WE
+EE
+end
+
+part eye_side_hurt 0 0
+E.
+.E
+end
+
+part eye_side_closed 0 0
+..
+EE
+end
+
+# --- root legs (front/back view and profile) ----------------------------------------------------
+part leg_front 0 0
+.lm.
+.lm.
+.lmM
+llmM
+lmmM
+end
+
+part leg_side 0 0
+.lm..
+.lm..
+.lmM.
+llmM.
+lmmmM
+end
+
+# --- FX particles (raw: no outline) ------------------------------------------------------------
+part puff_big 0 0
+.pp.
+pPPp
+pPPp
+.pp.
+end
+
+part puff_small 0 0
+.p.
+pPp
+.p.
+end
+
+part puff_dot 0 0
+P
+end
+
+part dust 0 0
+.uu.
+uppu
+end
+
+part sparkle 0 0
+..w..
+..9..
+w9w9w
+..9..
+..w..
+end

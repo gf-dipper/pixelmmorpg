@@ -7,7 +7,8 @@ Source (per character, under art/source/characters/<name>/):
 
 The generator composes every frame from layers (back to front). Each layer gets its own 1 px sel-out
 outline (outside its fill, 4-neighbourhood, coloured with the darkest shade of the touching ramp), so
-overlapping parts stay readable. Output: game/assets/characters/<name>/<name>_{idle,walk}.png and
+overlapping parts stay readable. Output: game/assets/characters/<name>/<name>_<anim>.png (idle, walk and the
+combat animations attack, dodge, hurt, death from character_combat.py) and
 <name>.json. Everything is deterministic: the same source always produces byte-identical PNGs.
 
 Usage:
@@ -29,26 +30,36 @@ DIRECTIONS = ["down", "left", "right", "up"]
 ANIMATIONS = {
     "idle": {"frames": 4, "fps": 4, "loop": True},
     "walk": {"frames": 6, "fps": 10, "loop": True},
+    # combat (M1.C3, ART_BIBLE 6.3): built from the same parts plus posed limbs (see combat_layers)
+    "attack": {"frames": 4, "fps": 18, "loop": False},
+    "dodge": {"frames": 4, "fps": 16, "loop": False},
+    "hurt": {"frames": 2, "fps": 8, "loop": False},
+    "death": {"frames": 5, "fps": 8, "loop": False},
 }
+COMBAT = ("attack", "dodge", "hurt", "death")
 
 Grid = dict[tuple[int, int], str]
 
 
 # --------------------------------------------------------------------------------------------- source
 class Source:
-    def __init__(self, parts_path: Path, rig_path: Path, palette_path: Path) -> None:
+    def __init__(self, parts_path: Path, rig_path: Path | None, palette_path: Path,
+                 extra_palettes: tuple[Path, ...] = ()) -> None:
         self.colours: dict[str, tuple[int, int, int]] = {}
         self.char_ramp: dict[str, str] = {}
         self.ramps: dict[str, list[str]] = {}
         self.parts: dict[str, Grid] = {}
         self._parse_parts(parts_path)
         palette = _load_palette(palette_path)
+        for extra in extra_palettes:
+            palette |= _load_palette(extra)
         for ch, rgb in self.colours.items():
             if rgb not in palette:
-                raise ValueError(f"legend '{ch}' #{rgb[0]:02x}{rgb[1]:02x}{rgb[2]:02x} is not in {palette_path}")
-        rig = json.loads(rig_path.read_text(encoding="utf-8"))
-        self.bands: dict[str, list[str]] = rig["bands"]
-        self.limbs: dict[str, dict] = rig["limbs"]
+                raise ValueError(f"legend '{ch}' #{rgb[0]:02x}{rgb[1]:02x}{rgb[2]:02x} is not in {palette_path}"
+                                 + "".join(f" / {e}" for e in extra_palettes))
+        rig = json.loads(rig_path.read_text(encoding="utf-8")) if rig_path else {}
+        self.bands: dict[str, list[str]] = rig.get("bands", {})
+        self.limbs: dict[str, dict] = rig.get("limbs", {})
 
     def _parse_parts(self, path: Path) -> None:
         current: tuple[str, int, int] | None = None
@@ -187,6 +198,9 @@ IDLE_ARMS = [0, 0, -1, 0]                                 # ... then the shoulde
 
 def frame_layers(src: Source, direction: str, anim: str, f: int) -> list[Grid]:
     """Layers back to front for one frame."""
+    if anim in COMBAT:
+        from character_combat import combat_layers  # noqa: PLC0415 - sibling module in tools/art
+        return combat_layers(src, direction, anim, f)
     if anim == "idle":
         body_dy, arm_dy = IDLE_BODY[f], IDLE_ARMS[f]
     else:
@@ -231,9 +245,14 @@ def frame_layers(src: Source, direction: str, anim: str, f: int) -> list[Grid]:
     return [flip(far_arm), flip(far_leg), flip(near_leg), flip(body), flip(sword), flip(near_arm)]
 
 
-def render_frame(src: Source, layers: list[Grid]) -> Grid:
+def render_frame(src: Source, layers: list) -> Grid:
+    """Layers are grids (outlined) or ("raw", grid) tuples (no outline, e.g. speed lines) or ("frame", grid)
+    (an already rendered frame, e.g. a rotated pose)."""
     frame: Grid = {}
     for layer in layers:
+        if isinstance(layer, tuple):
+            frame.update(layer[1])
+            continue
         frame.update(src.outline(layer))
         frame.update(layer)
     for (x, y) in frame:

@@ -1,0 +1,72 @@
+{
+  "frame_size": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    60
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "animations": {
+    "idle": {
+      "file": "crypt_sporeling_idle.png",
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "file": "crypt_sporeling_walk.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "windup": {
+      "file": "crypt_sporeling_windup.png",
+      "frames": 2,
+      "fps": 5,
+      "loop": true
+    },
+    "attack": {
+      "file": "crypt_sporeling_attack.png",
+      "frames": 3,
+      "fps": 12,
+      "loop": false
+    },
+    "hurt": {
+      "file": "crypt_sporeling_hurt.png",
+      "frames": 2,
+      "fps": 8,
+      "loop": false
+    },
+    "death": {
+      "file": "crypt_sporeling_death.png",
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "charge_windup": {
+      "file": "crypt_sporeling_charge_windup.png",
+      "frames": 2,
+      "fps": 5,
+      "loop": true
+    },
+    "charge": {
+      "file": "crypt_sporeling_charge.png",
+      "frames": 2,
+      "fps": 10,
+      "loop": true
+    },
+    "stunned": {
+      "file": "crypt_sporeling_stunned.png",
+      "frames": 2,
+      "fps": 4,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "_comment": "Parametric mushroom rig for tools/art/build_creature.py. Pixels on the 64x64 canvas (pivot 32,60, ground row 59). cap: rx = half width, ry = dome height above the rim row, lip = rim rows below the dome (rim edge + gills). spots: [u, v, r] with u = -1..1 across the cap, v = 0 (rim) .. 1 (top), r in px. Pose amounts in build_creature.py are multiplied by 'scale'.",
+  "canvas": 64,
+  "pivot": [32, 60],
+  "scale": 1.0,
+  "ext_palettes": [],
+  "legs": {"h": 5, "gap": 3, "part_front": "leg_front", "part_side": "leg_side", "w": 4},
+  "stem": {"rx": 6, "h": 13, "base_bulge": 1},
+  "cap": {"rx": 13, "ry": 12, "lip": 2, "spec": [-0.42, 0.7, 1.2]},
+  "eyes": {"dy": 2, "down": "eyes_down", "side": "eye_side", "side_dx": 2},
+  "ramps": {
+    "cap": ["d", "r", "r", "R"],
+    "flash1": ["r", "R", "S", "9"],
+    "flash2": ["R", "9", "w", "w"],
+    "spot": ["c", "C"],
+    "spot_flash": ["9", "w"],
+    "rim": "d",
+    "spec_char": "S",
+    "gill": "g",
+    "gill_flare": ["g", "g"],
+    "stem": ["o", "q", "Q"],
+    "dead_cap": ["D", "d", "r", "r"]
+  },
+  "spots": [[-0.55, 0.45, 2.2], [0.05, 0.78, 2.6], [0.62, 0.38, 1.8], [-0.12, 0.3, 1.4], [0.38, 0.75, 1.3], [-0.78, 0.15, 1.1], [0.85, 0.1, 1.0]],
+  "cracks": [],
+  "bones": [],
+  "animations": {
+    "idle": {"frames": 4, "fps": 4, "loop": true},
+    "walk": {"frames": 4, "fps": 8, "loop": true},
+    "windup": {"frames": 2, "fps": 4, "loop": true},
+    "attack": {"frames": 3, "fps": 12, "loop": false},
+    "hurt": {"frames": 2, "fps": 8, "loop": false},
+    "death": {"frames": 4, "fps": 8, "loop": false}
+  }
+}

@@ -49,6 +49,9 @@ legend V 3e4458 steel
 legend v 66708a steel
 legend t 9aa6bd steel
 legend T d3dbe8 steel
+legend k 9d99b0 fx
+legend c cfcbdc fx
+legend e f4f1f8 fx
 
 ramp hair    N n b h H
 ramp skin    X Z z s f F
@@ -59,6 +62,7 @@ ramp pants   O o P p
 ramp boots   Y U u B
 ramp gold    q Q y g G
 ramp steel   A V v t T
+ramp fx      P k c e
 
 # --- DOWN (facing the camera) -------------------------------------------------------------------
 part down_body 24 11
@@ -197,4 +201,50 @@ part right_sword 22 29
 ....mm............
 ..mm..............
 yQ................
+end
+
+# --- COMBAT (M1.C3) -----------------------------------------------------------------------------
+# Empty sheaths (the sword is drawn during attack). Same pixels as the sheathed versions minus the hilt.
+part up_sheath 22 34
+......m.
+......m.
+.....m..
+.....m..
+.....m..
+....m...
+....m...
+....m...
+...y....
+...Q....
+end
+
+part right_sheath 22 31
+............m
+..........mm.
+........mm...
+......mm.....
+....mm.......
+..mm.........
+yQ...........
+end
+
+# Face overlays (drawn into the body layer). DOWN eyes: x 28-35, rows 16-17. RIGHT eye: x 35-36, rows 16-17.
+part down_eyes_hurt 28 16
+Eff..ffE
+fEE..EEf
+end
+
+part down_eyes_closed 28 16
+fff..fff
+EEf..fEE
+end
+
+part right_eye_hurt 35 16
+fE
+Ef
+end
+
+part right_eye_closed 35 16
+ff
+EE
 end
