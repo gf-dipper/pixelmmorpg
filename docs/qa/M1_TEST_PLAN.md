@@ -225,7 +225,7 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 |---|---|---|---|---|---|---|---|
 | BAL-001 | Alap ellenfél time-to-kill | harcadat | `tools/qa/` szimuláció (Python, az adatfájlból) + headless ellenőrzés | 3–5 találat (5. pont) | P+S | P1 | Kész (`balance_sim.py`, `test_balance_m1.gd`) |
 | BAL-002 | Játékos túlélése alap ellenféllel szemben | – | passzív játékos vs. 1 ellenfél | a játékos 6–10 találatot bír ki | P+S | P1 | Kész – eltérés: spórás 13 találat (cél 6–10) |
-| BAL-003 | Boss harc időtartama | – | optimális DPS (minden cooldown után támad) és „átlagos” (60% kihasználtság) | 60–120 s átlagos játékossal | P+S | P1 | Kész – eltérés: ~23 s optimális / ~38 s átlagos (cél 60–120 s) |
+| BAL-003 | Boss harc időtartama | – | optimális DPS (minden cooldown után támad) és „átlagos” (60% kihasználtság) | 60–120 s átlagos játékossal | P+S | P1 | Kész – **teljesül** a D-020 hangolás után (1000 HP): ~51 s optimális / ~85 s átlagos (bot: 47,5 s). Korábban 450 HP: ~23 / ~38 s. Lásd QA-jelentés 13. |
 | BAL-004 | DPS-tábla | – | játékos és minden ellenfél DPS, cooldown-figyelembevétellel | jelentés számokkal | P | P2 | Kész (`balance_sim.py`) |
 | BAL-005 | Kitérés hasznossága | – | i-frame / ellenfél-előjelzés arány | az i-frame ≥ a boss leggyorsabb aktív hitboxának hossza | P | P2 | Kész (`test_balance_m1.gd`, `balance_sim.py`) |
 

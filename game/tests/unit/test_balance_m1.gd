@@ -181,8 +181,26 @@ func _measure_passive(id: String) -> Dictionary:
 	return result
 
 
+## Damage of the attack the creature uses on a passive player standing in melee reach (by attack id).
+func _attack_damage(creature_id: String, attack_id: String) -> int:
+	for attack: Dictionary in CreatureDb.find(creature_id)["attacks"]:
+		if str(attack["id"]) == attack_id:
+			return int(attack["damage"])
+	return -1
+
+
 func test_passive_player_survival() -> void:
-	var expected: Dictionary = {"sporeling": 13, "crypt_sporeling": 9, "spore_mother": 4}
+	# Expected hits are derived from the data (ceil(player max_hp / attack damage)), not pinned, so a tuning
+	# change in creatures.json / player.json (e.g. BAL-002: sporeling damage, D-020: boss) does not break CI.
+	# The measured numbers are compared with the target ranges in the QA report and by tools/qa/balance_sim.py.
+	var max_hp: int = int(JsonData.load_dict("res://data/player.json")["max_hp"])
+	var melee_attack: Dictionary = {"sporeling": "sporeling_headbutt", "crypt_sporeling": "crypt_sporeling_headbutt",
+		"spore_mother": "spore_mother_cap_slam"}
+	var expected: Dictionary = {}
+	for id: String in melee_attack.keys():
+		var damage: int = _attack_damage(id, str(melee_attack[id]))
+		assert_true(damage > 0, "%s: melee attack %s found in creatures.json" % [id, melee_attack[id]])
+		expected[id] = ceili(float(max_hp) / float(maxi(damage, 1)))
 	for id: String in expected.keys():
 		before_each()
 		var r: Dictionary = await _measure_passive(id)

@@ -1,7 +1,7 @@
 # BUG-0006: Ha a hátralökés a kijárat-zónába tolja a játékost, bármely irányú első lépése (a kijárattól elfelé is) helyszínt vált
 
 - **Súlyosság:** S3 (kisebb játékmeneti hiba: a játékos szándékával ellentétes helyszínváltás, a lények újraéledenek; nem blokkol, nem omlik össze)
-- **Állapot:** Javítva – ellenőrzésre vár
+- **Állapot:** Lezárva (QA-ellenőrzés: 2026-11-29, TASK-M1-Q5, munkaág `2e837e9`)
 - **Terület:** játékfolyam (`scripts/core/game_flow.gd` `_check_exit_overlap()`, `scripts/entities/player.gd` `is_moving_by_intent()`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q4, a BUG-0002 javításának szélsőeset-vizsgálata)
 - **Commit, amelyen reprodukálva:** `4796b00` (a BUG-0002 javítása: `9d59589`)
@@ -94,4 +94,19 @@ szándékos belépés iránya természetesen a kijárat felé mutat, ott a jelen
 - Regressziós teszt: `game/tests/unit/test_bugfix_0006_exit_zone_direction.gd` – a repro 3 hibás esete (fel, balra, kitérés
   felfelé → marad a kriptában) és a kontroll (le → vált), a 4 helyszín 7 kijáratának iránya a térképből, valamint a
   `Player.deliberate_direction()` (állás, járás, kitérés). A QA repro-szkript: exit 0, „BUG-0006 FIXED”.
-- QA-ellenőrzés: …
+- QA-ellenőrzés: **javítva, lezárva** – qa-engineer, 2026-11-29 (TASK-M1-Q5), munkaág `2e837e9`. A jegyben szereplő
+  `52bc31e` a Lead Programmer worktree-commitja; az integrált javítás `7096c1a`, a `game/scripts/` tartalma azonos
+  (`git diff 52bc31e 7096c1a -- game/scripts` üres).
+  - `godot --headless --path game -s res://tests/repro/repro_bug_0006_knockback_exit_step_back.gd` → exit 0, mind a 4 eset
+    `ok` (kontroll: le → `whispering_wilds`; fel, balra, kitérés felfelé → `spore_crypt`), `BUG-0006 FIXED`; a
+    `bash tools/qa/run_e2e.sh` is ezt írja ki.
+  - `godot … -s res://tests/e2e/run_one.gd -- res://tests/unit/test_bugfix_0006_exit_zone_direction.gd` → `Tests: 6, failed: 0`.
+  - **Mutációs ellenőrzés** (a javítás előtti `7096c1a~1` `game/` fája `git archive`-val a scratchpadba, rajta a regressziós
+    teszt): az eredeti teszt csak **1 / 3** hibás esetet fogott meg (oldalra lépés). A „fel” és a „kitérés felfelé” eset a
+    javítás nélkül is zöld volt, mert a 12 tickes mozgás kripta → erdő váltás után az erdő `>` kijáratán (0. sor, felfelé)
+    azonnal visszavitt a kriptába, és a teszt csak a végső helyszínt nézte. **A QA megerősítette a tesztet:** a `_step()`
+    mostantól a `GameFlow.location_changed` jeleit gyűjti, és a „marad” esetek üres listát várnak (a kontroll pontosan
+    `["whispering_wilds"]`-t). Az erősített teszt a javítás előtti kódon **3 / 3** esetben elbukik
+    (`got <["whispering_wilds", "spore_crypt"]>` / `<["whispering_wilds"]>`), a jelenlegi kódon 6/6 PASS.
+  - A teljes CI (`bash tools/ci/run_all_checks.sh`) és az E2E (`bash tools/qa/run_e2e.sh`) zöld – lásd
+    `docs/qa/reports/2026-11-29-m1-e2e.md` 13. pont.

@@ -41,17 +41,26 @@ func _knocked_into_crypt_exit() -> GameFlow:
 	return flow
 
 
-## Drives the player for 12 ticks (dodge: one-shot) and returns the location id afterwards.
-func _step(flow: GameFlow, intent: int, dodge: bool) -> String:
+## Drives the player for 12 ticks (dodge: one-shot) and returns every location change in that window
+## (GameFlow.location_changed), not only the final location: with the pre-fix code a 12-tick walk UP goes
+## crypt -> forest and then straight back into the forest's ">" (row 0, UP) -> crypt, so the final location
+## alone looked correct (QA, TASK-M1-Q5 mutation check on 7096c1a~1).
+func _step(flow: GameFlow, intent: int, dodge: bool) -> Array[String]:
 	var player: Player = flow.player
 	assert_false(flow.current_location.exit_connection_under(player).is_empty(), "pushed into the exit zone")
 	assert_eq(flow.current_location_id, "spore_crypt", "knockback alone does not leave")
+	var changes: Array[String] = []
+	var on_change: Callable = func(location_id: String) -> void: changes.append(location_id)
+	flow.location_changed.connect(on_change)
 	player.external_intent = intent
 	player.external_dodge = dodge
 	await _ticks(12)
 	player.external_intent = D.NONE
 	await _ticks(2)
-	return flow.current_location_id
+	flow.location_changed.disconnect(on_change)
+	assert_eq(flow.current_location_id, changes.back() if not changes.is_empty() else "spore_crypt",
+		"final location matches the last change")
+	return changes
 
 
 func test_exit_directions_from_map_border() -> void:
@@ -67,22 +76,23 @@ func test_exit_directions_from_map_border() -> void:
 
 func test_walk_towards_exit_leaves() -> void:
 	var flow: GameFlow = await _knocked_into_crypt_exit()
-	assert_eq(await _step(flow, D.DOWN, false), "whispering_wilds", "stepping down into the exit leaves")
+	assert_eq(await _step(flow, D.DOWN, false), ["whispering_wilds"] as Array[String],
+		"stepping down into the exit leaves (exactly one change)")
 
 
 func test_walk_away_from_exit_stays() -> void:
 	var flow: GameFlow = await _knocked_into_crypt_exit()
-	assert_eq(await _step(flow, D.UP, false), "spore_crypt", "stepping back into the crypt stays")
+	assert_eq(await _step(flow, D.UP, false), [] as Array[String], "stepping back into the crypt: no location change")
 
 
 func test_walk_sideways_stays() -> void:
 	var flow: GameFlow = await _knocked_into_crypt_exit()
-	assert_eq(await _step(flow, D.LEFT, false), "spore_crypt", "sideways step inside the zone stays")
+	assert_eq(await _step(flow, D.LEFT, false), [] as Array[String], "sideways step inside the zone: no location change")
 
 
 func test_dodge_away_from_exit_stays() -> void:
 	var flow: GameFlow = await _knocked_into_crypt_exit()
-	assert_eq(await _step(flow, D.UP, true), "spore_crypt", "dodging away from the exit stays")
+	assert_eq(await _step(flow, D.UP, true), [] as Array[String], "dodging away from the exit: no location change")
 
 
 func test_deliberate_direction_query() -> void:

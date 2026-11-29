@@ -84,6 +84,8 @@ var _nudge_left: int = 0
 var _nudge_dir: int = D.NONE
 var _death_tick: int = -1
 var _boss_start_tick: int = -1
+## Last seen boss AI state (edge detection for boss_patterns_seen); -1 = no boss tracked yet.
+var _boss_prev_state: int = -1
 var _speed: float = 120.0
 var _hurt_size: Vector2 = Vector2(12, 20)
 
@@ -771,8 +773,13 @@ func _track_boss() -> void:
 			_log("boss activated")
 		boss_fight_ticks = tick_count - _boss_start_tick
 		var pattern: String = boss.brain.current_pattern()
-		if boss.brain.state == BossBrain.State.WINDUP and boss.brain.state_time <= TICK + 0.0001 and pattern != "":
+		# Count each windup once, on the IDLE -> WINDUP edge. The former `state_time <= TICK` check matched two
+		# ticks per windup (state_time is 0 on the entry tick and TICK on the next one), so every pattern was
+		# counted twice (QA, TASK-M1-Q5).
+		var state: int = boss.brain.state
+		if state == BossBrain.State.WINDUP and _boss_prev_state != BossBrain.State.WINDUP and pattern != "":
 			boss_patterns_seen[pattern] = int(boss_patterns_seen.get(pattern, 0)) + 1
+		_boss_prev_state = state
 
 
 func _log(message: String) -> void:
@@ -792,6 +799,7 @@ func _on_location_changed(location_id: String) -> void:
 	_stuck = 0
 	_nudge_left = 0
 	_boss_start_tick = -1 if (_loc == null or _loc.boss == null) else _boss_start_tick
+	_boss_prev_state = -1
 	_seg = {"id": location_id, "start": tick_count, "end": tick_count, "damage": 0, "kills": 0, "deaths": 0}
 	if _loc != null:
 		_loc.creature_died.connect(_on_creature_died)

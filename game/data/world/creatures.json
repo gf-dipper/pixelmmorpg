@@ -95,7 +95,7 @@
       "name": "Spóraanya",
       "role": "boss",
       "location": "mycelium_sanctum",
-      "balance_status": "proposal",
+      "balance_status": "final",
       "hp": 1000,
       "damage": 25,
       "move_speed": 35,
