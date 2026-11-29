@@ -1,7 +1,7 @@
 # BUG-0003: A GameFlow újraéledéskor és párbeszéd végén visszakapcsolja a helyi bemenetet (`input_enabled = true`)
 
 - **Súlyosság:** S4 (kozmetikai / API-szerződés; az egyjátékos M1-ben nem látszik)
-- **Állapot:** Nyitott
+- **Állapot:** Javítva – ellenőrzésre vár
 - **Terület:** játékfolyam (`scripts/core/game_flow.gd`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -43,6 +43,7 @@ nincs külön teszt (kódolvasás: `game/scripts/core/game_flow.gd` 200. sor `re
 csak a párbeszéd, amelyet a halál `dialogue.close()`-zal már lezár).
 
 ## Javítás (a felelős tölti ki)
-- Commit: …
-- Regressziós teszt: …
+- Commit: e8ddb98 (lead-programmer, TASK-M1-P5, 2026-11-29)
+- Javítás: A `GameFlow` a párbeszéd megnyitásakor elmenti az `input_enabled` értékét, a végén (a halál miatti bezáráskor is) azt állítja vissza; a `respawn_in_town()` nem nyúl a vezérlési módhoz.
+- Regressziós teszt: `game/tests/unit/test_bugfix_0003_input_restore.gd` (`input_enabled = false` → halál → újraéledés után is `false`; párbeszéd után az előző érték áll vissza mindkét módban; halál párbeszéd közben → a helyi vezérlés visszatér).
 - QA-ellenőrzés: …

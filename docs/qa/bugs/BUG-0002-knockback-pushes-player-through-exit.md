@@ -1,7 +1,7 @@
 # BUG-0002: A sebzés hátralökése a kijárat-zónába tolja a játékost (Spórakripta bejárata), akaratlan helyszínváltás
 
 - **Súlyosság:** S3 (kisebb hiba: harc közben bemenet nélkül visszakerülsz az előző helyszínre, a lények újraéledenek; nem blokkol)
-- **Állapot:** Nyitott
+- **Állapot:** Javítva – ellenőrzésre vár
 - **Terület:** játékfolyam / pályaadat / harc (`scripts/core/game_flow.gd`, `data/world/maps/spore_crypt.txt`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -53,6 +53,7 @@ Bármelyik elég, a kettő együtt a legjobb:
    észleljen azonnal (ENM / DTH-006 „ne táborozza a belépési pontot” elv).
 
 ## Javítás (a felelős tölti ki)
-- Commit: …
-- Regressziós teszt: …
+- Commit: e8ddb98 (lead-programmer, TASK-M1-P5, 2026-11-29)
+- Javítás: Helyszínváltás csak szándékos mozgásra: a kijárat `body_entered` jele csak akkor vált, ha `Player.is_moving_by_intent()` (járás mozgási szándékkal `normal` állapotban, vagy kitérés; `hurt`/hátralökés alatt nem). Ha a hátralökés tolta be, a `GameFlow._physics_process` tickenként újravizsgálja (`Location.exit_connection_under()`), és az első saját lépésnél vált. A kripta (22, 25)-ös spawnjának áthelyezése (a jegy 2. javaslata) továbbra is a World Designer döntése, a kódjavításhoz nem szükséges.
+- Regressziós teszt: `game/tests/unit/test_bugfix_0002_knockback_exit.gd` (hátralökés a kripta `<` zónájába → nincs váltás, bemenet nélkül a zónában állva sincs, a zónán belüli első saját lépésre igen; a jel-útvonal figyelmen kívül hagyja a nem szándékos belépést; `Player.is_moving_by_intent()`). A repro-szkript: exit 0, „BUG-0002 FIXED”.
 - QA-ellenőrzés: …

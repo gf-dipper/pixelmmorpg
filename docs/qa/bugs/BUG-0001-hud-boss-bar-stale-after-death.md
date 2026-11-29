@@ -1,7 +1,7 @@
 # BUG-0001: A boss HP-sávja beragad a boss-terem elhagyása / halál után, újabb harcnál SCRIPT ERROR és nem frissül
 
 - **Súlyosság:** S2 (a boss-harc visszajelzése a halál → újrapróbálkozás körben – az M1 fő játékhurka – a futás végéig hibás; minden halál után ismétlődik)
-- **Állapot:** Nyitott
+- **Állapot:** Javítva – ellenőrzésre vár
 - **Terület:** HUD / játékfolyam (`scripts/ui/hud.gd`, `scripts/core/game_flow.gd`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -83,6 +83,7 @@ Opcionálisan a `GameFlow.change_location()` elején: `if hud != null and hud.ha
 Hasonló minta a `bind_player()`-ben is van (`_disconnect(player, …)`); ott a Player tartós, ezért most nem hibás.
 
 ## Javítás (a felelős tölti ki)
-- Commit: …
-- Regressziós teszt: …
+- Commit: e8ddb98 (lead-programmer, TASK-M1-P5, 2026-11-29)
+- Javítás: A `Hud` a régi bosst csak `is_instance_valid()` után érinti (`_unbind_boss()`), a boss `tree_exiting` jelére elrejti a sávot és elengedi a referenciát; a `GameFlow` helyszínváltáskor és a játékos halálakor `bind_boss(null)`-t hív. A `bind_player` is ellenőrzi a régi példányt.
+- Regressziós teszt: `game/tests/unit/test_bugfix_0001_hud_boss.gd` (újrakötés felszabadított boss után, a sáv eltűnik, amikor a boss elhagyja a jelenetfát, `bind_player` ugyanígy, GameFlow: halálkor és helyszínváltáskor nincs sáv, újbóli belépéskor az új boss kötődik). A repro-szkript: exit 0, „BUG-0001 FIXED”; a `with_death` E2E-futás SCRIPT ERROR nélkül fut (x16 és x32).
 - QA-ellenőrzés: …

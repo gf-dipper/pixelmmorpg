@@ -1,7 +1,7 @@
 # BUG-0005: Az újraéledés késleltetése képkocka-idő alapú, nem fizikai tick alapú (nem determinisztikus tickben)
 
 - **Súlyosság:** S4 (a játékos számára nem látható; a determinisztikus szimuláció / későbbi hálózat és replay elvét sérti)
-- **Állapot:** Nyitott
+- **Állapot:** Javítva – ellenőrzésre vár
 - **Terület:** játékfolyam (`scripts/core/game_flow.gd`, `_on_player_died`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -37,6 +37,7 @@ akár ± 3 tick.
 `GameFlow._physics_process`-ben. Ugyanez érdemes a győzelmi felirat időzítőjére is (ott nem kritikus).
 
 ## Javítás (a felelős tölti ki)
-- Commit: …
-- Regressziós teszt: …
+- Commit: e8ddb98 (lead-programmer, TASK-M1-P5, 2026-11-29)
+- Javítás: Az újraéledés késleltetése a `GameFlow._physics_process`-ben összegzett fizikai `delta` (szimulációs idő) alapján fut; a halál tickje nem számít, így 1,5 s mindig 90 tick. A győzelmi felirat 6 s-a ugyanígy; a `GameFlow` már nem használ `create_timer`-t.
+- Regressziós teszt: `game/tests/unit/test_bugfix_0005_respawn_ticks.gd` (pontosan 90 tick x1 és x8 sebességen; a győzelmi felirat 360 tick után tűnik el). A QA mérései: `test_e2e_death_respawn.gd` DTH-001 = 90 tick, `run_e2e.sh` (x16) és `run_playthrough.gd --speed=32 --die-in=mycelium_sanctum` → `RESPAWN delays (ticks): [90]`.
 - QA-ellenőrzés: …
