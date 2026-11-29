@@ -59,7 +59,8 @@ func _ready() -> void:
 
 ## Binds the player HP bar (null unbinds and hides it).
 func bind_player(target: Node) -> void:
-	_disconnect(player, _on_player_health_changed)
+	if is_instance_valid(player):
+		_disconnect(player, _on_player_health_changed)
 	player = target
 	if player == null:
 		player_bar.visible = false
@@ -69,18 +70,19 @@ func bind_player(target: Node) -> void:
 	_on_player_health_changed(int(player.call(&"get_health")), int(player.call(&"get_max_health")))
 
 
-## Binds the boss HP bar; it is shown until the boss dies or bind_boss(null) is called.
+## Binds the boss HP bar; it is shown until the boss dies, leaves the scene tree (its location is
+## unloaded: death, exit, portal) or bind_boss(null) is called. Safe if the previous boss was freed
+## (BUG-0001): the old boss is only touched after is_instance_valid().
 func bind_boss(target: Node) -> void:
-	_disconnect(boss, _on_boss_health_changed)
-	if boss != null and is_instance_valid(boss) and boss.has_signal(&"died") and boss.is_connected(&"died", _on_boss_died):
-		boss.disconnect(&"died", _on_boss_died)
-	boss = target
-	if boss == null:
+	_unbind_boss()
+	if target == null or not is_instance_valid(target):
 		boss_bar.visible = false
 		return
+	boss = target
 	boss.connect(&"health_changed", _on_boss_health_changed)
 	if boss.has_signal(&"died"):
 		boss.connect(&"died", _on_boss_died)
+	boss.tree_exiting.connect(_on_boss_gone)
 	var title: String = str(boss.call(&"get_display_name")) if boss.has_method(&"get_display_name") else ""
 	boss_bar.call(&"set_label", title)
 	_on_boss_health_changed(int(boss.call(&"get_health")), int(boss.call(&"get_max_health")))
@@ -143,6 +145,25 @@ func _on_boss_died(_creature_id: String) -> void:
 	boss_bar.visible = false
 
 
+## The bound boss leaves the tree (its location is unloaded, or it is freed after dying): hide and forget it.
+func _on_boss_gone() -> void:
+	_unbind_boss()
+	boss_bar.visible = false
+
+
+## Disconnects the bound boss (if it still exists) and clears the reference.
+func _unbind_boss() -> void:
+	if is_instance_valid(boss):
+		_disconnect(boss, _on_boss_health_changed)
+		if boss.has_signal(&"died") and boss.is_connected(&"died", _on_boss_died):
+			boss.disconnect(&"died", _on_boss_died)
+		if boss.tree_exiting.is_connected(_on_boss_gone):
+			boss.tree_exiting.disconnect(_on_boss_gone)
+	boss = null
+
+
+## `target` must be a live instance (callers check is_instance_valid first: a freed object cannot be
+## passed to a typed parameter).
 func _disconnect(target: Node, callable: Callable) -> void:
-	if target != null and is_instance_valid(target) and target.is_connected(&"health_changed", callable):
+	if target.is_connected(&"health_changed", callable):
 		target.disconnect(&"health_changed", callable)

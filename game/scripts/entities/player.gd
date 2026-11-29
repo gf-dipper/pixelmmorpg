@@ -50,6 +50,8 @@ var input_state: FourDirInput = FourDirInput.new()
 var sprite_result: CharacterSpriteLoader.LoadResult = null
 
 var _was_moving: bool = false
+## Movement intent of the last simulated tick (see is_moving_by_intent()).
+var _last_move_intent: int = Direction4.Dir.NONE
 var _restart_animation: bool = false
 
 @onready var _visual: Node2D = $Visual
@@ -125,6 +127,7 @@ func simulate(intent: int, delta: float) -> void:
 ## Applies a full intent for one tick (authoritative simulation step).
 func simulate_intent(intent: CombatIntent, delta: float) -> void:
 	simulation_tick += 1
+	_last_move_intent = intent.move
 	velocity = combat.step(intent, delta)
 	move_and_slide()
 	# Intent-based: walking into a wall still plays the walk animation (classic RPG feel).
@@ -210,6 +213,18 @@ func get_facing() -> Direction4.Dir:
 
 func is_moving() -> bool:
 	return _was_moving
+
+
+## True when the last simulated tick moved the character by its own will: walking (a movement intent
+## in the "normal" state) or dodging. False while standing still, attacking, being knocked back
+## ("hurt") or dead. GameFlow only changes location on deliberate movement (BUG-0002).
+func is_moving_by_intent() -> bool:
+	if combat == null:
+		return false
+	var state: String = combat.get_state_name()
+	if state == "dodge":
+		return true
+	return state == "normal" and _last_move_intent != Direction4.Dir.NONE
 
 
 func get_camera() -> Camera2D:

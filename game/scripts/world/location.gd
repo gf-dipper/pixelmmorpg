@@ -103,6 +103,17 @@ func is_portal_active() -> bool:
 	return portal != null and bool(portal.call("is_active"))
 
 
+## The connection of the exit zone `body` currently overlaps ({} if none). Uses the areas' overlap
+## lists (updated every physics step), so GameFlow can re-check a player who stays inside a zone.
+func exit_connection_under(body: Node2D) -> Dictionary:
+	if body == null or not is_instance_valid(body):
+		return {}
+	for area: Area2D in exit_areas:
+		if is_instance_valid(area) and area.is_inside_tree() and area.overlaps_body(body):
+			return area.get_meta("connection", {})
+	return {}
+
+
 func has_boss_spawn() -> bool:
 	for spawn: Dictionary in _spawns():
 		if str(_world.creature(str(spawn.get("creature", ""))).get("role", "")) == "boss":

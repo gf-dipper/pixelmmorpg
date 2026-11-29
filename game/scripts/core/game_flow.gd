@@ -19,10 +19,16 @@ const LOCATION_SCENE: String = "res://scenes/world/location.tscn"
 const HUD_SCENE: String = "res://scenes/ui/hud.tscn"
 const DialogueBox := preload("res://scripts/world/dialogue_box.gd")
 const ACTION_INTERACT: StringName = &"interact"
-## Delay between the player's death and the respawn in the town (seconds).
+## Delay between the player's death and the respawn in the town (seconds of simulation time:
+## counted in physics ticks, 1.5 s = 90 ticks at 60 Hz, independent of the frame rate - BUG-0005).
 const RESPAWN_DELAY: float = 1.5
 const VICTORY_BANNER_SECONDS: float = 6.0
 const VICTORY_TEXT: String = "Győzelem!"
+## Victory banner on the 640x360 canvas: whole-pixel box in the upper third of the screen, so it
+## never covers the player (camera centre) or the Everflame next to the town's P tile.
+const VICTORY_LABEL_RECT: Rect2i = Rect2i(0, 40, 640, 32)
+## Tolerance when comparing accumulated tick time with a delay (float sum of 1/60 steps).
+const TICK_EPSILON: float = 0.000001
 
 var world: WorldData = null
 var player: Player = null
@@ -39,8 +45,16 @@ var victory_label: Label = null
 var args: DevArgs = null
 
 var _respawn_pending: bool = false
+## Simulation time since the death (sum of physics deltas); the respawn fires at respawn_delay.
+var _respawn_elapsed: float = 0.0
+## Engine physics frame of the death: that tick is not counted, whether the death happened before or
+## after GameFlow's own _physics_process in it (always exactly respawn_delay of ticks afterwards).
+var _respawn_death_frame: int = -1
 var _transition_pending: bool = false
-var _victory_serial: int = 0
+## Simulation time the victory banner stays visible (0 = hidden / not counting).
+var _victory_time_left: float = 0.0
+## player.input_enabled before the dialogue froze it (restored at its end - BUG-0003).
+var _input_before_dialogue: bool = true
 
 
 func _init() -> void:
@@ -72,7 +86,9 @@ func _ready() -> void:
 			push_warning("GameFlow: --dialogue: no NPC '%s' in %s" % [args.open_dialogue, current_location_id])
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_step_timers(delta)
+	_check_exit_overlap()
 	if current_location != null and player != null:
 		current_location.update_prompts(player.global_position, dialogue.is_open() or is_player_dead())
 
@@ -102,6 +118,7 @@ func change_location(location_id: String, arrive_via: String = "P", spawn_cell: 
 		_transition_pending = false
 		return false
 	dialogue.close()
+	_hide_boss_bar()
 	if current_location != null:
 		current_location.release_player(player)
 		remove_child(current_location)
@@ -114,7 +131,7 @@ func change_location(location_id: String, arrive_via: String = "P", spawn_cell: 
 		"portal_active": is_location_cleared(location_id),
 	})
 	add_child(location)
-	location.exit_entered.connect(_on_exit_entered)
+	location.exit_entered.connect(_on_exit_zone_entered)
 	location.portal_entered.connect(_on_portal_entered)
 	location.arena_entered.connect(_on_arena_entered)
 	location.boss_died.connect(_on_boss_died)
@@ -182,14 +199,18 @@ func open_dialogue_with(npc: Node2D) -> void:
 	var lines: PackedStringArray = npc.get("dialogue")
 	if lines.is_empty():
 		return
+	if not dialogue.is_open():
+		_input_before_dialogue = player.input_enabled
 	player.input_enabled = false
 	player.external_intent = Direction4.Dir.NONE
 	dialogue.start(str(npc.get("display_name")), lines)
 
 
 ## Town respawn (D-014): load the respawn location and put the player on P with full HP.
+## The control mode (input_enabled) is left as it is: death does not take it away (BUG-0003).
 func respawn_in_town() -> void:
 	_respawn_pending = false
+	_respawn_elapsed = 0.0
 	var town: String = world.respawn_location_id()
 	change_location(town, MapData.PLAYER_SPAWN_GLYPH)
 	var at: Vector2 = player.global_position
@@ -197,16 +218,13 @@ func respawn_in_town() -> void:
 		player.call("respawn", at)
 	else:
 		player.global_position = at
-	player.input_enabled = true
 	player_respawned.emit(at)
 
 
 func show_victory() -> void:
 	victory_reached = true
 	victory_label.visible = true
-	_victory_serial += 1
-	var serial: int = _victory_serial
-	get_tree().create_timer(VICTORY_BANNER_SECONDS, false).timeout.connect(_hide_victory.bind(serial))
+	_victory_time_left = VICTORY_BANNER_SECONDS
 	victory.emit()
 
 
@@ -236,8 +254,8 @@ func _create_ui() -> void:
 	add_child(layer)
 	victory_label = PixelUi.make_label(VICTORY_TEXT, 22, PixelUi.COLOR_NAME)
 	victory_label.name = "VictoryLabel"
-	victory_label.position = Vector2(0, 120)
-	victory_label.size = Vector2(640, 32)
+	victory_label.position = Vector2(VICTORY_LABEL_RECT.position)
+	victory_label.size = Vector2(VICTORY_LABEL_RECT.size)
 	victory_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	victory_label.add_theme_color_override("font_outline_color", PixelUi.COLOR_PANEL)
 	victory_label.add_theme_constant_override("outline_size", 4)
@@ -265,8 +283,59 @@ func _default_arrival_glyph(location_id: String) -> String:
 	return MapData.PLAYER_SPAWN_GLYPH
 
 
+## Tick-based timers (A-006, BUG-0005): the respawn delay and the victory banner count physics
+## deltas (1/60 s per tick, also when tests speed the engine up), not frame time.
+func _step_timers(delta: float) -> void:
+	if _respawn_pending and Engine.get_physics_frames() != _respawn_death_frame:
+		_respawn_elapsed += delta
+		if _respawn_elapsed + TICK_EPSILON >= respawn_delay:
+			respawn_in_town()
+	if _victory_time_left > 0.0:
+		_victory_time_left -= delta
+		if _victory_time_left <= TICK_EPSILON:
+			_victory_time_left = 0.0
+			if victory_label != null:
+				victory_label.visible = false
+
+
+## A player standing inside an exit zone (e.g. knocked into it) leaves only when they move by their
+## own intent (BUG-0002). body_entered fires once, so the zone is re-checked every tick.
+func _check_exit_overlap() -> void:
+	if current_location == null or player == null or _transition_pending or _respawn_pending:
+		return
+	if not _player_moves_deliberately():
+		return
+	var connection: Dictionary = current_location.exit_connection_under(player)
+	if not connection.is_empty():
+		_on_exit_entered(connection)
+
+
+## Deliberate movement = walking with a movement intent or dodging, not knockback (BUG-0002).
+## Duck-typed: a player without the query counts as deliberate (old behaviour).
+func _player_moves_deliberately() -> bool:
+	if player == null:
+		return false
+	if not player.has_method("is_moving_by_intent"):
+		return true
+	return bool(player.call("is_moving_by_intent"))
+
+
+func _hide_boss_bar() -> void:
+	if hud != null and hud.has_method("bind_boss"):
+		hud.call("bind_boss", null)
+
+
 # --- events --------------------------------------------------------------------
 
+## Location.exit_entered: the player's body touched an exit zone. Knockback alone does not change
+## the location; _check_exit_overlap() takes over while the player stays in the zone.
+func _on_exit_zone_entered(connection: Dictionary) -> void:
+	if not _player_moves_deliberately():
+		return
+	_on_exit_entered(connection)
+
+
+## Commits a location change through `connection` (also called directly by tests and the poller).
 func _on_exit_entered(connection: Dictionary) -> void:
 	if _transition_pending or _respawn_pending or is_player_dead():
 		return
@@ -319,16 +388,13 @@ func _on_player_died() -> void:
 	if _respawn_pending:
 		return
 	_respawn_pending = true
+	_respawn_elapsed = 0.0
+	_respawn_death_frame = Engine.get_physics_frames()
 	dialogue.close()
-	get_tree().create_timer(respawn_delay, false).timeout.connect(respawn_in_town)
+	_hide_boss_bar()
 
 
 func _on_dialogue_finished() -> void:
 	dialogue_box.hide_box()
-	if player != null and not is_player_dead():
-		player.input_enabled = true
-
-
-func _hide_victory(serial: int) -> void:
-	if serial == _victory_serial and victory_label != null:
-		victory_label.visible = false
+	if player != null:
+		player.input_enabled = _input_before_dialogue
