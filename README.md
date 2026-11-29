@@ -54,5 +54,6 @@ Az útvonal: Lámpásvölgy → Suttogó Rengeteg → Spórakripta → Micélium
 - Képernyőképek (8 jelenet, 1280×720 és 1920×1080): [`docs/reports/M1/screenshots/`](docs/reports/M1/screenshots/).
   Újrafelvétel: `bash tools/ci/capture_m1_screens.sh <célmappa>` (Xvfb kell hozzá).
 - Automatizált végigjátszás: `bash tools/qa/run_e2e.sh`.
+- Böngészős változat: `bash tools/ci/export_web.sh <célmappa>` (Godot 4.7.2 Web export, egyszálú; az indító oldal: `web/game.html`).
 
 ![Lámpásvölgy](docs/reports/M1/screenshots/1280x720_01_lantern_hollow.png)

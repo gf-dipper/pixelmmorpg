@@ -1,7 +1,7 @@
 # Godot
 game/.godot/
 *.translation
-export_presets.cfg
+# export_presets.cfg is committed (Web preset, tools/ci/export_web.sh)
 /android/
 
 # Build & review outputs

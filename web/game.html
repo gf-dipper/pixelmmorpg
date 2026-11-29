@@ -1,0 +1,206 @@
+<title>PixelMMORPG M1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: one-screen app. The Godot canvas fills the frame; a start card sits on top until the game boots.
+   Single dark look by choice (the game itself is a dark night-village / crypt world). */
+:root {
+  --ground: #0d0b14;      /* palette: neutral 0 (studio_base.hex) */
+  --panel: #1c1826;       /* palette: neutral 1 */
+  --line: #4a4560;        /* palette: neutral 3 */
+  --text: #f4f1f8;        /* palette: neutral 7 */
+  --muted: #9d99b0;       /* palette: neutral 5 */
+  --flame: #e6c25a;       /* palette: gold 3 – the Everflame */
+  --flame-deep: #b88a2e;  /* palette: gold 2 */
+  --danger: #e0513e;      /* palette: red 3 */
+  --font-display: "Silkscreen", ui-monospace, "Courier New", monospace;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+#canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  background: var(--ground);
+  image-rendering: pixelated;
+  outline: none;
+}
+#start {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: radial-gradient(ellipse at 50% 35%, #2e2a3d 0%, var(--ground) 70%);
+  overflow-y: auto;
+}
+#start[hidden] { display: none; }
+.card {
+  width: min(560px, 100%);
+  display: grid; gap: 20px;
+  padding: 28px clamp(18px, 4vw, 32px);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: 0 0 0 4px var(--ground), 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem; letter-spacing: 0.08em;
+  color: var(--flame);
+  margin: 0;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+.lede { margin: 0; color: var(--muted); line-height: 1.55; max-width: 60ch; }
+.route { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+.route b { color: var(--flame); font-weight: 600; }
+.keys {
+  display: grid; grid-template-columns: auto 1fr; gap: 8px 14px;
+  margin: 0; font-size: 0.92rem; align-items: center;
+}
+.keys dt { display: flex; gap: 4px; flex-wrap: wrap; }
+.keys dd { margin: 0; color: var(--muted); }
+kbd {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  min-width: 1.9em; text-align: center;
+  padding: 3px 6px;
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  color: var(--text);
+}
+button {
+  font-family: var(--font-display);
+  font-size: 1rem; letter-spacing: 0.04em;
+  padding: 14px 20px;
+  background: var(--flame);
+  color: var(--ground);
+  border: 0;
+  box-shadow: inset 0 -4px 0 var(--flame-deep);
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+button:disabled { cursor: progress; filter: saturate(0.6); }
+.progress { height: 10px; background: var(--ground); border: 1px solid var(--line); }
+.progress > span { display: block; height: 100%; width: 0%; background: var(--flame); transition: width 0.2s; }
+.status { margin: 0; font-size: 0.85rem; color: var(--muted); min-height: 1.2em; font-variant-numeric: tabular-nums; }
+.status.error { color: var(--danger); white-space: pre-wrap; }
+.note { margin: 0; font-size: 0.8rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .progress > span { transition: none; } }
+</style>
+
+<canvas id="canvas" tabindex="0">A böngésződ nem támogatja a HTML5 canvast.</canvas>
+
+<div id="start">
+  <div class="card">
+    <p class="eyebrow">M1 vertical slice · Godot 4.7.2</p>
+    <h1>PixelMMORPG</h1>
+    <p class="lede">Valós idejű akcióharc, négy helyszín és egy boss. A játék a böngészőben fut, telepítés nélkül.</p>
+    <p class="route"><b>Lámpásvölgy</b> → kelet: <b>Suttogó Rengeteg</b> → észak: <b>Spórakripta</b> → <b>Micéliumszentély</b>. A Spóraanya legyőzése után a portál visszavisz a faluba.</p>
+    <dl class="keys">
+      <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Mozgás (vagy a nyilak)</dd>
+      <dt><kbd>J</kbd></dt><dd>Támadás (vagy bal egérgomb)</dd>
+      <dt><kbd>K</kbd></dt><dd>Kitérés (vagy Shift)</dd>
+      <dt><kbd>E</kbd></dt><dd>Beszélgetés, következő sor</dd>
+    </dl>
+    <button id="play" type="button">Indítás</button>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <p class="status" id="status" role="status">Kb. 10 MB töltődik le az indításkor.</p>
+    <p class="note">Billentyűzet kell hozzá, telefonon nem irányítható. Ha a gombok nem reagálnak, kattints a játékba.</p>
+  </div>
+</div>
+
+<script>
+// Hosting constraints: binaries must use a served extension and stay under the per-file size limit.
+// The engine is published gzip-compressed as engine.gz.wasm and the game pack as game.pck.wasm;
+// the engine's requests for index.wasm / index.pck are redirected here (the wasm is decompressed in the browser).
+(function () {
+  const nativeFetch = window.fetch.bind(window);
+  window.fetch = async function (input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (/(^|\/)index\.pck(\?|$)/.test(url)) {
+      return nativeFetch(url.replace(/index\.pck/, 'game.pck.wasm'), init);
+    }
+    if (/(^|\/)index\.wasm(\?|$)/.test(url)) {
+      const response = await nativeFetch(url.replace(/index\.wasm/, 'engine.gz.wasm'), init);
+      if (!response.ok) return response;
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      let body = bytes.buffer;
+      if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+        body = await new Response(stream).arrayBuffer();
+      }
+      return new Response(body, {
+        status: 200,
+        headers: { 'Content-Type': 'application/wasm', 'Content-Length': String(body.byteLength) },
+      });
+    }
+    return nativeFetch(input, init);
+  };
+})();
+</script>
+<script src="index.js"></script>
+<script>
+(function () {
+  const GODOT_CONFIG = {
+    args: [], canvasResizePolicy: 2, ensureCrossOriginIsolationHeaders: false, executable: 'index',
+    experimentalVK: false, fileSizes: { 'index.pck': 403092, 'index.wasm': 39514754 }, focusCanvas: true,
+    gdextensionLibs: [], emscriptenPoolSize: 8, godotPoolSize: 4,
+  };
+  const startEl = document.getElementById('start');
+  const playBtn = document.getElementById('play');
+  const bar = document.getElementById('bar');
+  const statusEl = document.getElementById('status');
+  const canvas = document.getElementById('canvas');
+
+  function fail(err) {
+    statusEl.classList.add('error');
+    statusEl.textContent = 'A játék nem indult el: ' + (err && err.message ? err.message : String(err));
+    playBtn.disabled = false;
+    playBtn.textContent = 'Újrapróbálás';
+  }
+
+  const missing = (typeof Engine === 'undefined') ? ['index.js'] : Engine.getMissingFeatures({ threads: false });
+  if (missing.length) {
+    statusEl.classList.add('error');
+    statusEl.textContent = 'Ez a böngésző nem tudja futtatni a játékot. Hiányzik: ' + missing.join(', ') + '. Próbáld egy friss Chrome-mal, Edge-dzsel vagy Firefoxszal.';
+    playBtn.disabled = true;
+    return;
+  }
+
+  playBtn.addEventListener('click', function () {
+    playBtn.disabled = true;
+    playBtn.textContent = 'Betöltés…';
+    statusEl.classList.remove('error');
+    const engine = new Engine(GODOT_CONFIG);
+    engine.startGame({
+      onProgress: function (current, total) {
+        if (total > 0) {
+          const pct = Math.min(100, Math.round((current / total) * 100));
+          bar.style.width = pct + '%';
+          statusEl.textContent = 'Betöltés: ' + pct + '%';
+        }
+      },
+    }).then(function () {
+      startEl.hidden = true;
+      canvas.focus();
+    }, fail);
+  });
+})();
+</script>
