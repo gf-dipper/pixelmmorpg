@@ -31,6 +31,9 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-015 | Belső felbontás és renderelő | 640×360, Godot Compatibility renderer, pixel-perfect, nearest, egész számú skálázás. Ellenőrizendő 1280×720 és 1920×1080 felbontáson. | 2026-11-29 |
 | D-016 | Paletta | A 71 színű alappaletta a kezdeti standard. **Nem végleges korlát:** biomok, mágikus effektek és egyedi környezetek kiegészítő palettát kaphatnak (`ART_BIBLE.md` 4. pont). | 2026-11-29 |
 | D-017 | Karakter ↔ környezet méretrend | **B+** (méretarány-tanulmány, `art/review/scale_study.png`): a karakter marad (64×64 vászon, ~49 px), a környezet a karakterhez képest túlméretezett – fák ~2–3 tile magasak, ajtó ~1,5 tile, házfal ~2 tile + tető, propok derék–váll magasságig; kiemelt elemek (Örökmécses, falu főépülete, néhány öreg fa, kriptabejárat) C-méretet kapnak. A 32×32-es tile (D-006) és a 64×64-es vászon (D-007) marad. | 2026-11-29 |
+| D-018 | Mozgási sebesség | **120 px/s** (60 Hz-en pontosan 2 px/tick, egyenletes pixel-lépés) | 2026-11-29 |
+| D-019 | Nevek és világ-keret (M1) | A World Designer javaslata elfogadva: Aldmor világ, Mohaszél régió, „fény kontra micélium”; Lámpásvölgy, Suttogó Rengeteg, Spórakripta, Micéliumszentély; Spórás, Kriptaspórás, Spóraanya; Edra, Halvard, Liss | 2026-11-29 |
+| D-020 | Boss-harc hossza | A CD szerint a 450 HP-s Spóraanya-harc túl rövid. Cél: a QA-tesztterv 60–120 s-os sávja átlagos játékossal. A pontos értéket a QA mérése után a World Designer hangolja (`creatures.json`). | 2026-11-29 |
 
 ## 3. Játéktervezési pillérek
 
@@ -90,13 +93,13 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | Q-001 | Harcmodell | – | **Eldöntve:** D-013 |
 | Q-002 | Halálbüntetés mértéke (prototípus) | – | **Eldöntve:** D-014 (a végleges játékban újra kell tárgyalni) |
 | Q-003 | Végleges cím | – | Nyitott |
-| Q-004 | A 64×64-es karaktervászon elfogadása (D-007 validálása, M1.B2) | Maradjon; a kardív külön effekt-sprite, nem nagyobb vászon (Art Director, `ART_BIBLE.md` 9.) | Nyitott |
+| Q-004 | A 64×64-es karaktervászon elfogadása (D-007 validálása, M1.B2) | Maradjon; a kardív külön effekt-sprite, nem nagyobb vászon (Art Director, `ART_BIBLE.md` 9.) | **Eldöntve:** D-017 (a 64×64-es vászon marad) |
 | Q-005 | A boss 128×128-as vászna mint a D-007 alóli kivétel | Elfogadás; az M1-ben ideiglenesen használjuk (`ART_BIBLE.md` 6.5) | Nyitott |
 | Q-006 | Billentyűkiosztás: WASD/nyilak, J/bal egérgomb (támadás), K/Shift (kitérés), E (interakció); a Space szabad | Elfogadás (Lead Programmer, `ARCHITECTURE.md` 7.) | Nyitott |
-| Q-007 | Mozgási sebesség: 120 px/s (a QA célja 80–100 px/s) | 120 px/s: 60 Hz-en pontosan 2 px/tick (Lead Programmer, `ARCHITECTURE.md` 9.1) | Nyitott |
-| Q-008 | Nevek és világ-keret (Aldmor, Mohaszél, a helyszínek, lények és NPC-k nevei) | A World Designer javaslata (`WORLD.md` 2.1, 3–5.) | Nyitott |
+| Q-007 | Mozgási sebesség: 120 px/s (a QA célja 80–100 px/s) | 120 px/s: 60 Hz-en pontosan 2 px/tick (Lead Programmer, `ARCHITECTURE.md` 9.1) | **Eldöntve:** D-018 |
+| Q-008 | Nevek és világ-keret (Aldmor, Mohaszél, a helyszínek, lények és NPC-k nevei) | A World Designer javaslata (`WORLD.md` 2.1, 3–5.) | **Eldöntve:** D-019 |
 | Q-009 | Győzelmi feltétel az M1-ben: a boss halála után a lámpásoltár (portál) visszavisz a faluba | Elfogadás az M1-re (`WORLD.md` 6.) | Nyitott |
-| Q-010 | Boss-harc hossza és a spórás sebzése (BAL-002/003: ~22,7–37,9 s vs. 60–120 s; 13 vs. 6–10 találat) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA, `docs/qa/reports/2026-11-29-m1-e2e.md` 6.) | Nyitott |
+| Q-010 | Boss-harc hossza és a spórás sebzése (BAL-002/003: ~22,7–37,9 s vs. 60–120 s; 13 vs. 6–10 találat) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA, `docs/qa/reports/2026-11-29-m1-e2e.md` 6.) | **Részben eldöntve:** a boss-harc hosszabb lesz (D-020); a spórás sebzése nyitott |
 | Q-011 | Gyógyulás az M1-ben (most csak a halál tölti vissza a HP-t) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | Nyitott |
 | Q-012 | Manuális P1-ellenőrzések az M1-ben (emberi végigjátszás, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás (QA) | Nyitott |
 
@@ -107,3 +110,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | 2026-11-29 | Az első verzió: alapkoncepció, pillérek, rögzített döntések | CD |
 | 2026-11-29 | M1 indítása: D-013 – D-016 (harcmodell, halálbüntetés, felbontás/renderelő, paletta) | CD |
 | 2026-11-29 | D-017: B+ méretrend a böngészős M1-build kipróbálása és a méretarány-tanulmány után | CD |
+| 2026-11-29 | D-018 – D-020: 120 px/s, nevek és világ-keret elfogadva, a boss-harc hosszabb lesz | CD |
