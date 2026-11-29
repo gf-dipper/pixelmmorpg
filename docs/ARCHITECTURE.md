@@ -306,9 +306,15 @@ nem része a `run_all_checks.sh`-nak; a GDScript-teszt viszont elbukik, ha a fix
 - Indulás: a `respawn_point: true` helyszínen (Lámpásvölgy), a `P`-n. A kamera határa a pálya pixelmérete (`Player.set_camera_limits`).
 - Helyszínváltás **csak szándékos mozgásra** (BUG-0002): a kijárat-zóna `body_entered` jele csak akkor vált, ha a játékos
   `is_moving_by_intent()`; ha a hátralökés tolta be, a `GameFlow._physics_process` minden tickben újravizsgálja
-  (`Location.exit_connection_under(player)`, az `Area2D` átfedési listájából), és a zónában tett első saját lépésnél vagy
-  kitérésnél vált. Így a hátralökés sosem visz át helyszínt, a bemenet nélkül álló játékos a helyén marad, és nem kell a
-  spawn-pontokat a zónáktól messzebb tenni. (A portálra nem vonatkozik: az csak a boss halála után aktív.)
+  (`Location.exit_connection_under(player)`, az `Area2D` átfedési listájából), és **csak a kijárat felé** tett saját lépésnél
+  vagy kitérésnél vált (BUG-0006): `Player.deliberate_direction()` (kitérés alatt a kitérés, járáskor a mozgási szándék
+  iránya) egyezzen a `Location.exit_direction(connection)`-nel. A kijárat „kifelé” iránya a zóna pályaszéli oldala
+  (`MapData.exit_direction(glyph)`: utolsó sor → le, 0. sor → fel, 0. oszlop → balra, utolsó oszlop → jobbra, a legtöbb
+  cellát tartalmazó oldal nyer; a `Location` kijárat-zónánként eltárolja). Nem pályaszéli vagy kétértelmű zónánál `NONE`, és
+  bármely szándékos lépés vált. A zónában a kijárattal ellentétes vagy oldalirányú lépés nem vált. Így a hátralökés sosem
+  visz át helyszínt, a bemenet nélkül álló játékos a helyén marad, és nem kell a spawn-pontokat a zónáktól messzebb tenni.
+  A kívülről besétáló játékosnál (`body_entered`) elég a szándékos mozgás. (A portálra nem vonatkozik: az csak a boss
+  halála után aktív.)
 - A kijárat-zónába lépve (deferred hívással, a fizikai callbackon kívül) betölti a célt, és a cél `arrive_via`
   zónája melletti első járható, nem trigger tile-ra teszi a játékost (a zóna közepétől indulva, a pálya közepe felé eső oldalt
   előnyben részesítve), befelé nézve. Így nem pattan vissza (LOC-005). Egyszerre csak egy váltás fut. A lények újratöltéskor újraéledenek.
@@ -365,3 +371,4 @@ után aktív, párbeszéd, kapcsolók, `main.tscn` boot), `test_world_misc.gd` (
 | 2026-11-29 | TASK-M1-P2 (LP-C): harc (9.5) – `Health`, `AttackTimeline`, `DodgeModel`, `Hitbox`/`Hurtbox`, `Projectile`, `PlayerCombatModel`, `EnemyBrain`, `BossBrain`; Player támadás/kitérés/sérülés/halál/`respawn`; `enemy.tscn`, `boss_spore_mother.tscn`, `hud.tscn`, `combat_test.tscn`; `player.json` harcértékek. A `CharacterSpriteLoader` elfogad `down`-t tartalmazó irány-részhalmazt (9.3). Autoload nem lett felvéve. | Lead Programmer |
 | 2026-11-29 | TASK-M1-P4 (LP-W): a 9.6 „Kirakási szabály”: `TilesetDef` kiterjesztett 9-slice kulcsok (belső sarkokkal), `connects_with`, `nine_slice_variants`, a referencia hash-e, visszaesés kiterjesztett kulcs → alapkulcs → `c`; a jelölők alatti talaj a referencia szabályával (`MapData.terrain_glyph_at`); animált Örökmécses (`looping_sprite.gd`). Fixtúra-generátor a referenciából (`tools/ci/gen_tileset_fixtures.py`) és cellánkénti egyezés-teszt. Autoload nem lett felvéve. | Lead Programmer (LP-W) |
 | 2026-11-29 | TASK-M1-P5: QA-hibajavítások. BUG-0001: a HUD a felszabadított bosst `is_instance_valid` mellett engedi el, a boss `tree_exiting` jelére elrejti a sávot, a `GameFlow` helyszínváltáskor/halálkor `bind_boss(null)`-t hív. BUG-0002: helyszínváltás csak szándékos mozgásra (`Player.is_moving_by_intent()`, `Location.exit_connection_under()`, tickenkénti újravizsgálat). BUG-0003: a párbeszéd előtti `input_enabled` visszaállítása, az újraéledés nem kapcsolja vissza a helyi bemenetet. BUG-0005: az újraéledés és a győzelmi felirat időzítése a fizikai tickekből (90 tick). A „Győzelem!” felirat a képernyő felső harmadába került. Regressziós tesztek: `test_bugfix_*.gd`. Autoload nem lett felvéve. | Lead Programmer |
+| 2026-11-29 | TASK-M1-P6: BUG-0006 – a zónába lökött játékos csak a kijárat felé tett szándékos lépésre vagy kitérésre vált helyszínt (9.6): `MapData.exit_direction()` (a zóna pályaszéli oldala), `Location.exit_direction()`, `Player.deliberate_direction()`, `GameFlow._player_moves_towards_exit()`. Adatséma nem változott. Regressziós teszt: `test_bugfix_0006_exit_zone_direction.gd`. Autoload nem lett felvéve. | Lead Programmer |

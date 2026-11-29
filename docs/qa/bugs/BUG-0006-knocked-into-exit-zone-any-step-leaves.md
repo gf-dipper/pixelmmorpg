@@ -1,7 +1,7 @@
 # BUG-0006: Ha a hátralökés a kijárat-zónába tolja a játékost, bármely irányú első lépése (a kijárattól elfelé is) helyszínt vált
 
 - **Súlyosság:** S3 (kisebb játékmeneti hiba: a játékos szándékával ellentétes helyszínváltás, a lények újraéledenek; nem blokkol, nem omlik össze)
-- **Állapot:** Nyitott
+- **Állapot:** Javítva – ellenőrzésre vár
 - **Terület:** játékfolyam (`scripts/core/game_flow.gd` `_check_exit_overlap()`, `scripts/entities/player.gd` `is_moving_by_intent()`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q4, a BUG-0002 javításának szélsőeset-vizsgálata)
 - **Commit, amelyen reprodukálva:** `4796b00` (a BUG-0002 javítása: `9d59589`)
@@ -78,6 +78,20 @@ iránya a zóna térképszélből adódik (a slice-ban minden kijárat a térké
 szándékos belépés iránya természetesen a kijárat felé mutat, ott a jelenlegi ellenőrzés elég.)
 
 ## Javítás (a felelős tölti ki)
-- Commit: …
-- Regressziós teszt: …
+- Commit: `52bc31e` (lead-programmer, TASK-M1-P6, 2026-11-29)
+- Javítás: a zónában álló (pl. belökött) játékos csak akkor vált helyszínt, ha a szándékos mozgása **a kijárat felé** mutat.
+  - A kijárat „kifelé” iránya a zóna pályaszéli oldala: `MapData.exit_direction(glyph)` megszámolja, a jel cellái közül
+    hány áll az utolsó soron (→ le), a 0. soron (→ fel), a 0. oszlopon (→ balra) és az utolsó oszlopon (→ jobbra); a
+    legtöbb cellát tartalmazó oldal nyer. Ha a zóna nem a pálya szélén van, vagy döntetlen, `NONE` (ilyenkor a régi,
+    BUG-0002 szerinti viselkedés él: bármely szándékos lépés vált). Az M1 mind a 7 kijárata a pálya szélén van, egyértelmű
+    iránnyal (kripta `<` le, `>` fel; erdő `<` balra, `>` fel; város `>` jobbra; szentély `<` le). Adatséma-bővítés nem kellett.
+  - `Location` kijárat-zónánként eltárolja az irányt (`exit_direction` meta), lekérdezés: `Location.exit_direction(connection)`.
+  - `Player.deliberate_direction()`: kitérés alatt a kitérés iránya, járás közben a mozgási szándék, egyébként `NONE`.
+  - `GameFlow._check_exit_overlap()` (a tickenkénti újravizsgálat) csak akkor vált, ha
+    `player.deliberate_direction() == current_location.exit_direction(connection)` (`_player_moves_towards_exit`).
+  - A normál belépés (kívülről besétálva, `body_entered` útvonal) változatlan: ott továbbra is elég a szándékos mozgás.
+    A zónából kilépő, majd szándékosan visszalépő játékosra a `body_entered` újra lefut, tehát vált.
+- Regressziós teszt: `game/tests/unit/test_bugfix_0006_exit_zone_direction.gd` – a repro 3 hibás esete (fel, balra, kitérés
+  felfelé → marad a kriptában) és a kontroll (le → vált), a 4 helyszín 7 kijáratának iránya a térképből, valamint a
+  `Player.deliberate_direction()` (állás, járás, kitérés). A QA repro-szkript: exit 0, „BUG-0006 FIXED”.
 - QA-ellenőrzés: …
