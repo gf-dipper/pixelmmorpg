@@ -32,7 +32,7 @@ sarok, egy tile széles fal). Lásd [`pipeline.md`](pipeline.md).
 - **Indulás:** Lámpásvölgy, `P` pont.
 - **Helyszínváltás:** az átjáró-zónába **saját mozgással** belépve töltődik be a következő helyszín; a játékos a célhelyszín ellentétes
   átjárója mellé, befelé nézve érkezik. A HP és az állapot megmarad, a lények újraéledenek. A hátralökés önmagában nem visz át
-  (BUG-0002). Ismert szélsőeset: ha a hátralökés a zónába tolta a játékost, bármely irányú első lépése vált (BUG-0006, javítás folyamatban).
+  (BUG-0002). Ismert szélsőeset: ha a hátralökés a zónába tolta a játékost, bármely irányú első lépése vált (BUG-0006): ilyenkor csak a kijárat felé tett lépés vagy kitérés vált; a kijárat iránya a zóna pályaszéli oldala (ARCHITECTURE 9.6).
 - **Boss:** az arénába lépve felébred. A legyőzött boss a futás végéig legyőzött marad, a portál aktív marad.
 - **Győzelem:** az aktív portálba lépve vissza Lámpásvölgybe, 6 s-ig „Győzelem!” felirat (GDD Q-009).
 - **Halál:** 1,5 s múlva újraéledés Lámpásvölgyben, büntetés nélkül (lásd [`combat.md`](combat.md)).

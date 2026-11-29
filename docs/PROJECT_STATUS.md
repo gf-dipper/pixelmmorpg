@@ -16,15 +16,15 @@ javítása folyamatban van. Részletes beszámoló: [`docs/reports/M1/M1_REPORT.
 ## Kész (M1)
 - Mozgás, harc (D-013), ellenség-AI, boss (2 minta), 4 helyszín, 3 NPC párbeszéddel, halál és újraéledés (D-014), HUD. Lásd `docs/systems/`.
 - Grafika: játékos (6 animáció), 3 lény, 2 effekt, 4 tileset, 2 prop, 3 NPC – determinisztikus generátorokból, validátoron átmenve.
-- Tesztek: `run_all_checks.sh` → `ALL CHECKS PASSED` (212/212 Godot-teszt, 33 + 55 Python-eszközteszt); `tools/qa/run_e2e.sh` →
+- Tesztek: `run_all_checks.sh` → `ALL CHECKS PASSED` (218/218 Godot-teszt, 33 + 55 Python-eszközteszt); `tools/qa/run_e2e.sh` →
   `ALL PLAYTHROUGHS PASSED` (bemenet-alapú bot, 71,6 s, determinisztikus; halálos futás: újraéledés pontosan 90 tick).
 - Képernyőképek: 8 jelenet × 1280×720 és 1920×1080, 16/16 pixel-perfect (`docs/reports/M1/screenshots/`).
 - Hibák: BUG-0001 – BUG-0005 javítva és QA által lezárva.
 - Dokumentáció: rendszerleírások (`docs/systems/`), M1-beszámoló.
 
 ## Folyamatban
-- **BUG-0006 (S3)** – a kijárat-zónába lökött játékos bármely lépése helyszínt vált. Javítás folyamatban: Lead Programmer, TASK-M1-P6.
-- A végső GitHub Actions-eredmény ellenőrzése: lásd a koordinátori beszámolót. (M1 alatt: #8–#10 failure, javítva; #11, #12 success.)
+- **BUG-0006 (S3)** – javítva (`7096c1a`, TASK-M1-P6, a repro `FIXED`). A QA független ellenőrzése és a jegy lezárása hátravan.
+- GitHub Actions: az M1 alatt a #8–#10 futás elbukott (sprite_metrics, javítva), a #11–#18 futás mind success.
 
 ## Blokkolt
 - **M1.E6 (CD-elfogadás)**: a „Döntésre vár” 1–9. pontjára vár.

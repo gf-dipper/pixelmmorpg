@@ -58,7 +58,7 @@ Jelölés ebben a szakaszban: 🔄 = elkészült, de egy ellenőrzés vagy CD-d�
 | M1.D3 | **Erdő:** alap ellenségek | World Designer + Lead Programmer | ✅ |
 | M1.D4 | **Dungeon:** szűk terek, erősebb ellenségek | World Designer + Lead Programmer | ✅ |
 | M1.D5 | **Boss:** legalább 2 támadási minta, győzelmi állapot | mind | ✅ (a harc hossza a célon kívül: BAL-003, CD-döntés) |
-| M1.D6 | Helyszínváltás (város ↔ erdő ↔ dungeon) | Lead Programmer | ✅ (szélsőeset: BUG-0006, S3, javítás folyamatban) |
+| M1.D6 | Helyszínváltás (város ↔ erdő ↔ dungeon) | Lead Programmer | ✅ (szélsőeset: BUG-0006, S3 – javítva `7096c1a`, QA-lezárásra vár) |
 
 ### M1.E – Lezárás
 | # | Elfogadási kritérium | Felelős | Állapot |

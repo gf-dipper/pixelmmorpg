@@ -17,9 +17,9 @@
 - **A grafika teljes egészében saját, determinisztikus generátorokból készül**, és minden asset átmegy a validátoron (rács, bináris alfa,
   paletta). A játék cellára pontosan ugyanazt a tile-t teszi le, mint az Art Director referenciaképe (automatizált teszt).
 - **Pixel-perfect megjelenítés igazolva:** 8 jelenet × 2 felbontás (1280×720 és 1920×1080) = 16 képernyőkép, mindegyiken 0 nem egyszínű blokk.
-- **Tesztek:** `run_all_checks.sh` → `ALL CHECKS PASSED`, ebből 212/212 Godot-teszt; `run_e2e.sh` → `ALL PLAYTHROUGHS PASSED`.
-- **Hibák:** a QA 6 hibajegyet nyitott, ebből 5 javítva és QA által lezárva. **Nyitott: BUG-0006 (S3) – javítás folyamatban**
-  (Lead Programmer, TASK-M1-P6). Nyitott S1/S2 hiba nincs.
+- **Tesztek:** `run_all_checks.sh` → `ALL CHECKS PASSED`, ebből 218/218 Godot-teszt (a BUG-0006 javítása után); `run_e2e.sh` → `ALL PLAYTHROUGHS PASSED`.
+- **Hibák:** a QA 6 hibajegyet nyitott, ebből 5 javítva és QA által lezárva. A **BUG-0006 (S3)** javítva (`7096c1a`,
+  TASK-M1-P6; a QA reprója `FIXED`), a QA független ellenőrzése és a jegy lezárása még hátravan. Nyitott S1/S2 hiba nincs.
 - **QA-javaslat az M1 lezárására: jelenleg NEM elfogadható.** Nem hiba miatt, hanem mert (1) a boss-harc és a spórás balansza a
   céltartományon kívül van, ehhez CD-döntés kell, és (2) a manuális P1-ellenőrzések (emberi végigjátszási jegyzőkönyv, GFX-011, ANI-007)
   hiányoznak. Részletek: 9. és 10. pont.
@@ -80,7 +80,7 @@ Jelölések: ✅ teljesült (ellenőrzött) · 🔄 elkészült, de ellenőrzés
 | M1.D3 | Erdő: alap ellenségek | ✅ | 8 spórás (4 csoport); E2E-ben 3 legyőzve az útvonalon |
 | M1.D4 | Dungeon: szűk terek, erősebb ellenségek | ✅ | 2 tile széles folyosók, 8 spórás + 4 kriptaspórás |
 | M1.D5 | Boss: ≥ 2 támadási minta, győzelmi állapot | ✅ | BOS-001, 003, 004, 006 átment; a harc hossza a célon kívül (BAL-003, döntés) |
-| M1.D6 | Helyszínváltás (város ↔ erdő ↔ dungeon) | ✅ | LOC-001–007 átment. Szélsőeset: BUG-0006 (S3) nyitott, javítás folyamatban |
+| M1.D6 | Helyszínváltás (város ↔ erdő ↔ dungeon) | ✅ | LOC-001–007 átment. Szélsőeset: BUG-0006 (S3) javítva (`7096c1a`), QA-lezárásra vár |
 | M1.E1 | Teljes végigjátszás hibajegy-mentesen (nincs nyitott S1/S2) | ✅ | Automatizált E2E kétszer egymás után PASS, S1: 0, S2: 0. Az emberi jegyzőkönyv hiányzik (10. pont, 9.) |
 | M1.E2 | Grafikai ellenőrzés az Art Bible alapján | ⏳ | GFX-011 (manuális, QA + Art Director) nincs elvégezve |
 | M1.E3 | Rendszerleírások és utólagos értékelés | ✅ | `docs/systems/` (4 leírás) és ez a beszámoló (7–9. pont) – TASK-M1-T1 |
@@ -109,7 +109,7 @@ vagyis minden belső pixel pontosan egész szorzóval, élsimítás nélkül jel
 
 | Parancs | Eredmény | Forrás |
 |---|---|---|
-| `bash tools/ci/run_all_checks.sh` | `ALL CHECKS PASSED`: stúdióellenőrzés, 33 eszközteszt, 55 QA-eszközteszt, asset- és adatvalidálás, `sprite_metrics.py` (minden karakterre 0 hiba, csak figyelmeztetések), **212/212 Godot-teszt** (2429 assertion, kb. 52 s); teljes idő kb. 60 s | QA-jelentés 10.1; a TW újrafuttatta a `4bba546`-on |
+| `bash tools/ci/run_all_checks.sh` | `ALL CHECKS PASSED`: stúdióellenőrzés, 33 eszközteszt, 55 QA-eszközteszt, asset- és adatvalidálás, `sprite_metrics.py` (minden karakterre 0 hiba, csak figyelmeztetések), **218/218 Godot-teszt** (2452 assertion) a `bca227b`-n (koordinátor); előtte 212/212 a `4bba546`-on | QA-jelentés 10.1; koordinátori újrafuttatás |
 | `bash tools/qa/run_e2e.sh` | `E2E: ALL PLAYTHROUGHS PASSED` (2 normál + 1 halálos végigjátszás + hibareprodukciók), kétszer egymás után | QA-jelentés 10.1 |
 | Normál végigjátszás | 71,55 s játékidő (4293 tick), 0 kapott sebzés, 7 lény + boss, tick-azonos x16/x32-n | QA-jelentés 3.1 |
 | Halálos végigjátszás | 138,03 s, 1 halál, újraéledés pontosan **90 tick**, győzelem; a CI-ben is fut (`test_e2e_death_playthrough.gd`) | QA-jelentés 10.1, 10.3 |
@@ -119,8 +119,11 @@ vagyis minden belső pixel pontosan egész szorzóval, élsimítás nélkül jel
 A Godot-tesztek száma az M1 alatt: 7 (M0) → 178 (TASK-M1-Q3) → 212 (TASK-M1-Q4). A tesztterv 106 esetéből a 79 P1-esetből 59 átment,
 2 lefutott CD által még el nem fogadott eltéréssel, 14 részben, 4 nincs lefedve (QA-jelentés 11.3).
 
-**CI (GitHub Actions):** M0: #1 success. M1 alatt: #8–#10 failure (a `sprite_metrics.py` magasságszabálya a lényekre és a fekvő
-halálpózra hibát adott; javítva: QA, TASK-M1-Q2, `d01f664`), #11 és #12 success. A végső CI-eredményt lásd a koordinátori beszámolóban.
+**CI (GitHub Actions):** M0: [#1](https://github.com/gf-dipper/pixelmmorpg/actions/runs/46209560551) success. Az M1 alatt
+a #8–#10 futás elbukott: a `sprite_metrics.py` magasságszabálya álló humanoidra volt hangolva, és a lényeken, valamint a fekvő
+halálpózon jelzett. A QA ezt adatvezérelt szabályfájllal javította (TASK-M1-Q2). Azóta **a #11–#18 futás mind success**;
+a #18 ennek a beszámolónak az első változata ([run](https://github.com/gf-dipper/pixelmmorpg/actions/runs/46269825492)).
+A BUG-0006 javítása utáni futásokat lásd a koordinátori beszámolóban.
 
 ## 6. Hibák és javításuk
 
@@ -163,7 +166,7 @@ koordinátor átadásai és az interfész-szerződés igazolják; a 3. szakaszé
 | QA-kör | 13:14 | QA (TASK-M1-Q3) | E2E-bot, halál/újraéledés-tesztek, balanszelemzés, 5 hibajegy | `0453f96` |
 | Javítás | 13:23–13:27 | Lead Programmer (TASK-M1-P5), koordinátor | BUG-0001–0005 javítása, képernyőképek újrafelvétele | `9d59589`, `4796b00`, `9b10514` |
 | Utóellenőrzés | 13:44 | QA (TASK-M1-Q4) | Független ellenőrzés, mutációs teszt, BUG-0006, kilépési döntés | `4bba546` |
-| **4. párhuzamos szakasz** | folyamatban | Technical Writer (TASK-M1-T1) és Lead Programmer (TASK-M1-P6) | Dokumentáció lezárása, ill. a BUG-0006 javítása | ez a commit, ill. [ellenőrizendő] |
+| **4. párhuzamos szakasz** | kész | Technical Writer (TASK-M1-T1) és Lead Programmer (TASK-M1-P6) | Dokumentáció lezárása, ill. a BUG-0006 javítása | ez a commit, ill. [ellenőrizendő] |
 
 **Ami bevált:**
 - **Írásos interfész-szerződés** (`M1_INTERFACES.md`): fájltulajdon, sprite- és tileset-konvenció, harc ↔ világ API. Négy munkafolyam
@@ -207,7 +210,7 @@ koordinátor átadásai és az interfész-szerződés igazolják; a 3. szakaszé
   animáció-ellenőrzés (ANI-007), a boss-telegraph vizuális felismerhetősége (BOS-002).
 - **Nincs gyógyulás:** a HP a helyszínek között megmarad, és csak a halál tölti vissza; így a „meghalok és teljes HP-val újrakezdem” a
   legjobb stratégia (QA-jelentés 6.).
-- **BUG-0006 (S3) nyitott**, javítás folyamatban.
+- **BUG-0006 (S3)** javítva (`7096c1a`), a QA reprója `FIXED`. A QA független ellenőrzése és a jegy lezárása hátravan.
 - **A bot „tökéletes” játékos** (0 sebzés): az átlagos játékos élményét modell becsli (60 % kihasználtság), nem mérés.
 - **A lefedettségi besorolás** a Lead Programmer tesztjeinél név- és tartalomalapú, nem tételes audit (QA-jelentés 12.).
 - **CI-idő:** a Godot-tesztek ideje 17,3 s-ról ~52 s-ra nőtt (a 300 s-os korláton belül).
@@ -234,7 +237,7 @@ A teljes lista a `docs/PROJECT_STATUS.md` „Döntésre vár” szakaszában és
 ## 11. Javasolt következő lépések
 
 1. **CD-döntések** a 10. pont 1–9. kérdéseiről.
-2. **M1 lezárása:** a BUG-0006 javítása és QA-ellenőrzése; a balansz hangolása (World Designer) és a QA újramérése (`balance_sim.py`,
+2. **M1 lezárása:** a BUG-0006 QA-ellenőrzése és lezárása; a balansz hangolása (World Designer) és a QA újramérése (`balance_sim.py`,
    `test_balance_m1.gd`), vagy az eltérés elfogadása; a manuális P1-ellenőrzések elvégzése vagy elengedése; a GitHub Actions zöld
    futásának ellenőrzése; CD-elfogadás (M1.E6).
 3. **M2 – multiplayer prototípus:** dedikált szerver, 2+ kliens, szinkronizált mozgás és harc. Előtte CD-döntés kell a hálózatról

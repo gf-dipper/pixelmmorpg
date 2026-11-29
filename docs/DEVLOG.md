@@ -5,7 +5,7 @@
 
 ## 2026-11-29 – M1: dokumentáció lezárása és fejlesztési beszámoló
 
-**Végezte:** Technical Writer (TASK-M1-T1). Ezzel párhuzamosan: Lead Programmer – BUG-0006 javítása (TASK-M1-P6) [ellenőrizendő: commit].
+**Végezte:** Technical Writer (TASK-M1-T1). Ezzel párhuzamosan: Lead Programmer – BUG-0006 javítása (TASK-M1-P6, `7096c1a` + `bca227b`; a QA reprója `FIXED`, 218/218 Godot-teszt).
 
 - Részletes M1-beszámoló a CD-nek: `docs/reports/M1/M1_REPORT.md` (rendszerek, kritériumok, képernyőképek, tesztek, hibák, együttműködés, döntések).
 - Rendszerleírások: `docs/systems/movement.md`, `combat.md`, `world.md`, `pipeline.md`.
