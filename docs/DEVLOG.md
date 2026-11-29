@@ -3,6 +3,24 @@
 > **Tulajdonos:** Technical Writer. A legújabb bejegyzés kerül felülre.
 > Formátum: `## YYYY-MM-DD – <cím>`, utána: ki, mit, melyik commitban, milyen ellenőrzéssel.
 
+
+## 2026-11-29 – B+ méretrend (D-017): a környezet a karakterhez igazítva
+
+**Végezte:** World Designer (TASK-M1-W2), Art Director (TASK-M1-A4 tanulmány, TASK-M1-A5), Lead Programmer (TASK-M1-P7), koordinátor (integrálás)
+
+- A CD visszajelzése a böngészős build után: „minden kicsi a karakterhez képest”. A méretarány-tanulmány ezt megerősítette:
+  49 px-es karakter mellett 21 px-es ajtó, 26 px-es fal és 31 px-es fa. A CD négy változat közül a **B+**-t választotta (GDD D-017).
+- **World Designer:** a Lámpásvölgyben 4 nagyobb épület van, köztük a 9×6-os Gyűlésház (C-méret), az Örökmécses 3×2-es,
+  a fák ritkábbak. A Rengeteg 3 öreg fát és egy kriptakaput kapott. A kezdőpont, a kijáratok és a pályaméretek nem változtak.
+- **Art Director:** 15 végleges B+ prop (tölgy, fenyő, öreg fa, lámpa, hordó, láda, kő, kripta-elemek, Örökmécses, portál,
+  kriptakapu) és egy ház-generátor, amely a térképek blokkjaiból ajtóoszloponként külön ház-spriteot készít.
+- **Lead Programmer:** több tile-os, y-sortolt prop-rendszer (`PropDef`, `PropLibrary`, `PropPlacer`). A karakter elmegy
+  a lomb és a tető mögött, csak a törzs és a házalap ütközik, hiányzó assetnél arányos placeholder jelenik meg.
+- **Integrálás:** ütközés nélkül összefésülve. A házakat és a tileset-fixtúrákat a végleges térképekre generáltam újra.
+  Eredmény: 242/242 Godot-teszt, `run_e2e.sh` ALL PLAYTHROUGHS PASSED (a bot az új térképeken is végigér), és 16/16
+  pixel-perfect képernyőkép. A böngészős változat ugyanazon a linken frissült (Chromiumban ellenőrizve, konzolhiba nincs).
+- Később: a 2 tile magas fal-arc (kripta- és erdőfal) még nem készült el.
+
 ## 2026-11-29 – M1: dokumentáció lezárása és fejlesztési beszámoló
 
 **Végezte:** Technical Writer (TASK-M1-T1). Ezzel párhuzamosan: Lead Programmer – BUG-0006 javítása (TASK-M1-P6, `7096c1a` + `bca227b`; a QA reprója `FIXED`, 218/218 Godot-teszt).
