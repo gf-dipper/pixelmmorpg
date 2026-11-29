@@ -8,10 +8,13 @@
 #    speed-ups; both must win, and their results must be tick-identical (determinism, frame-pacing independent).
 # 2. One playthrough with an intentional death at the boss (E2E-001: >= 1 death): the bot respawns in the town
 #    (D-014), walks the whole route again and must still win.
-# 3. The bug reproductions in game/tests/repro/ (informational: "REPRODUCED" = the bug is still open).
-# Exit code: 0 = every playthrough passed and the two normal runs match, 1 = otherwise.
-# The CI suite (tools/ci/run_godot_tests.sh) runs the normal playthrough too (test_e2e_playthrough.gd);
-# the death run is here only, because BUG-0001 makes it log a SCRIPT ERROR (the CI fails on that).
+#    The respawn must take exactly 90 physics ticks ("RESPAWN delays (ticks): [90]", BUG-0005).
+# 3. The bug reproductions in game/tests/repro/ (informational: "REPRODUCED" = the bug is still open,
+#    "FIXED" = the fix holds; they do not change the exit code).
+# Exit code: 0 = every playthrough passed, the two normal runs match and no log has a SCRIPT ERROR, 1 = otherwise.
+# The CI suite (tools/ci/run_godot_tests.sh) runs both variants too: test_e2e_playthrough.gd (normal, x32) and,
+# since the BUG-0001 fix (TASK-M1-Q4), test_e2e_death_playthrough.gd (intentional death, x32, HUD boss-bar checks).
+# This script adds a second speed-up (determinism) and the full logs for the report.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GODOT="${GODOT_BIN:-godot}"
@@ -44,8 +47,10 @@ playthrough() { # name, args...
   local errors
   errors=$(grep -c "SCRIPT ERROR" "$OUT/$name.log")
   if (( errors > 0 )); then
-    echo "    WARNING: $errors SCRIPT ERROR line(s) in the log (known: BUG-0001 when re-entering the boss arena):"
+    # BUG-0001 (closed) used to log one here when re-entering the boss arena; any SCRIPT ERROR is a failure now.
+    echo "    FAIL: $errors SCRIPT ERROR line(s) in the log:"
     grep -A1 "SCRIPT ERROR" "$OUT/$name.log" | head -4 | sed 's/^/      /'
+    failures=$((failures + 1))
   fi
   if (( status != 0 )); then
     failures=$((failures + 1))
@@ -65,6 +70,12 @@ else
   failures=$((failures + 1))
 fi
 playthrough with_death --speed="$SPEED" --die-in=mycelium_sanctum --events
+if grep -qF "RESPAWN delays (ticks): [90]" "$OUT/with_death.log"; then
+  echo "==> respawn delay: exactly 90 ticks (BUG-0005)"
+else
+  echo "==> respawn delay: FAILED - expected 'RESPAWN delays (ticks): [90]' in the with_death log"
+  failures=$((failures + 1))
+fi
 
 echo "==> bug reproductions (exit 1 = still reproduces)"
 for repro in "$ROOT"/game/tests/repro/repro_*.gd; do

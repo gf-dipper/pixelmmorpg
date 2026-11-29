@@ -5,7 +5,8 @@ extends "res://tests/framework/test_case.gd"
 ## walkable cells to the exit, fights every creature that hunts it, walks out of telegraphs, side-steps the
 ## spore volley, kills the Spore Mother, enters the victory portal and must end up in the town.
 ## Fixed 1/60 s per physics tick; time is sped up (time_scale + ticks/s), results are identical at any speed.
-## The full run with an intentional death lives in tools/qa/run_e2e.sh (BUG-0001 makes it log a SCRIPT ERROR).
+## The full run with an intentional death is test_e2e_death_playthrough.gd (CI since TASK-M1-Q4, after the
+## BUG-0001 fix) and the with_death run of tools/qa/run_e2e.sh.
 
 const Bot := preload("res://tests/e2e/e2e_bot.gd")
 const SPEED: int = 32

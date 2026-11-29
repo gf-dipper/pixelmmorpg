@@ -1,7 +1,7 @@
 # BUG-0002: A sebzés hátralökése a kijárat-zónába tolja a játékost (Spórakripta bejárata), akaratlan helyszínváltás
 
 - **Súlyosság:** S3 (kisebb hiba: harc közben bemenet nélkül visszakerülsz az előző helyszínre, a lények újraéledenek; nem blokkol)
-- **Állapot:** Javítva – ellenőrzésre vár
+- **Állapot:** Lezárva (QA-ellenőrzés: 2026-11-29, TASK-M1-Q4) – a maradék szélsőeset új jegyben: [BUG-0006](BUG-0006-knocked-into-exit-zone-any-step-leaves.md) (S3, nyitott)
 - **Terület:** játékfolyam / pályaadat / harc (`scripts/core/game_flow.gd`, `data/world/maps/spore_crypt.txt`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -56,4 +56,17 @@ Bármelyik elég, a kettő együtt a legjobb:
 - Commit: e8ddb98 (lead-programmer, TASK-M1-P5, 2026-11-29)
 - Javítás: Helyszínváltás csak szándékos mozgásra: a kijárat `body_entered` jele csak akkor vált, ha `Player.is_moving_by_intent()` (járás mozgási szándékkal `normal` állapotban, vagy kitérés; `hurt`/hátralökés alatt nem). Ha a hátralökés tolta be, a `GameFlow._physics_process` tickenként újravizsgálja (`Location.exit_connection_under()`), és az első saját lépésnél vált. A kripta (22, 25)-ös spawnjának áthelyezése (a jegy 2. javaslata) továbbra is a World Designer döntése, a kódjavításhoz nem szükséges.
 - Regressziós teszt: `game/tests/unit/test_bugfix_0002_knockback_exit.gd` (hátralökés a kripta `<` zónájába → nincs váltás, bemenet nélkül a zónában állva sincs, a zónán belüli első saját lépésre igen; a jel-útvonal figyelmen kívül hagyja a nem szándékos belépést; `Player.is_moving_by_intent()`). A repro-szkript: exit 0, „BUG-0002 FIXED”.
-- QA-ellenőrzés: …
+- QA-ellenőrzés: **a jelentett tünet javítva, lezárva** – qa-engineer, 2026-11-29 (TASK-M1-Q4), munkaág `4796b00`
+  (javítás: `9d59589`, tartalma azonos az `e8ddb98`-cal).
+  - `bash tools/qa/run_e2e.sh` (2×) → `repro_bug_0002_knockback_into_exit.gd: exit 0 - BUG-0002 FIXED` (bemenet nélkül
+    900 tick a kriptában, nincs váltás); a három végigjátszás `E2E RESULT: PASS`, determinizmus x16/x32 tick-azonos.
+  - `godot --headless --path game -s res://tests/e2e/run_one.gd -- res://tests/unit/test_bugfix_0002_knockback_exit.gd` → `Tests: 3, failed: 0`.
+  - **Szélső eset (a feladat kérésére):** a zónába lökött játékos a kijárattól **elfelé** (fel), oldalra (balra) lép, vagy
+    felfelé kitér → mindhárom esetben az első szándékos tickben betöltődik az erdő
+    (`godot --headless --path game -s res://tests/repro/repro_bug_0006_knockback_exit_step_back.gd` → exit 1,
+    `BUG-0006 REPRODUCED (3 problems)`; kontroll: lefelé lépve helyesen vált). Ez a javításban dokumentált egyszerűsítés
+    („az első saját lépésnél vált”) következménye.
+  - **Értékelés:** a jegy tünete (bemenet nélküli, akaratlan váltás) megszűnt, és van regressziós teszt, ezért a jegy
+    lezárható. A szélsőeset viszont **nem fogadható el S4-ként**: a játékos bemenetével ellentétes helyszínváltás
+    játékmeneti hiba, a tipikus „táborozott bejárat” helyzetben (hátrálás vagy kitérés a lény elől) jelentkezik, ezért
+    **S3-ként** új jegyben követjük: BUG-0006 (felelős: lead-programmer, javítási javaslattal). Az M1-kilépést nem blokkolja.

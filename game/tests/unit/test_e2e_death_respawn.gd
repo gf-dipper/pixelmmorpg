@@ -101,7 +101,8 @@ func test_creature_kills_player_respawn_in_town_restores_state() -> void:
 	assert_eq(_killer, "sporeling_headbutt", "killed by the creature's attack")
 	var delay: int = _respawn_ticks[0] - _died_ticks[0]
 	print("  DTH-001: death -> respawn = %d ticks (%.3f s)" % [delay, float(delay) / 60.0])
-	assert_true(delay >= 88 and delay <= 93, "respawn after ~1.5 s (90 ticks), got %d" % delay)
+	# Tick-based since BUG-0005: exactly 1.5 s = 90 physics ticks (no frame-pacing tolerance).
+	assert_eq(delay, 90, "respawn after exactly 1.5 s (90 ticks)")
 	assert_eq(flow.current_location_id, TOWN, "respawned in the town")
 	assert_eq(MapData.pixel_to_cell(player.global_position), P_CELL, "on P")
 	assert_eq(player.global_position, MapData.cell_feet(P_CELL), "exactly on P's feet point")

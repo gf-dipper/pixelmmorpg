@@ -1,7 +1,7 @@
 # BUG-0004: A TilesetDef „invalid 9-slice entry” figyelmeztetést ad az Art Bible kiterjesztett kulcsaira, és nem használja őket
 
 - **Súlyosság:** S4 (kozmetikai: a szerződés szerinti tartalék `c` darab jelenik meg, és minden helyszínbetöltés zajos figyelmeztetést ír)
-- **Állapot:** Javítva – ellenőrzésre vár
+- **Állapot:** Lezárva (QA-ellenőrzés: 2026-11-29, TASK-M1-Q4)
 - **Terület:** grafika / világépítés (`scripts/world/tileset_def.gd`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -42,4 +42,10 @@ nincs (a figyelmeztetés minden Godot-tesztfutás naplójában látszik: `bash t
 - Commit: TASK-M1-P4 (ellenőrzés és regressziós teszt: e8ddb98) (lead-programmer, TASK-M1-P5, 2026-11-29)
 - Javítás: Javítva (TASK-M1-P4): a `TilesetDef` ismeri az ART_BIBLE 7.1 kiterjesztett kulcsait, olvassa a `connects_with` és a `nine_slice_variants` mezőt (ARCHITECTURE 9.6 „Kirakási szabály”). A TASK-M1-P5-ben csak ellenőrzés és regressziós teszt készült; a figyelmeztetés már nem jelenik meg.
 - Regressziós teszt: `game/tests/unit/test_bugfix_0004_tileset_keys.gd` (mind a 4 biom descriptora hiba nélkül töltődik; a kiterjesztett kulcsok ismert 9-slice kulcsok). A teljes tesztfutás és az E2E-naplók nem tartalmaznak `TilesetDef` figyelmeztetést.
-- QA-ellenőrzés: …
+- QA-ellenőrzés: **átment** – qa-engineer, 2026-11-29 (TASK-M1-Q4), munkaág `4796b00`.
+  - `godot --headless --path game -s res://tests/e2e/run_one.gd -- res://tests/unit/test_bugfix_0004_tileset_keys.gd` → `Tests: 2, failed: 0`.
+  - `bash tools/ci/run_all_checks.sh` teljes naplójában `grep -c TilesetDef` → 0 figyelmeztetés (a 7 `WARNING` sor mind
+    szándékos negatív teszt: hibás sprite-JSON, ismeretlen kezdőhelyszín stb.); a `run_e2e.sh` 3 végigjátszásának
+    naplójában szintén 0 `TilesetDef` sor (az import-naplóban csak a `update_scripts_classes | TilesetDef` haladásjelző).
+  - A kiterjesztett kulcsok tényleges használatát a `test_tileset_def.gd` / `test_tileset_reference.gd` fedi (1 széles sáv,
+    belső sarok, `connects_with`, variánsok, referencia-kép cellára pontosan) → PASS a CI-ben.

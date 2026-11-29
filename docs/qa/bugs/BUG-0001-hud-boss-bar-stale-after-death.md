@@ -1,7 +1,7 @@
 # BUG-0001: A boss HP-sávja beragad a boss-terem elhagyása / halál után, újabb harcnál SCRIPT ERROR és nem frissül
 
 - **Súlyosság:** S2 (a boss-harc visszajelzése a halál → újrapróbálkozás körben – az M1 fő játékhurka – a futás végéig hibás; minden halál után ismétlődik)
-- **Állapot:** Javítva – ellenőrzésre vár
+- **Állapot:** Lezárva (QA-ellenőrzés: 2026-11-29, TASK-M1-Q4)
 - **Terület:** HUD / játékfolyam (`scripts/ui/hud.gd`, `scripts/core/game_flow.gd`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -86,4 +86,15 @@ Hasonló minta a `bind_player()`-ben is van (`_disconnect(player, …)`); ott a 
 - Commit: e8ddb98 (lead-programmer, TASK-M1-P5, 2026-11-29)
 - Javítás: A `Hud` a régi bosst csak `is_instance_valid()` után érinti (`_unbind_boss()`), a boss `tree_exiting` jelére elrejti a sávot és elengedi a referenciát; a `GameFlow` helyszínváltáskor és a játékos halálakor `bind_boss(null)`-t hív. A `bind_player` is ellenőrzi a régi példányt.
 - Regressziós teszt: `game/tests/unit/test_bugfix_0001_hud_boss.gd` (újrakötés felszabadított boss után, a sáv eltűnik, amikor a boss elhagyja a jelenetfát, `bind_player` ugyanígy, GameFlow: halálkor és helyszínváltáskor nincs sáv, újbóli belépéskor az új boss kötődik). A repro-szkript: exit 0, „BUG-0001 FIXED”; a `with_death` E2E-futás SCRIPT ERROR nélkül fut (x16 és x32).
-- QA-ellenőrzés: …
+- QA-ellenőrzés: **átment** – qa-engineer, 2026-11-29 (TASK-M1-Q4), munkaág `4796b00` (a javítás a munkaágon `9d59589`; tartalma
+  azonos az `e8ddb98`-cal: `git diff e8ddb98 9d59589` üres).
+  - `bash tools/qa/run_e2e.sh` (2×) → `repro_bug_0001_hud_boss_rebind.gd: exit 0 - BUG-0001 FIXED`; a `with_death` futás
+    `E2E RESULT: PASS`, a naplóban 0 `SCRIPT ERROR` (`grep -c "SCRIPT ERROR"` minden naplóra 0).
+  - `godot --headless --path game -s res://tests/e2e/run_one.gd -- res://tests/unit/test_bugfix_0001_hud_boss.gd` → `Tests: 4, failed: 0`.
+  - Új CI-regresszió: `game/tests/unit/test_e2e_death_playthrough.gd` – a teljes halálos végigjátszás minden tickjében
+    ellenőrzi, hogy a boss-sáv a szentélyen kívül és halál alatt rejtve van, látható állapotban az élő boss aktuális HP-ját
+    mutatja, és az újraéledés utáni harcban csökken. → `PASS` (4,6 s). Mutációs ellenőrzés: a javítás előtti kódon
+    (`0453f96`, a scratchpadba kicsomagolva) ugyanez a teszt elbukik (`SCRIPT ERROR`, 2756 tick boss-sáv a városban,
+    „boss bar follows the new boss's damage (min 450)”), tehát a hibát megfogja.
+  - Szélső eset: a boss kilépés közbeni elhagyása és újbóli belépés (BOS-005) a `test_bugfix_0001_hud_boss.gd`
+    `test_game_flow_hides_the_boss_bar_on_death_and_location_change` tesztjében lefedve → PASS.

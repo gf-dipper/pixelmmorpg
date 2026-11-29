@@ -1,7 +1,7 @@
 # BUG-0003: A GameFlow újraéledéskor és párbeszéd végén visszakapcsolja a helyi bemenetet (`input_enabled = true`)
 
 - **Súlyosság:** S4 (kozmetikai / API-szerződés; az egyjátékos M1-ben nem látszik)
-- **Állapot:** Javítva – ellenőrzésre vár
+- **Állapot:** Lezárva (QA-ellenőrzés: 2026-11-29, TASK-M1-Q4)
 - **Terület:** játékfolyam (`scripts/core/game_flow.gd`)
 - **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
 - **Commit, amelyen reprodukálva:** `d01f664`
@@ -46,4 +46,13 @@ csak a párbeszéd, amelyet a halál `dialogue.close()`-zal már lezár).
 - Commit: e8ddb98 (lead-programmer, TASK-M1-P5, 2026-11-29)
 - Javítás: A `GameFlow` a párbeszéd megnyitásakor elmenti az `input_enabled` értékét, a végén (a halál miatti bezáráskor is) azt állítja vissza; a `respawn_in_town()` nem nyúl a vezérlési módhoz.
 - Regressziós teszt: `game/tests/unit/test_bugfix_0003_input_restore.gd` (`input_enabled = false` → halál → újraéledés után is `false`; párbeszéd után az előző érték áll vissza mindkét módban; halál párbeszéd közben → a helyi vezérlés visszatér).
-- QA-ellenőrzés: …
+- QA-ellenőrzés: **átment** – qa-engineer, 2026-11-29 (TASK-M1-Q4), munkaág `4796b00` (javítás: `9d59589`).
+  - `godot --headless --path game -s res://tests/e2e/run_one.gd -- res://tests/unit/test_bugfix_0003_input_restore.gd` →
+    `Tests: 4, failed: 0` (külső vezérlés halál → újraéledés után is `input_enabled = false`; helyi vezérlés megmarad;
+    párbeszéd után az előző mód áll vissza mindkét módban; halál párbeszéd közben → a párbeszéd előtti mód tér vissza).
+  - Kódellenőrzés (`git show 9d59589 -- game/scripts/core/game_flow.gd`): a `respawn_in_town()` már nem ír
+    `input_enabled`-et; az `_input_before_dialogue` csak akkor mentődik, ha a párbeszéd még nincs nyitva (dupla megnyitás
+    nem írja felül a mentett értéket).
+  - Megjegyzés: a végigjátszó bot (`game/tests/e2e/e2e_bot.gd`, `step()`) még mindig minden tickben `input_enabled = false`-t
+    állít (a régi megkerülés); ez már felesleges, de ártalmatlan, ezért az E2E-futás a javítást nem bizonyítja – a
+    bizonyíték a fenti unit teszt.
