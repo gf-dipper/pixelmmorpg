@@ -305,6 +305,7 @@ Mindegyik determinisztikus: ugyanabból a forrásból bájtra azonos PNG készü
 | NPC-források (pixeltérképek, sávok) | `art/source/characters/npc_*/` | Kész | Art Director (ART-E) | 2026-11-29 |
 | Környezeti generátorok | `tools/art/envlib.py`, `build_tilesets.py`, `build_props.py`, `build_npc.py`, `build_environment_review.py`, `make_npc_review.py` | Kész | Art Director (ART-E) | 2026-11-29 |
 | CD-áttekintő lapok (nem játékasset) | `art/review/environment_review.png`, `art/review/npcs_review.png` | Kész | Art Director (ART-E) | 2026-11-29 |
+| Méretarány-tanulmány (nem játékasset, A/B/C/D változat, TASK-M1-A4) | `art/review/scale_study*.png`, `art/review/scale_study_notes.md`, `art/source/scale_study/`, `tools/art/scale_study_*.py` | Tanulmány, CD-döntésre vár (a végleges arányokat nem rögzíti) | Art Director | 2026-11-29 |
 
 ### Karakterprototípus-validálás (M1.B1, 2026-11-29)
 

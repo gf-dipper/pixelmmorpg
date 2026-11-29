@@ -1,0 +1,141 @@
+# TASK-M1-A4 scale study, variant D: the player HAND-REDRAWN at ~40 px (not a nearest-neighbour downscale).
+# Same design, legend and ramps as art/source/characters/player/player_parts.txt; only the 'down' idle pose.
+# 64x64 canvas, pivot (32,60): the sole ends on row 58 (+ outline on 59), the hair tuft outline is on row 20
+# -> 40 px tall (the M1 player is 49-50 px). Head (hair top -> chin) 9 px = 1/4.4 of the height.
+# Assembled by tools/art/scale_study_build.py (each part gets its own 1 px sel-out outline, back -> front:
+# legs, body, sword, arm_l, arm_r). The NPC sketches of variant D are colour swaps of this figure (see the builder).
+
+legend N 1f1d45 hair
+legend n 35408a hair
+legend b 4f74c4 hair
+legend h 7fb0e8 hair
+legend H b9dcf7 hair
+legend X 3b2128 skin
+legend Z 6b3a3a skin
+legend z a35d4f skin
+legend s d68f72 skin
+legend f f0b896 skin
+legend F fde0c8 skin
+legend E 1f1d45 eye
+legend i 4f74c4 eye
+legend W f4f1f8 eye
+legend I b9dcf7 eye
+legend D 3a0f1d red
+legend d 70182b red
+legend r b0283a red
+legend R e0513e red
+legend K 2b1d17 leather
+legend M 4d3324 leather
+legend m 75523a leather
+legend l a07a55 leather
+legend L c9a77c leather
+legend O 1c1826 pants
+legend o 2e2a3d pants
+legend P 4a4560 pants
+legend p 6e6a85 pants
+legend Y 2a170f boots
+legend U 4f2c19 boots
+legend u 7a4625 boots
+legend B a86a3a boots
+legend q 3d2614 gold
+legend Q 7a4f1c gold
+legend y b88a2e gold
+legend g e6c25a gold
+legend G fff0a8 gold
+
+ramp hair    N n b h H
+ramp skin    X Z z s f F
+ramp eye     N E i I W
+ramp red     D d r R
+ramp leather K M m l L
+ramp pants   O o P p
+ramp boots   Y U u B
+ramp gold    q Q y g G
+
+part legs 27 40
+.pPo..pPo.
+.pPo..pPo.
+.pPo..pPo.
+.pPo..pPo.
+.pPo..pPo.
+.ppo..ppo.
+.pPo..pPo.
+.pPo..pPo.
+.pPo..pPo.
+.BBU..BBU.
+.BuU..BuU.
+.BuU..BuU.
+.BuU..BuU.
+.BuU..BuU.
+.BuU..BuU.
+.BuU..BuU.
+BBuU..BuUU
+BBuU..BuUU
+UUUU..UUUU
+end
+
+part body 24 21
+.......bn.......
+.....nhHbbn.....
+....nhHhbbbn....
+...nbhhbbnbbn...
+...bhnfbbfnbn...
+...nbEEffEEbn...
+...bnIiffIinb...
+...nbsfFffsbn...
+....n.sfzs.n....
+.......sz.......
+...RRrdszdrrd...
+...lLmmrdmmMM...
+...lmmMLlMmMM...
+...lmmmrdmmMM...
+....mmMLlMmM....
+....Rrrrrrdd....
+....mMMGgMMM....
+...Rrrrrrrrdd...
+...Rrrdrrrdrd...
+...drrdrrdrdd...
+end
+
+part sword 34 36
+.g...
+.u...
+Ggy..
+..l..
+..m..
+..m..
+...m.
+...m.
+...m.
+....m
+....y
+....Q
+end
+
+part arm_l 25 31
+.RR
+RRr
+Rrd
+Rrd
+Rrd
+lmM
+lmM
+lmM
+ffs
+ffs
+.fs
+end
+
+part arm_r 36 31
+RR.
+Rrd
+rrd
+rrd
+rrd
+lmM
+lmM
+lmM
+ffs
+ffs
+fs.
+end

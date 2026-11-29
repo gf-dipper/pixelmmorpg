@@ -1,0 +1,166 @@
+{
+  "player_height_px": 49,
+  "tile": 32,
+  "items": [
+    {
+      "name": "player (idle, down)",
+      "w": 22,
+      "h": 50,
+      "ratio": 1.02,
+      "tiles_h": 1.56,
+      "how": "sprite bbox, 64x64 canvas"
+    },
+    {
+      "name": "NPC keeper_edra",
+      "w": 20,
+      "h": 48,
+      "ratio": 0.98,
+      "tiles_h": 1.5,
+      "how": "sprite bbox (Halvard: with staff)"
+    },
+    {
+      "name": "NPC elder_halvard",
+      "w": 26,
+      "h": 54,
+      "ratio": 1.1,
+      "tiles_h": 1.69,
+      "how": "sprite bbox (Halvard: with staff)"
+    },
+    {
+      "name": "NPC scout_liss",
+      "w": 23,
+      "h": 48,
+      "ratio": 0.98,
+      "tiles_h": 1.5,
+      "how": "sprite bbox (Halvard: with staff)"
+    },
+    {
+      "name": "sporeling",
+      "w": 28,
+      "h": 28,
+      "ratio": 0.57,
+      "tiles_h": 0.88,
+      "how": "sprite bbox"
+    },
+    {
+      "name": "crypt_sporeling",
+      "w": 38,
+      "h": 41,
+      "ratio": 0.84,
+      "tiles_h": 1.28,
+      "how": "sprite bbox"
+    },
+    {
+      "name": "spore_mother (boss)",
+      "w": 116,
+      "h": 88,
+      "ratio": 1.8,
+      "tiles_h": 2.75,
+      "how": "sprite bbox, 128x128"
+    },
+    {
+      "name": "village tree",
+      "w": 31,
+      "h": 31,
+      "ratio": 0.63,
+      "tiles_h": 0.97,
+      "how": "tile 32x32, crown + trunk"
+    },
+    {
+      "name": "forest tree",
+      "w": 31,
+      "h": 31,
+      "ratio": 0.63,
+      "tiles_h": 0.97,
+      "how": "tile 32x32"
+    },
+    {
+      "name": "forest pine",
+      "w": 28,
+      "h": 28,
+      "ratio": 0.57,
+      "tiles_h": 0.88,
+      "how": "tile 32x32"
+    },
+    {
+      "name": "house door (leaf + frame)",
+      "w": 13,
+      "h": 21,
+      "ratio": 0.43,
+      "tiles_h": 0.66,
+      "how": "inside 1 wall tile"
+    },
+    {
+      "name": "house wall face (eave -> plinth)",
+      "w": 32,
+      "h": 26,
+      "ratio": 0.53,
+      "tiles_h": 0.81,
+      "how": "bottom tile row: wall y=6..31"
+    },
+    {
+      "name": "house, 3-row (roof 2 + wall 1)",
+      "w": 160,
+      "h": 93,
+      "ratio": 1.9,
+      "tiles_h": 2.91,
+      "how": "map lantern_hollow (11..15, 3..5)"
+    },
+    {
+      "name": "house, 4-row (roof 3 + wall 1)",
+      "w": 192,
+      "h": 125,
+      "ratio": 2.55,
+      "tiles_h": 3.91,
+      "how": "map lantern_hollow (4..9, 9..12)"
+    },
+    {
+      "name": "barrel",
+      "w": 18,
+      "h": 23,
+      "ratio": 0.47,
+      "tiles_h": 0.72,
+      "how": "prop_obstacle tile 32x32"
+    },
+    {
+      "name": "crate stack",
+      "w": 24,
+      "h": 24,
+      "ratio": 0.49,
+      "tiles_h": 0.75,
+      "how": "prop_obstacle tile 32x32"
+    },
+    {
+      "name": "haystack",
+      "w": 24,
+      "h": 23,
+      "ratio": 0.47,
+      "tiles_h": 0.72,
+      "how": "prop_obstacle tile 32x32"
+    },
+    {
+      "name": "lamp post",
+      "w": 10,
+      "h": 29,
+      "ratio": 0.59,
+      "tiles_h": 0.91,
+      "how": "prop_obstacle tile 32x32"
+    },
+    {
+      "name": "market crate",
+      "w": 26,
+      "h": 17,
+      "ratio": 0.35,
+      "tiles_h": 0.53,
+      "how": "prop_obstacle tile 32x32"
+    },
+    {
+      "name": "Everflame (respawn shrine)",
+      "w": 56,
+      "h": 64,
+      "ratio": 1.31,
+      "tiles_h": 2.0,
+      "how": "prop 64x64 (2x2 tiles)"
+    }
+  ]
+}
