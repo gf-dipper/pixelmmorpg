@@ -1,0 +1,229 @@
+# Halvard, the village elder (npcs.json: elder_halvard) - down-facing idle, 2 frames.
+# Built by: python3 tools/art/build_npc.py elder_halvard    (format: see the tool's docstring)
+# Old man, tall but slightly stooped (rounded shoulders, head set low). White short beard, bushy white brows, kind
+# tired eyes. Moss-green wool coat open over a brown tunic, belt. Gnarled walking staff in his right hand (viewer's
+# left) with a tiny lantern tied to the crook. Idle: breathing, the beard and the coat sway, the tiny flame flickers.
+# Canvas 64x64, pivot (32,60): the feet end on row 59. Light from the upper left.
+
+legend N 4a4560 white
+legend n 9d99b0 white
+legend b cfcbdc white
+legend h f4f1f8 white
+legend X 3b2128 skin
+legend Z 6b3a3a skin
+legend z a35d4f skin
+legend s d68f72 skin
+legend f f0b896 skin
+legend F fde0c8 skin
+legend E 2e2a3d eye
+legend i 8a5233 eye
+legend I c4843f eye
+legend q 0f2419 coat
+legend K 1d4027 coat
+legend k 2f6633 coat
+legend c 4f8f3c coat
+legend C 80b84a coat
+legend g 2b1d17 tunic
+legend o 4d3324 tunic
+legend O 75523a tunic
+legend G a07a55 tunic
+legend V 2a170f wood
+legend U 4f2c19 wood
+legend u 7a4625 wood
+legend B a86a3a wood
+legend x 1c1826 pants
+legend y 2e2a3d pants
+legend Y 4a4560 pants
+legend j 3d2614 gold
+legend a 7a4f1c gold
+legend A b88a2e gold
+legend l e6c25a gold
+legend L fff0a8 gold
+legend w ffffff gold
+
+ramp white N n b h
+ramp skin  X Z z s f F
+ramp eye   E i I
+ramp coat  q K k c C
+ramp tunic g o O G
+ramp wood  V U u B
+ramp pants x y Y
+ramp gold  j a A l L w
+
+band coat   c k K
+band sleeve c k K
+band cuff   k k K
+band hand   f s z
+band pants  Y y x
+band boot   u U V
+band staff  B u U
+
+part head 24 13
+......nbbn......
+....nbhhhbbn....
+...nbhhbbbbbn...
+..nbbffffffbbn..
+..nhhhbfffhhhn..
+..nzEEEffEEEzn..
+..nzfIiffIifzn..
+..nzsffFfffszn..
+..nbbsfZZfsbbn..
+...nbbbhhbbbn...
+....nbbhhbbn....
+.....nbbbbn.....
+......nbbn......
+end
+
+part beard_sway 29 23 noline
+.......
+..b.h..
+...b...
+end
+
+spans coat_up
+23 27-36 coat
+24-32 26-37 coat
+end
+
+spans coat_low
+30-40 26-37 coat
+41-46 25-38 coat
+end
+
+part coat_low_folds 25 36 noline
+...k......k...
+...k.......k..
+..k........k..
+..k.........k.
+..k.........k.
+.k..........k.
+.k..........K.
+.k...........K
+.qqqqqqqqqqqqK
+.KkkkkkkkkkkkK
+end
+
+part tunic_up 30 25
+GOOo
+GOOo
+GOuo
+GOOo
+GOOo
+GOuo
+GOOo
+GOOo
+end
+
+part tunic_low 30 33
+UUUU
+uAlU
+GOOo
+GOOo
+GOOo
+GOOo
+GOOo
+GOOo
+OOoo
+OOoo
+oooo
+end
+
+part lapels 29 24 noline
+c....k
+c....k
+c....k
+c....k
+c....k
+c....k
+c....k
+c....k
+end
+
+spans arm_r
+24 24-25 sleeve
+25-29 23-25 sleeve
+30 22-25 cuff
+31-33 21-24 hand
+end
+
+spans arm_l
+24 38-39 sleeve
+25-35 38-40 sleeve
+36 38-40 cuff
+37-39 38-40 hand
+40 39-40 hand
+end
+
+spans legs
+46-52 27-30 pants
+46-52 33-36 pants
+53-57 27-30 boot
+53-57 33-36 boot
+58 26-30 boot
+58 33-37 boot
+end
+
+spans staff
+10-58 21-22 staff
+end
+
+part staff_knots 20 15 noline
+u...
+....
+....
+....
+....
+....
+...u
+....
+....
+....
+....
+....
+....
+....
+....
+....
+....
+....
+....
+....
+....
+....
+u...
+....
+....
+....
+....
+....
+....
+....
+...u
+end
+
+part staff_top 17 7
+....Bu.
+...BBu.
+.uBBu..
+.a.....
+end
+
+part lan 17 11
+.aa.
+aAla
+alLa
+aAAa
+.jj.
+end
+
+part lan1 17 11
+.aa.
+aAla
+awla
+aAAa
+.jj.
+end
+
+fps 2
+frame 0 legs coat_low coat_low_folds tunic_low coat_up tunic_up lapels head arm_l staff staff_knots staff_top lan arm_r
+frame 1 legs coat_low coat_low_folds tunic_low coat_up@0,-1 tunic_up@0,-1 lapels@0,-1 head@0,-1 beard_sway@0,-1 arm_l@0,-1 staff staff_knots staff_top lan1 arm_r@0,-1

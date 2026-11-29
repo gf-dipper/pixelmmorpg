@@ -166,6 +166,102 @@ Hozzárendelve (`tools/art/asset_rules.json` → `extra_palettes`): `game/assets
 - Autotile: a Godot TileSet terrain rendszeréhez igazodó elrendezés (a részletes sablont az M1-ben dolgozzuk ki).
 - Propok (fák, házak, ládák): `game/assets/props/`, a méretük **16 többszöröse** (rugalmasabb, mint a 32, de rácsra illeszkedik).
 - Rétegek: talaj → talajdekoráció → objektumok (y-sort) → felső réteg (lombkorona, tetők).
+- Az M1 tileset-sablonja (a szerződés: `docs/specs/M1_INTERFACES.md` 3. pont) a 7.1–7.5 alpontokban van.
+
+### 7.1 Tileset-felépítés és a 9-slice szomszédszabály (M1, ART-E)
+
+**Fájlok:** biomonként egy lap és egy leíró: `game/assets/tiles/<biom>/<biom>_tiles.png` (32×32-es rács, 16 oszlop) és
+`<biom>_tiles.json`. Minden tile **teljesen fedett** (a talaj is benne van), így a motornak nem kell alá külön talajréteget
+tennie. A lap végén maradó üres cellák átlátszók, ezekre nem hivatkozik semmi. Az azonos tile-ok egyszer szerepelnek a lapon,
+és a kulcsaik ugyanarra a cellára mutatnak.
+
+**Értéktípusok a `tiles` alatt:**
+- **lista** `[[x,y], …]`: egyenrangú variánsok. A motor a tile-koordináta hash-e alapján választ közülük (determinisztikusan).
+- **9-slice objektum**: szomszédfüggő darabok. A 9 szerződéses kulcs (`tl t tr l c r bl b br`) mindig megvan.
+  Az általános tereptípusok (út, víz, fal, híd) **kiterjesztett kulcsokat** is kapnak. Ezek opcionálisak: ha a motor nem
+  ismeri őket, a szerződés szerint `c` kerül oda.
+
+**Kulcsválasztás (referencia-implementáció: `tools/art/envlib.py` → `nine_key`, használja a `build_environment_review.py`):**
+1. Egy szomszéd akkor „azonos”, ha a szemantikus neve ugyanaz, **vagy** szerepel a JSON `connects_with[<név>]` listájában.
+   **A térképen kívüli szomszéd azonosnak számít** (így a pálya szélén nem keletkezik hamis perem).
+2. A nyitott oldalak (N/E/S/W) halmazából a kulcs:
+
+| Nyitott oldalak | Kulcs | | Nyitott oldalak | Kulcs |
+|---|---|---|---|---|
+| – | `c` | | W+E | `v` (1 tile széles függőleges sáv) * |
+| N | `t` | | N+S | `h` (1 tile széles vízszintes sáv) * |
+| S | `b` | | N+W+E | `v_t` (függőleges sáv felső vége) * |
+| W | `l` | | S+W+E | `v_b` * |
+| E | `r` | | N+S+W | `h_l` (vízszintes sáv bal vége) * |
+| N+W / N+E | `tl` / `tr` | | N+S+E | `h_r` * |
+| S+W / S+E | `bl` / `br` | | mind a 4 | `single` * |
+
+   \* kiterjesztett kulcs. Ha mind a 4 oldal azonos, de **pontosan egy átló** nem, akkor belső sarok: `in_tl`, `in_tr`,
+   `in_bl`, `in_br` * (különben `c`).
+3. Ha a kulcs hiányzik a JSON-ból, `c`.
+4. `nine_slice_variants[<név>][<kulcs>]` (opcionális): a kulcs további variánsai (az első elem maga a 9-slice cella).
+   A motor hash alapján választ közülük. Jelenleg: út, víz és tető `c`, falfelület `b` (gyökér, kihunyt lámpás, lámpásjel-relief),
+   sziklateteje `c`.
+
+**`connects_with` (a jelenlegi M1 lapokon):** `house ↔ house_door` (az ajtó a ház része, a mellette lévő falrész nem kap peremet),
+`water → bridge` (a híd alatt víz folyik, a víz nem kap partot a híd felé), `path → bridge` (az út folytatódik a hídon).
+
+**Jelölők és `S`:** a jelölők (`P E L B N < > W`) alatt talaj van. A `P` alatt út, a többi alatt akkor út, ha legalább 2
+oldalszomszédja út (vagy a pálya szélén áll, és a befelé eső szomszédja út). Az `S` (Örökmécses) alatt út, ha legalább 1 szomszédja út.
+A referencia-mock ezt a szabályt használja. A motor saját szabálya ettől eltérhet (Lead Programmer, LP-W).
+
+**Varratmentesség:** a 9-slice darabokat egyetlen folytonos „mélységmezőből” vágja a generátor (a nyitott oldalaktól mért távolság
+± sima peremzaj, amely a tile sarkainál 0). Ezért bármely két darab, amelyet a fenti szabály egymás mellé tesz, varrat nélkül illeszkedik.
+
+### 7.2 Biomok színhangulata
+
+| Biom | Talaj (visszafogott) | Hangsúlyok | Hangulat |
+|---|---|---|---|
+| `village` | fű: `2f6633` alap, `1d4027` árnyék, `4f8f3c` fűszál; földút `75523a`/`4d3324` | mézszínű szalmatető (`b88a2e`/`7a4f1c`), krémes vakolat (`c9a77c`), meleg ablak- és lámpásfény (`e6c25a`, `fff0a8`) | késő délután, meleg |
+| `forest` | moha: `1d4027` alap, `0f2419` árnyék; ösvény `75523a` lombavarral | sötét lombkorona (`0f2419`–`4f8f3c`), sötét patak (`14386b`), cián gombák (`3fd1c4`) | zöld félhomály, hűvös |
+| `crypt` | kőlap `383e44`, fuga `2e2a3d`, a peremek ditherrel világosodnak | fal teteje sötét üresség (`1c1826`), kékes téglafelület (`3e4458`), cián biolumineszcencia | hideg, klausztrofób |
+| `crypt_sanctum` | sötétebb kőlap `2e2a3d`/`232633`, ibolyásszürke micéliumfonalak (`4a4560`, `6e6a85`) | fehér fonalak a falon (`9d99b0`, `cfcbdc`), ritka cián pontok | nyomasztó; a telegraph-ok (meleg narancs-vörös) mindig a legerősebb kontrasztot adják |
+
+- **Kontrasztszabály:** a talaj a biom rámpájának közép–sötét tartományában marad, a fénylépés legfeljebb 1–2 rámpafok, és az
+  egyedi pixelzaj kis foltokban jelenik meg (nincs nagy, ismétlődő minta). A legvilágosabb színek (`f4f1f8`, `fff0a8`, `ffffff`) a
+  karaktereknek, fényforrásoknak és effekteknek vannak fenntartva. Ezért a karakterek és a telegraph-ok kiemelkednek.
+- **Fény:** balról felülről. Az utak és a vizek északi/nyugati peremén árnyék, a déli/keleti peremen fénylő perem, illetve
+  habvonal van. A falak déli oldalán függőleges falfelület látszik (kripta, szentély, erdei szikla: 24 px), az északi/oldalsó
+  peremen 3 px-es kőperem.
+- **Kiegészítő paletta nincs.** Minden M1-es környezeti asset csak a `studio_base.hex` színeit használja.
+
+### 7.3 Biomonkénti tartalom (M1)
+
+| Biom | Szemantikus nevek | Megjegyzés |
+|---|---|---|
+| `village` | `ground` (4), `ground_decor` (4: fehér/meleg virág, lóhere, avar), `path`, `water` (nádas part), `wall` = alacsony fakerítés, `tree` (3), `house` (szalmatető + gerendavázas fal, ablakos/merevítős/sima falvariáns, mohos/új szalmás tetővariáns), `house_door`, `bridge` (deszkahíd korláttal), `prop_obstacle` (5: hordó, ládák, szénakazal, lámpásoszlop, terményes láda) | A kerítés kapcsolódásalapú: a `c` tartalék egy egyenes vízszintes kerítés. `house_door`: `b` = elülső ajtó lámpással, `t` = hátsó ajtó (2 ház ajtaja a felső soron van), lépcsővel a tetőperemnél. |
+| `forest` | `ground` (4), `ground_decor` (5: páfrány, avar, gombák, gyökér, fényfolt), `path`, `water` (sötét patak, kavicsos part), `wall` = mohos sziklafal, `tree` (4, köztük egy fenyő), `bridge` (rönkhíd), `prop_obstacle` (5: mohos szikla, kövek, tuskó, tövisbokor, világító gombás tuskó) | A fák 32×32-ben, a lombkorona a tile széléig ér, és a tile alja árnyékban van: sűrű tömbben zárt erdőszegélyként olvasható, magányosan puha árnyékudvarú fa. |
+| `crypt` | `ground` (5 kőlap-elrendezés: repedt, mohos), `ground_decor` (4: csontok koponyával, törmelék, világító gombák, micélium), `wall` (+3 falfelület-variáns), `prop_obstacle` (5: oszlop, urna, ledőlt kőtömb, csontkupac, gombás oszlop) | |
+| `crypt_sanctum` | `ground` (4), `ground_decor` (4: micéliumcsomó, csontok, gombák, spórák), `wall` (lekerekített külső sarkok, lelógó fonalak), `prop_obstacle` (2 micéliummal körbefont oszlop) | A középre erősödő zöld fény M1-ben nem tile-ból jön (listás tile nem tud pozíciófüggő lenni). Javaslat: a motor egy fényréteggel oldja meg. |
+
+### 7.4 Propok és NPC-k (M1)
+
+- `game/assets/props/respawn_shrine/respawn_shrine.png` (64×64): **Örökmécses** – kerek kődobogó bronz berakással, kőoszlop,
+  bronz tűzkosár meleg lánggal, ditheres fényudvar a dobogón (bináris alfa). Opcionális animáció:
+  `respawn_shrine_anim.png` (256×64, 4 lángkocka, az 1. kocka azonos a statikus képpel).
+- `game/assets/props/victory_portal/victory_portal.png` (64×32 = 2 kocka × 32×32): 0 = kihunyt lámpásoltár (micéliumfonalakkal),
+  1 = aktív (arany láng, rúnakör a padlón, fénysugarak).
+- NPC-k: `game/assets/characters/npc_<id>/npc_<id>.json` + `npc_<id>_idle.png` (2 kocka, 2 fps, csak `down`, pivot (32,60)).
+  Forrás: `art/source/characters/npc_<id>/npc_<id>_parts.txt`, generátor: `python3 tools/art/build_npc.py <id> [--preview]`
+  (a `build_character.py` NPC-testvére: kézzel rajzolt rétegek + „span” sávok, rétegenként sel-out körvonal).
+
+### 7.5 Környezeti pipeline
+
+| Lépés | Parancs |
+|---|---|
+| Tilesetek (mind a 4 biom) | `python3 tools/art/build_tilesets.py [biom …] [--preview]` |
+| Egyedi propok | `python3 tools/art/build_props.py [--preview]` |
+| NPC-k | `python3 tools/art/build_npc.py keeper_edra elder_halvard scout_liss` |
+| Lefedettség-ellenőrzés (minden térképen előforduló név megvan-e) | `python3 tools/art/build_environment_review.py --check` |
+| Review-lapok | `python3 tools/art/build_environment_review.py` → `art/review/environment_review.png`; `python3 tools/art/make_npc_review.py` → `art/review/npcs_review.png` |
+
+Mindegyik determinisztikus: ugyanabból a forrásból bájtra azonos PNG készül. Közös segédkönyvtár: `tools/art/envlib.py`
+(paletta, zaj, dither, sel-out réteg, 9-slice kulcslogika).
 
 ## 8. Asset pipeline
 
@@ -197,6 +293,18 @@ Hozzárendelve (`tools/art/asset_rules.json` → `extra_palettes`): `game/assets
 | Lény-források (pixeltérképek, rigek) | `art/source/characters/{sporeling,crypt_sporeling,spore_mother}/` | Kész | Art Director | 2026-11-29 |
 | Generátorok | `tools/art/character_combat.py`, `build_creature.py`, `creature_boss.py`, `build_effects.py`, `make_combat_review.py` | Kész | Art Director | 2026-11-29 |
 | CD-áttekintő lapok (nem játékasset) | `art/review/combat_player_review.png`, `art/review/creatures_review.png` | Kész | Art Director | 2026-11-29 |
+| Tileset – `village` (Lámpásvölgy) | `game/assets/tiles/village/village_tiles.png` + `.json` | M1 – kész, CD-review-ra vár | Art Director (ART-E) | 2026-11-29 |
+| Tileset – `forest` (Suttogó Rengeteg) | `game/assets/tiles/forest/forest_tiles.png` + `.json` | M1 – kész, CD-review-ra vár | Art Director (ART-E) | 2026-11-29 |
+| Tileset – `crypt` (Spórakripta) | `game/assets/tiles/crypt/crypt_tiles.png` + `.json` | M1 – kész, CD-review-ra vár | Art Director (ART-E) | 2026-11-29 |
+| Tileset – `crypt_sanctum` (Micéliumszentély) | `game/assets/tiles/crypt_sanctum/crypt_sanctum_tiles.png` + `.json` | M1 – kész, CD-review-ra vár | Art Director (ART-E) | 2026-11-29 |
+| Örökmécses (respawn shrine) + 4 kockás lánganimáció | `game/assets/props/respawn_shrine/respawn_shrine.png`, `respawn_shrine_anim.png` | M1 – kész | Art Director (ART-E) | 2026-11-29 |
+| Győzelmi portál (inaktív, aktív) | `game/assets/props/victory_portal/victory_portal.png` | M1 – kész | Art Director (ART-E) | 2026-11-29 |
+| NPC – Edra (`keeper_edra`), idle 2 kocka, down | `game/assets/characters/npc_keeper_edra/` | M1 – kész | Art Director (ART-E) | 2026-11-29 |
+| NPC – Halvard (`elder_halvard`), idle 2 kocka, down | `game/assets/characters/npc_elder_halvard/` | M1 – kész | Art Director (ART-E) | 2026-11-29 |
+| NPC – Liss (`scout_liss`), idle 2 kocka, down | `game/assets/characters/npc_scout_liss/` | M1 – kész | Art Director (ART-E) | 2026-11-29 |
+| NPC-források (pixeltérképek, sávok) | `art/source/characters/npc_*/` | Kész | Art Director (ART-E) | 2026-11-29 |
+| Környezeti generátorok | `tools/art/envlib.py`, `build_tilesets.py`, `build_props.py`, `build_npc.py`, `build_environment_review.py`, `make_npc_review.py` | Kész | Art Director (ART-E) | 2026-11-29 |
+| CD-áttekintő lapok (nem játékasset) | `art/review/environment_review.png`, `art/review/npcs_review.png` | Kész | Art Director (ART-E) | 2026-11-29 |
 
 ### Karakterprototípus-validálás (M1.B1, 2026-11-29)
 

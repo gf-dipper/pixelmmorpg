@@ -1,0 +1,21 @@
+{
+  "frame_size": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    60
+  ],
+  "directions": [
+    "down"
+  ],
+  "animations": {
+    "idle": {
+      "file": "npc_scout_liss_idle.png",
+      "frames": 2,
+      "fps": 2,
+      "loop": true
+    }
+  }
+}

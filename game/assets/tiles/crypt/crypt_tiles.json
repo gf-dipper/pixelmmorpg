@@ -1,0 +1,60 @@
+{
+  "tile_size": 32,
+  "image": "crypt_tiles.png",
+  "tiles": {
+    "ground": [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+      [4, 0]
+    ],
+    "ground_decor": [
+      [5, 0],
+      [6, 0],
+      [7, 0],
+      [8, 0]
+    ],
+    "wall": {
+      "tl": [9, 0],
+      "t": [10, 0],
+      "tr": [11, 0],
+      "l": [12, 0],
+      "c": [13, 0],
+      "r": [14, 0],
+      "bl": [15, 0],
+      "b": [0, 1],
+      "br": [1, 1],
+      "v": [2, 1],
+      "h": [3, 1],
+      "v_t": [4, 1],
+      "v_b": [5, 1],
+      "h_l": [6, 1],
+      "h_r": [7, 1],
+      "single": [8, 1],
+      "in_tl": [9, 1],
+      "in_tr": [10, 1],
+      "in_bl": [11, 1],
+      "in_br": [12, 1]
+    },
+    "prop_obstacle": [
+      [0, 2],
+      [1, 2],
+      [2, 2],
+      [3, 2],
+      [4, 2]
+    ]
+  },
+  "nine_slice_variants": {
+    "wall": {
+      "b": [
+        [0, 1],
+        [13, 1],
+        [14, 1],
+        [15, 1]
+      ]
+    }
+  },
+  "connects_with": {},
+  "_notes": "See docs/ART_BIBLE.md 7.1: 9-slice neighbour rule incl. extension keys (fallback 'c'), nine_slice_variants (optional extra variants of a 9-slice key, pick by tile hash), connects_with (semantic names that count as 'same' for a 9-slice neighbour test)."
+}

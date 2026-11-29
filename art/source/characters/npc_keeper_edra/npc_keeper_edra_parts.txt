@@ -1,0 +1,204 @@
+# Edra, the lamp keeper (npcs.json: keeper_edra) - down-facing idle, 2 frames.
+# Built by: python3 tools/art/build_npc.py keeper_edra    (format: see the tool's docstring)
+# Woman in her forties, upright. Dark-auburn braid over the shoulder, amber eyes, cream under-robe with an open
+# ochre over-robe, deep red sash, sleeves rolled up (soot on the fingers), brass lantern held slightly raised.
+# Canvas 64x64, pivot (32,60): the feet end on row 59. Light from the upper left.
+
+legend N 1c1826 hair
+legend n 2a1a1f hair
+legend b 55302a hair
+legend h 8a5233 hair
+legend H c4843f hair
+legend X 3b2128 skin
+legend Z 6b3a3a skin
+legend z a35d4f skin
+legend s d68f72 skin
+legend f f0b896 skin
+legend F fde0c8 skin
+legend E 2a1a1f eye
+legend i b88a2e eye
+legend I e6c25a eye
+legend q 2b1d17 robe
+legend K 4d3324 robe
+legend k 75523a robe
+legend c a07a55 robe
+legend C c9a77c robe
+legend g 3d2614 ochre
+legend o 7a4f1c ochre
+legend O b88a2e ochre
+legend G e6c25a ochre
+legend Y fff0a8 ochre
+legend w ffffff ochre
+legend D 3a0f1d red
+legend r 70182b red
+legend R b0283a red
+legend L e0513e red
+legend V 2a170f shoe
+legend U 4f2c19 shoe
+legend u 7a4625 shoe
+
+ramp hair  N n b h H
+ramp skin  X Z z s f F
+ramp eye   N E i I
+ramp robe  q K k c C
+ramp ochre g o O G Y w
+ramp red   D r R L
+ramp shoe  V U u
+
+band robe   C c k
+band ochreL O O o
+band ochreR o o g
+band sleeve C c k
+band cuff   c c k
+band skin   f s z
+band hand   f f s
+band shoe   u U V
+
+part head 24 13
+......nnnn......
+...nbbhHhbbbn...
+..nbbhhbbbbbbn..
+..nbhbbnnbbbbn..
+..nbbnffffnbbn..
+..nbEEEffEEEbn..
+..nbfIiffIifbn..
+..nzsfFfsffszn..
+...n.sfszfs.n...
+......sffz......
+.......sz.......
+end
+
+part braid 25 20
+.bn
+bHn
+nbh
+hnb
+bhn
+nbh
+hnb
+bhn
+nbh
+hnb
+.bn
+.RL
+.bh
+.nb
+..n
+end
+
+spans robe_upper
+22-23 28-35 robe
+24-31 27-36 robe
+end
+
+spans robe_lower
+29-36 27-36 robe
+37-44 26-37 robe
+45-51 25-38 robe
+52-56 25-38 robe
+end
+
+spans ochre_up
+23-31 27-29 ochreL
+23-31 34-36 ochreR
+end
+
+spans ochre_low
+32-36 27-29 ochreL
+37-44 26-29 ochreL
+45-53 25-29 ochreL
+32-36 34-36 ochreR
+37-44 34-37 ochreR
+45-53 34-38 ochreR
+end
+
+# robe folds and hem (no outline)
+part folds 24 37 noline
+.....c....k.....
+......c...k.....
+.....c....k.....
+.....c.....k....
+......c....k....
+......c....k....
+.....c.....k....
+.....c......k...
+......c.....k...
+.....c......k...
+.....c......k...
+.....c.......k..
+......c......k..
+.....c.......k..
+.....c........k.
+end
+
+part collar 29 22 noline
+cCssCc
+.cCsC.
+..cc..
+end
+
+part sash 27 31
+RRLRRRRRrr
+rRRLRRrrrD
+DrrrrrrrDD
+.RrD......
+.Rr.......
+..rR......
+..rD......
+end
+
+spans shoes
+55-58 27-30 shoe
+55-58 33-36 shoe
+58 26-30 shoe
+58 33-37 shoe
+end
+
+spans arm_r
+23 25-26 sleeve
+24-28 24-26 sleeve
+29 24-26 cuff
+30-34 24-26 skin
+35-36 24-26 hand
+37 25-26 hand
+end
+
+part soot 25 37 noline
+ZZ
+end
+
+spans arm_l
+23 37-38 sleeve
+24-28 37-39 sleeve
+29 37-39 cuff
+30-31 37-40 skin
+32-33 38-40 hand
+end
+
+part lantern 37 33
+.o.o.
+.ooo.
+oOOOo
+OYwYo
+OGYGo
+OGGGo
+ooooo
+.ogo.
+..g..
+end
+
+part lantern1 37 33
+.o.o.
+.ooo.
+oOOOo
+OwYGo
+OYGGo
+OGGGo
+ooooo
+.ogo.
+..g..
+end
+
+fps 2
+frame 0 shoes robe_lower ochre_low folds robe_upper ochre_up collar sash head arm_r soot braid lantern arm_l
+frame 1 shoes robe_lower ochre_low folds robe_upper@0,-1 ochre_up@0,-1 collar@0,-1 sash head@0,-1 arm_r@0,-1 soot@0,-1 braid@0,-1 lantern1@0,-1 arm_l@0,-1

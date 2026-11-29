@@ -1,0 +1,178 @@
+# Liss, the scout (npcs.json: scout_liss) - down-facing idle, 2 frames (npcs.json facing "left": M1 delivers
+# only the down row, directions ["down"], see docs/specs/M1_INTERFACES.md 3).
+# Built by: python3 tools/art/build_npc.py scout_liss    (format: see the tool's docstring)
+# Young woman, lean and alert. Short ash-blonde hair with a side fringe, sharp green eyes. Dark green short cloak
+# with the hood down around the shoulders, leather jerkin and bracers, brown trousers, boots. Short bow on the back
+# (upper limb over her left shoulder, lower limb at her right hip), quiver fletchings over the right shoulder.
+# Idle: arms crossed, breathing, the cloak hem flutters. Canvas 64x64, pivot (32,60). Light from the upper left.
+
+legend N 4d3324 hair
+legend n a07a55 hair
+legend b c9a77c hair
+legend h e8bd62 hair
+legend H cfcbdc hair
+legend X 3b2128 skin
+legend Z 6b3a3a skin
+legend z a35d4f skin
+legend s d68f72 skin
+legend f f0b896 skin
+legend F fde0c8 skin
+legend E 0f2419 eye
+legend i 4f8f3c eye
+legend I 80b84a eye
+legend q 0f2419 cloak
+legend K 1d4027 cloak
+legend k 2f6633 cloak
+legend c 4f8f3c cloak
+legend g 2b1d17 leather
+legend o 4d3324 leather
+legend O 75523a leather
+legend G a07a55 leather
+legend x 4d3324 pants
+legend y 75523a pants
+legend Y a07a55 pants
+legend V 2a170f boot
+legend U 4f2c19 boot
+legend u 7a4625 boot
+legend B a86a3a boot
+legend M 4a4560 string
+legend m 9d99b0 string
+legend w f4f1f8 string
+legend D 70182b red
+legend R e0513e red
+
+ramp hair    N n b h H
+ramp skin    X Z z s f F
+ramp eye     E i I
+ramp cloak   q K k c
+ramp leather g o O G
+ramp pants   x y Y
+ramp boot    V U u B
+ramp string  M m w
+ramp red     D R
+
+band cloak   k K K
+band cloakL  c k K
+band jerkin  O o g
+band sleeve  Y y x
+band bracer  G O o
+band hand    f s z
+band pants   Y y x
+band boot    U U V
+band bow     B u U
+
+part head 24 13
+.....nbbbn......
+...nbhHbbbnn....
+..nbhhbbnbbbn...
+..nbhbbnbbbbnn..
+..nbbnbhbbnbbn..
+..nbfffbbbbnbn..
+..nbEEEfbEEbbn..
+..nbfIiffIibbn..
+..nnsfFfsffsn...
+...n.sfszfs.n...
+......sffz......
+.......sz.......
+end
+
+part bow_top 37 13
+....B
+...uB
+...uB
+..uB.
+..uB.
+..uB.
+.uB..
+.uB..
+uB...
+end
+
+part fletch 24 16
+R.w
+Dwm
+.u.
+.u.
+end
+
+part bow_bot 21 38
+..Bu
+.Bu.
+.Bu.
+Bu..
+Bu..
+u...
+end
+
+spans cloak
+26-40 24-39 cloakL
+end
+
+part cloak_hem0 24 41
+.kKkKKkKkKkKkKk.
+..q..q...q..q...
+end
+
+part cloak_hem1 24 41
+kKkKkKKkKkKkKkK.
+.q...q..q....q..
+end
+
+part hood 25 22
+...Kkc..ckK...
+.Kkcck..kcckK.
+Kkckkc..ckkckK
+KkkkkkKKkkkkkK
+end
+
+spans jerkin
+24-37 28-35 jerkin
+end
+
+part belt 28 36
+gOOOgGOg
+oooooooo
+end
+
+part strap 28 24 noline
+.......o
+......o.
+.....o..
+....o...
+...o....
+..o.....
+.o......
+o.......
+end
+
+spans legs
+38-40 28-35 pants
+41-50 28-30 pants
+41-50 33-35 pants
+51-57 28-30 boot
+51-57 33-35 boot
+58 27-30 boot
+58 33-36 boot
+end
+
+spans arm_ul
+25-30 25-27 cloakL
+end
+
+spans arm_ur
+25-31 36-38 cloak
+end
+
+spans fore_back
+30-31 27-34 bracer
+30-31 35 hand
+end
+
+spans fore_front
+32-33 29-36 bracer
+32-33 28 hand
+end
+
+fps 2
+frame 0 bow_top fletch bow_bot cloak cloak_hem0 legs jerkin belt strap hood head arm_ul arm_ur fore_back fore_front
+frame 1 bow_top@0,-1 fletch@0,-1 bow_bot cloak cloak_hem1 legs jerkin@0,-1 belt strap@0,-1 hood@0,-1 head@0,-1 arm_ul@0,-1 arm_ur@0,-1 fore_back@0,-1 fore_front@0,-1
