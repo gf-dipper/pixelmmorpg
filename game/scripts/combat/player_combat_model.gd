@@ -3,7 +3,8 @@ extends RefCounted
 ## Pure player combat simulation (A-006, QA 7.1): attack, dodge, hurt, death, respawn.
 ## step(intent, delta) -> velocity. No Node, no Input: the Player node feeds a CombatIntent and
 ## applies the result; tests drive it with a fixed delta.
-## Values come from game/data/player.json ("max_hp", "attack", "dodge", "hurt", "hurtbox_size").
+## Values come from game/data/player.json ("max_hp", "attack", "dodge", "hurt", "heal", "hurtbox_size").
+## Healing (D-021): out-of-combat regeneration and the Everflame full heal live in RegenModel.
 
 signal attack_started(direction: Direction4.Dir)
 ## The attack hitbox goes live (true) or off (false).
@@ -13,6 +14,8 @@ signal hurt(info: DamageInfo)
 signal died()
 signal respawned()
 signal health_changed(current: int, maximum: int)
+## Emitted after a heal of `amount` hp; `source` is "regen" (out of combat) or "shrine" (Everflame).
+signal healed(amount: int, source: String)
 
 enum State { NORMAL, ATTACK, DODGE, HURT, DEAD }
 
@@ -23,6 +26,7 @@ var movement: MovementModel = null
 var health: Health = null
 var attack: AttackTimeline = null
 var dodge: DodgeModel = null
+var regen: RegenModel = null
 
 # Attack (player.json "attack").
 var attack_damage: int = 10
@@ -48,6 +52,9 @@ var hurt_time_left: float = 0.0
 ## Remaining hurt i-frames (not dodge i-frames): drives the flicker.
 var hurt_invulnerable_left: float = 0.0
 var flash_left: float = 0.0
+## Short green flash after an Everflame heal (the hurt flash has priority).
+var heal_flash_left: float = 0.0
+var heal_flash_time: float = 0.25
 var knockback_velocity: Vector2 = Vector2.ZERO
 
 
@@ -64,6 +71,7 @@ static func from_config(config: Dictionary, movement_model: MovementModel = null
 		float(a.get("windup", 0.1)), float(a.get("active_time", 0.12)),
 		float(a.get("recovery", 0.08)), float(a.get("cooldown", 0.35)))
 	model.dodge = DodgeModel.from_config(_dict(config, "dodge"))
+	model.regen = RegenModel.from_config(_dict(config, "heal"))
 	var h: Dictionary = _dict(config, "hurt")
 	model.hurt_invulnerable_time = float(h.get("invulnerable_time", model.hurt_invulnerable_time))
 	model.hurt_knockback = float(h.get("knockback", model.hurt_knockback))
@@ -103,6 +111,10 @@ func step(intent: CombatIntent, delta: float) -> Vector2:
 	health.step(delta)
 	hurt_invulnerable_left = _countdown(hurt_invulnerable_left, delta)
 	flash_left = _countdown(flash_left, delta)
+	heal_flash_left = _countdown(heal_flash_left, delta)
+	var regen_hp: int = regen.step(health, delta)
+	if regen_hp > 0:
+		healed.emit(regen_hp, "regen")
 	if is_dead():
 		movement.locked = true
 		movement.step(Direction4.Dir.NONE)
@@ -149,6 +161,7 @@ func _try_start_actions(intent: CombatIntent) -> void:
 			movement.set_facing(intent.move)
 		attack_direction = movement.facing
 		if attack.start():
+			regen.notify_combat()
 			attack_started.emit(attack_direction)
 
 
@@ -156,6 +169,7 @@ func _try_start_actions(intent: CombatIntent) -> void:
 func receive_hit(info: DamageInfo) -> bool:
 	if not health.apply_damage(info):
 		return false
+	regen.notify_combat()
 	flash_left = hurt_flash_time
 	if health.is_dead():
 		attack.cancel()
@@ -183,9 +197,21 @@ func respawn() -> void:
 	hurt_invulnerable_left = 0.0
 	flash_left = 0.0
 	knockback_velocity = Vector2.ZERO
+	heal_flash_left = 0.0
 	movement.locked = false
+	regen.reset()
 	health.reset()
 	respawned.emit()
+
+
+## Everflame (D-021): full heal when the feet are within regen.shrine_radius px of a shrine pivot.
+## Alive and wounded players only. Returns the hp healed (0 if nothing happened).
+func try_shrine_heal(feet: Vector2, shrine_pivots: Array[Vector2]) -> int:
+	var amount: int = regen.try_shrine_heal(health, feet, shrine_pivots)
+	if amount > 0:
+		heal_flash_left = heal_flash_time
+		healed.emit(amount, "shrine")
+	return amount
 
 
 func get_state() -> State:

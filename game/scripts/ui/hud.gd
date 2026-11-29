@@ -9,6 +9,7 @@ extends CanvasLayer
 ##   bind_boss(boss)      – same contract (+ optional get_display_name(), died); null hides the bar
 ##   show_damage_number(world_position, amount, on_player) – also reached via the "hud" group
 ##     (CombatFx.show_damage_number), so entities never need a HUD reference.
+##   show_heal_number(world_position, amount) – green "+N" (D-021, Everflame; CombatFx.show_heal_number)
 
 const GROUP: StringName = &"hud"
 const HudBar := preload("res://scripts/ui/hud_bar.gd")
@@ -16,6 +17,7 @@ const DamageNumber := preload("res://scripts/ui/hud_damage_number.gd")
 const MARGIN: int = 8
 const BOSS_BAR_SIZE: Vector2i = Vector2i(240, 6)
 const MAX_DAMAGE_NUMBERS: int = 24
+const HEAL_COLOR: Color = CombatFx.COLOR_GREEN_LIGHT
 
 var player: Node = null
 var boss: Node = null
@@ -105,13 +107,24 @@ func get_boss_bar_values() -> Vector2i:
 
 ## Floating number at a world position (converted with the current camera). on_player = red.
 func show_damage_number(world_position: Vector2, amount: int, on_player: bool) -> void:
+	_spawn_number(world_position, amount, CombatFx.COLOR_RED_LIGHT if on_player else CombatFx.COLOR_GOLD_LIGHT, "")
+
+
+## Floating green "+N" heal number at a world position (Everflame full heal, D-021).
+func show_heal_number(world_position: Vector2, amount: int) -> void:
+	_spawn_number(world_position, amount, HEAL_COLOR, "+")
+
+
+func _spawn_number(world_position: Vector2, amount: int, color: Color, prefix: String) -> void:
 	if damage_numbers == null:
 		return
 	if damage_numbers.get_child_count() >= MAX_DAMAGE_NUMBERS:
 		damage_numbers.get_child(0).queue_free()
-	var screen: Vector2 = get_viewport().get_canvas_transform() * world_position
+	var screen: Vector2 = world_position
+	if is_inside_tree():
+		screen = get_viewport().get_canvas_transform() * world_position
 	var number: Node2D = DamageNumber.new()
-	number.call(&"setup", screen, amount, CombatFx.COLOR_RED_LIGHT if on_player else CombatFx.COLOR_GOLD_LIGHT)
+	number.call(&"setup", screen, amount, color, prefix)
 	damage_numbers.add_child(number)
 
 

@@ -83,3 +83,10 @@ static func show_damage_number(context: Node, world_position: Vector2, amount: i
 	if context == null or not context.is_inside_tree():
 		return
 	context.get_tree().call_group(&"hud", &"show_damage_number", world_position, amount, on_player)
+
+
+## Green floating "+N" heal number through the "hud" group (D-021, Everflame). No-op without a HUD.
+static func show_heal_number(context: Node, world_position: Vector2, amount: int) -> void:
+	if context == null or not context.is_inside_tree():
+		return
+	context.get_tree().call_group(&"hud", &"show_heal_number", world_position, amount)

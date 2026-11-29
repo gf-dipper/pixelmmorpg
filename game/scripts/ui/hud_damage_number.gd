@@ -1,5 +1,5 @@
 extends Node2D
-## Floating damage number (GDD 5.1): rises, blinks out, frees itself. Screen space (HUD layer),
+## Floating damage / heal number (GDD 5.1, D-021: heal = green with a "+" prefix): rises, blinks out, frees itself. Screen space (HUD layer),
 ## drawn with the HUD pixel font at an integer scale, always on whole pixels.
 
 const LIFETIME: float = 0.7
@@ -11,10 +11,13 @@ var amount: int = 0
 var color: Color = CombatFx.COLOR_WHITE
 var start_position: Vector2 = Vector2.ZERO
 var age: float = 0.0
+## Drawn before the amount ("+" for heals).
+var prefix: String = ""
 
 
-func setup(screen_position: Vector2, value: int, text_color: Color) -> void:
+func setup(screen_position: Vector2, value: int, text_color: Color, text_prefix: String = "") -> void:
 	amount = value
+	prefix = text_prefix
 	color = text_color
 	start_position = screen_position
 	position = screen_position.round()
@@ -38,7 +41,7 @@ func step(delta: float) -> void:
 
 
 func get_text() -> String:
-	return str(amount)
+	return prefix + str(amount)
 
 
 func _draw() -> void:

@@ -17,6 +17,9 @@ signal health_changed(current: int, maximum: int)
 ## Emitted for every landed hit on the player (after hp changed).
 signal damaged(amount: int)
 signal respawned()
+## Emitted after every heal (D-021): source "regen" (out of combat, no number shown) or "shrine"
+## (Everflame full heal: green "+N" number and a short green flash).
+signal healed(amount: int, source: String)
 signal attack_started(direction: Direction4.Dir)
 signal dodge_started(direction: Direction4.Dir)
 
@@ -71,6 +74,7 @@ func _ready() -> void:
 	combat.dodge_started.connect(_on_dodge_started)
 	combat.hurt.connect(_on_hurt)
 	combat.died.connect(_on_died)
+	combat.healed.connect(_on_healed)
 	combat.health_changed.connect(func(current: int, maximum: int) -> void: health_changed.emit(current, maximum))
 	_setup_combat_nodes()
 	_apply_sprite(CharacterSpriteLoader.load_character(character_name))
@@ -207,6 +211,13 @@ func apply_damage(info: DamageInfo) -> bool:
 	return hurtbox.receive_hit(info)
 
 
+## Everflame (D-021): heals to full if the feet are within the shrine radius of one of the
+## `shrine_pivots` (world positions). GameFlow calls it every physics tick. Returns the hp healed.
+func try_shrine_heal(shrine_pivots: Array[Vector2]) -> int:
+	_ensure_models()
+	return combat.try_shrine_heal(global_position, shrine_pivots)
+
+
 func get_facing() -> Direction4.Dir:
 	return model.facing
 
@@ -285,6 +296,14 @@ func _accept_hit(info: DamageInfo) -> bool:
 	return landed
 
 
+func _on_healed(amount: int, source: String) -> void:
+	# Regeneration ticks show no number (noise); only the Everflame heal does.
+	if source == "shrine":
+		CombatFx.show_heal_number(self, global_position + Vector2(0, -combat.hurtbox_size.y - 14.0), amount)
+		_update_flash()
+	healed.emit(amount, source)
+
+
 func _on_attack_started(dir: Direction4.Dir) -> void:
 	_place_attack_hitbox(dir)
 	_restart_animation = true
@@ -357,6 +376,10 @@ func _update_flash() -> void:
 	if combat.flash_left > 0.0:
 		_sprite.visible = true
 		CombatFx.set_flash(_sprite, 1.0, CombatFx.COLOR_WHITE)
+		return
+	if combat.heal_flash_left > 0.0:
+		_sprite.visible = true
+		CombatFx.set_flash(_sprite, 0.6, CombatFx.COLOR_GREEN_LIGHT)
 		return
 	CombatFx.set_flash(_sprite, 0.0)
 	# Hurt i-frames: binary flicker (the sprite alpha stays 0/1).

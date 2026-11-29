@@ -192,6 +192,7 @@ jelenetfa és `Input` nélkül, rögzített `delta`-val tesztelhető (QA 7.1).
 | `DodgeModel` | `combat/dodge_model.gd` | Kitérés: rögzített irány, `speed × duration` út, start-to-start `cooldown`. Az i-frame-et a tulajdonos adja (`Health.grant_invulnerability(duration)`). |
 | `CombatIntent` | `combat/combat_intent.gd` | Tickenkénti szándék: `move` (Direction4), `attack` (tartva = ismétlés cooldownonként), `dodge` (él). |
 | `PlayerCombatModel` | `combat/player_combat_model.gd` | A játékos harca tisztán: `step(intent, delta) -> velocity`. Állapot: `normal`/`attack`/`dodge`/`hurt`/`dead`. A támadás iránya az indításkor lenyomott irány, egyébként a `facing`; támadás alatt a mozgás és a fordulás zárva (`MovementModel.locked`). Sérülés: villanás, `stagger_time` alatt hátralökés, `invulnerable_time` i-frame. `receive_hit(info)`, `respawn()`. |
+| `RegenModel` | `combat/regen_model.gd` | Gyógyulás (D-021, lent: „Gyógyulás”): harcon kívüli regeneráció `step(health, delta) -> int`, `notify_combat()`, akkumulátor; Örökmécses-közelség `is_near_shrine(feet, pivots)`, `try_shrine_heal(health, feet, pivots) -> int`. |
 | `CombatGeometry` | `combat/combat_geometry.gd` | Hitbox-elhelyezés: a `[szélesség, mélység]` méret lefelé néző lényre értendő, balra/jobbra a tengelyek felcserélődnek; `origin: "front"` = a test elülső szélétől indul; domináns tengely szerinti irány. |
 | `Hurtbox` | `combat/hurtbox.gd` | Külön `Area2D` (nem a mozgási ütköző), a tulajdonos testrétegén (`player`/`enemy`), csak `monitorable`. `accept_hit: Callable` dönt (i-frame, halál), jel: `hit_received(info)`. `enabled = false` → minden találat elutasítva. |
 | `Hitbox` | `combat/hitbox.gd` | Támadási `Area2D` a `player_attack`/`enemy_attack` rétegen, maszk: az ellenfél testrétege (`set_team`). Az alakzat mindig engedélyezett, az `active` kapuz: **aktiváláskor azonnal** és utána minden fizikai tickben sebzi az átfedő hurtboxokat, aktiválásonként egyszer; az elutasított találatot (i-frame) a következő tickben újrapróbálja. `push_from_center` az AoE-hoz. Jel: `hit_landed`. |
@@ -223,10 +224,10 @@ ACTIVE fázisa ilyenkor egyetlen pillanat, az `active_time` a lövedék élettar
 
 | Jelenet | API | Jelek |
 |---|---|---|
-| `scenes/entities/player.tscn` (`Player`) | `respawn(at_position)` (teljes HP, élő, D-014: nincs veszteség), `is_dead()`, `is_moving_by_intent()` (az utolsó tick saját szándékú mozgás volt: járás mozgási szándékkal `normal` állapotban, vagy kitérés; hátralökés, állás, támadás, halál alatt `false`), `get_health()`, `get_max_health()`, `is_invulnerable()`, `attack_hitbox_active()`, `cooldown_remaining()`, `get_state_name()`, `apply_damage(info)`, `input_enabled`, `external_intent` / `external_attack` / `external_dodge`, `simulate_intent(intent, delta)` (a régi `simulate(intent, delta)` megmaradt) | `died()`, `health_changed(current, maximum)`, `damaged(amount)`, `respawned()`, `attack_started(dir)`, `dodge_started(dir)`, `facing_changed`, `moving_changed` |
+| `scenes/entities/player.tscn` (`Player`) | `respawn(at_position)` (teljes HP, élő, D-014: nincs veszteség), `is_dead()`, `is_moving_by_intent()` (az utolsó tick saját szándékú mozgás volt: járás mozgási szándékkal `normal` állapotban, vagy kitérés; hátralökés, állás, támadás, halál alatt `false`), `get_health()`, `get_max_health()`, `is_invulnerable()`, `attack_hitbox_active()`, `cooldown_remaining()`, `get_state_name()`, `apply_damage(info)`, `input_enabled`, `external_intent` / `external_attack` / `external_dodge`, `simulate_intent(intent, delta)` (a régi `simulate(intent, delta)` megmaradt), `try_shrine_heal(pivots) -> int` (D-021) | `died()`, `health_changed(current, maximum)`, `damaged(amount)`, `healed(amount, source)` (`"regen"`/`"shrine"`), `respawned()`, `attack_started(dir)`, `dodge_started(dir)`, `facing_changed`, `moving_changed` |
 | `scenes/entities/enemy.tscn` (`Enemy`) | `configure(creature)` (add_child előtt vagy után), `set_spawn(at)` (alapértelmezés: a pozíció az első tickben), `ai_enabled`, `is_dead()`, `get_health()`, `get_state_name()`, `is_telegraphing()`, `apply_damage(info)` | `died(creature_id)` (a halál pillanatában; a Node a halál-animáció után `queue_free`), `health_changed`, `damaged(amount)`, `state_changed(name)` |
 | `scenes/entities/boss_spore_mother.tscn` (`BossSporeMother`) | `configure(creature)` (nélküle a `creatures.json` `spore_mother`-ét tölti), `activate()` (egy találat is felébreszti), `is_active()`, `is_dead()`, `get_health()`, `get_display_name()`, `choose_pattern(distance)`, `slam_radius()`, `projectile_parent` (alapértelmezés: a szülő Node) | `died(creature_id)`, `health_changed(current, maximum)`, `damaged`, `activated()`, `state_changed(name)` |
-| `scenes/ui/hud.tscn` (`Hud`, `CanvasLayer`, layer 10) | `bind_player(player)`, `bind_boss(boss)` (`null` → rejtve; a boss halálakor **és amikor a boss elhagyja a jelenetfát** – a helyszíne kiürül – magától eltűnik és elengedi a referenciát; a korábbi, már felszabadított boss mellett is biztonságos, BUG-0001), `show_damage_number(world_pos, amount, on_player)`. A kötés az `add_child` előtt is működik. | – |
+| `scenes/ui/hud.tscn` (`Hud`, `CanvasLayer`, layer 10) | `bind_player(player)`, `bind_boss(boss)` (`null` → rejtve; a boss halálakor **és amikor a boss elhagyja a jelenetfát** – a helyszíne kiürül – magától eltűnik és elengedi a referenciát; a korábbi, már felszabadított boss mellett is biztonságos, BUG-0001), `show_damage_number(world_pos, amount, on_player)`, `show_heal_number(world_pos, amount)` (zöld „+N”, D-021). A kötés az `add_child` előtt is működik. | – |
 
 - Csoportok: `player` (a Player maga veszi fel; a lények innen keresik a célpontot), `enemies`, `bosses`, `hud`. A sebzésszámot a
   lények a `hud` csoporton át kérik (`CombatFx.show_damage_number`), így nincs szükség HUD-referenciára, és HUD nélkül sem hibáznak.
@@ -244,7 +245,9 @@ ACTIVE fázisa ilyenkor egyetlen pillanat, az `active_time` a lövedék élettar
 
 **Adatmezők** – `game/data/player.json` (LP-C, a QA hangolja): `move_speed` 120, `max_hp` 100, `hurtbox_size` [12, 20],
 `attack.{damage 10, windup 0.1, active_time 0.12, recovery 0.08, cooldown 0.35, hitbox_size [28, 20], hitbox_offset 20, knockback 6}`,
-`dodge.{duration 0.25, speed 160, cooldown 0.8}`, `hurt.{invulnerable_time 0.4, knockback 4, stagger_time 0.15, flash_time 0.1}`.
+`dodge.{duration 0.25, speed 160, cooldown 0.8}`, `hurt.{invulnerable_time 0.4, knockback 4, stagger_time 0.15, flash_time 0.1}`,
+`heal.{out_of_combat_delay 6.0, regen_per_second 2.0, shrine_radius 56, shrine_heal "full"}` (D-021; a `shrine_heal` szám is lehet:
+ennyi HP-t gyógyít a teljes helyett).
 A `creatures.json`-ból (World Designer) használt mezők: `id`, `name`, `hp`, `damage`, `move_speed`, `patrol_speed`, `patrol_radius`,
 `attack_cooldown`, `aggro_range`, `leash_range`, `attack_range`, `telegraph_time`, `hurtbox.size`, `attacks[]`: `id`, `pattern`
 (`melee_arc`/`charge`/`slam_aoe`/`projectile`), `damage`, `windup`, `active_time`, `recovery`, `hitbox.{shape,size,origin}`,
@@ -254,6 +257,34 @@ opcionálisan `knockback` (px; hiányában lény 4, csapás 6, lövedék 4).
 **Fejlesztői harc-tesztszoba:** `scenes/dev/combat_test.tscn` (`scripts/dev/combat_test_room.gd`): 44×26 tile-os szoba, játékos,
 2 spórás, 1 kriptaspórás, a Spóraanya egy 4 oszlopos arénában (fal választja el, 4 tile-os nyílással), HUD. A boss 260 px-en belül
 ébred; a lények 5 s, a játékos 1,5 s múlva újraéled. Nem játéktartalom, a `main.tscn` nem tölti be (közvetlenül futtatható).
+
+**Gyógyulás (TASK-M1-P8, GDD D-021):** tiszta logika a `RegenModel`-ben (Node nélkül), a `PlayerCombatModel` birtokolja
+(`regen`), az értékek a `player.json` → `heal` szakaszból jönnek.
+- **Harcon kívüli regeneráció:** a `calm_time` minden fizikai tickben `delta`-val nő. Nullázza (az akkumulátorral együtt)
+  minden **elfogadott** találat (`receive_hit` → `true`) és minden **elindított** támadás (`attack.start()` sikeres). Az
+  elutasított találat (i-frame) és a kitérés nem nulláz. Ha `calm_time ≥ out_of_combat_delay` (6,0 s = pontosan 360 tick), a
+  **következő** ticktől a tört HP egy akkumulátorba gyűlik (`regen_per_second × delta`), és csak egész HP kerül a `Health`-be
+  (`Health.heal`, ez küldi a `health_changed`-et → a HUD-sáv frissül). 60 Hz-en: az első HP a sebződés/támadás után 6,5 s-mal
+  (390 tick), utána 30 tickenként 1 HP. A maximumon az akkumulátor 0 (nincs „bankolt” HP), halott játékos nem regenerál,
+  az újraéledés (`respawn`) nullázza az időzítőt. A lépés a `PlayerCombatModel.step()` elején fut (a `health.step` után),
+  az ugyanabban a tickben indított támadás utána nulláz. Determinisztikus: csak a `delta`-k összegétől függ
+  (`EPSILON` = 1e-6 a lebegőpontos maradékra).
+- **Örökmécses:** a `GameFlow._physics_process` minden tickben meghívja a `player.try_shrine_heal(location.shrine_positions())`-t
+  (duck typing; halál és újraéledésre várás alatt nem). A `Location.shrine_positions()` a `respawn_shrine` prop-csomópontok
+  világkoordinátája (= a prop pivotja, a 3×2-es `S` blokk alsó sorának közepe). Feltétel: **a játékos talppontja a pivottól
+  legfeljebb `shrine_radius` (56) px-re** (zárt kör), élő és sérült játékos. Hatás: teljes HP (vagy `shrine_heal` HP), azonnal,
+  **a harci időzítőtől függetlenül** (a falu biztonságos zóna). Választás a sugár mellett az „S blokk körüli 1 cellás sáv” helyett:
+  egyetlen adatérték, nem függ a térkép rácsától és a prop lenyomatától, tisztán tesztelhető. Lefedés a Lámpásvölgyben: a mécses
+  előtti (déli) ösvény és az oldalak alsó fele; a `P` cella (~64 px) és az északi oldal kívül esik (a `P`-n újraéledő játékos
+  úgyis teljes HP-n van).
+- **Visszajelzés:** a mécses-gyógyítás `healed(amount, "shrine")` jelet küld; a `Player` zöld (`CombatFx.COLOR_GREEN_LIGHT`) „+N”
+  lebegő számot kér a `hud` csoporton át (`CombatFx.show_heal_number` → `Hud.show_heal_number`; ugyanaz a sebzésszám-csomópont
+  `prefix`-szel), és 0,25 s zöld villanást kap (`heal_flash_left`, a sérülés fehér villanása elsőbbséget élvez). A regenerációs
+  tickek (`"regen"`) **nem** jelenítenek meg számot, csak a HP-sáv nő.
+- Tesztek: `test_healing_regen.gd` (késleltetés, nullázás találatra/támadásra, elutasított találat és kitérés nem nulláz,
+  maximum, halott, boss-harc szimuláció 90 s folyamatos támadással és 4 s-onkénti találattal, determinizmus),
+  `test_healing_shrine.gd` (sugár határa, távol/nincs mécses, halott, részleges `shrine_heal`, HUD zöld „+N”, regen-tick szám nélkül,
+  `GameFlow` a falusi mécsesnél: a `P`-n nincs, előtte teljes gyógyulás).
 
 ### 9.6 Világ és játékfolyam (TASK-M1-P3, LP-W)
 
@@ -430,3 +461,4 @@ után aktív, párbeszéd, kapcsolók, `main.tscn` boot), `test_world_misc.gd` (
 | 2026-11-29 | TASK-M1-P5: QA-hibajavítások. BUG-0001: a HUD a felszabadított bosst `is_instance_valid` mellett engedi el, a boss `tree_exiting` jelére elrejti a sávot, a `GameFlow` helyszínváltáskor/halálkor `bind_boss(null)`-t hív. BUG-0002: helyszínváltás csak szándékos mozgásra (`Player.is_moving_by_intent()`, `Location.exit_connection_under()`, tickenkénti újravizsgálat). BUG-0003: a párbeszéd előtti `input_enabled` visszaállítása, az újraéledés nem kapcsolja vissza a helyi bemenetet. BUG-0005: az újraéledés és a győzelmi felirat időzítése a fizikai tickekből (90 tick). A „Győzelem!” felirat a képernyő felső harmadába került. Regressziós tesztek: `test_bugfix_*.gd`. Autoload nem lett felvéve. | Lead Programmer |
 | 2026-11-29 | TASK-M1-P6: BUG-0006 – a zónába lökött játékos csak a kijárat felé tett szándékos lépésre vagy kitérésre vált helyszínt (9.6): `MapData.exit_direction()` (a zóna pályaszéli oldala), `Location.exit_direction()`, `Player.deliberate_direction()`, `GameFlow._player_moves_towards_exit()`. Adatséma nem változott. Regressziós teszt: `test_bugfix_0006_exit_zone_direction.gd`. Autoload nem lett felvéve. | Lead Programmer |
 | 2026-11-29 | TASK-M1-P7 (LP-S, B+ méretrend, GDD D-017): többtile-os, y-sortolt prop-rendszer (9.6 „Prop-rendszer”): `PropDef` (prop-JSON, `anchor`), `PropLibrary` (régi formátum tartalékként, placeholderek), `PropPlacer` (tiszta elhelyezési szabály: magányos fa, erdőfal, ház `house_<w>x<h>[_d<col>]`, `o`, `S`, `W`, explicit `props`), `placeholder_prop_painter.gd`, `WorldProps.make_prop`; `Location`: `Entities/Props` y-sort csomópont; `WorldBuilder.populate(..., prop_collision_cells)`; `TilesetDef.PROP_SEMANTICS` (a `T H D o` cellán talaj). A fixtúra-generátor a prop-jeleket talajként várja. Adatséma-bővítés: `locations.json → props` (opcionális). Autoload nem lett felvéve. | Lead Programmer (LP-S) |
+| 2026-11-29 | TASK-M1-P8: gyógyulás (GDD D-021, 9.5 „Gyógyulás”): `RegenModel` (harcon kívüli regeneráció akkumulátorral, Örökmécses-gyógyítás `shrine_radius` px-en belül), `PlayerCombatModel.regen` + `healed` jel + `try_shrine_heal`, `Player.try_shrine_heal`/`healed`, `Location.shrine_positions()`, `GameFlow` tickenkénti mécses-ellenőrzés, `Hud.show_heal_number` (zöld „+N”), `CombatFx.show_heal_number`; `player.json` → `heal` szakasz (adatséma-bővítés). Autoload nem lett felvéve. | Lead Programmer |

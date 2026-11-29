@@ -22,5 +22,11 @@
     "knockback": 4,
     "stagger_time": 0.15,
     "flash_time": 0.1
+  },
+  "heal": {
+    "out_of_combat_delay": 6.0,
+    "regen_per_second": 2.0,
+    "shrine_radius": 56,
+    "shrine_heal": "full"
   }
 }

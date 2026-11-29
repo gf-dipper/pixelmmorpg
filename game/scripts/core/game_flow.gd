@@ -6,7 +6,7 @@ extends Node
 ## Run state that outlives a location (defeated bosses, victory) lives here, not in the scenes.
 ##
 ## Combat API (LP-C) is used duck-typed, so the flow also runs before it exists:
-## Player: signal died, respawn(pos), is_dead(); boss: activate(), signal died(creature_id);
+## Player: signal died, respawn(pos), is_dead(), try_shrine_heal(pivots); boss: activate(), signal died(creature_id);
 ## HUD (res://scenes/ui/hud.tscn): bind_player(player), bind_boss(boss).
 
 signal location_changed(location_id: String)
@@ -89,6 +89,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_step_timers(delta)
 	_check_exit_overlap()
+	_check_shrine_heal()
 	if current_location != null and player != null:
 		current_location.update_prompts(player.global_position, dialogue.is_open() or is_player_dead())
 
@@ -281,6 +282,16 @@ func _default_arrival_glyph(location_id: String) -> String:
 		if map.first_glyph(glyph) != MapData.NO_CELL:
 			return glyph
 	return MapData.PLAYER_SPAWN_GLYPH
+
+
+## Everflame (D-021): a living player near a shrine of the current location is healed to full.
+## Duck-typed: a player without try_shrine_heal() is left alone.
+func _check_shrine_heal() -> void:
+	if current_location == null or player == null or _respawn_pending or is_player_dead():
+		return
+	if not player.has_method("try_shrine_heal") or current_location.shrines.is_empty():
+		return
+	player.call("try_shrine_heal", current_location.shrine_positions())
 
 
 ## Tick-based timers (A-006, BUG-0005): the respawn delay and the victory banner count physics

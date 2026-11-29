@@ -197,6 +197,15 @@ func _build_props() -> void:
 				portal = node
 
 
+## World positions of the Everflame pivots (the shrine prop nodes sit on their pivot). D-021 heal.
+func shrine_positions() -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	for shrine: Node2D in shrines:
+		if is_instance_valid(shrine):
+			out.append(shrine.global_position if shrine.is_inside_tree() else shrine.position)
+	return out
+
+
 func _build_triggers() -> void:
 	for raw: Variant in data.get("connections", []):
 		if typeof(raw) != TYPE_DICTIONARY:
