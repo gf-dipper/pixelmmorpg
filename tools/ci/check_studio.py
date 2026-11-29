@@ -61,10 +61,17 @@ def main() -> int:
             errors.append(f"{path.relative_to(ROOT)}: must reference docs/AGENT_RULES.md")
 
     qa = ROOT / ".claude/agents/qa-engineer.md"
-    if qa.is_file() and "qa_path_guard.py" not in qa.read_text(encoding="utf-8"):
-        errors.append("qa-engineer must be wired to the QA path guard hook")
-    if not (ROOT / ".claude/hooks/qa_path_guard.py").is_file():
-        errors.append(".claude/hooks/qa_path_guard.py is missing")
+    qa_text = qa.read_text(encoding="utf-8") if qa.is_file() else ""
+    qa_fm = parse_frontmatter(qa_text) or {}
+    if qa_fm.get("isolation") != "worktree":
+        errors.append("qa-engineer must run with 'isolation: worktree' (AGENT_RULES 2.1, layer 1)")
+    for hook in ("qa_path_guard.py", "qa_bash_guard.py", "qa_change_audit.py"):
+        if hook not in qa_text:
+            errors.append(f"qa-engineer must be wired to .claude/hooks/{hook}")
+        if not (ROOT / ".claude/hooks" / hook).is_file():
+            errors.append(f".claude/hooks/{hook} is missing")
+    if not (ROOT / "tools/ci/qa_integration_gate.py").is_file():
+        errors.append("tools/ci/qa_integration_gate.py is missing (AGENT_RULES 2.1, layer 4)")
 
     for err in errors:
         print(f"FAIL  {err}")

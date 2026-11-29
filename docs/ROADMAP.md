@@ -5,7 +5,7 @@
 
 Állapotjelölések: ✅ kész · 🔄 folyamatban · ⏳ tervezett · ⛔ blokkolt
 
-## M0 – AI Studio infrastruktúra ✅
+## M0 – AI Studio infrastruktúra ✅ (lezárva: 2026-11-29, CI: [#1 success](https://github.com/gf-dipper/pixelmmorpg/actions/runs/46209560551))
 
 Cél: működő agentcsapat, közös projektmemória, Godot-projektváz és automatizált ellenőrzések.
 
@@ -15,10 +15,10 @@ Cél: működő agentcsapat, közös projektmemória, Godot-projektváz és auto
 | M0.2 | A QA nem módosíthat fejlesztői kódot (szabály és hook) | ✅ |
 | M0.3 | Közös dokumentáció: GDD, ART_BIBLE, WORLD, ARCHITECTURE, AGENT_RULES, PROJECT_STATUS, DEVLOG, ROADMAP | ✅ |
 | M0.4 | Godot 4.7.2 Stable projektváz pixel-perfect beállításokkal, headless indulás | ✅ |
-| M0.5 | Automatizált ellenőrzések (helyben és GitHub Actionsben): GDScript-tesztek, asset-, adat- és stúdióellenőrzés | ✅ (a GitHub Actions első futása még nincs megerősítve) |
+| M0.5 | Automatizált ellenőrzések (helyben és GitHub Actionsben): GDScript-tesztek, asset-, adat- és stúdióellenőrzés | ✅ (GitHub Actions #1: success, 19 Python- és 7 Godot-teszt) |
 | M0.6 | Asset pipeline alapja: paletta és validátor | ✅ |
 
-## M1 – Grafikai és technikai vertical slice ⏳
+## M1 – Grafikai és technikai vertical slice 🔄 (indítva: 2026-11-29)
 
 Cél: **bizonyítani** a grafikai pipeline, a Godot-integráció és az agentek együttműködésének működését.
 Nem cél a tartalommennyiség.
@@ -26,8 +26,10 @@ Nem cél a tartalommennyiség.
 ### M1.A – Előkészítés (CD-döntések)
 | # | Feladat | Felelős | Állapot |
 |---|---|---|---|
-| M1.A1 | Harcmodell kiválasztása (GDD Q-001) | CD | ⏳ |
-| M1.A2 | Belső felbontás és renderelő jóváhagyása (ARCHITECTURE P-001, P-002) | CD | ⏳ |
+| M1.A1 | Harcmodell kiválasztása → valós idejű akcióharc (D-013) | CD | ✅ |
+| M1.A2 | Belső felbontás és renderelő jóváhagyása (D-015, A-008, A-009) | CD | ✅ |
+| M1.A4 | Halálbüntetés (D-014) és paletta (D-016) | CD | ✅ |
+| M1.A5 | QA shell-írási korlátozás (4 réteg) és biztonságos `settings.json` | Koordinátor | ✅ |
 | M1.A3 | A slice helyszíneinek nevei és rövid leírása | World Designer → CD | ⏳ |
 
 ### M1.B – Karakter és pipeline-validálás
@@ -41,7 +43,7 @@ Nem cél a tartalommennyiség.
 ### M1.C – Harc
 | # | Elfogadási kritérium | Felelős | Állapot |
 |---|---|---|---|
-| M1.C1 | Támadás, sebzés, HP, halál és újraéledés (adatvezérelt értékekkel) | Lead Programmer | ⏳ |
+| M1.C1 | Irányított támadás külön hitboxszal, kitérés, támadási cooldown, sebzés és sérülési visszajelzés, HP, halál és újraéledés a városban (adatvezérelt értékekkel) | Lead Programmer | ⏳ |
 | M1.C2 | 1–2 alap ellenség AI-val (járőrözés, üldözés, támadás) | Lead Programmer + World Designer | ⏳ |
 | M1.C3 | Harcanimációk (`attack`, `hurt`, `death`) | Art Director | ⏳ |
 | M1.C4 | Harc-unit tesztek és balansz-szimuláció (time-to-kill) | QA | ⏳ |
@@ -62,7 +64,9 @@ Nem cél a tartalommennyiség.
 | M1.E1 | Teljes végigjátszás (város → boss) hibajegy-mentesen (nincs nyitott S1 vagy S2 hiba) | QA | ⏳ |
 | M1.E2 | Grafikai ellenőrzés az Art Bible alapján | QA + Art Director | ⏳ |
 | M1.E3 | Rendszerleírások (`docs/systems/`) és egy M1 utólagos értékelés | Technical Writer | ⏳ |
-| M1.E4 | CD-elfogadás | CD | ⏳ |
+| M1.E4 | Megjelenítés ellenőrzése 1280×720 és 1920×1080 felbontáson (képernyőképek) | QA | ⏳ |
+| M1.E5 | Játszható prototípus, képernyőképek, teszteredmények, részletes fejlesztési beszámoló | Koordinátor + Technical Writer | ⏳ |
+| M1.E6 | CD-elfogadás | CD | ⏳ |
 
 ## M2+ – Később (vázlat, az M1 tapasztalatai alapján pontosítjuk)
 

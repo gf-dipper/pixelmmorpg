@@ -14,13 +14,13 @@
 | A-005 | Adatvezérelt tartalom | A játéktartalom (tárgyak, lények, NPC-k, küldetések) a `game/data/` mappában van, nem a kódban. |
 | A-006 | Szerver-authoritatív elv | Már a prototípusban is a bemenet csak szándék, a játékállapotot a szimuláció számolja. A logika a megjelenítéstől elválasztva. |
 | A-007 | Tesztelés | Minden ellenőrzés a `tools/ci/run_all_checks.sh` szkripttel fut, helyben és a GitHub Actionsben is. |
+| A-008 | Felbontás | 640×360 belső felbontás, alapértelmezett ablak 1280×720, `viewport` stretch, egész számú skálázás (CD, 2026-11-29). |
+| A-009 | Renderelő | Godot **Compatibility** renderer (OpenGL 3 / WebGL 2) (CD, 2026-11-29). |
 
 ## 2. Javasolt döntések (CD-jóváhagyásra vár)
 
 | # | Javaslat | Indoklás |
 |---|---|---|
-| P-001 | Belső felbontás: **640×360**, alapértelmezett ablak: 1280×720 | Egész számú skálázás 720p, 1080p és 1440p felbontásra (lásd `ART_BIBLE.md`) |
-| P-002 | Renderelő: **Compatibility** (OpenGL 3 / WebGL 2) | 2D játékhoz elegendő, a legszélesebb hardvertámogatással. Később Forward+-ra váltható. |
 | P-003 | Hálózat (M2-től): Godot high-level multiplayer (ENet), dedikált headless szerver | Natív, GDScriptből használható. A prototípus után újraértékeljük az MMO-léptékhez. |
 | P-004 | Adatbázis és backend | Nyitott, az M2 előtt döntünk (perzisztencia, fiókok, kereskedelem). |
 

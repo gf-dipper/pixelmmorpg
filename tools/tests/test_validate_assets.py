@@ -18,12 +18,14 @@ class ValidateAssetsTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "art").mkdir()
         (self.root / "art/pal.hex").write_text(PALETTE)
+        (self.root / "art/ext_crystal.hex").write_text("0c2238\n")
         self.rules = self.root / "rules.json"
         self.rules.write_text(json.dumps({
             "palette": "art/pal.hex",
             "rules": [
                 {"path": "game/assets/tiles", "grid": 32},
                 {"path": "game/assets/characters", "grid": 64},
+                {"path": "game/assets/tiles/crystal", "grid": 32, "extra_palettes": ["art/ext_crystal.hex"]},
             ],
         }))
 
@@ -64,6 +66,17 @@ class ValidateAssetsTest(unittest.TestCase):
     def test_uncovered_path_fails(self) -> None:
         errors = self.errors_for(self.make("game/assets/misc/x.png", (32, 32)))
         self.assertTrue(any("no asset rule" in e for e in errors), errors)
+
+    def test_extension_palette_only_applies_to_its_folder(self) -> None:
+        colour = (0x0C, 0x22, 0x38, 255)
+        self.assertEqual(self.errors_for(self.make("game/assets/tiles/crystal/cave.png", (32, 32), colour)), [])
+        errors = self.errors_for(self.make("game/assets/tiles/forest/cave.png", (32, 32), colour))
+        self.assertTrue(any("outside palette" in e for e in errors), errors)
+
+    def test_oversized_extension_palette_is_config_error(self) -> None:
+        (self.root / "art/ext_crystal.hex").write_text("".join(f"{i:06x}\n" for i in range(30)))
+        with self.assertRaises(ValueError):
+            va.run(self.root, self.rules, [self.make("game/assets/tiles/crystal/a.png", (32, 32))])
 
     def test_studio_palette_is_valid(self) -> None:
         palette = va.load_palette(va.Path(__file__).resolve().parents[2] / "art/palettes/studio_base.hex")

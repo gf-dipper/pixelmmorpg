@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash tools/ci/run_all_checks.sh)",
+      "Bash(tools/ci/run_all_checks.sh)",
+      "Bash(bash tools/ci/run_godot_tests.sh)",
+      "Bash(tools/ci/run_godot_tests.sh)",
+      "Bash(python3 tools/ci/check_studio.py)",
+      "Bash(python3 tools/ci/qa_integration_gate.py:*)",
+      "Bash(python3 tools/art/validate_assets.py:*)",
+      "Bash(python3 tools/art/preview.py:*)",
+      "Bash(python3 tools/data/validate_data.py:*)",
+      "Bash(python3 -m unittest discover -s tools/tests:*)",
+      "Bash(godot --headless --version)",
+      "Bash(godot --headless --path game --import)",
+      "Bash(godot --headless --path game -s res://tests/framework/runner.gd)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git worktree list:*)"
+    ],
+    "ask": [
+      "Bash(git rebase:*)",
+      "Bash(git merge:*)",
+      "Bash(git worktree remove:*)",
+      "Bash(git clean:*)",
+      "Bash(rm:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push --delete:*)",
+      "Bash(git push origin --delete:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push origin :main:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git branch -D:*)",
+      "Bash(git filter-branch:*)",
+      "Bash(git filter-repo:*)",
+      "Bash(git update-ref -d:*)",
+      "Bash(rm -rf:*)",
+      "Bash(rm -fr:*)"
+    ]
+  }
+}

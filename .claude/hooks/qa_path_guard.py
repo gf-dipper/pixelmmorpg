@@ -1,42 +1,19 @@
 #!/usr/bin/env python3
-"""PreToolUse hook for the qa-engineer subagent.
+"""PreToolUse hook (Edit/Write/NotebookEdit) for the qa-engineer subagent.
 
-Blocks Edit/Write/NotebookEdit outside the QA-owned paths, enforcing the rule in
-docs/AGENT_RULES.md section 2.1: QA must not modify developer code.
+Layer 1 of the QA write restriction (docs/AGENT_RULES.md 2.1): file-editing tools may only
+touch game/tests/, tools/qa/ and docs/qa/ of the repository (or linked worktree) the file is in.
 
-Exit codes (Claude Code hook protocol):
-  0 -> allow
-  2 -> block; stderr is shown to the agent as the reason
+Exit codes: 0 = allow, 2 = block (stderr is shown to the agent).
 """
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
-ALLOWED_PREFIXES = ("game/tests/", "tools/qa/", "docs/qa/")
-
-
-def project_root(payload: dict) -> Path:
-    root = os.environ.get("CLAUDE_PROJECT_DIR") or payload.get("cwd") or os.getcwd()
-    return Path(root).resolve()
-
-
-def target_path(payload: dict) -> str | None:
-    tool_input = payload.get("tool_input") or {}
-    return tool_input.get("file_path") or tool_input.get("notebook_path")
-
-
-def is_allowed(path_str: str, root: Path) -> bool:
-    path = Path(path_str)
-    if not path.is_absolute():
-        path = root / path
-    try:
-        rel = path.resolve().relative_to(root).as_posix()
-    except ValueError:
-        return False  # outside the project
-    return any(rel.startswith(prefix) for prefix in ALLOWED_PREFIXES)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from qa_common import ALLOWED_PREFIXES, default_root, is_allowed_rel, rel_to_repo  # noqa: E402
 
 
 def main() -> int:
@@ -46,11 +23,12 @@ def main() -> int:
         print("qa_path_guard: invalid hook payload, blocking for safety", file=sys.stderr)
         return 2
 
-    path_str = target_path(payload)
+    tool_input = payload.get("tool_input") or {}
+    path_str = tool_input.get("file_path") or tool_input.get("notebook_path")
     if not path_str:
         return 0
 
-    if is_allowed(path_str, project_root(payload)):
+    if is_allowed_rel(rel_to_repo(path_str, default_root(payload))):
         return 0
 
     print(

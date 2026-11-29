@@ -43,8 +43,20 @@ Jelölések: **Í** = írhat · **O** = olvashat · **J** = javaslatot tehet (a 
 ### 2.1 QA-korlátozás (kötelező)
 A QA Engineer **nem módosíthatja önállóan a fejlesztői kódot** (`game/scripts/`, `game/scenes/`, `game/assets/`, `tools/` a
 `tools/qa/` kivételével). Feladata a tesztelés, a hibák reprodukálása és a jelentéskészítés. Írhat a
-`game/tests/`, `tools/qa/` és `docs/qa/` mappákba. Ezt egy hook is kikényszeríti (`.claude/hooks/qa_path_guard.py`).
-Javítási javaslatot a hibajegyben adhat (akár diffként), de a javítást a Lead Programmer végzi.
+`game/tests/`, `tools/qa/` és `docs/qa/` mappákba. Javítási javaslatot a hibajegyben adhat (akár diffként), de a javítást
+a Lead Programmer végzi. A QA nem commitol, a változásait a koordinátor integrálja.
+
+A korlátozást négy réteg kényszeríti ki:
+
+| Réteg | Mechanizmus | Mit fog meg |
+|---|---|---|
+| 1. Elkülönítés | `isolation: worktree`: a QA mindig saját git worktree-ben fut | A fő checkout és a többi agent munkája érintetlen marad |
+| 2. Eszközhook | `.claude/hooks/qa_path_guard.py` (Edit/Write/NotebookEdit) | Fájlszerkesztés a QA-mappákon kívül |
+| 3. Shellhook | `.claude/hooks/qa_bash_guard.py` (Bash) | `rm`/`mv`/`cp`/`tee`/`sed -i`, átirányítások, `git commit`/`push`/`reset`/`branch`…, inline kód, ellenőrizhetetlen konstrukciók (változók, globok, heredoc, `$(...)`) |
+| 4. Változásaudit | `.claude/hooks/qa_change_audit.py` (befejezéskor) és `tools/ci/qa_integration_gate.py` (integráláskor) | Minden, ami átcsúszott (például egy QA-szkript vagy a Godot által írt fájl): a QA nem fejezheti be, amíg vissza nem állítja, és a kapu csak a QA-mappák változásait engedi át |
+
+A 3. réteg heurisztikus elemző, nem teljes shell-sandbox. A tényleges garanciát az 1. és a 4. réteg adja: ami a
+QA-mappákon kívül változik, az sosem kerül be az integrációs ágba.
 
 ## 3. Jóváhagyási szintek (High Autonomy)
 
@@ -70,7 +82,10 @@ adatbázis-séma élesítése, kiadás vagy publikálás.
 
 - A munkaág (jelenleg `ccr-83025543-yol91q`) az integrációs ág. A `main` ágat csak a CD jóváhagyásával lehet módosítani (PR-rel).
 - A párhuzamosan dolgozó, kódot módosító agentek **külön git worktree-ben** futnak (`isolation: "worktree"`).
-  Az integrálást a koordinátor végzi.
+  Az integrálást a koordinátor végzi. A QA worktree-jét mindig a `tools/ci/qa_integration_gate.py` kapun keresztül integráljuk.
+- Engedélyek (`.claude/settings.json`): a biztonságos ellenőrző parancsok jóváhagyás nélkül futnak. A force push, a `main`
+  módosítása, a `reset --hard`, az ágtörlés, a history átírása és az `rm -rf` tiltott. Az `rm`, `rebase`, `merge` és `git clean` jóváhagyásköteles.
+  Éles telepítési (deploy) szkript még nincs. Ha lesz, a futtatása CD-jóváhagyásköteles.
 - Commitüzenet: angolul, `<terület>: <mit>` formában, például `art: add 4-dir player walk cycle`, `qa: add movement regression test`.
 - Tilos: force push, `--no-verify`, generált vagy ideiglenes fájlok commitolása, titkos adatok commitolása.
 - Commit előtt az ellenőrzéseknek zöldnek kell lenniük. Tesztet kikapcsolni vagy átugrani tilos.

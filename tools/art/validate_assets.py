@@ -4,7 +4,8 @@
 Checks every PNG under the configured asset folders:
   * dimensions are multiples of the folder's grid size,
   * alpha is binary (0 or 255) - no anti-aliased / semi-transparent pixels,
-  * every opaque pixel uses a colour from the approved palette.
+  * every opaque pixel uses a colour from the approved base palette, or from an extension palette
+    assigned to that folder via "extra_palettes" in asset_rules.json (max 24 colours each).
 
 Usage:
   python3 tools/art/validate_assets.py [--rules tools/art/asset_rules.json] [--root .] [files...]
@@ -51,14 +52,28 @@ def load_palette(path: Path) -> set[tuple[int, int, int]]:
     return colours
 
 
-def grid_for(asset: Path, rules: list[dict], root: Path) -> int | None:
+def rule_for(asset: Path, rules: list[dict], root: Path) -> dict | None:
+    """Most specific rule whose path prefix covers the asset."""
     rel = asset.resolve().relative_to(root.resolve()).as_posix()
-    best: tuple[int, int] | None = None  # (prefix length, grid)
+    best: tuple[int, dict] | None = None  # (prefix length, rule)
     for rule in rules:
         prefix = rule["path"].rstrip("/") + "/"
         if rel.startswith(prefix) and (best is None or len(prefix) > best[0]):
-            best = (len(prefix), int(rule["grid"]))
+            best = (len(prefix), rule)
     return best[1] if best else None
+
+
+MAX_EXTRA_PALETTE = 24  # docs/ART_BIBLE.md 4: an extension palette has at most 24 colours
+
+
+def palette_for(rule: dict, base: set[tuple[int, int, int]], root: Path) -> set[tuple[int, int, int]]:
+    colours = set(base)
+    for extra in rule.get("extra_palettes", []):
+        ext = load_palette(root / extra)
+        if len(ext) > MAX_EXTRA_PALETTE:
+            raise ValueError(f"{extra}: extension palette has {len(ext)} colours (max {MAX_EXTRA_PALETTE})")
+        colours |= ext
+    return colours
 
 
 def validate_image(asset: Path, grid: int, palette: set[tuple[int, int, int]]) -> Result:
@@ -67,7 +82,8 @@ def validate_image(asset: Path, grid: int, palette: set[tuple[int, int, int]]) -
         with Image.open(asset) as img:
             img = img.convert("RGBA")
             width, height = img.size
-            pixels = list(img.getdata())
+            raw = img.tobytes()  # RGBA, 4 bytes per pixel (version-independent, unlike getdata)
+            pixels = [tuple(raw[i:i + 4]) for i in range(0, len(raw), 4)]
     except Exception as exc:  # noqa: BLE001 - report any decode problem
         result.errors.append(f"cannot open image: {exc}")
         return result
@@ -113,11 +129,11 @@ def run(root: Path, rules_path: Path, files: list[Path] | None = None) -> list[R
     targets = files if files else collect_assets(root, rules)
     results: list[Result] = []
     for asset in targets:
-        grid = grid_for(asset, rules, root)
-        if grid is None:
+        rule = rule_for(asset, rules, root)
+        if rule is None:
             results.append(Result(asset, [f"no asset rule covers this path (see {rules_path})"]))
             continue
-        results.append(validate_image(asset, grid, palette))
+        results.append(validate_image(asset, int(rule["grid"]), palette_for(rule, palette, root)))
     return results
 
 

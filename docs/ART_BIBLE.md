@@ -23,17 +23,24 @@ hogy a hatalmas világ ismétlődés nélkül, gazdaságosan felépíthető legy
 | Alfa | Bináris: minden pixel teljesen átlátszó (0) vagy teljesen fedett (255). Félig átlátszó pixel nincs. |
 | Antialiasing | Nincs (sem a forrásban, sem a renderelésben) |
 
-## 3. Javasolt technikai paraméterek (CD-jóváhagyásra vár)
+## 3. Jóváhagyott technikai paraméterek (CD, 2026-11-29)
 
-| Paraméter | Javaslat | Indoklás |
+| Paraméter | Érték | Megjegyzés |
 |---|---|---|
 | Belső felbontás | **640×360** | 20×11 tile látszik. Egész számú skálázás 1280×720 (2×), 1920×1080 (3×) és 2560×1440 (4×) felbontásra. |
-| Paletta | `art/palettes/studio_base.hex` (ideiglenes) | A prototípus alatt bővíthető. A véglegesítés CD-döntés. |
+| Renderelő | Godot Compatibility | |
+| Alappaletta | `art/palettes/studio_base.hex` (71 szín) | **Kezdeti standard, nem végleges korlát** (lásd 4. pont) |
 
 ## 4. Paletta
 
 - A forrás: `art/palettes/studio_base.hex` (soronként egy `RRGGBB`).
-- Az ideiglenes alappaletta színrámpákból áll (bőr, haj, fém, lomb, kő, fa, víz, textil, effektek). A validátor csak ezeket fogadja el.
+- Az alappaletta színrámpákból áll (bőr, haj, fém, lomb, kő, fa, víz, textil, effektek). A CD ezt fogadta el kezdeti standardként.
+- **Kiegészítő paletták:** egy biom, egy mágikus effektcsalád vagy egy egyedi környezet saját kiegészítő palettát kaphat
+  (`art/palettes/ext_<nev>.hex`), amely csak az adott mappára érvényes. Szabályai:
+  1. Az alappaletta mindenhol használható. A kiegészítő színek csak a hozzájuk rendelt asset-mappákban (`tools/art/asset_rules.json` → `extra_palettes`).
+  2. A kiegészítő színek a meglévő rámpák logikáját követik (sötét = hideg, fény = meleg), kontrasztban és telítettségben az alappalettához igazodva.
+  3. Egy kiegészítő paletta legfeljebb 24 szín. Új kiegészítő palettát az Art Director önállóan hozhat létre, de bejegyzi a 9. pontba.
+  4. Az alappaletta módosítása továbbra is CD-döntés.
 - Árnyékolás: rámpán belül, a sötétebb árnyalatok enyhén hideg (kék-lila), a fények enyhén meleg irányba tolódnak.
 - Fekete körvonal helyett **színes, sötét körvonal** (sel-out jellegű): a körvonal a kitöltés legsötétebb árnyalata.
 - Új szín felvétele a palettába: az Art Director önállóan dönthet róla, de bejegyzi a 9. pont „Paletta változásai” táblázatába.
