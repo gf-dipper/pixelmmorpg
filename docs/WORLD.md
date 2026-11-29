@@ -9,8 +9,9 @@
 |---|---|---|
 | W-001 | Zsáner | Fantasy |
 | W-002 | Lépték | Hatalmas, felfedezhető univerzum, több kontinenssel és biommal |
+| W-003 | Világ és régió | Aldmor / Mohaszél, „fény kontra micélium” (D-019) |
 
-A világ neve, kozmológiája, fő frakciói és kontinensei **még nincsenek eldöntve**. A World Designer javaslatot tesz, a CD dönt.
+A világ neve (Aldmor) és az M1 régiója (Mohaszél) eldöntve (W-003). A kozmológia, a fő frakciók és a kontinensek **még nincsenek eldöntve**. A World Designer javaslatot tesz, a CD dönt.
 
 ## 2. Felépítés
 
@@ -26,12 +27,12 @@ Univerzum
 Minden helyszín leírásának minimális tartalma: név, biom, hangulat (3 kulcsszó), szintsáv, fő lények, fontos NPC-k,
 kapcsolatok (bejáratok, útvonalak), és egy vizuális brief az Art Directornak.
 
-### 2.1 Világ-keret – Javaslat – CD-jóváhagyásra vár
+### 2.1 Világ-keret – Elfogadva (CD, D-019, 2026-11-29)
 
-> Ez **nem** rögzített kánon, és nem kerül be az 1. szakaszba, amíg a CD el nem fogadja. Az M1 helyszínei erre a keretre
-> épülnek, de a keret lecserélhető úgy, hogy a pályák és az adatok szerkezete nem változik (csak a nevek és a szövegek).
+> A CD a keretet elfogadta (GDD D-019). Az 1. szakaszba csak a lényege került be (W-003: Aldmor / Mohaszél, „fény kontra micélium”);
+> a részletek itt élnek, és a World Designer hatáskörében bővíthetők. Az M1 helyszínei erre a keretre épülnek.
 
-- **Világ (munkanév):** *Aldmor*. **Régió:** *Mohaszél*, erdős határvidék Aldmor egyik kontinensének peremén (a kontinens neve nyitott).
+- **Világ:** *Aldmor*. **Régió:** *Mohaszél*, erdős határvidék Aldmor egyik kontinensének peremén (a kontinens neve nyitott).
 - Aldmor alatt ősi, élő gombafonal-hálózat, a **micélium** húzódik. Elnyeli a holtakat és a fénytelen helyeket, és spórákból új lényeket formál.
 - Az emberek a **fény** köré építik a településeiket. A régi lámpásőrzők tanítása szerint a láng visszatartja a spórákat, a falvak szent lángjai pedig a hozzájuk kötődő vándorokat a halálból is visszahívják. Ez a D-014 szerinti, büntetés nélküli újraéledés világon belüli magyarázata.
 - Mohaszélen a falu ősei egykor lámpásjelekkel pecsételték le a régi kriptát. A pecsétek kihunytak, a micélium felébredt, és a mélyben megszületett a Spóraanya.
@@ -39,7 +40,7 @@ kapcsolatok (bejáratok, útvonalak), és egy vizuális brief az Art Directornak
 
 ## 3. Vertical slice (M1) helyszínei
 
-> **Javaslat – CD-jóváhagyásra vár:** a helyszínek nevei és leírásai. A pályatervek és az adatok munkaverzióként már használhatók.
+> **Elfogadva (CD, D-019, 2026-11-29):** a helyszínek nevei és leírásai.
 > Részletes leírás, vizuális brief és ASCII pályaterv: `docs/world/<id>.md`. Adat: `game/data/world/locations.json`,
 > térképek: `game/data/world/maps/<id>.txt`, közös jelmagyarázat: `game/data/world/legend.json`.
 
@@ -47,10 +48,10 @@ kapcsolatok (bejáratok, útvonalak), és egy vizuális brief az Art Directornak
 
 | ID | Név | Típus | Méret (tile) | Hangulat (3 kulcsszó) | Cél a slice-ban | Állapot |
 |---|---|---|---|---|---|---|
-| `lantern_hollow` | Lámpásvölgy | Település, biztonságos zóna | 40×30 | meleg · békés · lámpásfényes | Kiindulópont, 3 NPC, újraéledési pont (Örökmécses) | Javaslat – CD-jóváhagyásra vár |
-| `whispering_wilds` | Suttogó Rengeteg | Vadon (erdő) | 50×35 | zöld félhomály · nyugtalan · titokzatos | Alap harc: 8 spórás 4 csoportban | Javaslat – CD-jóváhagyásra vár |
-| `spore_crypt` | Spórakripta | Dungeon (instance) | 40×30 | szűk · nyirkos · fojtogató | Szűk terek (2 tile széles folyosók), 8 spórás és 4 kriptaspórás (elit) | Javaslat – CD-jóváhagyásra vár |
-| `mycelium_sanctum` | Micéliumszentély | Boss-terem (a dungeon vége) | 20×15 | baljós · lüktető · fenséges | 1 boss (Spóraanya), 2 támadási minta, győzelmi állapot | Javaslat – CD-jóváhagyásra vár |
+| `lantern_hollow` | Lámpásvölgy | Település, biztonságos zóna | 40×30 | meleg · békés · lámpásfényes | Kiindulópont, 3 NPC, újraéledési pont (Örökmécses) | Elfogadva (CD, D-019, 2026-11-29) |
+| `whispering_wilds` | Suttogó Rengeteg | Vadon (erdő) | 50×35 | zöld félhomály · nyugtalan · titokzatos | Alap harc: 8 spórás 4 csoportban | Elfogadva (CD, D-019, 2026-11-29) |
+| `spore_crypt` | Spórakripta | Dungeon (instance) | 40×30 | szűk · nyirkos · fojtogató | Szűk terek (2 tile széles folyosók), 8 spórás és 4 kriptaspórás (elit) | Elfogadva (CD, D-019, 2026-11-29) |
+| `mycelium_sanctum` | Micéliumszentély | Boss-terem (a dungeon vége) | 20×15 | baljós · lüktető · fenséges | 1 boss (Spóraanya), 2 támadási minta, győzelmi állapot | Elfogadva (CD, D-019, 2026-11-29) |
 
 Szintsáv: az M1-ben nincs szintrendszer, ezért a helyszíneknek nincs szintsávjuk.
 
@@ -66,9 +67,9 @@ A kiemelt, C-méretű elemeket (öreg fák, kriptakapu) a `locations.json → pr
 
 | ID | Név | Helyszín | Szerep | Állapot |
 |---|---|---|---|---|
-| `sporeling` | Spórás | Suttogó Rengeteg (és a Spórakripta) | Alap ellenség (`enemy`) | Javaslat – CD-jóváhagyásra vár (név) |
-| `crypt_sporeling` | Kriptaspórás | Spórakripta | Erősebb változat ugyanabból a vázból (`elite`) | Javaslat – CD-jóváhagyásra vár (név) |
-| `spore_mother` | Spóraanya | Micéliumszentély | Boss (`boss`) | Javaslat – CD-jóváhagyásra vár (név) |
+| `sporeling` | Spórás | Suttogó Rengeteg (és a Spórakripta) | Alap ellenség (`enemy`) | Elfogadva (CD, D-019, 2026-11-29) (név) |
+| `crypt_sporeling` | Kriptaspórás | Spórakripta | Erősebb változat ugyanabból a vázból (`elite`) | Elfogadva (CD, D-019, 2026-11-29) (név) |
+| `spore_mother` | Spóraanya | Micéliumszentély | Boss (`boss`) | Elfogadva (CD, D-019, 2026-11-29) (név) |
 
 ### 4.1 Spórás (`sporeling`) – az „egyszerű ellenfél”
 Térdig érő, sétáló gomba rozsdavörös, krémszín pöttyös kalappal. A spawnja körül járőrözik (64 px), 128 px-en belül
@@ -86,7 +87,7 @@ A spórás nagyobb, sötétebb változata zölden világító lemezekkel. Ugyana
 ### 4.3 Spóraanya (`spore_mother`) – boss
 Hatalmas gombaanya gyökértömeggel és maszkszerű, sápadt arccal. Javasolt vászon: 128×128 px (4×4 tile), ehhez az Art Director és a CD megerősítése kell.
 A szentélybe lépve ébred fel, és nem hagyja el az arénát. A halála után aktiválódik a győzelmi portál (`W`).
-- **Javasolt értékek:** 450 HP · 35 px/s · 2,0 s szünet a támadások között.
+- **Javasolt értékek:** 1000 HP (D-020, korábban 450; a QA újramérése után véglegesítendő) · 35 px/s · 2,0 s szünet a támadások között.
 - **Választási szabály:** ha a játékos 96 px-en belül van → Kalapcsapás, különben → Spóra-sortűz. Mindig a játékos felé fordul.
 
 | Minta | Sebzés | Telegraph (windup) | Hitbox | Aktív / visszaállás | Olvashatóság és ellenjáték |
@@ -98,13 +99,13 @@ Bővítési ötlet (nem része az M1-nek, külön döntést igényel): 50% HP al
 
 ## 5. NPC-k
 
-> **Javaslat – CD-jóváhagyásra vár:** nevek és párbeszédek. Adat: `game/data/world/npcs.json` (a pozíció a `spawn_tile` mezőben, tile-koordinátában).
+> **Elfogadva (CD, D-019, 2026-11-29):** nevek. A párbeszédek szövege a World Designer hatáskörében finomítható. Adat: `game/data/world/npcs.json` (a pozíció a `spawn_tile` mezőben, tile-koordinátában).
 
 | ID | Név | Helyszín | Funkció | Állapot |
 |---|---|---|---|---|
-| `keeper_edra` | Edra, a mécsesőr | Lámpásvölgy, az Örökmécses mellett (22,14) | Az újraéledési pont őre: elmagyarázza a büntetés nélküli újraéledést (D-014) | Javaslat – CD-jóváhagyásra vár |
-| `elder_halvard` | Halvard, a falu öregje | Lámpásvölgy, a tér délkeleti sarka (22,18) | Üdvözlő: bemutatja a falut, és a kripta felé irányítja a játékost (narratív cél) | Javaslat – CD-jóváhagyásra vár |
-| `scout_liss` | Liss, a felderítő | Lámpásvölgy, a keleti kapu (36,13) | Harci tanácsadó: elmagyarázza a telegraphokat és a kitérést, mielőtt a játékos kilép az erdőbe | Javaslat – CD-jóváhagyásra vár |
+| `keeper_edra` | Edra, a mécsesőr | Lámpásvölgy, az Örökmécses mellett (22,14) | Az újraéledési pont őre: elmagyarázza a büntetés nélküli újraéledést (D-014) | Elfogadva (CD, D-019, 2026-11-29) |
+| `elder_halvard` | Halvard, a falu öregje | Lámpásvölgy, a tér délkeleti sarka (22,18) | Üdvözlő: bemutatja a falut, és a kripta felé irányítja a játékost (narratív cél) | Elfogadva (CD, D-019, 2026-11-29) |
+| `scout_liss` | Liss, a felderítő | Lámpásvölgy, a keleti kapu (36,13) | Harci tanácsadó: elmagyarázza a telegraphokat és a kitérést, mielőtt a játékos kilép az erdőbe | Elfogadva (CD, D-019, 2026-11-29) |
 
 Az NPC-k az M1-ben csak párbeszédet adnak (egymás után lejátszott sorok). Bolt, küldetés és jutalom nincs.
 
@@ -114,7 +115,7 @@ Az M1-ben nincs küldetésrendszer. A slice narratív kerete egyetlen, szóban e
 
 | ID | Cím | Helyszín | Összefoglaló | Állapot |
 |---|---|---|---|---|
-| `story_spore_mother` | A kihunyt pecsétek | Lámpásvölgy → Micéliumszentély | Halvard elmondja, hogy a Rengeteg mélyén lévő kriptából jönnek a gombalények. A játékos végigjárja az erdőt és a kriptát, legyőzi a Spóraanyát, a szentély lámpásoltára (győzelmi portál) pedig visszaviszi a faluba. Csak narratív keret, rendszerszintű követés nincs. | Javaslat – CD-jóváhagyásra vár |
+| `story_spore_mother` | A kihunyt pecsétek | Lámpásvölgy → Micéliumszentély | Halvard elmondja, hogy a Rengeteg mélyén lévő kriptából jönnek a gombalények. A játékos végigjárja az erdőt és a kriptát, legyőzi a Spóraanyát, a szentély lámpásoltára (győzelmi portál) pedig visszaviszi a faluba. Csak narratív keret, rendszerszintű követés nincs. | Elfogadva (CD, D-019, 2026-11-29) |
 
 ## 7. Rejtett felfedezések (titkos specializációk nyomai)
 
@@ -128,8 +129,8 @@ Az M1-ben nincs küldetésrendszer. A slice narratív kerete egyetlen, szóban e
 
 | Fogalom | Jelentés |
 |---|---|
-| Aldmor | A világ javasolt munkaneve (Javaslat – CD-jóváhagyásra vár). |
-| Mohaszél | Erdős határvidék Aldmoron, a vertical slice régiója (Javaslat – CD-jóváhagyásra vár). |
+| Aldmor | A világ neve (W-003, Elfogadva (CD, D-019, 2026-11-29)). |
+| Mohaszél | Erdős határvidék Aldmoron, a vertical slice régiója (W-003, Elfogadva (CD, D-019, 2026-11-29)). |
 | Micélium | A föld alatti, élő gombafonal-hálózat, amely a holtakból és a sötétből spóralényeket formál. |
 | Lámpásvölgy (`lantern_hollow`) | Kis falu Mohaszélen, a slice kiindulópontja és újraéledési helye. |
 | Örökmécses | Lámpásvölgy szent lángja a falu terén, az újraéledési pont (térképjel: `S`, 3×2-es blokk; a kezdőpont, `P`, előtte van). |

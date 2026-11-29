@@ -1,6 +1,6 @@
 # Micéliumszentély (`mycelium_sanctum`)
 
-> **Állapot:** Javaslat – CD-jóváhagyásra vár (név és leírás). A térkép és az adatok munkaverzióként használhatók.
+> **Állapot:** Elfogadva (CD, D-019, 2026-11-29) (név és leírás). A térkép és az adatok munkaverzióként használhatók.
 > **Adat:** `game/data/world/locations.json` · **Térkép:** `game/data/world/maps/mycelium_sanctum.txt`
 
 | Mező | Érték |

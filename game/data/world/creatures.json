@@ -96,7 +96,7 @@
       "role": "boss",
       "location": "mycelium_sanctum",
       "balance_status": "proposal",
-      "hp": 450,
+      "hp": 1000,
       "damage": 25,
       "move_speed": 35,
       "attack_cooldown": 2.0,
