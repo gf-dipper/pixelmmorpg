@@ -67,10 +67,12 @@ func test_radius_boundary() -> void:
 	var m: PlayerCombatModel = _model()
 	var shrine: Vector2 = Vector2(100, 100)
 	m.receive_hit(DamageInfo.create(20))
-	assert_eq(m.try_shrine_heal(shrine + Vector2(57, 0), _pivots(shrine)), 0, "57 px: too far")
-	assert_eq(m.try_shrine_heal(shrine + Vector2(40, 40), _pivots(shrine)), 0, "56.6 px diagonal: too far")
+	var r: float = m.regen.shrine_radius
+	assert_eq(r, 97.0, "radius from player.json")
+	assert_eq(m.try_shrine_heal(shrine + Vector2(r + 1.0, 0), _pivots(shrine)), 0, "radius + 1 px: too far")
+	assert_eq(m.try_shrine_heal(shrine + Vector2(69, 69), _pivots(shrine)), 0, "97.6 px diagonal: too far")
 	assert_eq(m.health.hp, 80, "unchanged far away")
-	assert_eq(m.try_shrine_heal(shrine + Vector2(56, 0), _pivots(shrine)), 20, "56 px: inside (inclusive)")
+	assert_eq(m.try_shrine_heal(shrine + Vector2(0, -r), _pivots(shrine)), 20, "radius px north: inside (inclusive)")
 	assert_eq(m.health.hp, 100, "full")
 
 
@@ -139,6 +141,43 @@ func test_regen_ticks_show_no_number() -> void:
 	assert_eq(hud.active_damage_numbers().size(), 0, "no floating number for regen ticks")
 
 
+## Every walkable cell of the 1-cell ring around the S block (8 neighbours, corners included) and
+## the P cell: their feet point (MapData.cell_feet) must be within shrine_radius of the real pivot.
+func test_radius_covers_every_walkable_cell_around_the_s_block() -> void:
+	var world: WorldData = WorldData.load_from()
+	var map: MapData = world.map_for(world.respawn_location_id())
+	var block: Array[Vector2i] = map.find_glyph("S")
+	assert_eq(block.size(), 6, "3x2 S block")
+	var lo: Vector2i = block[0]
+	var hi: Vector2i = block[0]
+	for c: Vector2i in block:
+		lo = Vector2i(mini(lo.x, c.x), mini(lo.y, c.y))
+		hi = Vector2i(maxi(hi.x, c.x), maxi(hi.y, c.y))
+	assert_eq(hi - lo, Vector2i(2, 1), "3 wide, 2 high")
+	# Pivot: the bottom edge of the middle bottom cell (respawn_shrine.json pivot (48, 108) is drawn there).
+	var pivot: Vector2 = Vector2((lo.x + 1) * MapData.TILE_SIZE + (MapData.TILE_SIZE >> 1), (hi.y + 1) * MapData.TILE_SIZE)
+	var radius: float = _model().regen.shrine_radius
+	var checked: int = 0
+	var worst: float = 0.0
+	for y: int in range(lo.y - 1, hi.y + 2):
+		for x: int in range(lo.x - 1, hi.x + 2):
+			var cell: Vector2i = Vector2i(x, y)
+			if block.has(cell) or not map.is_walkable(cell):
+				continue
+			var d: float = MapData.cell_feet(cell).distance_to(pivot)
+			worst = maxf(worst, d)
+			checked += 1
+			assert_true(d <= radius, "ring cell %s: %.1f px <= %.0f" % [cell, d, radius])
+	assert_true(checked >= 10, "most ring cells are walkable (%d)" % checked)
+	assert_true(worst > 96.0, "the corner cells set the radius (worst %.1f px)" % worst)
+	var p_cell: Vector2i = map.first_glyph(MapData.PLAYER_SPAWN_GLYPH)
+	assert_true(MapData.cell_feet(p_cell).distance_to(pivot) <= radius, "P cell inside the radius")
+	# The pivot used here is the one the game uses.
+	var flow: GameFlow = GameFlow.new()
+	_add(flow)
+	assert_eq(flow.current_location.shrine_positions()[0], pivot, "same pivot as the placed Everflame")
+
+
 func test_game_flow_heals_near_the_town_shrine() -> void:
 	var flow: GameFlow = GameFlow.new()
 	_add(flow)
@@ -149,12 +188,9 @@ func test_game_flow_heals_near_the_town_shrine() -> void:
 	player.input_enabled = false
 	player.apply_damage(DamageInfo.create(50))
 	await _ticks(3)
-	# The P tile is ~64 px from the pivot: outside the 56 px radius.
-	assert_true(player.global_position.distance_to(shrines[0]) > 56.0, "P is outside the radius")
-	assert_eq(player.get_health(), 50, "no heal on P")
-	player.global_position = shrines[0] + Vector2(0, 20)
-	await _ticks(2)
-	assert_eq(player.get_health(), 100, "full heal in front of the Everflame")
+	# The P tile (~64 px from the pivot) is inside the radius: the player heals right where they stand.
+	assert_true(player.global_position.distance_to(shrines[0]) <= 97.0, "P is inside the radius")
+	assert_eq(player.get_health(), 100, "full heal on P")
 	var texts: Array[String] = []
 	for number: Node in flow.hud.call("active_damage_numbers"):
 		texts.append(str(number.call("get_text")))

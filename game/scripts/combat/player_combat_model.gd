@@ -55,6 +55,9 @@ var flash_left: float = 0.0
 ## Short green flash after an Everflame heal (the hurt flash has priority).
 var heal_flash_left: float = 0.0
 var heal_flash_time: float = 0.25
+## Set by the owner before every step(): a creature is engaging the player or an active, living
+## boss is present (D-021 "no healing in combat"). Keeps the regeneration timer at 0.
+var engaged: bool = false
 var knockback_velocity: Vector2 = Vector2.ZERO
 
 
@@ -112,7 +115,7 @@ func step(intent: CombatIntent, delta: float) -> Vector2:
 	hurt_invulnerable_left = _countdown(hurt_invulnerable_left, delta)
 	flash_left = _countdown(flash_left, delta)
 	heal_flash_left = _countdown(heal_flash_left, delta)
-	var regen_hp: int = regen.step(health, delta)
+	var regen_hp: int = regen.step(health, delta, engaged)
 	if regen_hp > 0:
 		healed.emit(regen_hp, "regen")
 	if is_dead():
@@ -198,6 +201,7 @@ func respawn() -> void:
 	flash_left = 0.0
 	knockback_velocity = Vector2.ZERO
 	heal_flash_left = 0.0
+	engaged = false
 	movement.locked = false
 	regen.reset()
 	health.reset()

@@ -1,10 +1,14 @@
 class_name RegenModel
 extends RefCounted
-## Healing rules (GDD D-021). Pure logic (A-006): no Node, the owner calls step(health, delta) every
-## physics tick and notify_combat() on every landed hit taken and every attack started.
+## Healing rules (GDD D-021). Pure logic (A-006): no Node, the owner calls step(health, delta, engaged)
+## every physics tick and notify_combat() on every landed hit taken and every attack started.
 ##
-## 1. Out-of-combat regeneration: after `out_of_combat_delay` seconds without taking damage and
-##    without starting an attack, the player regains `regen_per_second` hp/s up to the maximum.
+## 1. Out-of-combat regeneration: the player is "in combat" while (a) a hit landed on them or they
+##    started an attack within the last `out_of_combat_delay` seconds, (b) a living creature is
+##    engaging them (EnemyBrain state in ENGAGING_STATES) or (c) an active, living boss is present.
+##    (b) and (c) arrive as the `engaged` flag of step() (the Player gathers them, duck-typed); every
+##    engaged tick restarts the timer. After `out_of_combat_delay` seconds out of combat the player
+##    regains `regen_per_second` hp/s up to the maximum.
 ##    Fractional hp is accumulated; only whole hp are applied (Health stays integer).
 ## 2. Everflame (respawn_shrine): a living player whose feet are within `shrine_radius` px of the
 ##    shrine's pivot is healed to full at once (the village is a safe zone, no combat rule applies).
@@ -12,7 +16,11 @@ extends RefCounted
 
 const DEFAULT_DELAY: float = 6.0
 const DEFAULT_REGEN: float = 2.0
-const DEFAULT_SHRINE_RADIUS: float = 56.0
+const DEFAULT_SHRINE_RADIUS: float = 97.0
+## EnemyBrain states in which a living creature is fighting the player (it only ever targets the
+## "player" group): chasing, telegraphing, attacking/charging, recovering, stunned after a charge.
+## Not engaging: idle, patrol, return (leash: it gave up), dead.
+const ENGAGING_STATES: PackedStringArray = ["chase", "windup", "attack", "recovery", "stunned"]
 ## Float residue tolerance (sums of 1/60 s steps): 6.0 s = exactly 360 ticks, 1 hp = exactly 30 ticks.
 const EPSILON: float = 0.000001
 
@@ -54,10 +62,19 @@ func is_out_of_combat() -> bool:
 	return calm_time + EPSILON >= out_of_combat_delay
 
 
-## One tick. Returns the whole hp healed in this tick (0 most ticks).
-func step(health: Health, delta: float) -> int:
+## True when a creature in EnemyBrain state `state_name` is engaging the player.
+static func is_engaging_state(state_name: String) -> bool:
+	return ENGAGING_STATES.has(state_name)
+
+
+## One tick. `engaged`: a creature is engaging the player or an active boss is alive (keeps the
+## player in combat, the timer restarts). Returns the whole hp healed in this tick (0 most ticks).
+func step(health: Health, delta: float, engaged: bool = false) -> int:
 	if health == null or health.is_dead():
 		accumulator = 0.0
+		return 0
+	if engaged:
+		notify_combat()
 		return 0
 	if not is_out_of_combat():
 		calm_time += delta

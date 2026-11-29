@@ -132,6 +132,7 @@ func simulate(intent: int, delta: float) -> void:
 func simulate_intent(intent: CombatIntent, delta: float) -> void:
 	simulation_tick += 1
 	_last_move_intent = intent.move
+	combat.engaged = is_engaged_by_creatures()
 	velocity = combat.step(intent, delta)
 	move_and_slide()
 	# Intent-based: walking into a wall still plays the walk animation (classic RPG feel).
@@ -216,6 +217,30 @@ func apply_damage(info: DamageInfo) -> bool:
 func try_shrine_heal(shrine_pivots: Array[Vector2]) -> int:
 	_ensure_models()
 	return combat.try_shrine_heal(global_position, shrine_pivots)
+
+
+## D-021 combat check (b) + (c): true while a living creature of the "enemies" group is engaging
+## the player (RegenModel.ENGAGING_STATES) or an active, living boss ("bosses" group) is present.
+## Duck-typed: get_state_name(), is_dead(), is_active() are optional. Only the current location is in
+## the tree, so creatures of other locations never count.
+func is_engaged_by_creatures() -> bool:
+	if not is_inside_tree():
+		return false
+	var tree: SceneTree = get_tree()
+	for boss: Node in tree.get_nodes_in_group(&"bosses"):
+		if _creature_alive(boss) and boss.has_method(&"is_active") and bool(boss.call(&"is_active")):
+			return true
+	for enemy: Node in tree.get_nodes_in_group(&"enemies"):
+		if _creature_alive(enemy) and enemy.has_method(&"get_state_name") \
+				and RegenModel.is_engaging_state(str(enemy.call(&"get_state_name"))):
+			return true
+	return false
+
+
+static func _creature_alive(creature: Node) -> bool:
+	if not is_instance_valid(creature) or creature.is_queued_for_deletion():
+		return false
+	return not (creature.has_method(&"is_dead") and bool(creature.call(&"is_dead")))
 
 
 func get_facing() -> Direction4.Dir:

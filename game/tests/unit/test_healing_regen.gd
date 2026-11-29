@@ -33,12 +33,12 @@ func test_values_come_from_player_json() -> void:
 	var heal: Dictionary = _config().get("heal", {})
 	assert_eq(float(heal.get("out_of_combat_delay", -1.0)), 6.0, "player.json heal.out_of_combat_delay")
 	assert_eq(float(heal.get("regen_per_second", -1.0)), 2.0, "player.json heal.regen_per_second")
-	assert_eq(int(heal.get("shrine_radius", -1)), 56, "player.json heal.shrine_radius")
+	assert_eq(int(heal.get("shrine_radius", -1)), 97, "player.json heal.shrine_radius")
 	assert_eq(str(heal.get("shrine_heal", "")), "full", "player.json heal.shrine_heal")
 	var m: PlayerCombatModel = _model()
 	assert_eq(m.regen.out_of_combat_delay, 6.0, "delay loaded")
 	assert_eq(m.regen.regen_per_second, 2.0, "regen loaded")
-	assert_eq(m.regen.shrine_radius, 56.0, "radius loaded")
+	assert_eq(m.regen.shrine_radius, 97.0, "radius loaded")
 	assert_true(m.regen.shrine_heal_full, "full heal")
 
 
@@ -204,3 +204,107 @@ func _trace() -> Array[int]:
 		m.step(CombatIntent.create(D.NONE, attack), DT)
 		out.append(m.health.hp)
 	return out
+
+
+# --- "in combat" also while creatures engage the player (D-021 (b), (c)) ------------------------
+
+func test_engaged_flag_blocks_regen_while_only_dodging() -> void:
+	# Boss fight where the player only dodges (no hit taken, no attack started): the active boss keeps
+	# the player in combat (engaged), so there is no regen however long it lasts.
+	var m: PlayerCombatModel = _model()
+	_hit(m, 40)
+	var dodge_left: CombatIntent = CombatIntent.create(D.LEFT, false, true)
+	var dodge_right: CombatIntent = CombatIntent.create(D.RIGHT, false, true)
+	for tick: int in 60 * 30:
+		m.engaged = true
+		var intent: CombatIntent = _idle()
+		if tick % 60 == 0:
+			intent = dodge_left if (tick / 60) % 2 == 0 else dodge_right
+		m.step(intent, DT)
+		assert_eq(m.regen.calm_time, 0.0, "engaged: timer stays at 0 (tick %d)" % tick)
+	assert_eq(m.health.hp, 60, "no regen during 30 s of dodging an active boss")
+	# The boss dies (engaged false): regen after the normal delay.
+	m.engaged = false
+	_run(m, _idle(), 360 + 29)
+	assert_eq(m.health.hp, 60, "nothing in the first 6.5 s - 1 tick")
+	_run(m, _idle(), 1)
+	assert_eq(m.health.hp, 61, "first hp 6.5 s after the fight ended")
+
+
+func test_engaging_states() -> void:
+	for state: String in ["chase", "windup", "attack", "recovery", "stunned"]:
+		assert_true(RegenModel.is_engaging_state(state), "%s engages" % state)
+	for state: String in ["idle", "patrol", "return", "dead", ""]:
+		assert_false(RegenModel.is_engaging_state(state), "%s does not engage" % state)
+
+
+func test_regen_starts_6_s_after_the_enemy_leashes() -> void:
+	# Pure EnemyBrain (sporeling from creatures.json) chases the player, then the player runs beyond
+	# the leash range: the creature returns (gives up) and 6 s later the regeneration starts.
+	var creature: Dictionary = CreatureDb.find("sporeling")
+	assert_false(creature.is_empty(), "sporeling exists")
+	var brain: EnemyBrain = EnemyBrain.new()
+	brain.configure(creature, Vector2.ZERO, 1)
+	var enemy_pos: Vector2 = Vector2.ZERO
+	var m: PlayerCombatModel = _model()
+	_hit(m, 30)
+	var near: Vector2 = Vector2(brain.aggro_range * 0.75, 0)
+	var far: Vector2 = Vector2(brain.leash_range + 200.0, 0)
+	var last_engaged: int = -1
+	var first_heal: int = -1
+	var saw_return: bool = false
+	for tick: int in 60 * 20:
+		var target: Vector2 = near if tick < 60 else far # 1 s in aggro range, then out of the leash
+		enemy_pos += brain.step(DT, enemy_pos, target, true) * DT
+		var state: String = brain.get_state_name()
+		saw_return = saw_return or state == "return"
+		m.engaged = RegenModel.is_engaging_state(state)
+		if m.engaged:
+			last_engaged = tick
+		var before: int = m.health.hp
+		m.step(_idle(), DT)
+		if m.health.hp > before and first_heal < 0:
+			first_heal = tick
+	assert_true(last_engaged >= 59, "the creature engaged while the player was near (last tick %d)" % last_engaged)
+	assert_true(saw_return, "the creature leashed (return)")
+	assert_eq(first_heal - last_engaged, 390, "first hp 6.5 s (360 + 30 ticks) after the creature gave up")
+
+
+func test_player_node_engaged_by_active_boss_and_chasing_enemy() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var player: Player = (load("res://scenes/entities/player.tscn") as PackedScene).instantiate() as Player
+	player.input_enabled = false
+	tree.root.add_child(player)
+	var boss: BossSporeMother = (load("res://scenes/entities/boss_spore_mother.tscn") as PackedScene).instantiate() as BossSporeMother
+	boss.position = Vector2(2000, 2000)
+	tree.root.add_child(boss)
+	boss.set_physics_process(false) # frozen: it never attacks, the player only dodges
+	var enemy: Enemy = (load("res://scenes/entities/enemy.tscn") as PackedScene).instantiate() as Enemy
+	enemy.configure(CreatureDb.find("sporeling"))
+	enemy.position = Vector2(-2000, -2000)
+	tree.root.add_child(enemy)
+	enemy.set_physics_process(false)
+
+	assert_false(player.is_engaged_by_creatures(), "dormant boss + idle enemy: not in combat")
+	player.apply_damage(DamageInfo.create(30))
+	boss.activate()
+	assert_true(player.is_engaged_by_creatures(), "active, living boss: in combat")
+	for tick: int in 60 * 10:
+		player.external_dodge = tick % 60 == 0
+		player.simulate_intent(player.read_combat_intent(), DT)
+	assert_eq(player.get_health(), 70, "dodging an active boss for 10 s: no regen")
+	boss.apply_damage(DamageInfo.create(1000000))
+	assert_true(boss.is_dead(), "boss dead")
+	assert_false(player.is_engaged_by_creatures(), "dead boss: out of combat")
+	enemy.brain.state = EnemyBrain.State.CHASE
+	assert_true(player.is_engaged_by_creatures(), "chasing enemy: in combat")
+	enemy.brain.state = EnemyBrain.State.RETURN
+	assert_false(player.is_engaged_by_creatures(), "returning (leashed) enemy: out of combat")
+	for i: int in 390:
+		player.simulate_intent(CombatIntent.create(), DT)
+	assert_eq(player.get_health(), 71, "regen 6.5 s after the last engaged tick")
+
+	for node: Node in [player, boss, enemy]:
+		if is_instance_valid(node):
+			tree.root.remove_child(node)
+			node.free()
