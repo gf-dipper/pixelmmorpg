@@ -17,7 +17,7 @@
       "also_in": ["spore_crypt"],
       "balance_status": "proposal",
       "hp": 30,
-      "damage": 8,
+      "damage": 12,
       "move_speed": 55,
       "patrol_speed": 30,
       "patrol_radius": 64,
@@ -31,7 +31,7 @@
         {
           "id": "sporeling_headbutt",
           "pattern": "melee_arc",
-          "damage": 8,
+          "damage": 12,
           "windup": 0.5,
           "active_time": 0.15,
           "recovery": 0.6,

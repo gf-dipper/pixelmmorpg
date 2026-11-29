@@ -75,8 +75,9 @@ A kiemelt, C-méretű elemeket (öreg fák, kriptakapu) a `locations.json → pr
 Térdig érő, sétáló gomba rozsdavörös, krémszín pöttyös kalappal. A spawnja körül járőrözik (64 px), 128 px-en belül
 észreveszi és üldözi a játékost, 288 px után visszatér a helyére.
 - **Javasolt értékek:** 30 HP · 55 px/s · 1,8 s támadási cooldown · 32 px támadási táv.
-- **Öklelés (`melee_arc`):** 8 sebzés. **Telegraph 0,5 s:** lekuporodik, a kalapja felvillan. **Hitbox:** téglalap, 32×24 px, közvetlenül előtte (a nézési irányba forgatva). Ellenjáték: oldalra lépés vagy kitérés.
+- **Öklelés (`melee_arc`):** 12 sebzés (D-022, korábban 8; a QA újramérése után véglegesítendő). **Telegraph 0,5 s:** lekuporodik, a kalapja felvillan. **Hitbox:** téglalap, 32×24 px, közvetlenül előtte (a nézési irányba forgatva). Ellenjáték: oldalra lépés vagy kitérés.
 - Loot: nincs az M1-ben.
+- *Megjegyzés (D-022):* a CD a kézi végigjátszáskor túl könnyűnek találta a játékot, ezért a sebzés 8 → 12. A QA BAL-002 célja: passzív (nem kitérő) játéknál a játékos 6–10 spórás-találatot éljen túl.
 
 ### 4.2 Kriptaspórás (`crypt_sporeling`) – elit
 A spórás nagyobb, sötétebb változata zölden világító lemezekkel. Ugyanaz a csontváz és animációkészlet, kiegészítve egy roham-animációval.
