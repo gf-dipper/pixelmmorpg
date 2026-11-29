@@ -6,8 +6,20 @@ extends SceneTree
 
 const TEST_ROOT: String = "res://tests/unit"
 
+var _started: bool = false
 
-func _initialize() -> void:
+
+# Tests run from the first main-loop iteration, not in _initialize(): by then the root viewport is
+# inside the tree, so nodes added by tests get _ready(). Tests may `await` frames
+# (e.g. `await get_tree().physics_frame`), the runner awaits every test method.
+func _process(_delta: float) -> bool:
+	if not _started:
+		_started = true
+		_run_all()
+	return false
+
+
+func _run_all() -> void:
 	var files: PackedStringArray = PackedStringArray()
 	_collect_test_files(TEST_ROOT, files)
 	files.sort()
@@ -31,7 +43,8 @@ func _initialize() -> void:
 			total += 1
 			instance.call("clear_results")
 			instance.call("before_each")
-			instance.call(name)
+			# Test methods may be coroutines (e.g. `await` physics frames in scene tests).
+			await instance.call(name)
 			instance.call("after_each")
 			assertions += int(instance.call("get_assertion_count"))
 			var failures: PackedStringArray = instance.call("get_failures")
