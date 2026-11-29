@@ -18,8 +18,11 @@ const TILE_SIZE: int = 32
 const NONE: Vector2i = Vector2i(-1, -1)
 const GROUND: String = "ground"
 ## Semantics drawn by multi-tile props (PropPlacer, docs/specs/M1_SCALE_BPLUS.md 4.6): the tile layer shows the
-## ground under them, atlas_for() returns NONE.
+## ground under them, atlas_for() returns NONE. Exception: a dense "tree" cell (forest wall, 2+ "T" side
+## neighbours) keeps the dark 1-tile tree tile as its floor, so the wall reads closed between the tree props
+## (Art Director, TASK-M1-A5); only the lone tree shows the ground.
 const PROP_SEMANTICS: PackedStringArray = ["tree", "house", "house_door", "prop_obstacle"]
+const TREE: String = "tree"
 ## The 9 contract keys (M1_INTERFACES 3.).
 const SLICE_KEYS: PackedStringArray = ["tl", "t", "tr", "l", "c", "r", "bl", "b", "br"]
 ## Optional extension keys (ART_BIBLE 7.1): 1-wide strips, their ends, a lone tile, inner corners.
@@ -272,11 +275,14 @@ func clamp_to_grid(grid: Vector2i) -> void:
 
 ## The object/world-layer tile at (x, y) of `map` (terrain under markers, ground excluded:
 ## the ground layer draws it). NONE when nothing is drawn or the semantic has no tile here.
-## Prop cells (PROP_SEMANTICS: trees, houses, "o") are NONE too: the prop is a sprite, the ground shows below.
+## Prop cells (PROP_SEMANTICS: lone trees, houses, "o") are NONE too: the prop is a sprite, the ground shows
+## below. Dense tree cells (forest wall) keep the tree tile as a dark floor.
 func atlas_for(map: MapData, x: int, y: int) -> Vector2i:
 	var cell: Vector2i = Vector2i(x, y)
 	var semantic: String = map.terrain_semantic_at(cell)
-	if semantic.is_empty() or semantic == GROUND or PROP_SEMANTICS.has(semantic):
+	if semantic.is_empty() or semantic == GROUND:
+		return NONE
+	if PROP_SEMANTICS.has(semantic) and not (semantic == TREE and not PropPlacer.is_lone_tree(map, cell)):
 		return NONE
 	return atlas_for_semantic(map, cell, semantic)
 

@@ -75,6 +75,51 @@ func test_descriptor_is_read() -> void:
 	assert_eq(shape.position, Vector2(0, -3), "trunk centre relative to the pivot")
 
 
+func test_house_door_variants_null_collision_and_shadow() -> void:
+	var root: String = TMP + "_house"
+	_png(root + "/house_5x3/house_5x3_d2.png", Vector2i(160, 128))
+	_png(root + "/house_5x3/house_5x3_d1.png", Vector2i(160, 128), Color("7a4625"))
+	_json(root + "/house_5x3/house_5x3.json", {"id": "house_5x3", "variants": ["house_5x3_d2.png"],
+		"door_variants": {"2": "house_5x3_d2.png", "1": "house_5x3_d1.png"}, "size": [160, 128], "pivot": [80, 128],
+		"footprint": [5, 3], "collision": {"rect": [-80, -96, 160, 96]}, "main_building": false, "wall_h": 56,
+		"door_rect": {"2": [-13, -50, 26, 50]}})
+	_png(root + "/victory_portal/victory_portal_bplus.png", Vector2i(128, 80))
+	_json(root + "/victory_portal/victory_portal.json", {"id": "victory_portal", "variants": ["victory_portal_bplus.png"],
+		"size": [64, 80], "pivot": [32, 76], "footprint": [2, 1], "collision": null, "frames": 2, "fps": 0, "walkable": true})
+	_png(root + "/barrel/barrel_a.png", Vector2i(32, 48))
+	_json(root + "/barrel/barrel.json", {"id": "barrel", "variants": ["barrel_a.png"], "size": [32, 48], "pivot": [16, 46],
+		"collision": {"rect": [-12, -8, 24, 9]}, "biomes": ["village"], "shadow": {"ellipse": [3, -1, 13, 4]}})
+	var library: PropLibrary = PropLibrary.create(root)
+	var house: PropDef = library.find("house_5x3")
+	assert_not_null(house, "house found")
+	if house == null:
+		return
+	assert_eq(house.variant_count(), 2, "door variants added to the variant list")
+	assert_eq(house.variant_for_door(2, Vector2i.ZERO), 0, "door column 2")
+	assert_eq(house.variant_for_door(1, Vector2i.ZERO), 1, "door column 1")
+	assert_eq(house.variant_for_door(4, Vector2i.ZERO), 0, "unknown column -> variants[0]")
+	var legend: Dictionary = WorldData.load_from().legend
+	var map: MapData = MapData.from_text(".......\n.HHHHH.\n.HHHHH.\n.HDHHH.\n.......\n..WW.o.", legend)
+	var placer: PropPlacer = PropPlacer.place(map, "village", library)
+	var placed: Dictionary = placer.by_kind("house")[0]
+	assert_eq(str(placed["id"]), "house_5x3", "house_<w>x<h> asset")
+	assert_eq(int(placed["variant"]), 1, "the door_variants image of column 1")
+	assert_eq(placed["pivot_px"], Vector2(32 + 80, 4 * 32), "pivot: bottom edge middle of the block")
+	var portal_def: PropDef = library.find("victory_portal")
+	assert_true(portal_def.no_collision, "collision: null")
+	assert_eq(portal_def.effective_collision(), Rect2(), "no collision rect")
+	assert_false((placer.by_kind("portal")[0]["collision_rect"] as Rect2).has_area(), "portal: no collision")
+	var barrel: Dictionary = placer.by_kind("obstacle")[0]
+	assert_eq(str(barrel["id"]), "barrel", "village barrel asset")
+	var shadow: Node2D = WorldProps.make_shadow(barrel)
+	assert_not_null(shadow, "barrel has a shadow")
+	if shadow != null:
+		_nodes.append(shadow)
+		assert_eq((shadow as GroundShadow).size, Vector2i(26, 8), "2 * radii")
+		assert_eq(shadow.position, (barrel["pivot_px"] as Vector2) + Vector2(3, -1), "offset from the pivot")
+	assert_true(WorldProps.make_shadow(placed) == null, "no shadow field -> none")
+
+
 func test_animated_prop_uses_the_looping_sprite() -> void:
 	var root: String = TMP + "_anim"
 	_png(root + "/respawn_shrine/respawn_shrine.png", Vector2i(96 * 4, 96))

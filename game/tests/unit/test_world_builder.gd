@@ -62,7 +62,8 @@ func test_prop_cells_have_no_tile_collision_but_blocks_keep_it() -> void:
 				if WorldBuilder.cell_has_collision(layers[1], cell) != expected:
 					wrong.append("%s'%s'" % [cell, map.glyph_at(cell)])
 				var glyph: String = map.glyph_at(cell)
-				if "THDo".contains(glyph) and layers[1].get_cell_source_id(cell) == WorldBuilder.SOURCE_TILESET:
+				var prop_floor: bool = "HDo".contains(glyph) or (glyph == "T" and PropPlacer.is_lone_tree(map, cell))
+				if prop_floor and layers[1].get_cell_source_id(cell) == WorldBuilder.SOURCE_TILESET:
 					wrong.append("%s'%s' has a world tile" % [cell, glyph])
 				if (glyph == "H" or glyph == "D") and placer.tile_free_cells.has(cell):
 					wrong.append("%s house cell lost its tile collision" % cell)
@@ -123,8 +124,8 @@ func test_real_tileset_is_used_when_present() -> void:
 	builder.populate(layers[0], layers[1])
 	assert_eq(layers[0].get_cell_source_id(Vector2i(5, 5)), WorldBuilder.SOURCE_TILESET, "ground from the PNG")
 	assert_eq(layers[1].get_cell_source_id(Vector2i(19, 15)), WorldBuilder.SOURCE_TILESET, "path from the PNG")
-	# B+: the tree is a prop, the forest-wall cell keeps an invisible collision tile (no tree tile).
-	assert_eq(layers[1].get_cell_atlas_coords(Vector2i(0, 0)), TilesetDef.PLACEHOLDER_BLANK, "no tree tile, blank collider")
+	# B+: the forest-wall cell keeps the dark tree tile as its floor (the trees are props on top).
+	assert_eq(layers[1].get_cell_source_id(Vector2i(0, 0)), WorldBuilder.SOURCE_TILESET, "forest wall floor from the PNG")
 	assert_true(WorldBuilder.cell_has_collision(layers[1], Vector2i(0, 0)), "forest wall cell collides")
 	var water: Vector2i = map.first_glyph("~")
 	assert_eq(layers[1].get_cell_source_id(water), WorldBuilder.SOURCE_PLACEHOLDER, "missing water -> placeholder")

@@ -11,7 +11,8 @@ extends RefCounted
 ##   tree on every dense cell that is still farther than 1 cell (Chebyshev) from a tree. Ids: forest_wall,
 ##   then the biome tree. No prop collision: the whole block keeps its tile collision.
 ## - "H"/"D" block (4-connected) -> one house_<w>x<h> on the bounding box (pivot: bottom edge, middle);
-##   ids tried: house_<w>x<h>_d<door column>, house_<w>x<h>, else a placeholder house drawn on the block.
+##   ids tried: house_<w>x<h>_d<door column>, house_<w>x<h>, else a placeholder house drawn on the block; the
+##   asset's "door_variants"[door column] picks the image with the door in the right column.
 ##   No prop collision: the block keeps its tile collision.
 ## - "o" -> a small prop by biome (crypt / sanctum: pillar or dekor), cell hash; collision from the asset,
 ##   tile collision dropped.
@@ -21,6 +22,7 @@ extends RefCounted
 ## - locations.json "props": [{"id", "cell": [x, y]}] -> the explicit prop replaces the default one on that
 ##   (non-walkable) cell; its pivot is the cell's bottom middle (or the asset's "anchor", PropDef.pivot_on), so a
 ##   wide sprite (e.g. crypt_gate, pivot on the left pillar's foot) may reach over the neighbouring cells.
+## An asset with "collision": null never collides (its cells are then only blocked on the map).
 ## Every prop collision is clipped to the prop's own non-walkable cells: the map stays the single source of
 ## walkability (BFS, spawns, the E2E bot), a prop never blocks a walkable cell.
 ##
@@ -312,7 +314,7 @@ func _make(ids: PackedStringArray, kind: String, block: Rect2i, cells: Array, of
 	var anchor: Vector2i = Vector2i(block.position.x + (block.size.x - 1) / 2, block.end.y - 1)
 	var pivot: Vector2 = def.pivot_on(block) + offset
 	var collision: Rect2 = Rect2()
-	if collides:
+	if collides and not def.no_collision:
 		var own: Rect2 = Rect2(Vector2(block.position * T) - pivot, Vector2(block.size * T))
 		collision = def.effective_collision().intersection(own)
 		if collision.size.x < 1.0 or collision.size.y < 1.0:
@@ -328,7 +330,7 @@ func _make(ids: PackedStringArray, kind: String, block: Rect2i, cells: Array, of
 		"block": block,
 		"cells": cell_list,
 		"pivot_px": pivot,
-		"variant": def.variant_for_cell(anchor),
+		"variant": def.variant_for_door(door_col, anchor) if kind == "house" else def.variant_for_cell(anchor),
 		"door_col": door_col,
 		"collision_rect": collision,
 		"placeholder": placeholder,

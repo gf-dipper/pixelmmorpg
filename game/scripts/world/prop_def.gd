@@ -8,7 +8,12 @@ extends RefCounted
 ## - pivot: the foot point inside the frame = the Node origin = the y-sort point,
 ## - footprint: tiles covered on the map; the pivot sits on the bottom edge of the footprint, horizontally
 ##   in its middle,
-## - collision.rect: relative to the pivot (px); missing -> the whole footprint collides.
+## - collision.rect: relative to the pivot (px); missing -> the whole footprint collides; "collision": null ->
+##   no collision at all (e.g. the walkable victory portal),
+## - optional: "door_variants": {"<door column>": png} (houses: the image with the door in that column of the
+##   block, 0-based; missing column -> variants[0]), "shadow": {"ellipse": [dx, dy, rx, ry]} (engine-drawn
+##   ground shadow relative to the pivot), "anchor" (see pivot_on). Unknown fields (height_px, note, walkable,
+##   door_rect, main_building, wall_h) are ignored.
 ## Pure data, no Node. Also builds code-drawn placeholders (B+ size) for missing assets, and wraps the
 ## legacy single-PNG props (64x64 Everflame strip, 64x32 portal sheet) as fallbacks.
 
@@ -32,6 +37,13 @@ var footprint: Vector2i = Vector2i.ONE
 ## Collision relative to the pivot; `has_collision_rect` false = the whole footprint.
 var collision_rect: Rect2 = Rect2()
 var has_collision_rect: bool = false
+## "collision": null in the JSON: the prop never collides.
+var no_collision: bool = false
+## Door column -> index into variant_paths ("door_variants").
+var door_variants: Dictionary = {}
+## Ground shadow ellipse relative to the pivot: (dx, dy, rx, ry); has_shadow false = none.
+var shadow: Vector4 = Vector4.ZERO
+var has_shadow: bool = false
 var frames: int = 1
 var fps: float = 0.0
 ## Where the pivot sits on the footprint (optional JSON "anchor"): ANCHOR_BOTTOM_CENTER (default, the contract),
@@ -75,7 +87,9 @@ static func from_dict(data: Dictionary, base_dir: String, fallback_id: String = 
 		def.errors.append("footprint %s < 1x1" % def.footprint)
 		def.footprint = Vector2i.ONE
 	var collision: Variant = data.get("collision")
-	if typeof(collision) == TYPE_DICTIONARY:
+	if data.has("collision") and collision == null:
+		def.no_collision = true
+	elif typeof(collision) == TYPE_DICTIONARY:
 		var rect: Variant = (collision as Dictionary).get("rect")
 		if typeof(rect) == TYPE_ARRAY and (rect as Array).size() == 4:
 			def.collision_rect = Rect2(float(rect[0]), float(rect[1]), float(rect[2]), float(rect[3]))
@@ -103,6 +117,24 @@ static func from_dict(data: Dictionary, base_dir: String, fallback_id: String = 
 				def.variant_paths.append(path)
 			else:
 				def.errors.append("variant missing: %s" % path)
+	var doors: Variant = data.get("door_variants", {})
+	if typeof(doors) == TYPE_DICTIONARY:
+		for key: Variant in (doors as Dictionary).keys():
+			var door_path: String = base_dir.path_join(str(doors[key]))
+			if not (ResourceLoader.exists(door_path) or FileAccess.file_exists(door_path)):
+				def.errors.append("door variant missing: %s" % door_path)
+				continue
+			var index: int = def.variant_paths.find(door_path)
+			if index == -1:
+				index = def.variant_paths.size()
+				def.variant_paths.append(door_path)
+			def.door_variants[int(str(key))] = index
+	var shadow_raw: Variant = data.get("shadow")
+	if typeof(shadow_raw) == TYPE_DICTIONARY:
+		var ellipse: Variant = (shadow_raw as Dictionary).get("ellipse")
+		if typeof(ellipse) == TYPE_ARRAY and (ellipse as Array).size() == 4:
+			def.shadow = Vector4(float(ellipse[0]), float(ellipse[1]), float(ellipse[2]), float(ellipse[3]))
+			def.has_shadow = def.shadow.z > 0.0 and def.shadow.w > 0.0
 	return def
 
 
@@ -118,6 +150,15 @@ func variant_for_cell(cell: Vector2i) -> int:
 	return TilesetDef.variant_hash(cell.x, cell.y, VARIANT_SALT) % count
 
 
+## Variant with the door in column `door_col` ("door_variants"), else the cell-hash variant.
+func variant_for_door(door_col: int, cell: Vector2i) -> int:
+	if door_variants.has(door_col):
+		return int(door_variants[door_col])
+	if not door_variants.is_empty():
+		return 0
+	return variant_for_cell(cell)
+
+
 ## True when the prop is drawn for `biome` (no "biomes" list = every biome).
 func allows_biome(biome: String) -> bool:
 	return biomes.is_empty() or biomes.has(biome)
@@ -125,6 +166,8 @@ func allows_biome(biome: String) -> bool:
 
 ## The collision rectangle relative to the pivot: collision.rect, or the whole footprint when missing.
 func effective_collision() -> Rect2:
+	if no_collision:
+		return Rect2()
 	if has_collision_rect:
 		return collision_rect
 	return footprint_rect(footprint)

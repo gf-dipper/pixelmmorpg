@@ -17,6 +17,9 @@ B+ scale (docs/specs/M1_SCALE_BPLUS.md 4.6, 4.8): trees, houses, doors and "o" o
 (game/scripts/world/prop_placer.gd), the tile layer draws the biome ground under them. The reference is run with
 those glyphs mapped to "ground" (PROP_GLYPHS), so their expected value is the reference's ground variant of the
 cell; every other cell (and the 9-slice neighbourhood of the other semantics) is unchanged.
+Exception (Art Director): a dense "T" cell (2+ "T" side neighbours, the forest wall) keeps the dark tree tile as
+its floor; only the lone "T" (at most 1 "T" side neighbour, PropPlacer.is_lone_tree) is ground. The reference
+sees lone trees as LONE_TREE (mapped to "ground"), the terrain row keeps the real glyphs.
 
 Requirements: Pillow + numpy (same as tools/art/). Run after a map, legend or tileset JSON change:
   python3 tools/ci/gen_tileset_fixtures.py          # write the fixtures
@@ -35,7 +38,29 @@ import build_environment_review as ref  # noqa: E402
 
 OUT_DIR = ROOT / "game/tests/fixtures"
 # Glyphs drawn as props (PropPlacer): the tile layer shows the ground there (TilesetDef.PROP_SEMANTICS).
-PROP_GLYPHS = ("T", "H", "D", "o")
+PROP_GLYPHS = ("H", "D", "o")
+# Stand-in glyph of a lone "T" while the reference renders (dense "T" stays "tree").
+LONE_TREE = "\x01"
+
+
+def mark_lone_trees(rows: list[str]) -> list[str]:
+    """Rows with every lone "T" (at most 1 "T" side neighbour) replaced by LONE_TREE."""
+    h = len(rows)
+    out = []
+    for y, row in enumerate(rows):
+        cells = list(row)
+        for x, glyph in enumerate(row):
+            if glyph != "T":
+                continue
+            n = 0
+            for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+                nx, ny = x + dx, y + dy
+                if 0 <= ny < h and 0 <= nx < len(rows[ny]) and rows[ny][nx] == "T":
+                    n += 1
+            if n <= 1:
+                cells[x] = LONE_TREE
+        out.append("".join(cells))
+    return out
 
 
 class _CellRef:
@@ -82,12 +107,15 @@ class _RecordingTileset(ref.Tileset):
 def build_fixtures() -> dict[str, str]:
     legend = json.loads((ref.DATA / "legend.json").read_text(encoding="utf-8"))["tiles"]
     legend = {glyph: ("ground" if glyph in PROP_GLYPHS else name) for glyph, name in legend.items()}
+    legend[LONE_TREE] = "ground"
     locations = json.loads((ref.DATA / "locations.json").read_text(encoding="utf-8"))["entries"]
     shim = _ImageShim(ref.Image)
     real_image = ref.Image
+    real_load_map = ref.load_map
     out: dict[str, str] = {}
     try:
         ref.Image = shim
+        ref.load_map = lambda loc: mark_lone_trees(real_load_map(loc))
         for loc in locations:
             problems: list[str] = []
             ts = _RecordingTileset(loc["biome"])
@@ -95,7 +123,7 @@ def build_fixtures() -> dict[str, str]:
             canvas = shim.last
             assert canvas is not None
             h, w = len(rows), len(rows[0])
-            terrain = ["".join(r) for r in ref.resolve_underlying(rows)]
+            terrain = ["".join(r) for r in ref.resolve_underlying(real_load_map(loc))]
             atlas = [[canvas.pasted.get((x, y)) for x in range(w)] for y in range(h)]
             doc = {
                 "_generated_by": "tools/ci/gen_tileset_fixtures.py (reference: tools/art/build_environment_review.py)",
@@ -109,6 +137,7 @@ def build_fixtures() -> dict[str, str]:
             out[loc["id"]] = _dump(doc)
     finally:
         ref.Image = real_image
+        ref.load_map = real_load_map
     return out
 
 

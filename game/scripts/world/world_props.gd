@@ -61,6 +61,20 @@ static func make_sprite(def: PropDef, variant: int, placement: Dictionary = {}) 
 	return sprite
 
 
+## The asset's ground shadow ("shadow": {"ellipse": [dx, dy, rx, ry]}, relative to the pivot) as an engine-drawn
+## GroundShadow, or null. The Location puts it under FloorProps, so it is always drawn below the characters.
+static func make_shadow(placement: Dictionary) -> Node2D:
+	var def: PropDef = placement.get("def")
+	if def == null or not def.has_shadow:
+		return null
+	var shadow: GroundShadow = GroundShadow.new()
+	var anchor: Vector2i = placement.get("anchor", Vector2i.ZERO)
+	shadow.name = "Shadow_%s_%d_%d" % [str(placement.get("id", "")), anchor.x, anchor.y]
+	shadow.size = Vector2i(roundi(def.shadow.z * 2.0), roundi(def.shadow.w * 2.0))
+	shadow.position = (placement["pivot_px"] as Vector2) + Vector2(def.shadow.x, def.shadow.y)
+	return shadow
+
+
 ## StaticBody2D on the "world" layer covering `rect` (relative to the parent's origin).
 static func make_body(rect: Rect2) -> StaticBody2D:
 	var body: StaticBody2D = StaticBody2D.new()

@@ -47,7 +47,7 @@ var _built: bool = false
 
 @onready var ground_layer: TileMapLayer = $Ground
 @onready var world_layer: TileMapLayer = $World
-## Flat floor decals under everything y-sorted (currently empty: the portal y-sorts with the props).
+## Flat floor decals under everything y-sorted: the props' ground shadows (the portal y-sorts with the props).
 @onready var floor_props: Node2D = $FloorProps
 @onready var entities: Node2D = $Entities
 @onready var props_root: Node2D = $Entities/Props
@@ -187,6 +187,9 @@ func _build_props() -> void:
 		var node: Node2D = WorldProps.make_prop(placement)
 		props_root.add_child(node)
 		props.append(node)
+		var shadow: Node2D = WorldProps.make_shadow(placement)
+		if shadow != null:
+			floor_props.add_child(shadow)
 		match str(placement["kind"]):
 			"shrine":
 				shrines.append(node)
