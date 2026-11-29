@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "keeper_edra",
+      "name": "Edra, a mécsesőr",
+      "location": "lantern_hollow",
+      "role": "respawn_keeper",
+      "spawn_tile": [21, 13],
+      "facing": "down",
+      "dialogue": [
+        "Az Örökmécses fénye vigyáz rád, vándor.",
+        "Ha odakint elbuksz, a láng visszahív ide. Semmit sem veszítesz el, csak egy kis büszkeséget.",
+        "A spórák félnek a fénytől. Ezért ég ez a láng már háromszáz éve."
+      ],
+      "visual_brief": "Woman in her forties, calm and upright. Long dark-auburn braid, warm amber eyes. Layered cream and ochre robe with a deep red sash, a small brass lantern hanging from the belt, sleeves rolled up, soot on her fingers. Idle: holds the lantern slightly raised, flame flicker (2-4 frames). 64x64 canvas, adult anime proportions."
+    },
+    {
+      "id": "elder_halvard",
+      "name": "Halvard, a falu öregje",
+      "location": "lantern_hollow",
+      "role": "greeter",
+      "spawn_tile": [22, 18],
+      "facing": "down",
+      "dialogue": [
+        "Üdv Lámpásvölgyben! Ritkán jár erre idegen, mióta a Rengeteg elkezdett suttogni.",
+        "Az erdő mélyén van egy régi kripta. Onnan jönnek a gombalények... és valami nagyobb is van odalent.",
+        "Ha elég bátor vagy, nézz utána. A falu hálás lesz."
+      ],
+      "visual_brief": "Old man, tall but slightly stooped, white short beard and bushy eyebrows, kind tired eyes. Moss-green wool coat over a brown tunic, a gnarled walking staff with a tiny lantern tied to the top. Idle: leans on the staff, beard/coat sway (2-4 frames). 64x64 canvas, adult anime proportions (not chibi)."
+    },
+    {
+      "id": "scout_liss",
+      "name": "Liss, a felderítő",
+      "location": "lantern_hollow",
+      "role": "combat_tutor",
+      "spawn_tile": [36, 13],
+      "facing": "left",
+      "dialogue": [
+        "Az út keletre a Suttogó Rengetegbe vezet. Ott már nem véd a mécses.",
+        "A spórások lekuporodnak, mielőtt öklelnek. Ha látod a kalapjuk villanását, lépj el, vagy vetődj ki!",
+        "A kriptában nagyobbak is vannak. Azok nekifutnak – oldalra térj ki, és üss, amíg kábultan állnak."
+      ],
+      "visual_brief": "Young woman, lean and alert. Short ash-blonde hair with a side fringe, sharp green eyes. Dark green hooded short cloak, leather bracers, brown trousers and boots, a short bow on the back and a quiver. Idle: arms crossed, hood edge and cloak flutter (2-4 frames). 64x64 canvas, adult anime proportions."
+    }
+  ]
+}

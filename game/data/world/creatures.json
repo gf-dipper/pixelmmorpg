@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "conventions": {
+    "units": "Distances and sizes in px (1 tile = 32 px), speeds in px/s, times in seconds.",
+    "hitbox_rect": "size = [width, depth] for a creature facing down; rotated with the facing direction (4 directions).",
+    "hitbox_circle": "size = [radius].",
+    "hitbox_origin": "front = hitbox starts at the creature's front edge in the facing direction; self = centred on the creature; projectile = attached to each projectile.",
+    "windup": "Telegraph duration before the hitbox becomes active (readable, dodgeable window).",
+    "assumed_player": "Proposal baseline used for these numbers: player 100 HP, ~110 px/s walk speed, dodge ~0.25 s i-frames. Owned by the Lead Programmer / QA."
+  },
+  "entries": [
+    {
+      "id": "sporeling",
+      "name": "Spórás",
+      "role": "enemy",
+      "location": "whispering_wilds",
+      "also_in": ["spore_crypt"],
+      "balance_status": "proposal",
+      "hp": 30,
+      "damage": 8,
+      "move_speed": 55,
+      "patrol_speed": 30,
+      "patrol_radius": 64,
+      "attack_cooldown": 1.8,
+      "aggro_range": 128,
+      "leash_range": 288,
+      "attack_range": 32,
+      "telegraph_time": 0.5,
+      "hurtbox": {"shape": "circle", "size": [10]},
+      "attacks": [
+        {
+          "id": "sporeling_headbutt",
+          "pattern": "melee_arc",
+          "damage": 8,
+          "windup": 0.5,
+          "active_time": 0.15,
+          "recovery": 0.6,
+          "hitbox": {"shape": "rect", "size": [32, 24], "origin": "front"},
+          "telegraph": "Squats down, cap pulses bright for the windup, then lunges 8 px forward."
+        }
+      ],
+      "ai": "patrol -> chase (inside aggro_range) -> attack (inside attack_range) -> return to spawn when the player is beyond leash_range.",
+      "loot": "none in M1",
+      "visual_brief": "Knee-high walking mushroom, about 28-32 px tall on a 64x64 canvas. Rounded rust-red cap with cream spots, pale stubby body, two short root-legs, two small black bead eyes under the cap rim. Bouncy, slightly comical but hostile. Idle: cap breathing; walk: hopping waddle; attack: squat (windup, cap brightens) + headbutt lunge; hurt: cap squash + spore puff; death: collapses into a puff of spores and a flat cap. 4 directions."
+    },
+    {
+      "id": "crypt_sporeling",
+      "name": "Kriptaspórás",
+      "role": "elite",
+      "location": "spore_crypt",
+      "base": "sporeling",
+      "balance_status": "proposal",
+      "hp": 70,
+      "damage": 12,
+      "move_speed": 60,
+      "patrol_speed": 30,
+      "patrol_radius": 48,
+      "attack_cooldown": 2.2,
+      "aggro_range": 160,
+      "leash_range": 320,
+      "attack_range": 32,
+      "telegraph_time": 0.45,
+      "hurtbox": {"shape": "circle", "size": [13]},
+      "attacks": [
+        {
+          "id": "crypt_sporeling_headbutt",
+          "pattern": "melee_arc",
+          "damage": 12,
+          "windup": 0.45,
+          "active_time": 0.15,
+          "recovery": 0.6,
+          "hitbox": {"shape": "rect", "size": [36, 26], "origin": "front"},
+          "telegraph": "Same read as the sporeling headbutt, slightly faster."
+        },
+        {
+          "id": "crypt_sporeling_charge",
+          "pattern": "charge",
+          "damage": 15,
+          "windup": 0.8,
+          "active_time": 0.55,
+          "recovery": 1.0,
+          "charge_speed": 240,
+          "charge_distance": 128,
+          "use_when_distance": [64, 160],
+          "hitbox": {"shape": "rect", "size": [28, 28], "origin": "self"},
+          "telegraph": "Digs root-legs in and scrapes the floor, the glowing gills flare green; a faint dust line marks the charge direction. Charges in a straight line (locked direction), then is dazed for the recovery time (punish window). Stops early on walls."
+        }
+      ],
+      "ai": "Like sporeling; prefers the charge when the player is 64-160 px away and in a straight, unobstructed line.",
+      "loot": "none in M1",
+      "visual_brief": "Same body rig as the sporeling, scaled up: about 40-44 px tall on a 64x64 canvas. Cap is a dark grey-violet, cracked, with bioluminescent green gills visible under the rim and small bone fragments stuck to it. Thicker root-legs. Reuses the sporeling animation set (idle, walk, attack, hurt, death) plus a charge windup (2-3 frames) and a charge loop (2 frames). 4 directions."
+    },
+    {
+      "id": "spore_mother",
+      "name": "Spóraanya",
+      "role": "boss",
+      "location": "mycelium_sanctum",
+      "balance_status": "proposal",
+      "hp": 450,
+      "damage": 25,
+      "move_speed": 35,
+      "attack_cooldown": 2.0,
+      "aggro_range": 320,
+      "attack_range": 96,
+      "telegraph_time": 0.9,
+      "activation": "Wakes when the player enters the room (aggro_range covers the whole arena); does not leave the arena.",
+      "hurtbox": {"shape": "circle", "size": [28]},
+      "attacks": [
+        {
+          "id": "spore_mother_cap_slam",
+          "pattern": "slam_aoe",
+          "damage": 25,
+          "windup": 1.0,
+          "active_time": 0.2,
+          "recovery": 1.2,
+          "use_when_distance": [0, 96],
+          "hitbox": {"shape": "circle", "size": [64], "origin": "self"},
+          "telegraph": "Rises up on her root mass, cap lifts high; a ground ring (64 px radius) fills in from the centre for the full windup. Slam at the end, camera micro-shake. Counterplay: walk out of the ring or dodge through it at impact; the 1.2 s recovery is the main damage window."
+        },
+        {
+          "id": "spore_mother_spore_volley",
+          "pattern": "projectile",
+          "damage": 12,
+          "windup": 0.7,
+          "active_time": 2.4,
+          "recovery": 0.8,
+          "projectile_count": 3,
+          "spread_deg": 30,
+          "projectile_speed": 120,
+          "projectile_range": 288,
+          "use_when_distance": [96, 320],
+          "hitbox": {"shape": "circle", "size": [6], "origin": "projectile"},
+          "telegraph": "Cap swells and its spots glow, three spore orbs form on the cap rim for the windup, then fire in a fan aimed at the player's position at release time. Slow, bright orbs: side-step between them, dodge, or hide behind the pillars ('o' blocks projectiles)."
+        }
+      ],
+      "ai": "Turns to face the player. If the player is within 96 px -> cap slam, otherwise -> spore volley. Waits attack_cooldown between attacks, drifting slowly towards the player. On death: victory state, the victory portal ('W') activates.",
+      "loot": "none in M1 (victory state only)",
+      "visual_brief": "Huge mushroom matriarch, proposed 128x128 canvas (4x4 tiles; needs Art Director / CD confirmation as an exception to the 64x64 character canvas). Broad, drooping violet-grey cap with glowing pale-green spots, a mass of writhing roots and mycelium threads as her lower body, a gaunt, mask-like pale face under the cap rim with hollow glowing eyes. Small sporelings sprouting on the roots (decorative). Animations: idle (cap breathing, 4 frames), move (root drag, 4 frames), slam windup + impact (6 frames), volley windup + release (5 frames), hurt (2 frames), death (6-8 frames: cap cracks, collapses, spores dissipate). Down-facing is the priority; left/right/up can be simplified for M1."
+    }
+  ]
+}

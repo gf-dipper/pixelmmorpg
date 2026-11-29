@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "lantern_hollow",
+      "name": "Lámpásvölgy",
+      "type": "town",
+      "biome": "village",
+      "size_tiles": [40, 30],
+      "map_file": "res://data/world/maps/lantern_hollow.txt",
+      "connections": [
+        {"to": "whispering_wilds", "via": ">", "arrive_via": "<"}
+      ],
+      "respawn_point": true,
+      "safe_zone": true,
+      "spawns": [],
+      "music_mood": "calm_warm"
+    },
+    {
+      "id": "whispering_wilds",
+      "name": "Suttogó Rengeteg",
+      "type": "wild",
+      "biome": "forest",
+      "size_tiles": [50, 35],
+      "map_file": "res://data/world/maps/whispering_wilds.txt",
+      "connections": [
+        {"to": "lantern_hollow", "via": "<", "arrive_via": ">"},
+        {"to": "spore_crypt", "via": ">", "arrive_via": "<"}
+      ],
+      "respawn_point": false,
+      "safe_zone": false,
+      "spawns": [
+        {"marker": "E", "creature": "sporeling"}
+      ],
+      "music_mood": "tense_mysterious"
+    },
+    {
+      "id": "spore_crypt",
+      "name": "Spórakripta",
+      "type": "dungeon",
+      "biome": "crypt",
+      "size_tiles": [40, 30],
+      "map_file": "res://data/world/maps/spore_crypt.txt",
+      "connections": [
+        {"to": "whispering_wilds", "via": "<", "arrive_via": ">"},
+        {"to": "mycelium_sanctum", "via": ">", "arrive_via": "<"}
+      ],
+      "respawn_point": false,
+      "safe_zone": false,
+      "spawns": [
+        {"marker": "E", "creature": "sporeling"},
+        {"marker": "L", "creature": "crypt_sporeling"}
+      ],
+      "music_mood": "dark_claustrophobic"
+    },
+    {
+      "id": "mycelium_sanctum",
+      "name": "Micéliumszentély",
+      "type": "boss_room",
+      "biome": "crypt_sanctum",
+      "size_tiles": [20, 15],
+      "map_file": "res://data/world/maps/mycelium_sanctum.txt",
+      "connections": [
+        {"to": "spore_crypt", "via": "<", "arrive_via": ">"},
+        {"to": "lantern_hollow", "via": "W", "arrive_via": "P", "condition": "boss_defeated"}
+      ],
+      "respawn_point": false,
+      "safe_zone": false,
+      "spawns": [
+        {"marker": "B", "creature": "spore_mother"}
+      ],
+      "music_mood": "intense_battle"
+    }
+  ]
+}

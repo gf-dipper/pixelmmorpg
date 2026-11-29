@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "coordinate_system": "Tile (x, y): x = column from the left, y = row from the top, both 0-based. 1 tile = 32x32 px. Tile centre in px = (x * 32 + 16, y * 32 + 16). One text line = one tile row.",
+  "tiles": {
+    ".": "ground",
+    ",": "ground_decor",
+    "=": "path",
+    "#": "wall",
+    "T": "tree",
+    "H": "house",
+    "D": "house_door",
+    "~": "water",
+    "b": "bridge",
+    "o": "prop_obstacle",
+    "S": "respawn_shrine",
+    "P": "player_spawn",
+    "E": "enemy_spawn",
+    "L": "elite_spawn",
+    "B": "boss_spawn",
+    "N": "npc_spawn",
+    ">": "exit_next",
+    "<": "exit_previous",
+    "W": "victory_portal"
+  },
+  "walkable": [".", ",", "=", "b", "P", "E", "L", "B", "N", ">", "<", "W"],
+  "markers": {
+    "P": "Player start and respawn point. Exactly one in the whole slice (lantern_hollow). Underlying tile: path.",
+    "E": "Spawn point of the location's enemy creature (see locations.json -> spawns). Underlying tile: ground.",
+    "L": "Spawn point of the location's elite creature (see locations.json -> spawns). Underlying tile: ground.",
+    "B": "Boss spawn: centre of the boss footprint (see locations.json -> spawns). Underlying tile: ground.",
+    "N": "NPC position; the NPC is identified by npcs.json -> spawn_tile. Underlying tile: path or ground.",
+    ">": "Transition zone to the next location (all adjacent '>' tiles form one zone).",
+    "<": "Transition zone to the previous location.",
+    "W": "Victory portal: inactive and invisible until the boss is defeated, then walkable and transitions to lantern_hollow (respawn point).",
+    "S": "Respawn shrine prop (the Everflame), 2x2 tiles, blocks movement.",
+    "D": "House door, decorative, blocks movement in M1 (no interiors in the slice)."
+  },
+  "biome_notes": "Glyph meaning is identical on every map; the visual tile comes from the location's biome (locations.json -> biome). Example: '#' = garden fence / low stone wall in 'village', rock outcrop in 'forest', crypt stone wall in 'crypt'. '.' = grass in 'village'/'forest', stone floor in 'crypt'/'crypt_sanctum'."
+}
