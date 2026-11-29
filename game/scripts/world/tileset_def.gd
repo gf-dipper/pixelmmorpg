@@ -1,9 +1,14 @@
 class_name TilesetDef
 extends RefCounted
-## A biome tileset descriptor (docs/specs/M1_INTERFACES.md 3.):
+## A biome tileset descriptor (docs/specs/M1_INTERFACES.md 3., docs/ART_BIBLE.md 7.1):
 ##   game/assets/tiles/<biome>/<biome>_tiles.json + <biome>_tiles.png (32x32 grid).
 ## "tiles": semantic -> list of [x, y] (equal variants, picked by a deterministic cell hash)
-##          or 9-slice object {tl,t,tr,l,c,r,bl,b,br} (picked by the four side neighbours).
+##          or 9-slice object {tl,t,tr,l,c,r,bl,b,br + optional extension keys} (picked by the neighbours).
+## Optional: "connects_with" (semantic -> names that count as the same neighbour) and
+##           "nine_slice_variants" (semantic -> key -> list of cells, hash-picked).
+## The placement rule is identical to the reference implementation tools/art/envlib.py (nine_key) +
+## tools/art/build_environment_review.py, which draws art/review/environment_review.png
+## (verified cell by cell by test_tileset_reference.gd against fixtures generated from the reference).
 ## Also builds the code-generated palette placeholder tileset used when the PNG/JSON is missing.
 ## Pure logic: atlas_for(map, x, y) -> atlas coordinate, no Node needed.
 
@@ -12,14 +17,28 @@ const TILES_ROOT: String = "res://assets/tiles"
 const TILE_SIZE: int = 32
 const NONE: Vector2i = Vector2i(-1, -1)
 const GROUND: String = "ground"
+## The 9 contract keys (M1_INTERFACES 3.).
 const SLICE_KEYS: PackedStringArray = ["tl", "t", "tr", "l", "c", "r", "bl", "b", "br"]
-## Semantics that count as "the same" for the 9-slice neighbour rule
-## (the door is part of the house wall, a bridge does not cut the water body).
-const CONNECT_GROUPS: Dictionary = {
-	"house": ["house", "house_door"],
-	"water": ["water", "bridge"],
+## Optional extension keys (ART_BIBLE 7.1): 1-wide strips, their ends, a lone tile, inner corners.
+const EXTENSION_KEYS: PackedStringArray = ["v", "h", "v_t", "v_b", "h_l", "h_r", "single",
+	"in_tl", "in_tr", "in_bl", "in_br"]
+## Open sides (N=1, E=2, S=4, W=8; open = the neighbour is not the same family) -> key (envlib.KEY_OPEN).
+const KEY_BY_OPEN_MASK: Dictionary = {
+	0: "c", 1: "t", 4: "b", 8: "l", 2: "r",
+	9: "tl", 3: "tr", 12: "bl", 6: "br",
+	10: "v", 5: "h", 11: "v_t", 14: "v_b", 13: "h_l", 7: "h_r", 15: "single",
 }
-
+## Hash salts of the reference (build_environment_review.tile_hash): lists use 0, 9-slice variants 7.
+const LIST_SALT: int = 0
+const NINE_SLICE_VARIANT_SALT: int = 7
+## Default "same neighbour" groups, used only when a descriptor has no "connects_with" (the placeholder
+## and contract-only tilesets): the door is part of the house wall, a bridge does not cut the water body.
+const DEFAULT_CONNECTS_WITH: Dictionary = {
+	"house": ["house_door"],
+	"house_door": ["house"],
+	"water": ["bridge"],
+	"path": ["bridge"],
+}
 ## Placeholder atlas layout (source generated in code, see create_placeholder()).
 const PLACEHOLDER_LISTS: Dictionary = {
 	"ground": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0)],
@@ -44,6 +63,10 @@ var image: Image = null
 var is_placeholder: bool = false
 ## semantic -> Array[Vector2i] (variants) or Dictionary (slice key -> Vector2i).
 var tiles: Dictionary = {}
+## semantic -> Array[String]: other semantics that count as the same neighbour (the JSON "connects_with").
+var connects_with: Dictionary = DEFAULT_CONNECTS_WITH.duplicate(true)
+## semantic -> {slice key -> Array[Vector2i]} (the JSON "nine_slice_variants").
+var nine_slice_variants: Dictionary = {}
 var errors: PackedStringArray = PackedStringArray()
 
 
@@ -92,7 +115,7 @@ static func from_dict(definition: Dictionary, base_dir: String, biome_name: Stri
 			var slices: Dictionary = {}
 			for slice_key: Variant in (entry as Dictionary).keys():
 				var coords: Vector2i = _parse_coords(entry[slice_key])
-				if SLICE_KEYS.has(str(slice_key)) and coords != NONE:
+				if is_slice_key(str(slice_key)) and coords != NONE:
 					slices[str(slice_key)] = coords
 				else:
 					def.errors.append("'%s': invalid 9-slice entry '%s'" % [semantic, str(slice_key)])
@@ -100,7 +123,61 @@ static func from_dict(definition: Dictionary, base_dir: String, biome_name: Stri
 				def.tiles[semantic] = slices
 		else:
 			def.errors.append("'%s': must be a list or a 9-slice object" % semantic)
+	def._parse_connects_with(definition)
+	def._parse_nine_slice_variants(definition)
 	return def
+
+
+## True for a contract or an extension 9-slice key.
+static func is_slice_key(key: String) -> bool:
+	return SLICE_KEYS.has(key) or EXTENSION_KEYS.has(key)
+
+
+func _parse_connects_with(definition: Dictionary) -> void:
+	if not definition.has("connects_with"):
+		return  # contract-only descriptor: keep DEFAULT_CONNECTS_WITH
+	connects_with = {}
+	var raw: Variant = definition["connects_with"]
+	if typeof(raw) != TYPE_DICTIONARY:
+		errors.append("'connects_with' must be an object")
+		return
+	for key: Variant in (raw as Dictionary).keys():
+		var names: Variant = raw[key]
+		if typeof(names) != TYPE_ARRAY:
+			errors.append("'connects_with.%s' must be a list" % str(key))
+			continue
+		var list: Array[String] = []
+		for name: Variant in names:
+			list.append(str(name))
+		connects_with[str(key)] = list
+
+
+func _parse_nine_slice_variants(definition: Dictionary) -> void:
+	var raw: Variant = definition.get("nine_slice_variants", {})
+	if typeof(raw) != TYPE_DICTIONARY:
+		errors.append("'nine_slice_variants' must be an object")
+		return
+	for semantic_key: Variant in (raw as Dictionary).keys():
+		var semantic: String = str(semantic_key)
+		var per_key: Variant = raw[semantic_key]
+		if typeof(per_key) != TYPE_DICTIONARY:
+			errors.append("'nine_slice_variants.%s' must be an object" % semantic)
+			continue
+		var parsed: Dictionary = {}
+		for slice_key: Variant in (per_key as Dictionary).keys():
+			var cells: Array[Vector2i] = []
+			var values: Variant = per_key[slice_key]
+			if typeof(values) == TYPE_ARRAY:
+				for item: Variant in values:
+					var coords: Vector2i = _parse_coords(item)
+					if coords != NONE:
+						cells.append(coords)
+			if is_slice_key(str(slice_key)) and not cells.is_empty() and cells.size() == (values as Array).size():
+				parsed[str(slice_key)] = cells
+			else:
+				errors.append("'nine_slice_variants.%s.%s': invalid" % [semantic, str(slice_key)])
+		if not parsed.is_empty():
+			nine_slice_variants[semantic] = parsed
 
 
 ## Code-generated placeholder (no PNG): one flat palette colour family per semantic, biome-tinted
@@ -143,6 +220,12 @@ func all_atlas_coords() -> Array[Vector2i]:
 			if not seen.has(coords):
 				seen[coords] = true
 				result.append(coords)
+	for semantic: String in nine_slice_variants.keys():
+		for cells: Array in (nine_slice_variants[semantic] as Dictionary).values():
+			for coords: Vector2i in cells:
+				if not seen.has(coords):
+					seen[coords] = true
+					result.append(coords)
 	return result
 
 
@@ -169,6 +252,19 @@ func clamp_to_grid(grid: Vector2i) -> void:
 					slices.erase(key)
 			if slices.is_empty():
 				tiles.erase(semantic)
+	for semantic: String in nine_slice_variants.keys():
+		var per_key: Dictionary = nine_slice_variants[semantic]
+		for key: String in per_key.keys():
+			var kept_cells: Array[Vector2i] = []
+			for coords: Vector2i in per_key[key]:
+				if _in_grid(coords, grid):
+					kept_cells.append(coords)
+				else:
+					errors.append("'%s' variant '%s': %s outside the %s atlas" % [semantic, key, coords, grid])
+			if kept_cells.is_empty():
+				per_key.erase(key)
+			else:
+				per_key[key] = kept_cells
 
 
 ## The object/world-layer tile at (x, y) of `map` (terrain under markers, ground excluded:
@@ -192,29 +288,101 @@ func atlas_for_semantic(map: MapData, cell: Vector2i, semantic: String) -> Vecto
 	var entry: Variant = tiles[semantic]
 	if typeof(entry) == TYPE_ARRAY:
 		return variant_for(semantic, cell.x, cell.y)
-	var slices: Dictionary = entry
-	var key: String = slice_key(
+	var key: String = neighbour_key(map, cell, semantic)
+	return nine_slice_cell(semantic, key, cell.x, cell.y)
+
+
+## The 9-slice key at `cell` from the 8 neighbours (envlib.nine_key). "Same" = same semantic or listed
+## in connects_with[semantic]; a neighbour outside the map counts as same.
+func neighbour_key(map: MapData, cell: Vector2i, semantic: String) -> String:
+	return nine_key(
 		_connects(map, cell + Vector2i(0, -1), semantic),
+		_connects(map, cell + Vector2i(1, 0), semantic),
 		_connects(map, cell + Vector2i(0, 1), semantic),
 		_connects(map, cell + Vector2i(-1, 0), semantic),
-		_connects(map, cell + Vector2i(1, 0), semantic))
+		_connects(map, cell + Vector2i(-1, -1), semantic),
+		_connects(map, cell + Vector2i(1, -1), semantic),
+		_connects(map, cell + Vector2i(-1, 1), semantic),
+		_connects(map, cell + Vector2i(1, 1), semantic))
+
+
+## The atlas cell of a 9-slice semantic for `key`, with the fallbacks (resolved_slice_key) and the
+## optional nine_slice_variants (hash-picked, salt NINE_SLICE_VARIANT_SALT, as the reference).
+func nine_slice_cell(semantic: String, key: String, x: int, y: int) -> Vector2i:
+	var slices: Dictionary = tiles.get(semantic, {})
+	if slices.is_empty():
+		return NONE
+	var resolved: String = resolved_slice_key(slices, key)
+	if resolved.is_empty():
+		return slices.values()[0]
+	var options: Array = (nine_slice_variants.get(semantic, {}) as Dictionary).get(resolved, [])
+	if options.is_empty():
+		return slices[resolved]
+	return options[variant_hash(x, y, NINE_SLICE_VARIANT_SALT) % options.size()]
+
+
+## Fallback chain for a missing key: extension key -> contract base key (base_slice_key) -> "c".
+## Returns "" when even "c" is missing. Inner corners and "c" have the base key "c", so with the
+## M1 sheets this is identical to the reference (resolve_key: missing -> "c").
+static func resolved_slice_key(slices: Dictionary, key: String) -> String:
 	if slices.has(key):
-		return slices[key]
+		return key
+	if EXTENSION_KEYS.has(key):
+		var base: String = base_slice_key(key)
+		if slices.has(base):
+			return base
 	if slices.has("c"):
-		return slices["c"]
-	return slices.values()[0]
+		return "c"
+	return ""
+
+
+## The contract key (9 keys) a contract-only engine would choose for the same open sides.
+static func base_slice_key(key: String) -> String:
+	if SLICE_KEYS.has(key):
+		return key
+	if key.begins_with("in_"):
+		return "c"
+	var mask: int = -1
+	for open_mask: int in KEY_BY_OPEN_MASK.keys():
+		if KEY_BY_OPEN_MASK[open_mask] == key:
+			mask = open_mask
+	if mask < 0:
+		return "c"
+	return slice_key((mask & 1) == 0, (mask & 4) == 0, (mask & 8) == 0, (mask & 2) == 0)
 
 
 ## Deterministic variant of a list semantic for a cell (same map -> same picture every run).
+## Same hash as the reference (salt 0 for every list), so the game matches the review sheet.
 func variant_for(semantic: String, x: int, y: int) -> Vector2i:
 	var entry: Variant = tiles.get(semantic)
 	if typeof(entry) != TYPE_ARRAY or (entry as Array).is_empty():
 		return NONE
 	var variants: Array = entry
-	return variants[variant_hash(x, y, string_seed(semantic)) % variants.size()]
+	return variants[variant_hash(x, y, LIST_SALT) % variants.size()]
 
 
-## 9-slice piece for the four side neighbours (true = same semantic group continues there).
+## envlib.nine_key: the key for the 8 neighbours (true = the same family continues there).
+## Open sides -> KEY_BY_OPEN_MASK; with no open side and exactly one open diagonal -> inner corner.
+static func nine_key(north: bool, east: bool, south: bool, west: bool,
+		north_west: bool = true, north_east: bool = true, south_west: bool = true, south_east: bool = true) -> String:
+	var mask: int = (0 if north else 1) | (0 if east else 2) | (0 if south else 4) | (0 if west else 8)
+	var key: String = KEY_BY_OPEN_MASK[mask]
+	if key != "c":
+		return key
+	var open_diagonals: PackedStringArray = PackedStringArray()
+	if not north_west:
+		open_diagonals.append("in_tl")
+	if not north_east:
+		open_diagonals.append("in_tr")
+	if not south_west:
+		open_diagonals.append("in_bl")
+	if not south_east:
+		open_diagonals.append("in_br")
+	return open_diagonals[0] if open_diagonals.size() == 1 else "c"
+
+
+## Contract-only 9-slice key for the four side neighbours (true = same semantic group continues there).
+## Used as the fallback for a missing extension key.
 static func slice_key(up: bool, down: bool, left: bool, right: bool) -> String:
 	var vertical: String = "t" if not up else ("b" if not down else "")
 	var horizontal: String = "l" if not left else ("r" if not right else "")
@@ -223,11 +391,11 @@ static func slice_key(up: bool, down: bool, left: bool, right: bool) -> String:
 	return vertical + horizontal
 
 
-## Integer hash of a cell (non-negative, 32-bit), stable across runs and platforms.
+## Integer hash of a cell (non-negative, 31-bit), stable across runs and platforms. Identical to the
+## reference tools/art/build_environment_review.py tile_hash (Python ints; no overflow for map-sized x/y).
 static func variant_hash(x: int, y: int, salt: int = 0) -> int:
-	var h: int = (x * 374761393 + y * 668265263 + salt * 2246822519) & 0xFFFFFFFF
-	h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
-	return (h ^ (h >> 16)) & 0x7FFFFFFF
+	var h: int = (x * 73856093) ^ (y * 19349663) ^ (salt * 83492791)
+	return (h ^ (h >> 13)) & 0x7FFFFFFF
 
 
 static func string_seed(text: String) -> int:
@@ -242,8 +410,7 @@ func _connects(map: MapData, cell: Vector2i, semantic: String) -> bool:
 	if not map.in_bounds(cell):
 		return true
 	var other: String = map.terrain_semantic_at(cell)
-	var group: Array = CONNECT_GROUPS.get(semantic, [semantic])
-	return group.has(other)
+	return other == semantic or (connects_with.get(semantic, []) as Array).has(other)
 
 
 static func _parse_coords(value: Variant) -> Vector2i:

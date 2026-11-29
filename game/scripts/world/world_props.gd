@@ -1,11 +1,17 @@
 class_name WorldProps
 extends RefCounted
 ## Prop visuals that are separate images, not tiles (docs/specs/M1_INTERFACES.md 3.):
-## - respawn_shrine.png 64x64 (the 2x2 "S" block, the Everflame),
+## - respawn_shrine.png 64x64 (the 2x2 "S" block, the Everflame); when respawn_shrine_anim.png exists
+##   (N x 64x64 flame frames side by side, frame 0 = the static image) it loops at SHRINE_FPS,
 ## - victory_portal.png 64x32 = two 32x32 frames side by side: inactive, active.
 ## Missing PNG -> code-drawn palette placeholder. Collision of the shrine comes from the world tile layer.
 
+const LoopingSprite := preload("res://scripts/world/looping_sprite.gd")
 const SHRINE_TEXTURE: String = "res://assets/props/respawn_shrine/respawn_shrine.png"
+const SHRINE_ANIM_TEXTURE: String = "res://assets/props/respawn_shrine/respawn_shrine_anim.png"
+const SHRINE_SIZE: int = 64
+## Flame flicker rate of the animated Everflame (4 frames -> 0.67 s loop).
+const SHRINE_FPS: float = 6.0
 const PORTAL_TEXTURE: String = "res://assets/props/victory_portal/victory_portal.png"
 const T: int = MapData.TILE_SIZE
 
@@ -13,17 +19,37 @@ const T: int = MapData.TILE_SIZE
 ## Shrine sprite for a 2x2 block whose top-left cell is `top_left`. The Node origin is the bottom
 ## edge of the block (for y-sorting with characters); the sprite is drawn above it.
 static func make_shrine(top_left: Vector2i) -> Sprite2D:
-	var sprite: Sprite2D = Sprite2D.new()
+	var sprite: Sprite2D = LoopingSprite.new()
 	sprite.name = "RespawnShrine"
-	var texture: Texture2D = WorldBuilder.load_texture(SHRINE_TEXTURE)
-	if texture == null:
-		texture = ImageTexture.create_from_image(_paint_shrine())
-		sprite.set_meta("placeholder", true)
-	sprite.texture = texture
+	sprite.set("fps", SHRINE_FPS)
+	var texture: Texture2D = shrine_anim_texture()
+	if texture != null:
+		sprite.texture = texture
+		sprite.hframes = texture.get_width() / SHRINE_SIZE
+		sprite.set_meta("animated", true)
+	else:
+		texture = WorldBuilder.load_texture(SHRINE_TEXTURE)
+		if texture == null:
+			texture = ImageTexture.create_from_image(_paint_shrine())
+			sprite.set_meta("placeholder", true)
+		sprite.texture = texture
 	sprite.centered = false
 	sprite.offset = Vector2(0, -2 * T)
 	sprite.position = MapData.cell_to_pixel(top_left) + Vector2(0, 2 * T)
 	return sprite
+
+
+## The animated Everflame strip, or null when missing / not a row of 64x64 frames.
+static func shrine_anim_texture() -> Texture2D:
+	var texture: Texture2D = WorldBuilder.load_texture(SHRINE_ANIM_TEXTURE)
+	if texture == null:
+		return null
+	if texture.get_height() != SHRINE_SIZE or texture.get_width() < 2 * SHRINE_SIZE \
+			or texture.get_width() % SHRINE_SIZE != 0:
+		push_warning("WorldProps: %s is not a row of %dx%d frames, using the static shrine" % [
+			SHRINE_ANIM_TEXTURE, SHRINE_SIZE, SHRINE_SIZE])
+		return null
+	return texture
 
 
 ## Portal frames texture (64x32: inactive | active).

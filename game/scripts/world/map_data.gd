@@ -11,10 +11,13 @@ const NO_CELL: Vector2i = Vector2i(-1, -1)
 const PATH_GLYPH: String = "="
 const GROUND_GLYPH: String = "."
 const PLAYER_SPAWN_GLYPH: String = "P"
-## Markers that always stand on plain ground (legend.json "markers").
-const GROUND_MARKERS: String = "ELBW"
-## Markers that stand on the path when a path tile touches them, otherwise on ground.
-const PATH_OR_GROUND_MARKERS: String = "N<>S"
+## Glyphs drawn on the terrain underneath them (legend.json "markers" + the shrine "S").
+## Rule = the reference tools/art/build_environment_review.py resolve_underlying (ART_BIBLE 7.1), see
+## terrain_glyph_at.
+const TERRAIN_MARKERS: String = "PELBN<>WS"
+const SHRINE_GLYPH: String = "S"
+## Raw glyphs that count as path for the marker rule (path, player start, bridge).
+const PATH_LIKE_GLYPHS: String = "=Pb"
 ## Glyphs that are transition / event zones (a player must not be placed on them on arrival).
 const TRIGGER_GLYPHS: String = "<>W"
 const NEIGHBOURS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
@@ -114,22 +117,30 @@ func is_trigger(cell: Vector2i) -> bool:
 	return not glyph.is_empty() and TRIGGER_GLYPHS.contains(glyph)
 
 
-## The terrain glyph drawn at `cell`: markers are replaced by the tile underneath them
-## (P -> path; N, <, >, S -> path when a path tile touches them, else ground; E, L, B, W -> ground).
+## The terrain glyph drawn at `cell`: markers (and the shrine) are replaced by the tile underneath
+## them, exactly as the reference review mock (ART_BIBLE 7.1), so the game matches the review sheet:
+## - P -> path;
+## - any other marker / S -> path when at least 2 side neighbours are path-like ("=", "P", "b"),
+##   or it is on the map edge with at least 1 path-like neighbour, or it is S with 1 path-like neighbour;
+## - otherwise ground.
+## (legend.json says E/L/B stand on ground; on the M1 maps none of them has 2 path neighbours, and the
+## reference rule is the one the art was reviewed with.)
 func terrain_glyph_at(cell: Vector2i) -> String:
 	var glyph: String = glyph_at(cell)
-	if glyph.is_empty():
+	if glyph.is_empty() or not TERRAIN_MARKERS.contains(glyph):
 		return glyph
 	if glyph == PLAYER_SPAWN_GLYPH:
 		return PATH_GLYPH
-	if GROUND_MARKERS.contains(glyph):
-		return GROUND_GLYPH
-	if PATH_OR_GROUND_MARKERS.contains(glyph):
-		for offset: Vector2i in NEIGHBOURS:
-			if glyph_at(cell + offset) == PATH_GLYPH:
-				return PATH_GLYPH
-		return GROUND_GLYPH
-	return glyph
+	var path_neighbours: int = 0
+	for offset: Vector2i in NEIGHBOURS:
+		var other: String = glyph_at(cell + offset)
+		if not other.is_empty() and PATH_LIKE_GLYPHS.contains(other):
+			path_neighbours += 1
+	var on_edge: bool = cell.x == 0 or cell.y == 0 or cell.x == width - 1 or cell.y == height - 1
+	if path_neighbours >= 2 or (on_edge and path_neighbours >= 1) \
+			or (glyph == SHRINE_GLYPH and path_neighbours >= 1):
+		return PATH_GLYPH
+	return GROUND_GLYPH
 
 
 func terrain_semantic_at(cell: Vector2i) -> String:

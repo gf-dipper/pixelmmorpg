@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Generate the tileset placement fixtures from the REFERENCE implementation (docs/ART_BIBLE.md 7.1).
+
+The reference is tools/art/build_environment_review.py (render_map + envlib.nine_key); it draws
+art/review/environment_review.png. This script runs that very render_map on every location, records which
+atlas cell it pastes on every map cell, and writes one fixture per location:
+
+  game/tests/fixtures/tileset_expected_<location>.json
+    {"location", "biome", "width", "height",
+     "terrain": ["...=..", ...]          # resolved glyph under markers / S ("=" path, "." ground, else the glyph)
+     "atlas":   [[[x, y] | null, ...], ...]}   # the atlas cell drawn on each map cell, row-major
+
+The GDScript test (game/tests/unit/test_tileset_reference.gd) compares TilesetDef cell by cell against these,
+so the game and the review sheet show the same picture.
+
+Requirements: Pillow + numpy (same as tools/art/). Run after a map, legend or tileset JSON change:
+  python3 tools/ci/gen_tileset_fixtures.py          # write the fixtures
+  python3 tools/ci/gen_tileset_fixtures.py --check  # exit 1 if a fixture is stale
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/art"))
+import build_environment_review as ref  # noqa: E402
+
+OUT_DIR = ROOT / "game/tests/fixtures"
+
+
+class _CellRef:
+    """Stands in for a cropped tile image: remembers which atlas cell was cropped."""
+
+    def __init__(self, cell: list[int]) -> None:
+        self.cell = [int(cell[0]), int(cell[1])]
+
+
+class _RecordingCanvas:
+    """Stands in for the map image of render_map: records paste(tile, (px, py)), ignores the props."""
+
+    def __init__(self, size: tuple[int, int]) -> None:
+        self.width, self.height = size
+        self.pasted: dict[tuple[int, int], list[int]] = {}
+
+    def paste(self, tile: _CellRef, pos: tuple[int, int]) -> None:
+        self.pasted[(pos[0] // ref.T, pos[1] // ref.T)] = tile.cell
+
+    def alpha_composite(self, *_args: object, **_kwargs: object) -> None:
+        pass
+
+
+class _ImageShim:
+    """Replaces PIL.Image inside the reference module during render_map (only Image.new is redirected)."""
+
+    def __init__(self, real: object) -> None:
+        self._real = real
+        self.last: _RecordingCanvas | None = None
+
+    def new(self, _mode: str, size: tuple[int, int], *_args: object) -> _RecordingCanvas:
+        self.last = _RecordingCanvas(size)
+        return self.last
+
+    def __getattr__(self, name: str) -> object:
+        return getattr(self._real, name)
+
+
+class _RecordingTileset(ref.Tileset):
+    def crop(self, cell: list[int]) -> _CellRef:  # type: ignore[override]
+        return _CellRef(cell)
+
+
+def build_fixtures() -> dict[str, str]:
+    legend = json.loads((ref.DATA / "legend.json").read_text(encoding="utf-8"))["tiles"]
+    locations = json.loads((ref.DATA / "locations.json").read_text(encoding="utf-8"))["entries"]
+    shim = _ImageShim(ref.Image)
+    real_image = ref.Image
+    out: dict[str, str] = {}
+    try:
+        ref.Image = shim
+        for loc in locations:
+            problems: list[str] = []
+            ts = _RecordingTileset(loc["biome"])
+            _img, rows = ref.render_map(loc, legend, ts, problems)
+            canvas = shim.last
+            assert canvas is not None
+            h, w = len(rows), len(rows[0])
+            terrain = ["".join(r) for r in ref.resolve_underlying(rows)]
+            atlas = [[canvas.pasted.get((x, y)) for x in range(w)] for y in range(h)]
+            doc = {
+                "_generated_by": "tools/ci/gen_tileset_fixtures.py (reference: tools/art/build_environment_review.py)",
+                "location": loc["id"],
+                "biome": loc["biome"],
+                "width": w,
+                "height": h,
+                "terrain": terrain,
+                "atlas": atlas,
+            }
+            out[loc["id"]] = _dump(doc)
+    finally:
+        ref.Image = real_image
+    return out
+
+
+def _dump(doc: dict) -> str:
+    """Compact but diff-friendly: one map row per line."""
+    lines = ["{"]
+    for key in ("_generated_by", "location", "biome", "width", "height"):
+        lines.append(f"  {json.dumps(key)}: {json.dumps(doc[key])},")
+    lines.append('  "terrain": [')
+    lines.append(",\n".join(f"    {json.dumps(r)}" for r in doc["terrain"]))
+    lines.append("  ],")
+    lines.append('  "atlas": [')
+    lines.append(",\n".join(f"    {json.dumps(r, separators=(',', ':'))}" for r in doc["atlas"]))
+    lines.append("  ]")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="only compare, exit 1 if a fixture is stale")
+    args = ap.parse_args(argv)
+    stale = 0
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for loc_id, text in build_fixtures().items():
+        path = OUT_DIR / f"tileset_expected_{loc_id}.json"
+        current = path.read_text(encoding="utf-8") if path.exists() else None
+        if current == text:
+            print(f"up to date  {path.relative_to(ROOT)}")
+            continue
+        if args.check:
+            print(f"STALE       {path.relative_to(ROOT)}")
+            stale += 1
+        else:
+            path.write_text(text, encoding="utf-8")
+            print(f"written     {path.relative_to(ROOT)}")
+    return 1 if stale else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
