@@ -4,6 +4,23 @@
 > Formátum: `## YYYY-MM-DD – <cím>`, utána: ki, mit, melyik commitban, milyen ellenőrzéssel.
 
 
+
+## 2026-11-29 – M1 lezárása: boss-hangolás, gyógyulás, erősebb spórás, BUG-0007
+
+**Végezte:** World Designer (TASK-M1-W3, W4), Lead Programmer (TASK-M1-P8), QA (TASK-M1-Q5, Q6), koordinátor (integrálás, BUG-0007)
+
+- CD-döntések: D-018 (120 px/s), D-019 (nevek és világ-keret elfogadva), D-020 (hosszabb boss-harc), D-021 (gyógyulás –
+  a CD felhatalmazásával a koordinátor döntötte el), D-022 (spórás 12 sebzés). A CD többször végigjátszotta a játékot,
+  egyszer sem halt meg, a támadások jelzéseit könnyen kiismerhetőnek találta (QA E2E-001 jegyzőkönyv).
+- Spóraanya 450 → 1000 HP: a bot 47,5 s alatt győz, az átlagos játékos modellje ~85 s (BAL-003 teljesül, `final`).
+- Gyógyulás: harcon kívül 6 s után 2 HP/s; harcnak számít az üldöző/támadó lény és az aktív boss; az Örökmécses 97 px-en
+  belül azonnal teljes HP-t ad (zöld „+N”). A QA 10 független szélső esettel igazolta.
+- Spórás 8 → 12 sebzés: a passzív játékos 9 találatot bír ki (BAL-002 teljesül, `final`).
+- BUG-0007 (QA): a boss-gyűrű, a lény-telegraph és az árnyékok a talaj-réteg alatt voltak. Javítva: a `Ground` és `World`
+  réteg z_index −10. A QA reprója FIXED, az xvfb-képen a gyűrű látszik.
+- Eredmény: 280/280 Godot-teszt, `run_e2e.sh` ALL PLAYTHROUGHS PASSED, 16+1 pixel-perfect képernyőkép, a böngészős
+  változat frissítve. QA-javaslat: **az M1 elfogadható**.
+
 ## 2026-11-29 – B+ méretrend (D-017): a környezet a karakterhez igazítva
 
 **Végezte:** World Designer (TASK-M1-W2), Art Director (TASK-M1-A4 tanulmány, TASK-M1-A5), Lead Programmer (TASK-M1-P7), koordinátor (integrálás)

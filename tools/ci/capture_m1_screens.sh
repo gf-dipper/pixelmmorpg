@@ -13,7 +13,7 @@ SHOTS=(
   "02_lantern_hollow_dialogue|--start-location=lantern_hollow --dialogue=keeper_edra|wait:40"
   "03_whispering_wilds|--start-location=whispering_wilds|wait:30,move_right:40,wait:10"
   "04_combat_attack|--start-location=whispering_wilds --spawn=12,22|wait:30,move_left:8,attack:3,wait:3"
-  --start-location=spore_crypt --spawn=20,12|--start-location=spore_crypt --spawn=20,12|wait:40"
+  "05_spore_crypt|--start-location=spore_crypt --spawn=20,12|wait:12"
   "06_boss_arena|--start-location=mycelium_sanctum|wait:20,move_up:45,wait:50"
   "07_victory_portal|--start-location=mycelium_sanctum --boss-defeated|wait:30,move_up:120,wait:20"
   "08_victory_screen|--start-location=mycelium_sanctum --boss-defeated|wait:30,move_up:200,wait:45"
