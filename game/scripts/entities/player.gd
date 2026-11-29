@@ -62,11 +62,7 @@ var _restart_animation: bool = false
 
 func _ready() -> void:
 	add_to_group(GROUP)
-	var config: Dictionary = JsonData.load_dict(config_path)
-	if model == null:
-		model = MovementModel.from_config(config)
-	if combat == null:
-		combat = PlayerCombatModel.from_config(config, model)
+	_ensure_models()
 	model.facing_changed.connect(_on_model_facing_changed)
 	combat.attack_started.connect(_on_attack_started)
 	combat.attack_hitbox_changed.connect(_on_attack_hitbox_changed)
@@ -158,19 +154,35 @@ func respawn(at_position: Vector2) -> void:
 	respawned.emit()
 
 
+## Creates the movement and combat models on first use, so the public queries work even before the
+## Player enters the scene tree (e.g. GameFlow binds the HUD before add_child).
+func _ensure_models() -> void:
+	if model != null and combat != null:
+		return
+	var config: Dictionary = JsonData.load_dict(config_path)
+	if model == null:
+		model = MovementModel.from_config(config)
+	if combat == null:
+		combat = PlayerCombatModel.from_config(config, model)
+
+
 func is_dead() -> bool:
+	_ensure_models()
 	return combat.is_dead()
 
 
 func get_health() -> int:
+	_ensure_models()
 	return combat.health.hp
 
 
 func get_max_health() -> int:
+	_ensure_models()
 	return combat.health.max_hp
 
 
 func is_invulnerable() -> bool:
+	_ensure_models()
 	return combat.is_invulnerable()
 
 
