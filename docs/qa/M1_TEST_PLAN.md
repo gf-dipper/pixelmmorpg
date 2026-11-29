@@ -1,6 +1,6 @@
 # M1 tesztterv – Grafikai és technikai vertical slice
 
-> **Tulajdonos:** QA Engineer. **Feladat:** TASK-M1-Q1. **Utolsó frissítés:** 2026-11-29
+> **Tulajdonos:** QA Engineer. **Feladat:** TASK-M1-Q1. **Utolsó frissítés:** 2026-11-29 (TASK-M1-Q6: E2E-001, BAL-002, BOS-002, GFX-011, ANI-007)
 > **Források:** `docs/ROADMAP.md` (M1), `docs/GDD.md` (5., 5.1, D-008, D-009, D-013 – D-015), `docs/ART_BIBLE.md` (2., 3., 6., 8.),
 > `docs/ARCHITECTURE.md` (A-004 – A-009, 4.).
 > **Állapot:** élő dokumentum. Az M1 rendszereinek megérkezésével a „Jövőbeli” tesztesetek konkrét tesztfájlokká válnak.
@@ -102,7 +102,7 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 | ANI-004 | Harcanimációk | M1.C3 | attack/hurt/death lejátszása | ART_BIBLE 6.: attack 4–6, hurt 2, death 4–6 kocka, 4 irány | U+P | P1 | Jövőbeli |
 | ANI-005 | Támadásanimáció és hitbox szinkron | harc | attack indítása | a hitbox aktív ablaka az animáció „ütés” kockáira esik (adat szerint) | S | P2 | Jövőbeli |
 | ANI-006 | Death animáció nem ismétlődik | – | halál | az utolsó kockán megáll, nem loopol | S | P2 | Jövőbeli |
-| ANI-007 | Vizuális olvashatóság | – | 1×, 2×, 3× nézet, felnagyított előnézet (`tools/art/preview.py`) | az irány egyértelmű, a sziluett olvasható; nem chibi arányok | M | P1 | Jövőbeli |
+| ANI-007 | Vizuális olvashatóság | – | 1×, 2×, 3× nézet, felnagyított előnézet (`tools/art/preview.py`) | az irány egyértelmű, a sziluett olvasható; nem chibi arányok | M | P1 | **Átment (QA, TASK-M1-Q6)** – review-lapok 4×-en + játékbeli képek 2×/3×-on: irányhelyesség, folytonosság (talpsor 0 px ugrás, bob ≤ 1 px), sziluett, arány (50 px, fej ~1/5); QA-jelentés 14.4. Az Art Director aláírása nincs meg |
 
 ### 4.5 Grafika és assetek (GFX) – M1.B1, M1.B2, M1.D1, M1.E2
 
@@ -118,7 +118,7 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 | GFX-008 | left ↔ right tükrözés | mint fent | mint fent, mirror sor | jelentés: azonos kockák aránya, pixelegyezés. Nem hiba; ha a `left` nem tükör, ellenőrizni, hogy szándékos aszimmetria-e (ART_BIBLE 2.) | P | P3 | Eszköz kész |
 | GFX-009 | Tileset-rács | tilesetek | validátor + felnagyított előnézet | 32×32 rács, varratmentes illeszkedés (2×2 és 3×3 ismétlés előnézeten) | P+M | P1 | Jövőbeli |
 | GFX-010 | Import: lossless, mipmap nélkül | importált PNG-k | `.png.import` fájlok olvasása | `compress/mode=0`, `mipmaps/generate=false` | U | P1 | **Kész** (előre kompatibilis, önteszttel) |
-| GFX-011 | Art Bible megfelelés | minden M1 asset | ellenőrzőlista: fényirány bal-fent, színes sötét körvonal, talajárnyék egységes, nem chibi, fej = magasság 1/5–1/6 | minden pont teljesül, vagy AD-jóváhagyott eltérés | M | P1 | Jövőbeli |
+| GFX-011 | Art Bible megfelelés | minden M1 asset | ellenőrzőlista: fényirány bal-fent, színes sötét körvonal, talajárnyék egységes, nem chibi, fej = magasság 1/5–1/6 | minden pont teljesül, vagy AD-jóváhagyott eltérés | M | P1 | **Lefutott (QA, TASK-M1-Q6), 1 eltérés:** a karakterek/lények talajárnyéka (és a boss-gyűrű) nem látszik – [BUG-0007](bugs/BUG-0007-ground-visuals-below-tilemap.md) (S3); a többi pont teljesül (QA-jelentés 14.4) |
 | GFX-012 | Rétegsorrend és y-sort | helyszín jelenet | karakter elhalad fa/ház előtt és mögött | helyes takarás, a lombkorona/tető a karakter fölött | K+M | P1 | Jövőbeli |
 
 ### 4.6 Harc – támadás, hitbox, cooldown (CMB) – M1.C1, M1.C4
@@ -179,7 +179,7 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
 | BOS-001 | Legalább 2 támadási minta | boss | 120 s szimuláció passzív játékossal | ≥ 2 különböző minta előfordul | S | P1 | Kész (`test_e2e_playthrough.gd`: mindkét minta a valódi harcban) |
-| BOS-002 | Minták előjelzése | – | minden minta | előjelzés ≥ 0,5 s (javaslat), vizuálisan felismerhető | S+M | P1 | Részben (S: a windup 1,0 / 0,7 s az adatból, `balance_sim.py`; a vizuális rész M) |
+| BOS-002 | Minták előjelzése | – | minden minta | előjelzés ≥ 0,5 s (javaslat), vizuálisan felismerhető | S+M | P1 | **Átment** (S: a windup 1,0 / 0,7 s az adatból, `balance_sim.py`; M: a sprite-telegraph – emelkedés, fehérre izzó pöttyök, nyitott száj, felfúvódó kalap – felismerhető, a CD szerint is; **de** a motor rajzolta 64 px-es talajgyűrű nem látszik: BUG-0007, S3) |
 | BOS-003 | Minták kitérhetők | – | minden mintára optimális dodge időzítés szimulációban | létezik 0 sebzéses kitérés (a minta nem „garantált találat”) | S | P1 | Kész (`test_balance_m1.gd` slam/volley, `test_e2e_playthrough.gd`: 0 sebzés a bosstól) |
 | BOS-004 | Győzelmi állapot | boss HP → 0 | szimuláció | győzelem jel/képernyő, a boss nem támad tovább, a játék nem fagy le | S+M | P1 | Kész (`test_e2e_playthrough.gd`: boss halála → portál → város, győzelem) |
 | BOS-005 | Boss-terem kilépés/visszatérés | – | kilépés harc közben, majd vissza | a rögzített szabály szerint (reset vagy megmaradó állapot) – dokumentálandó, nem omlik össze | M | P2 | Részben (kilépéskor a boss resetel; a HUD-sáv kilépéskor eltűnik, újbóli belépéskor az új bosshoz kötődik: `test_bugfix_0001_hud_boss.gd` – BUG-0001 lezárva; a manuális rész hiányzik) |
@@ -215,7 +215,7 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
-| E2E-001 | Teljes végigjátszás | M1 összes eleme | város → erdő (≥ 3 ellenfél legyőzése) → dungeon → boss legyőzése; közben ≥ 1 szándékos halál és újraéledés | győzelem, S1/S2 hiba nélkül; jegyzőkönyv és képernyőképek a `docs/qa/reports/`-ba | M | P1 | Automatizált rész kész a CI-ben (`test_e2e_playthrough.gd` normál, `test_e2e_death_playthrough.gd` szándékos halállal) és a `tools/qa/run_e2e.sh`-ban; képernyőképek: `docs/reports/M1/screenshots/`; a manuális (emberi) jegyzőkönyv hiányzik |
+| E2E-001 | Teljes végigjátszás | M1 összes eleme | város → erdő (≥ 3 ellenfél legyőzése) → dungeon → boss legyőzése; közben ≥ 1 szándékos halál és újraéledés | győzelem, S1/S2 hiba nélkül; jegyzőkönyv és képernyőképek a `docs/qa/reports/`-ba | M | P1 | Automatizált rész kész a CI-ben (`test_e2e_playthrough.gd` normál, `test_e2e_death_playthrough.gd` szándékos halállal) és a `tools/qa/run_e2e.sh`-ban; képernyőképek: `docs/reports/M1/screenshots/`. **Manuális rész: átment** – a CD kézi végigjátszásai (böngészős build, több futás, 0 halál), jegyzőkönyv: QA-jelentés 14.1 (TASK-M1-Q6). Nem fedi le: szándékos emberi halál, 1920×1080, mért időtartamok (14.1) |
 | E2E-002 | Végigjátszás 1920×1080-on | – | E2E-001 3×-os ablakban | mint fent, RND-007 képernyőképekkel | M+K | P1 | Jövőbeli |
 | E2E-003 | Szkriptelt füstteszt | szkriptelhető bemenet (S) | a fő jelenet 600 fizikai lépése headless, véletlen (rögzített magú) bemenettel | nincs hiba a naplóban, nincs összeomlás | S | P2 | Részben (a bot 4300 tickes determinisztikus futása; véletlen bemenetes füstteszt nincs) |
 
@@ -224,7 +224,7 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
 | BAL-001 | Alap ellenfél time-to-kill | harcadat | `tools/qa/` szimuláció (Python, az adatfájlból) + headless ellenőrzés | 3–5 találat (5. pont) | P+S | P1 | Kész (`balance_sim.py`, `test_balance_m1.gd`) |
-| BAL-002 | Játékos túlélése alap ellenféllel szemben | – | passzív játékos vs. 1 ellenfél | a játékos 6–10 találatot bír ki | P+S | P1 | Kész – eltérés: spórás 13 találat (cél 6–10) |
+| BAL-002 | Játékos túlélése alap ellenféllel szemben | – | passzív játékos vs. 1 ellenfél | a játékos 6–10 találatot bír ki | P+S | P1 | Kész – **teljesül** a D-022 után (spórás sebzés 12): 9 találat / 25,05 s (valódi szimuláció), gyógyulással és anélkül azonos (`test_qa_m1_healing_edges.gd`); QA-jelentés 14.2. Korábban (8 sebzés): 13 |
 | BAL-003 | Boss harc időtartama | – | optimális DPS (minden cooldown után támad) és „átlagos” (60% kihasználtság) | 60–120 s átlagos játékossal | P+S | P1 | Kész – **teljesül** a D-020 hangolás után (1000 HP): ~51 s optimális / ~85 s átlagos (bot: 47,5 s). Korábban 450 HP: ~23 / ~38 s. Lásd QA-jelentés 13. |
 | BAL-004 | DPS-tábla | – | játékos és minden ellenfél DPS, cooldown-figyelembevétellel | jelentés számokkal | P | P2 | Kész (`balance_sim.py`) |
 | BAL-005 | Kitérés hasznossága | – | i-frame / ellenfél-előjelzés arány | az i-frame ≥ a boss leggyorsabb aktív hitboxának hossza | P | P2 | Kész (`test_balance_m1.gd`, `balance_sim.py`) |
@@ -311,6 +311,8 @@ python3 tools/qa/screenshot_check.py shot.png --scale 2 --offset 43 24 # letterb
 | `tools/qa/balance_sim.py` (+ `tools/qa/tests/test_balance_sim.py`) | BAL-001 – BAL-005 (adatmodell, célérték-összevetés) |
 | `game/tests/unit/test_e2e_death_playthrough.gd` | E2E-001 (szándékos halál + újraéledés + győzelem), BOS-006, DTH-001 (pontosan 90 tick), BUG-0001 és BUG-0005 regresszió a valódi játékhurokban |
 | `game/tests/unit/test_bugfix_000{1..5}_*.gd` | a BUG-0001 – BUG-0005 regressziós tesztjei (Lead Programmer) |
+| `game/tests/unit/test_qa_m1_healing_edges.gd` (QA, TASK-M1-Q6) | D-021 gyógyulás szélső esetei valódi jelenetekkel: regen a valódi spórás leash-e után (+390 tick), újra-aggro megállítja, ölés után az utolsó támadástól +390 tick; Örökmécses 8 irányból (r − 1 / r + 1 px) és minden közeli járható cellán; halott nem gyógyul (mécses, regen); nincs túlgyógyítás; BAL-002 regennel = regen nélkül; boss-harc (bot) alatt a regen-időzítő 0 |
+| `game/tests/repro/repro_bug_0007_ground_visuals_below_tilemap.gd` (nem CI) | BUG-0007 (GFX-011, BOS-002 vizuális rész) |
 | `tools/qa/run_e2e.sh` (`game/tests/e2e/run_playthrough.gd`) | E2E-001 teljes futás szándékos halállal, determinizmus, hibareprodukciók (`game/tests/repro/`) |
 
 ## 7. Jövőbeli tesztek váza
