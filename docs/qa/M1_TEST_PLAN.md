@@ -172,38 +172,38 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 | ENM-006 | Ellenfél sebezhető, meghal | – | annyi találat, amennyi a HP | halál, eltűnik/death animáció, nem sebez tovább | S | P1 | Jövőbeli |
 | ENM-007 | Nem megy át falon, nem akad be | dungeon szűk folyosó | üldözés kanyaron át | nem halad át falon; elakadás esetén 3 s-on belül feloldódik | S+M | P1 | Jövőbeli |
 | ENM-008 | Halott játékost nem üldöz | játékos meghal | szimuláció | az ellenfél visszatér a járőrözéshez | S | P2 | Jövőbeli |
-| ENM-009 | Determinizmus | rögzített RNG-mag | ugyanaz a szimuláció kétszer | azonos pályák és események | S | P2 | Jövőbeli |
+| ENM-009 | Determinizmus | rögzített RNG-mag | ugyanaz a szimuláció kétszer | azonos pályák és események | S | P2 | Kész (`test_e2e_playthrough.gd` – a teljes harc-szimuláció tick-azonos x16 és x32 sebességen) |
 
 ### 4.10 Boss (BOS) – M1.D5
 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
-| BOS-001 | Legalább 2 támadási minta | boss | 120 s szimuláció passzív játékossal | ≥ 2 különböző minta előfordul | S | P1 | Jövőbeli |
-| BOS-002 | Minták előjelzése | – | minden minta | előjelzés ≥ 0,5 s (javaslat), vizuálisan felismerhető | S+M | P1 | Jövőbeli |
-| BOS-003 | Minták kitérhetők | – | minden mintára optimális dodge időzítés szimulációban | létezik 0 sebzéses kitérés (a minta nem „garantált találat”) | S | P1 | Jövőbeli |
-| BOS-004 | Győzelmi állapot | boss HP → 0 | szimuláció | győzelem jel/képernyő, a boss nem támad tovább, a játék nem fagy le | S+M | P1 | Jövőbeli |
-| BOS-005 | Boss-terem kilépés/visszatérés | – | kilépés harc közben, majd vissza | a rögzített szabály szerint (reset vagy megmaradó állapot) – dokumentálandó, nem omlik össze | M | P2 | Jövőbeli |
-| BOS-006 | Halál a bossnál | – | a játékos meghal | újraéledés a városban (DTH-001), a boss resetel | S+M | P1 | Jövőbeli |
+| BOS-001 | Legalább 2 támadási minta | boss | 120 s szimuláció passzív játékossal | ≥ 2 különböző minta előfordul | S | P1 | Kész (`test_e2e_playthrough.gd`: mindkét minta a valódi harcban) |
+| BOS-002 | Minták előjelzése | – | minden minta | előjelzés ≥ 0,5 s (javaslat), vizuálisan felismerhető | S+M | P1 | Részben (S: a windup 1,0 / 0,7 s az adatból, `balance_sim.py`; a vizuális rész M) |
+| BOS-003 | Minták kitérhetők | – | minden mintára optimális dodge időzítés szimulációban | létezik 0 sebzéses kitérés (a minta nem „garantált találat”) | S | P1 | Kész (`test_balance_m1.gd` slam/volley, `test_e2e_playthrough.gd`: 0 sebzés a bosstól) |
+| BOS-004 | Győzelmi állapot | boss HP → 0 | szimuláció | győzelem jel/képernyő, a boss nem támad tovább, a játék nem fagy le | S+M | P1 | Kész (`test_e2e_playthrough.gd`: boss halála → portál → város, győzelem) |
+| BOS-005 | Boss-terem kilépés/visszatérés | – | kilépés harc közben, majd vissza | a rögzített szabály szerint (reset vagy megmaradó állapot) – dokumentálandó, nem omlik össze | M | P2 | Jövőbeli (megfigyelés: kilépéskor a boss resetel, a HUD-sáv beragad – BUG-0001) |
+| BOS-006 | Halál a bossnál | – | a játékos meghal | újraéledés a városban (DTH-001), a boss resetel | S+M | P1 | Kész (`test_e2e_death_respawn.gd`; `tools/qa/run_e2e.sh` halálos futás) – BUG-0001 nyitott |
 
 ### 4.11 Halál és újraéledés (DTH) – M1.C1, D-014
 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
-| DTH-001 | Újraéledés a városban | játékos az erdőben/dungeonban | HP → 0 | a játékos a város újraéledési pontján jelenik meg, teljes HP-val | S | P1 | Jövőbeli |
-| DTH-002 | Nincs tárgyveszteség (D-014) | a játékosnak van (teszt)tárgya | halál, újraéledés | a leltár halál előtti és utáni pillanatképe azonos | S | P1 | Jövőbeli |
-| DTH-003 | Nincs XP-veszteség (D-014) | XP > 0 | halál | XP (és szint) változatlan | S | P1 | Jövőbeli |
-| DTH-004 | Halál alatti bemenet | – | bemenet a death animáció alatt | nincs mozgás/támadás, nem dupláz halált | S | P2 | Jövőbeli |
-| DTH-005 | Ismételt halál | – | 10 egymás utáni halál | minden alkalommal helyes újraéledés, nincs memóriaszivárgás (node-szám állandó) | S | P2 | Jövőbeli |
-| DTH-006 | Újraéledés utáni állapot | – | újraéledés | cooldownok, i-frame, státuszok alaphelyzetben; az ellenfelek nem „táborozzák” az újraéledési pontot | S | P2 | Jövőbeli |
+| DTH-001 | Újraéledés a városban | játékos az erdőben/dungeonban | HP → 0 | a játékos a város újraéledési pontján jelenik meg, teljes HP-val | S | P1 | Kész (`test_e2e_death_respawn.gd`: valódi lény öli meg, 89 tick után P, teljes HP) |
+| DTH-002 | Nincs tárgyveszteség (D-014) | a játékosnak van (teszt)tárgya | halál, újraéledés | a leltár halál előtti és utáni pillanatképe azonos | S | P1 | Kész M1-re (nincs leltár: a játékos-állapot és a futás-állapot változatlan) |
+| DTH-003 | Nincs XP-veszteség (D-014) | XP > 0 | halál | XP (és szint) változatlan | S | P1 | Kész M1-re (nincs XP: lásd DTH-002) |
+| DTH-004 | Halál alatti bemenet | – | bemenet a death animáció alatt | nincs mozgás/támadás, nem dupláz halált | S | P2 | Kész (`test_e2e_death_respawn.gd`) |
+| DTH-005 | Ismételt halál | – | 10 egymás utáni halál | minden alkalommal helyes újraéledés, nincs memóriaszivárgás (node-szám állandó) | S | P2 | Kész (`test_e2e_death_respawn.gd`: 10 halál, node-szám állandó) |
+| DTH-006 | Újraéledés utáni állapot | – | újraéledés | cooldownok, i-frame, státuszok alaphelyzetben; az ellenfelek nem „táborozzák” az újraéledési pontot | S | P2 | Kész (`test_e2e_death_respawn.gd`) |
 
 ### 4.12 Helyszínek és helyszínváltás (LOC) – M1.D2 – M1.D6
 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
 | LOC-001 | Minden helyszín jelenete betölt | 4 helyszín | minden jelenet `load` + `instantiate` headless | hiba nélkül, nincs `SCRIPT ERROR` | U | P1 | Jövőbeli (a smoke teszt a scripteket már fedi) |
-| LOC-002 | Város → erdő → dungeon → boss | átmenetek | átmenet-trigger aktiválása sorban | a cél jelenet töltődik be, a játékos a cél belépési pontján, a helyes nézési iránnyal | S | P1 | Jövőbeli |
+| LOC-002 | Város → erdő → dungeon → boss | átmenetek | átmenet-trigger aktiválása sorban | a cél jelenet töltődik be, a játékos a cél belépési pontján, a helyes nézési iránnyal | S | P1 | Kész (`test_game_flow.gd`; `test_e2e_playthrough.gd` valódi bejárással) – BUG-0002 nyitott |
 | LOC-003 | Visszafelé (boss → … → város) | – | fordított sorrend | mint fent | S | P1 | Jövőbeli |
-| LOC-004 | Állapot megmarad váltáskor | – | HP/tárgy/XP váltás előtt és után | azonos (A-006 állapot nem a jelenetben él) | S | P1 | Jövőbeli |
+| LOC-004 | Állapot megmarad váltáskor | – | HP/tárgy/XP váltás előtt és után | azonos (A-006 állapot nem a jelenetben él) | S | P1 | Kész (`test_e2e_death_respawn.gd`: sétált helyszínváltás után HP 70/100 és ugyanaz a Player; M1-ben nincs tárgy/XP) |
 | LOC-005 | Nincs „ping-pong” | a belépési pont nem esik a visszavezető triggerre | belépés | nem vált azonnal vissza | S | P1 | Jövőbeli |
 | LOC-006 | Belépési pontok érvényesek | `game/data/` helyszínadat | adatvalidálás | minden átmenet céljelenete és belépési pontja létezik | U | P1 | Jövőbeli |
 | LOC-007 | Város: 2–3 NPC, újraéledési pont | város | jelenet vizsgálata | 2–3 NPC, pontosan 1 újraéledési pont | U | P1 | Jövőbeli |
@@ -215,19 +215,19 @@ A számértékeket (sebesség, cooldown stb.) mindig az adatfájlból olvassa a 
 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
-| E2E-001 | Teljes végigjátszás | M1 összes eleme | város → erdő (≥ 3 ellenfél legyőzése) → dungeon → boss legyőzése; közben ≥ 1 szándékos halál és újraéledés | győzelem, S1/S2 hiba nélkül; jegyzőkönyv és képernyőképek a `docs/qa/reports/`-ba | M | P1 | Jövőbeli |
+| E2E-001 | Teljes végigjátszás | M1 összes eleme | város → erdő (≥ 3 ellenfél legyőzése) → dungeon → boss legyőzése; közben ≥ 1 szándékos halál és újraéledés | győzelem, S1/S2 hiba nélkül; jegyzőkönyv és képernyőképek a `docs/qa/reports/`-ba | M | P1 | Automatizált rész kész (`test_e2e_playthrough.gd`, `tools/qa/run_e2e.sh` halállal); a manuális jegyzőkönyv és a képernyőképek hiányoznak |
 | E2E-002 | Végigjátszás 1920×1080-on | – | E2E-001 3×-os ablakban | mint fent, RND-007 képernyőképekkel | M+K | P1 | Jövőbeli |
-| E2E-003 | Szkriptelt füstteszt | szkriptelhető bemenet (S) | a fő jelenet 600 fizikai lépése headless, véletlen (rögzített magú) bemenettel | nincs hiba a naplóban, nincs összeomlás | S | P2 | Jövőbeli |
+| E2E-003 | Szkriptelt füstteszt | szkriptelhető bemenet (S) | a fő jelenet 600 fizikai lépése headless, véletlen (rögzített magú) bemenettel | nincs hiba a naplóban, nincs összeomlás | S | P2 | Részben (a bot 4300 tickes determinisztikus futása; véletlen bemenetes füstteszt nincs) |
 
 ### 4.14 Balansz (BAL) – M1.C4
 
 | ID | Cél | Előfeltétel | Lépések | Elvárt eredmény | Aut. | Prio | Állapot |
 |---|---|---|---|---|---|---|---|
-| BAL-001 | Alap ellenfél time-to-kill | harcadat | `tools/qa/` szimuláció (Python, az adatfájlból) + headless ellenőrzés | 3–5 találat (5. pont) | P+S | P1 | Jövőbeli |
-| BAL-002 | Játékos túlélése alap ellenféllel szemben | – | passzív játékos vs. 1 ellenfél | a játékos 6–10 találatot bír ki | P+S | P1 | Jövőbeli |
-| BAL-003 | Boss harc időtartama | – | optimális DPS (minden cooldown után támad) és „átlagos” (60% kihasználtság) | 60–120 s átlagos játékossal | P+S | P1 | Jövőbeli |
-| BAL-004 | DPS-tábla | – | játékos és minden ellenfél DPS, cooldown-figyelembevétellel | jelentés számokkal | P | P2 | Jövőbeli |
-| BAL-005 | Kitérés hasznossága | – | i-frame / ellenfél-előjelzés arány | az i-frame ≥ a boss leggyorsabb aktív hitboxának hossza | P | P2 | Jövőbeli |
+| BAL-001 | Alap ellenfél time-to-kill | harcadat | `tools/qa/` szimuláció (Python, az adatfájlból) + headless ellenőrzés | 3–5 találat (5. pont) | P+S | P1 | Kész (`balance_sim.py`, `test_balance_m1.gd`) |
+| BAL-002 | Játékos túlélése alap ellenféllel szemben | – | passzív játékos vs. 1 ellenfél | a játékos 6–10 találatot bír ki | P+S | P1 | Kész – eltérés: spórás 13 találat (cél 6–10) |
+| BAL-003 | Boss harc időtartama | – | optimális DPS (minden cooldown után támad) és „átlagos” (60% kihasználtság) | 60–120 s átlagos játékossal | P+S | P1 | Kész – eltérés: ~23 s optimális / ~38 s átlagos (cél 60–120 s) |
+| BAL-004 | DPS-tábla | – | játékos és minden ellenfél DPS, cooldown-figyelembevétellel | jelentés számokkal | P | P2 | Kész (`balance_sim.py`) |
+| BAL-005 | Kitérés hasznossága | – | i-frame / ellenfél-előjelzés arány | az i-frame ≥ a boss leggyorsabb aktív hitboxának hossza | P | P2 | Kész (`test_balance_m1.gd`, `balance_sim.py`) |
 
 ## 5. Balansz-célértékek (QA-javaslat, nem rögzített döntés)
 
@@ -305,6 +305,11 @@ python3 tools/qa/screenshot_check.py shot.png --scale 2 --offset 43 24 # letterb
 | `game/tests/unit/test_project_settings.gd` | RND-005, A-001 (motorverzió) |
 | `game/tests/unit/test_smoke.gd` | LOC-001 részben (fő jelenet, minden script fordul) |
 | `game/tests/unit/test_qa_m1_display_input.gd` | RND-001 – RND-004, INP-001 (+ öntesztje), GFX-010 (+ öntesztje), ARCH 5. (untyped warning) |
+| `game/tests/unit/test_e2e_playthrough.gd` + `game/tests/e2e/e2e_bot.gd` | E2E-001 (automatizált rész), LOC-002, BOS-001, BOS-003, BOS-004, ENM-009 |
+| `game/tests/unit/test_e2e_death_respawn.gd` | DTH-001 – DTH-006, LOC-004, BOS-006, D-014 |
+| `game/tests/unit/test_balance_m1.gd` | BAL-001 – BAL-005, BOS-003 (valódi szimuláció) |
+| `tools/qa/balance_sim.py` (+ `tools/qa/tests/test_balance_sim.py`) | BAL-001 – BAL-005 (adatmodell, célérték-összevetés) |
+| `tools/qa/run_e2e.sh` (`game/tests/e2e/run_playthrough.gd`) | E2E-001 teljes futás szándékos halállal, determinizmus, hibareprodukciók (`game/tests/repro/`) |
 
 ## 7. Jövőbeli tesztek váza
 

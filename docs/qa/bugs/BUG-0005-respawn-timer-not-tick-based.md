@@ -1,0 +1,42 @@
+# BUG-0005: Az újraéledés késleltetése képkocka-idő alapú, nem fizikai tick alapú (nem determinisztikus tickben)
+
+- **Súlyosság:** S4 (a játékos számára nem látható; a determinisztikus szimuláció / későbbi hálózat és replay elvét sérti)
+- **Állapot:** Nyitott
+- **Terület:** játékfolyam (`scripts/core/game_flow.gd`, `_on_player_died`)
+- **Jelentette:** qa-engineer – 2026-11-29 (TASK-M1-Q3)
+- **Commit, amelyen reprodukálva:** `d01f664`
+- **Felelős:** lead-programmer
+
+## Reprodukciós lépések
+1. `bash tools/qa/run_e2e.sh` (a `with_death` futás x16 sebességgel), majd ugyanez `E2E_SPEED=32`-vel; vagy a
+   `test_e2e_death_respawn.gd` valós idejű (x1) futása.
+2. Hasonlítsd össze a halál és az újraéledés közötti fizikai tickek számát.
+
+## Elvárt viselkedés
+A `RESPAWN_DELAY` = 1,5 s mindig pontosan 90 fizikai tick (1/60 s), a képkockasebességtől függetlenül – mint a harc
+minden más időzítése (A-006, `step(delta)`, tick-pontos fázisok).
+
+## Tényleges viselkedés
+A késleltetés `get_tree().create_timer(respawn_delay, false)` – ez a *process* (képkocka) időt számolja, nem a fizikai tickeket.
+Mért értékek: x1 → 89–90 tick, x16 → 87 és 89 tick (két egymás utáni futás), x32 → 83 tick. Minden más esemény a végigjátszásban tick-azonos minden
+sebességen (`test_playthrough_is_deterministic`, `run_e2e.sh` determinizmus-ellenőrzés); a halál utáni rész az egyetlen,
+ami a képkocka-ütemezéstől függ. 60 FPS körül ± 1–2 tick; alacsony FPS-nél (pl. 20 FPS, több fizikai lépés képkockánként)
+akár ± 3 tick.
+
+## Automatizált reprodukció
+`tools/qa/run_e2e.sh` kimenete: `RESPAWN delays (ticks): [89]` (x16); `run_playthrough.gd -- --speed=32 --die-in=mycelium_sanctum`
+→ `[83]`. A `test_e2e_death_respawn.gd` emiatt 88–93 tick tűréssel ellenőriz.
+
+## Javítási javaslat (opcionális, a QA nem alkalmazza)
+```diff
+-	get_tree().create_timer(respawn_delay, false).timeout.connect(respawn_in_town)
++	# Physics-tick timer: deterministic (A-006), independent of the frame rate.
++	get_tree().create_timer(respawn_delay, false, true).timeout.connect(respawn_in_town)
+```
+(`SceneTree.create_timer(time_sec, process_always, process_in_physics, ignore_time_scale)`), vagy egy tick-számláló a
+`GameFlow._physics_process`-ben. Ugyanez érdemes a győzelmi felirat időzítőjére is (ott nem kritikus).
+
+## Javítás (a felelős tölti ki)
+- Commit: …
+- Regressziós teszt: …
+- QA-ellenőrzés: …
