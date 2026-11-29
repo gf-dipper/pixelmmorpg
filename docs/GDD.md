@@ -34,6 +34,8 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-018 | Mozgási sebesség | **120 px/s** (60 Hz-en pontosan 2 px/tick, egyenletes pixel-lépés) | 2026-11-29 |
 | D-019 | Nevek és világ-keret (M1) | A World Designer javaslata elfogadva: Aldmor világ, Mohaszél régió, „fény kontra micélium”; Lámpásvölgy, Suttogó Rengeteg, Spórakripta, Micéliumszentély; Spórás, Kriptaspórás, Spóraanya; Edra, Halvard, Liss | 2026-11-29 |
 | D-020 | Boss-harc hossza | A CD szerint a 450 HP-s Spóraanya-harc túl rövid. Cél: a QA-tesztterv 60–120 s-os sávja átlagos játékossal. A pontos értéket a QA mérése után a World Designer hangolja (`creatures.json`). | 2026-11-29 |
+| D-021 | Gyógyulás (M1) | A CD kérésére a koordinátor döntötte el: (1) az Örökmécses közelében teljes gyógyulás; (2) harcon kívüli regeneráció: 6 s sebződés és támadás nélkül után 2 HP/s; (3) harc közben nincs gyógyulás. Az értékek a `game/data/player.json`-ban hangolhatók. | 2026-11-29 |
+| D-022 | A spórás erősítése | A spórás sebzése 8 → 12 (BAL-002; a CD könnyűnek találta a játékot) | 2026-11-29 |
 
 ## 3. Játéktervezési pillérek
 
@@ -99,9 +101,9 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | Q-007 | Mozgási sebesség: 120 px/s (a QA célja 80–100 px/s) | 120 px/s: 60 Hz-en pontosan 2 px/tick (Lead Programmer, `ARCHITECTURE.md` 9.1) | **Eldöntve:** D-018 |
 | Q-008 | Nevek és világ-keret (Aldmor, Mohaszél, a helyszínek, lények és NPC-k nevei) | A World Designer javaslata (`WORLD.md` 2.1, 3–5.) | **Eldöntve:** D-019 |
 | Q-009 | Győzelmi feltétel az M1-ben: a boss halála után a lámpásoltár (portál) visszavisz a faluba | Elfogadás az M1-re (`WORLD.md` 6.) | Nyitott |
-| Q-010 | Boss-harc hossza és a spórás sebzése (BAL-002/003: ~22,7–37,9 s vs. 60–120 s; 13 vs. 6–10 találat) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA, `docs/qa/reports/2026-11-29-m1-e2e.md` 6.) | **Részben eldöntve:** a boss-harc hosszabb lesz (D-020); a spórás sebzése nyitott |
-| Q-011 | Gyógyulás az M1-ben (most csak a halál tölti vissza a HP-t) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | Nyitott |
-| Q-012 | Manuális P1-ellenőrzések az M1-ben (emberi végigjátszás, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás (QA) | Nyitott |
+| Q-010 | Boss-harc hossza és a spórás sebzése (BAL-002/003: ~22,7–37,9 s vs. 60–120 s; 13 vs. 6–10 találat) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA, `docs/qa/reports/2026-11-29-m1-e2e.md` 6.) | **Eldöntve:** D-020 és D-022 |
+| Q-011 | Gyógyulás az M1-ben (most csak a halál tölti vissza a HP-t) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | **Eldöntve:** D-021 |
+| Q-012 | Manuális P1-ellenőrzések az M1-ben (emberi végigjátszás, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás (QA) | **Részben:** a CD kézi végigjátszása megtörtént (többször, 0 halál; a támadások könnyen kiismerhetők); a GFX-011/ANI-007 ellenőrzőlista a QA-ra vár |
 
 ## 7. Változásnapló
 
@@ -111,3 +113,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | 2026-11-29 | M1 indítása: D-013 – D-016 (harcmodell, halálbüntetés, felbontás/renderelő, paletta) | CD |
 | 2026-11-29 | D-017: B+ méretrend a böngészős M1-build kipróbálása és a méretarány-tanulmány után | CD |
 | 2026-11-29 | D-018 – D-020: 120 px/s, nevek és világ-keret elfogadva, a boss-harc hosszabb lesz | CD |
+| 2026-11-29 | D-021 (gyógyulás, a CD felhatalmazásával a koordinátor), D-022 (spórás 12 sebzés); a CD kézi végigjátszása | CD |
