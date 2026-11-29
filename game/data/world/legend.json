@@ -32,7 +32,7 @@
     ">": "Transition zone to the next location (all adjacent '>' tiles form one zone).",
     "<": "Transition zone to the previous location.",
     "W": "Victory portal: inactive and invisible until the boss is defeated, then walkable and transitions to lantern_hollow (respawn point).",
-    "S": "Respawn shrine prop (the Everflame), 2x2 tiles, blocks movement.",
+    "S": "Respawn shrine prop (the Everflame), 3x2 tiles (D-017 B+), blocks movement.",
     "D": "House door, decorative, blocks movement in M1 (no interiors in the slice)."
   },
   "biome_notes": "Glyph meaning is identical on every map; the visual tile comes from the location's biome (locations.json -> biome). Example: '#' = garden fence / low stone wall in 'village', rock outcrop in 'forest', crypt stone wall in 'crypt'. '.' = grass in 'village'/'forest', stone floor in 'crypt'/'crypt_sanctum'."

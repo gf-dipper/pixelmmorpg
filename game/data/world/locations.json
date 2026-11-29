@@ -32,6 +32,12 @@
       "spawns": [
         {"marker": "E", "creature": "sporeling"}
       ],
+      "props": [
+        {"id": "tree_old", "cell": [10, 14]},
+        {"id": "tree_old", "cell": [24, 9]},
+        {"id": "tree_old", "cell": [38, 10]},
+        {"id": "crypt_gate", "cell": [38, 3]}
+      ],
       "music_mood": "tense_mysterious"
     },
     {

@@ -52,7 +52,7 @@ Koordináták: x = oszlop (0–39), y = sor (0–29). A térkép tartalma pontos
 ###################>>###################
 ###################..###################
 ###############.....,....###############
-###############.....L......,,.o..,....##
+###############.....L......,,....,...o##
 ##........#####....,.......,..........##
 ##........#########..#########........##
 ##..,E....#########..#########....E...##
@@ -95,7 +95,7 @@ Jelmagyarázat (egységes mind a 4 térképen, forrás: `game/data/world/legend.
 | `~` | `water` | víz | nem |
 | `b` | `bridge` | híd (járható) | igen |
 | `o` | `prop_obstacle` | prop-akadály (hordó, kő, oszlop …) | nem |
-| `S` | `respawn_shrine` | Örökmécses (újraéledési szentély, 2×2) | nem |
+| `S` | `respawn_shrine` | Örökmécses (újraéledési szentély, 3×2) | nem |
 | `P` | `player_spawn` | játékos-kezdőpont / újraéledés | igen |
 | `E` | `enemy_spawn` | ellenség-spawn | igen |
 | `L` | `elite_spawn` | elit ellenség-spawn | igen |
@@ -115,3 +115,10 @@ néhány kihunyt bronzlámpás. Erős kontraszt a sötét falak és a járható 
 **Átjárók:** `<` és `>` boltíves kőkapu (2 tile széles), a `>` kapu micéliummal benőtt, halványan pulzáló zöld fénnyel (a boss közelségét jelzi).
 **Propok (`o`):** kőoszlop (1×1, a teteje a felső rétegen), szarkofág (32×64), urna, ledőlt kőtömb, csontkupac, gombás oszlop.
 **Dekoráció:** falra szerelt kihunyt lámpás (falprop), régi lámpásjel-reliefek a falon (a rejtett felfedezés nyoma, lásd WORLD.md 7.), pókháló a sarkokban, világító gombák a falak tövében.
+
+## Változásnapló
+
+- **2026-11-29 – B+ méretrend (TASK-M1-W2, GDD D-017):** a pillérek és a dekor (`o`) ellenőrizve a 2 tile széles
+  folyosók mentén. Egyetlen helyen szűkült az út 1 tile-ra: az előcsarnok és a keleti északi terem közötti 2 soros
+  átjáróban (x=30, y=3–4) álló oszlop. Ez (30,3) → (37,3) került, a terem sarkába. Minden más `o` és fal változatlan;
+  a központi terem 4 oszlopa (15,11 · 24,11 · 15,14 · 24,14) a B+ pillérekkel (`crypt_pillar`, ~64–72 px) is körbefutható.

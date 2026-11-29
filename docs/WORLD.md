@@ -54,6 +54,11 @@ kapcsolatok (bejáratok, útvonalak), és egy vizuális brief az Art Directornak
 
 Szintsáv: az M1-ben nincs szintrendszer, ezért a helyszíneknek nincs szintsávjuk.
 
+**Méretrend (GDD D-017, B+):** a térképek lenyomatai a B+ méretrendhez igazodnak (`docs/specs/M1_SCALE_BPLUS.md` 3. pont).
+A `H`/`D` blokk a ház teljes látható területe (B: 6–8 × 4–5 tile, a falu főépülete, a Gyűlésház C: 9×6), az ajtó az
+alsó sorban. Az Örökmécses (`S`) 3×2. A magányos fák egymástól legalább 1 cellányira állnak, a sűrű `T` tömbök erdőfalak.
+A kiemelt, C-méretű elemeket (öreg fák, kriptakapu) a `locations.json → props` mező jelöli. Részletek: `docs/world/<id>.md`.
+
 ## 4. Lények (bestiárium)
 
 > A számértékek **javaslatok** (`creatures.json` → `"balance_status": "proposal"`). A QA balanszszimulációja után véglegesítjük őket.
@@ -97,7 +102,7 @@ Bővítési ötlet (nem része az M1-nek, külön döntést igényel): 50% HP al
 
 | ID | Név | Helyszín | Funkció | Állapot |
 |---|---|---|---|---|
-| `keeper_edra` | Edra, a mécsesőr | Lámpásvölgy, az Örökmécses mellett (21,13) | Az újraéledési pont őre: elmagyarázza a büntetés nélküli újraéledést (D-014) | Javaslat – CD-jóváhagyásra vár |
+| `keeper_edra` | Edra, a mécsesőr | Lámpásvölgy, az Örökmécses mellett (22,14) | Az újraéledési pont őre: elmagyarázza a büntetés nélküli újraéledést (D-014) | Javaslat – CD-jóváhagyásra vár |
 | `elder_halvard` | Halvard, a falu öregje | Lámpásvölgy, a tér délkeleti sarka (22,18) | Üdvözlő: bemutatja a falut, és a kripta felé irányítja a játékost (narratív cél) | Javaslat – CD-jóváhagyásra vár |
 | `scout_liss` | Liss, a felderítő | Lámpásvölgy, a keleti kapu (36,13) | Harci tanácsadó: elmagyarázza a telegraphokat és a kitérést, mielőtt a játékos kilép az erdőbe | Javaslat – CD-jóváhagyásra vár |
 
@@ -127,12 +132,15 @@ Az M1-ben nincs küldetésrendszer. A slice narratív kerete egyetlen, szóban e
 | Mohaszél | Erdős határvidék Aldmoron, a vertical slice régiója (Javaslat – CD-jóváhagyásra vár). |
 | Micélium | A föld alatti, élő gombafonal-hálózat, amely a holtakból és a sötétből spóralényeket formál. |
 | Lámpásvölgy (`lantern_hollow`) | Kis falu Mohaszélen, a slice kiindulópontja és újraéledési helye. |
-| Örökmécses | Lámpásvölgy szent lángja a falu terén, az újraéledési pont (térképjel: `S`; a kezdőpont, `P`, előtte van). |
+| Örökmécses | Lámpásvölgy szent lángja a falu terén, az újraéledési pont (térképjel: `S`, 3×2-es blokk; a kezdőpont, `P`, előtte van). |
+| Gyűlésház | Lámpásvölgy főépülete a falu északnyugati részén, Halvard, a falu öregjének csarnoka (C-méretű, 9×6-os `H` blokk). Az M1-ben díszlet. |
 | Lámpásőrzők | A fény őrzőinek régi rendje, a falvak szent lángjait gondozzák. Edra is közéjük tartozik. |
 | Suttogó Rengeteg (`whispering_wilds`) | Öreg erdő Lámpásvölgytől keletre. A fák közötti suttogás a spórák nesze. |
 | Spórakripta (`spore_crypt`) | A falu alapítóinak ősi kriptája az erdő északi részén, mára a micélium fészke. |
 | Micéliumszentély (`mycelium_sanctum`) | A kripta legmélyebb terme, a Spóraanya arénája. |
 | Lámpásjel | A falu ősei által a kripta lezárására használt, fényből „írt” pecsétjel. Mára kihunyt. |
+| Kriptakapu (`crypt_gate`) | Boltíves kőkapu a Suttogó Rengeteg északi sziklafalában, a Spórakripta bejárata; a zárókövén kihunyt lámpásjel (C-méretű prop). |
+| Öreg fa (`tree_old`) | A Suttogó Rengeteg néhány kiemelt, C-méretű, mohos óriásfája; tájékozódási pontok. |
 | Spórás (`sporeling`) | Sétáló gombalény, a slice alap ellensége. |
 | Kriptaspórás (`crypt_sporeling`) | A spórás nagyobb, rohamozó, elit változata a kriptában. |
 | Spóraanya (`spore_mother`) | A kripta mélyén megszületett gombaanya, a slice bossa. |

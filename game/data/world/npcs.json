@@ -6,7 +6,7 @@
       "name": "Edra, a mécsesőr",
       "location": "lantern_hollow",
       "role": "respawn_keeper",
-      "spawn_tile": [21, 13],
+      "spawn_tile": [22, 14],
       "facing": "down",
       "dialogue": [
         "Az Örökmécses fénye vigyáz rád, vándor.",

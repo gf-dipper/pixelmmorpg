@@ -77,7 +77,7 @@ Jelmagyarázat (egységes mind a 4 térképen, forrás: `game/data/world/legend.
 | `~` | `water` | víz | nem |
 | `b` | `bridge` | híd (járható) | igen |
 | `o` | `prop_obstacle` | prop-akadály (hordó, kő, oszlop …) | nem |
-| `S` | `respawn_shrine` | Örökmécses (újraéledési szentély, 2×2) | nem |
+| `S` | `respawn_shrine` | Örökmécses (újraéledési szentély, 3×2) | nem |
 | `P` | `player_spawn` | játékos-kezdőpont / újraéledés | igen |
 | `E` | `enemy_spawn` | ellenség-spawn | igen |
 | `L` | `elite_spawn` | elit ellenség-spawn | igen |
@@ -99,3 +99,9 @@ A `crypt` tileset kiegészítése (azonos fal- és padlóelemekre épül, ne leg
 - Boss-arénajelölések: a `slam_aoe` gyűrű és a lövedék-gömbök VFX-e (palettán belüli meleg narancs-vörös a figyelmeztetésre, a spórák halványzöldek); a pontos megvalósítás az Art Director és a Lead Programmer egyeztetése.
 - `<` déli kapu: a kripta kapujával azonos.
 **Hangulat:** a terem közepe felé erősödő zöld fény, a sarkok sötétek, de a játéktér határa mindig jól olvasható.
+
+## Változásnapló
+
+- **2026-11-29 – B+ méretrend (TASK-M1-W2, GDD D-017):** ellenőrizve, a térkép nem változott. A 4 oszlop
+  (`crypt_pillar`, ~64–72 px) a falaktól 3 tile-ra áll, a déli 2 tile széles kapu (x=9–10, y=13–14) szabad, a `W` portál
+  (9–10, 2) 2×1-es blokk marad (`victory_portal`, 2 állapot).
