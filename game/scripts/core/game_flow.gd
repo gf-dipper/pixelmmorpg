@@ -299,15 +299,25 @@ func _step_timers(delta: float) -> void:
 
 
 ## A player standing inside an exit zone (e.g. knocked into it) leaves only when they move by their
-## own intent (BUG-0002). body_entered fires once, so the zone is re-checked every tick.
+## own intent (BUG-0002) towards the exit, i.e. the map border the zone lies on (BUG-0006).
+## body_entered fires once, so the zone is re-checked every tick.
 func _check_exit_overlap() -> void:
 	if current_location == null or player == null or _transition_pending or _respawn_pending:
 		return
 	if not _player_moves_deliberately():
 		return
 	var connection: Dictionary = current_location.exit_connection_under(player)
-	if not connection.is_empty():
+	if not connection.is_empty() and _player_moves_towards_exit(connection):
 		_on_exit_entered(connection)
+
+
+## True when the player's deliberate movement (walk intent or dodge) points out of the exit zone.
+## An exit without a known direction, or a player without the query, accepts any deliberate step.
+func _player_moves_towards_exit(connection: Dictionary) -> bool:
+	var outward: Direction4.Dir = current_location.exit_direction(connection)
+	if outward == Direction4.Dir.NONE or not player.has_method("deliberate_direction"):
+		return true
+	return int(player.call("deliberate_direction")) == outward
 
 
 ## Deliberate movement = walking with a movement intent or dodging, not knockback (BUG-0002).

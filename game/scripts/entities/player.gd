@@ -227,6 +227,16 @@ func is_moving_by_intent() -> bool:
 	return state == "normal" and _last_move_intent != Direction4.Dir.NONE
 
 
+## Direction of the last tick's deliberate movement (BUG-0006): the dodge direction while dodging,
+## the walk intent while walking, Direction4.Dir.NONE otherwise (see is_moving_by_intent()).
+func deliberate_direction() -> Direction4.Dir:
+	if not is_moving_by_intent():
+		return Direction4.Dir.NONE
+	if combat.get_state_name() == "dodge":
+		return combat.dodge.direction
+	return _last_move_intent as Direction4.Dir
+
+
 func get_camera() -> Camera2D:
 	return _camera
 

@@ -251,6 +251,40 @@ func arrival(glyph: String) -> Dictionary:
 	return {"cell": fallback, "facing": Vector2i(0, 1)}
 
 
+## Outward direction of the exit zone(s) of `glyph` (BUG-0006): the map border its cells lie on
+## (last row -> DOWN, row 0 -> UP, column 0 -> LEFT, last column -> RIGHT; the side with the most
+## cells wins). Direction4.Dir.NONE if the glyph does not exist, is not on the border or the sides
+## tie (callers then accept any deliberate movement, the pre-BUG-0006 behaviour).
+func exit_direction(glyph: String) -> Direction4.Dir:
+	var cells: Array[Vector2i] = find_glyph(glyph)
+	if cells.is_empty():
+		return Direction4.Dir.NONE
+	var counts: Dictionary = {
+		Direction4.Dir.DOWN: 0, Direction4.Dir.UP: 0, Direction4.Dir.LEFT: 0, Direction4.Dir.RIGHT: 0,
+	}
+	for cell: Vector2i in cells:
+		if cell.y == height - 1:
+			counts[Direction4.Dir.DOWN] += 1
+		if cell.y == 0:
+			counts[Direction4.Dir.UP] += 1
+		if cell.x == 0:
+			counts[Direction4.Dir.LEFT] += 1
+		if cell.x == width - 1:
+			counts[Direction4.Dir.RIGHT] += 1
+	var best: Direction4.Dir = Direction4.Dir.NONE
+	var best_count: int = 0
+	var tie: bool = false
+	for dir: Direction4.Dir in Direction4.ALL:
+		var count: int = int(counts[dir])
+		if count > best_count:
+			best = dir
+			best_count = count
+			tie = false
+		elif count == best_count and count > 0:
+			tie = true
+	return Direction4.Dir.NONE if tie else best
+
+
 ## Top-left pixel of a cell.
 static func cell_to_pixel(cell: Vector2i) -> Vector2:
 	return Vector2(cell * TILE_SIZE)

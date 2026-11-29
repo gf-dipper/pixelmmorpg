@@ -114,6 +114,16 @@ func exit_connection_under(body: Node2D) -> Dictionary:
 	return {}
 
 
+## Outward direction of the exit zone of `connection` (the map border it lies on, see
+## MapData.exit_direction; BUG-0006). Direction4.Dir.NONE if unknown.
+func exit_direction(connection: Dictionary) -> Direction4.Dir:
+	var via: String = str(connection.get("via", ""))
+	for area: Area2D in exit_areas:
+		if is_instance_valid(area) and str((area.get_meta("connection", {}) as Dictionary).get("via", "")) == via:
+			return area.get_meta("exit_direction", Direction4.Dir.NONE) as Direction4.Dir
+	return map.exit_direction(via) if map != null and not via.is_empty() else Direction4.Dir.NONE
+
+
 func has_boss_spawn() -> bool:
 	for spawn: Dictionary in _spawns():
 		if str(_world.creature(str(spawn.get("creature", ""))).get("role", "")) == "boss":
@@ -193,6 +203,7 @@ func _build_triggers() -> void:
 			var area: Area2D = _make_trigger("Exit_%s" % str(connection.get("to", "")), cells)
 			area.body_entered.connect(_on_exit_body_entered.bind(connection))
 			area.set_meta("connection", connection)
+			area.set_meta("exit_direction", map.exit_direction(via))
 			exit_areas.append(area)
 	if has_boss_spawn():
 		var arena_cells: Array[Vector2i] = _arena_cells()
