@@ -1,0 +1,33 @@
+{
+  "_comment": "Limb shapes for the player rig. Each span is 'y0-y1:x0-x1:band' (inclusive, frame pixels). Bands map the span's left/middle/right pixels to legend chars (light comes from the upper left). 'squash' = rows removed when a limb is foreshortened (front/back walk).",
+  "bands": {
+    "pants": ["p", "P", "o"],
+    "knee": ["p", "p", "o"],
+    "cuff": ["B", "B", "U"],
+    "boot": ["B", "u", "U"],
+    "sole": ["U", "U", "U"],
+    "sleeve": ["R", "r", "d"],
+    "bracer": ["l", "m", "M"],
+    "hand": ["f", "f", "s"],
+    "puff": ["R", "r", "d"]
+  },
+  "limbs": {
+    "down_arm_l": {"squash": [29, 31], "spans": ["22:24-25:sleeve", "23-24:22-25:puff", "25-27:23-25:sleeve", "28-32:23-25:bracer", "33-35:23-25:hand", "36:24-25:hand"]},
+    "down_arm_r": {"squash": [29, 31], "spans": ["22:38-39:sleeve", "23-24:38-41:puff", "25-27:38-40:sleeve", "28-32:38-40:bracer", "33-35:38-40:hand", "36:38-39:hand"]},
+    "down_leg_l": {"squash": [44, 49], "spans": ["36-42:27-30:pants", "43:27-30:knee", "44-49:27-30:pants", "50:27-30:cuff", "51-55:27-30:boot", "56-57:26-30:boot", "58:26-30:sole"]},
+    "down_leg_r": {"squash": [44, 49], "spans": ["36-42:33-36:pants", "43:33-36:knee", "44-49:33-36:pants", "50:33-36:cuff", "51-55:33-36:boot", "56-57:33-37:boot", "58:33-37:sole"]},
+    "up_leg_l": {"squash": [44, 49], "spans": ["36-49:27-30:pants", "50:27-30:cuff", "51-57:27-30:boot", "58:27-30:sole"]},
+    "up_leg_r": {"squash": [44, 49], "spans": ["36-49:33-36:pants", "50:33-36:cuff", "51-57:33-36:boot", "58:33-36:sole"]},
+    "side_arm_M": {"spans": ["22-27:31-33:sleeve", "28-32:31-33:bracer", "33-35:31-33:hand", "36:32-33:hand"]},
+    "side_arm_Af": {"spans": ["22-25:31-33:sleeve", "26-27:32-34:sleeve", "28-32:32-34:bracer", "33-35:33-35:hand", "36:34-35:hand"]},
+    "side_arm_AF": {"spans": ["22-24:31-33:sleeve", "25-27:32-34:sleeve", "28-29:32-34:bracer", "30-32:33-35:bracer", "33-34:34-36:hand", "35:35-36:hand"]},
+    "side_arm_Am": {"spans": ["22-27:31-33:sleeve", "28-32:30-32:bracer", "33-35:30-32:hand", "36:30-31:hand"]},
+    "side_arm_AB": {"spans": ["22-24:31-33:sleeve", "25-27:30-32:sleeve", "28-29:30-32:bracer", "30-32:29-31:bracer", "33-34:28-30:hand", "35:28-29:hand"]},
+    "side_leg_F": {"spans": ["36-37:30-33:pants", "38-40:31-34:pants", "41-43:32-35:pants", "44-46:33-36:pants", "47-49:34-37:pants", "50:35-38:cuff", "51-53:35-38:boot", "54-55:36-39:boot", "56:36-41:boot", "57:36-40:boot", "58:36-38:sole"]},
+    "side_leg_F2": {"spans": ["36-39:30-33:pants", "40-44:31-34:pants", "45-49:32-35:pants", "50:32-35:cuff", "51-55:32-35:boot", "56:32-36:boot", "57:32-37:boot", "58:32-37:sole"]},
+    "side_leg_P": {"spans": ["36-49:30-33:pants", "50:30-33:cuff", "51-55:30-33:boot", "56:30-34:boot", "57:30-35:boot", "58:30-35:sole"]},
+    "side_leg_B": {"spans": ["36-37:30-33:pants", "38-40:29-32:pants", "41-43:28-31:pants", "44-46:27-30:pants", "47-49:26-29:pants", "50:25-28:cuff", "51-52:25-28:boot", "53-54:24-27:boot", "55:24-28:boot", "56:25-29:boot", "57:26-30:boot", "58:27-30:sole"]},
+    "side_leg_L": {"spans": ["36-38:30-33:pants", "39-45:29-32:pants", "46-47:28-31:pants", "48-49:27-30:pants", "50:26-29:cuff", "51:26-29:boot", "52-53:25-28:boot", "54:24-28:boot", "55:25-28:sole"]},
+    "side_leg_S": {"spans": ["36-37:30-33:pants", "38-40:31-34:pants", "41-43:32-35:pants", "44-48:33-36:pants", "49:32-35:cuff", "50-53:32-35:boot", "54:32-36:boot", "55:32-37:sole"]}
+  }
+}
