@@ -22,6 +22,7 @@ hogy a hatalmas világ ismétlődés nélkül, gazdaságosan felépíthető legy
 | Renderelés | Pixel-perfect, nearest-neighbor, egész számú skálázás, pixelsnap |
 | Alfa | Bináris: minden pixel teljesen átlátszó (0) vagy teljesen fedett (255). Félig átlátszó pixel nincs. |
 | Antialiasing | Nincs (sem a forrásban, sem a renderelésben) |
+| Környezet méretrendje | **B+** (GDD D-017, CD 2026-11-29): fa ~78–95 px (kiemelt öreg fa ~110–127 px), ajtó ~48–52 px, házfal ~64 px + tető (főépület C-méret), lámpa ~56–60 px, hordó/láda ~30–40 px, Örökmécses ~95 px (C: ~127 px). Mérce: `art/review/scale_study.png` B és C sora. |
 
 ## 3. Jóváhagyott technikai paraméterek (CD, 2026-11-29)
 

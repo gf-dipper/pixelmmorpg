@@ -30,6 +30,7 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-014 | Halálbüntetés (prototípus) | Nincs: újraéledés a városban, tárgy- és XP-veszteség nélkül | 2026-11-29 |
 | D-015 | Belső felbontás és renderelő | 640×360, Godot Compatibility renderer, pixel-perfect, nearest, egész számú skálázás. Ellenőrizendő 1280×720 és 1920×1080 felbontáson. | 2026-11-29 |
 | D-016 | Paletta | A 71 színű alappaletta a kezdeti standard. **Nem végleges korlát:** biomok, mágikus effektek és egyedi környezetek kiegészítő palettát kaphatnak (`ART_BIBLE.md` 4. pont). | 2026-11-29 |
+| D-017 | Karakter ↔ környezet méretrend | **B+** (méretarány-tanulmány, `art/review/scale_study.png`): a karakter marad (64×64 vászon, ~49 px), a környezet a karakterhez képest túlméretezett – fák ~2–3 tile magasak, ajtó ~1,5 tile, házfal ~2 tile + tető, propok derék–váll magasságig; kiemelt elemek (Örökmécses, falu főépülete, néhány öreg fa, kriptabejárat) C-méretet kapnak. A 32×32-es tile (D-006) és a 64×64-es vászon (D-007) marad. | 2026-11-29 |
 
 ## 3. Játéktervezési pillérek
 
@@ -105,3 +106,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 |---|---|---|
 | 2026-11-29 | Az első verzió: alapkoncepció, pillérek, rögzített döntések | CD |
 | 2026-11-29 | M1 indítása: D-013 – D-016 (harcmodell, halálbüntetés, felbontás/renderelő, paletta) | CD |
+| 2026-11-29 | D-017: B+ méretrend a böngészős M1-build kipróbálása és a méretarány-tanulmány után | CD |
