@@ -1,8 +1,11 @@
 class_name Location
 extends Node2D
 ## One playable location built at runtime from game/data/world/ (locations.json entry + map + legend):
-## tile layers (WorldBuilder), props (shrine, victory portal), NPCs, creature spawns and the
-## trigger zones (exits, portal, boss arena) on the "trigger" physics layer.
+## tile layers (WorldBuilder), multi-tile props (PropPlacer + WorldProps: trees, houses, "o", the shrine,
+## the victory portal), NPCs, creature spawns and the trigger zones (exits, portal, boss arena) on the
+## "trigger" physics layer.
+## Draw order: Entities is y-sorted and Entities/Props is a y-sorted child of it, so the props are sorted
+## together with the characters by their pivot (feet) y: a character above a tree's pivot is drawn behind it.
 ## Knows nothing about the game flow: it reports events through signals, GameFlow decides.
 ##
 ## Usage: var loc := LOCATION_SCENE.instantiate() as Location; loc.setup(entry, world, options);
@@ -17,7 +20,6 @@ signal creature_died(creature_id: String)
 
 const NPC_SCENE: String = "res://scenes/entities/npc.tscn"
 const PlaceholderCreature := preload("res://scripts/world/placeholder_creature.gd")
-const VictoryPortal := preload("res://scripts/world/victory_portal.gd")
 ## Boss arena = walkable cells farther than this (Manhattan, tiles) from any exit tile.
 const ARENA_EXIT_MARGIN: int = 2
 const EXIT_GLYPHS: Array[String] = ["<", ">"]
@@ -30,7 +32,10 @@ var boss: Node = null
 var portal: Node2D = null
 var npcs: Array[Node2D] = []
 var creatures: Array[Node] = []
-var shrines: Array[Sprite2D] = []
+var shrines: Array[Node2D] = []
+## Every prop Node (Entities/Props children, the portal included).
+var props: Array[Node2D] = []
+var prop_placer: PropPlacer = null
 var exit_areas: Array[Area2D] = []
 var portal_area: Area2D = null
 var arena_area: Area2D = null
@@ -42,8 +47,10 @@ var _built: bool = false
 
 @onready var ground_layer: TileMapLayer = $Ground
 @onready var world_layer: TileMapLayer = $World
+## Flat floor decals under everything y-sorted (currently empty: the portal y-sorts with the props).
 @onready var floor_props: Node2D = $FloorProps
 @onready var entities: Node2D = $Entities
+@onready var props_root: Node2D = $Entities/Props
 @onready var triggers: Node2D = $Triggers
 
 
@@ -164,8 +171,10 @@ func update_prompts(from: Vector2, hidden: bool = false) -> void:
 
 func _build() -> void:
 	_built = true
-	builder = WorldBuilder.create(map, str(data.get("biome", "")))
-	builder.populate(ground_layer, world_layer)
+	var biome: String = str(data.get("biome", ""))
+	prop_placer = PropPlacer.place(map, biome, PropLibrary.create(), data.get("props", []))
+	builder = WorldBuilder.create(map, biome)
+	builder.populate(ground_layer, world_layer, prop_placer.tile_free_cells)
 	_build_props()
 	_build_triggers()
 	_spawn_npcs()
@@ -174,16 +183,15 @@ func _build() -> void:
 
 
 func _build_props() -> void:
-	for zone: Array in map.zones("S"):
-		var shrine: Sprite2D = WorldProps.make_shrine(zone[0])
-		entities.add_child(shrine)
-		shrines.append(shrine)
-	var portal_cells: Array[Vector2i] = map.find_glyph("W")
-	if not portal_cells.is_empty():
-		portal = VictoryPortal.new()
-		portal.name = "VictoryPortal"
-		portal.call("setup", portal_cells, WorldProps.portal_texture())
-		floor_props.add_child(portal)
+	for placement: Dictionary in prop_placer.placements:
+		var node: Node2D = WorldProps.make_prop(placement)
+		props_root.add_child(node)
+		props.append(node)
+		match str(placement["kind"]):
+			"shrine":
+				shrines.append(node)
+			"portal":
+				portal = node
 
 
 func _build_triggers() -> void:

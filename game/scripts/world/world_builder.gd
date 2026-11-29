@@ -4,9 +4,12 @@ extends RefCounted
 ## - Source 0: the biome tileset PNG (TilesetDef from <biome>_tiles.json), when present.
 ## - Source 1: the code-generated palette placeholder atlas (always present; fallback per semantic).
 ## - Ground layer: the biome ground on every cell (under objects and markers).
-## - World layer: path, decor, water, walls, trees, houses, obstacles ... (terrain under markers).
+## - World layer: path, decor, water, walls, bridges (terrain under markers). Trees, houses and "o" are
+##   props (PropPlacer + WorldProps), the tile layer shows the ground under them.
 ##   Every non-walkable cell gets a full-tile collision polygon (physics layer "world"), via an
-##   alternative tile, so an atlas tile can be used both with and without collision.
+##   alternative tile, so an atlas tile can be used both with and without collision - except the cells whose
+##   collision is a prop's (`prop_collision_cells`: lone trees, "o", the shrine). The house blocks and the
+##   dense tree blocks keep the tile collision (nobody walks behind a roof or into a forest wall).
 
 const SOURCE_TILESET: int = 0
 const SOURCE_PLACEHOLDER: int = 1
@@ -23,6 +26,7 @@ var warnings: PackedStringArray = PackedStringArray()
 
 var _collision_alternatives: Dictionary = {}
 var _fallback_semantics: Dictionary = {}
+var _prop_collision_cells: Dictionary = {}
 
 
 ## Loads the biome tileset from `tiles_root` (if present) and builds the TileSet.
@@ -43,7 +47,9 @@ func uses_placeholder_only() -> bool:
 
 
 ## Fills both layers (assigns the shared TileSet). Existing cells are cleared.
-func populate(ground: TileMapLayer, world: TileMapLayer) -> void:
+## `prop_collision_cells` (cell -> true, PropPlacer.tile_free_cells): non-walkable cells without a tile collider.
+func populate(ground: TileMapLayer, world: TileMapLayer, prop_collision_cells: Dictionary = {}) -> void:
+	_prop_collision_cells = prop_collision_cells
 	ground.tile_set = tile_set
 	world.tile_set = tile_set
 	ground.clear()
@@ -85,11 +91,11 @@ func _set_world(world: TileMapLayer, cell: Vector2i) -> void:
 		atlas = placeholder.atlas_for(map, cell.x, cell.y)
 		if tileset != null and atlas != TilesetDef.NONE:
 			_fallback_semantics[map.terrain_semantic_at(cell)] = true
-	var blocking: bool = not map.is_walkable(cell)
+	var blocking: bool = not map.is_walkable(cell) and not _prop_collision_cells.has(cell)
 	if atlas == TilesetDef.NONE:
 		if not blocking:
 			return
-		# Blocking cell without a tile (e.g. the shrine prop): invisible collision tile.
+		# Blocking cell without a tile (house, forest wall): invisible collision tile.
 		source = SOURCE_PLACEHOLDER
 		atlas = TilesetDef.PLACEHOLDER_BLANK
 	var alternative: int = _collision_alternative(source, atlas) if blocking else 0

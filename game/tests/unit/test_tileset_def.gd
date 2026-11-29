@@ -82,12 +82,22 @@ func test_markers_on_the_path_continue_the_path() -> void:
 func test_missing_slice_key_falls_back_to_centre_and_door_joins_house() -> void:
 	var map: MapData = MapData.from_text(".....\n.HHH.\n.HDH.\n.....", _legend)
 	var def: TilesetDef = _def()
-	assert_eq(def.atlas_for(map, 2, 1), Vector2i(5, 1), "roof top edge")
-	assert_eq(def.atlas_for(map, 1, 1), Vector2i(6, 2), "missing 'tl' -> 'c'")
-	assert_eq(def.atlas_for(map, 2, 2), Vector2i(7, 1), "door has its own tile")
+	assert_eq(_house_slice(def, map, 2, 1), Vector2i(5, 1), "roof top edge")
+	assert_eq(_house_slice(def, map, 1, 1), Vector2i(6, 2), "missing 'tl' -> 'c'")
+	assert_eq(_house_slice(def, map, 2, 2), Vector2i(7, 1), "door has its own tile")
 	# The door counts as house: the wall left of it is a bottom edge "b", not a corner "br".
 	var wide: MapData = MapData.from_text(".......\n.HHHHH.\n.HHDHH.\n.......", _legend)
-	assert_eq(def.atlas_for(wide, 2, 2), Vector2i(5, 3), "door does not cut the house wall")
+	assert_eq(_house_slice(def, wide, 2, 2), Vector2i(5, 3), "door does not cut the house wall")
+	# B+ (M1_SCALE_BPLUS 4.6): houses, doors, trees and "o" are props, the tile layer draws ground there.
+	var props: MapData = MapData.from_text(".THDo.", _legend)
+	for x: int in range(1, 5):
+		assert_eq(def.atlas_for(props, x, 0), TilesetDef.NONE, "prop cell %d has no world tile" % x)
+
+
+## The house 9-slice piece (still resolvable for a tile-kit, though atlas_for() leaves prop cells to the props).
+static func _house_slice(def: TilesetDef, map: MapData, x: int, y: int) -> Vector2i:
+	var cell: Vector2i = Vector2i(x, y)
+	return def.atlas_for_semantic(map, cell, map.terrain_semantic_at(cell))
 
 
 func test_map_border_counts_as_connected() -> void:
@@ -240,10 +250,10 @@ func test_connects_with_from_the_descriptor() -> void:
 func test_house_door_is_a_nine_slice_joined_to_the_house() -> void:
 	var def: TilesetDef = _ext_def()
 	var map: MapData = MapData.from_text(".....\n.HHH.\n.HDH.\n.....", _legend)
-	assert_eq(def.atlas_for(map, 2, 2), Vector2i(1, 5), "front door: b")
-	assert_eq(def.atlas_for(map, 1, 2), Vector2i(2, 4), "wall left of the door: bl, the door counts as house")
+	assert_eq(_house_slice(def, map, 2, 2), Vector2i(1, 5), "front door: b")
+	assert_eq(_house_slice(def, map, 1, 2), Vector2i(2, 4), "wall left of the door: bl, the door counts as house")
 	var back: MapData = MapData.from_text(".....\n.HDH.\n.HHH.\n.....", _legend)
-	assert_eq(def.atlas_for(back, 2, 1), Vector2i(2, 5), "back door on the top row: t")
+	assert_eq(_house_slice(def, back, 2, 1), Vector2i(2, 5), "back door on the top row: t")
 
 
 func test_nine_slice_variants_are_hash_picked_like_the_reference() -> void:

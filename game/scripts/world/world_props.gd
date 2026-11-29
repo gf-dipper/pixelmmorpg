@@ -1,98 +1,85 @@
 class_name WorldProps
 extends RefCounted
-## Prop visuals that are separate images, not tiles (docs/specs/M1_INTERFACES.md 3.):
-## - respawn_shrine.png 64x64 (the 2x2 "S" block, the Everflame); when respawn_shrine_anim.png exists
-##   (N x 64x64 flame frames side by side, frame 0 = the static image) it loops at SHRINE_FPS,
-## - victory_portal.png 64x32 = two 32x32 frames side by side: inactive, active.
-## Missing PNG -> code-drawn palette placeholder. Collision of the shrine comes from the world tile layer.
+## Builds the prop Nodes from PropPlacer placements (docs/specs/M1_SCALE_BPLUS.md 4.1):
+## - a Node2D whose origin is the prop's pivot (the y-sort point), placed under the Location's y-sorted
+##   Entities/Props node, so characters and props sort together (a character above the pivot is drawn
+##   behind the canopy / roof, below it in front);
+## - the sprite: Sprite2D (or the looping sprite when frames > 1 and fps > 0), offset = -pivot,
+##   hframes = frames; placeholder props use the code-drawn image of the PropDef;
+## - the collision: a StaticBody2D on the "world" physics layer with the placement's collision_rect
+##   (relative to the pivot); none when the rect is empty (houses and forest walls collide by tiles);
+## - the victory portal: victory_portal.gd (frame 0 inactive, 1 active), see make_portal.
+## Missing textures fall back to the placeholder, never crash.
 
 const LoopingSprite := preload("res://scripts/world/looping_sprite.gd")
-const SHRINE_TEXTURE: String = "res://assets/props/respawn_shrine/respawn_shrine.png"
-const SHRINE_ANIM_TEXTURE: String = "res://assets/props/respawn_shrine/respawn_shrine_anim.png"
-const SHRINE_SIZE: int = 64
-## Flame flicker rate of the animated Everflame (4 frames -> 0.67 s loop).
-const SHRINE_FPS: float = 6.0
-const PORTAL_TEXTURE: String = "res://assets/props/victory_portal/victory_portal.png"
-const T: int = MapData.TILE_SIZE
+const VictoryPortal := preload("res://scripts/world/victory_portal.gd")
+const PlaceholderPropPainter := preload("res://scripts/world/placeholder_prop_painter.gd")
 
 
-## Shrine sprite for a 2x2 block whose top-left cell is `top_left`. The Node origin is the bottom
-## edge of the block (for y-sorting with characters); the sprite is drawn above it.
-static func make_shrine(top_left: Vector2i) -> Sprite2D:
-	var sprite: Sprite2D = LoopingSprite.new()
-	sprite.name = "RespawnShrine"
-	sprite.set("fps", SHRINE_FPS)
-	var texture: Texture2D = shrine_anim_texture()
-	if texture != null:
-		sprite.texture = texture
-		sprite.hframes = texture.get_width() / SHRINE_SIZE
-		sprite.set_meta("animated", true)
-	else:
-		texture = WorldBuilder.load_texture(SHRINE_TEXTURE)
-		if texture == null:
-			texture = ImageTexture.create_from_image(_paint_shrine())
-			sprite.set_meta("placeholder", true)
-		sprite.texture = texture
+## The prop Node of `placement` (PropPlacer). The portal kind returns a victory_portal.gd node.
+static func make_prop(placement: Dictionary) -> Node2D:
+	if str(placement.get("kind", "")) == "portal":
+		return make_portal(placement)
+	var def: PropDef = placement["def"]
+	var anchor: Vector2i = placement["anchor"]
+	var root: Node2D = Node2D.new()
+	root.name = "%s_%d_%d" % [str(placement["id"]), anchor.x, anchor.y]
+	root.position = placement["pivot_px"]
+	root.set_meta("prop_id", str(placement["id"]))
+	root.set_meta("kind", str(placement["kind"]))
+	if bool(placement.get("placeholder", false)):
+		root.set_meta("placeholder", true)
+	var sprite: Sprite2D = make_sprite(def, int(placement.get("variant", 0)), placement)
+	root.add_child(sprite)
+	var rect: Rect2 = placement.get("collision_rect", Rect2())
+	if rect.has_area():
+		root.add_child(make_body(rect))
+	return root
+
+
+## The sprite of `def` (variant `variant`), offset so the pivot is at the Node origin.
+static func make_sprite(def: PropDef, variant: int, placement: Dictionary = {}) -> Sprite2D:
+	var texture: Texture2D = def.texture(variant)
+	var used: PropDef = def
+	if texture == null:
+		push_warning("WorldProps: %s has no usable texture, using the placeholder" % def.id)
+		used = PlaceholderPropPainter.make_def(def.id, (placement.get("block", Rect2i(0, 0, 1, 1)) as Rect2i).size,
+			int(placement.get("door_col", -1)))
+		texture = used.texture(0)
+	var animated: bool = used.frames > 1 and used.fps > 0.0
+	var sprite: Sprite2D = LoopingSprite.new() if animated else Sprite2D.new()
+	sprite.name = "Sprite"
+	sprite.texture = texture
 	sprite.centered = false
-	sprite.offset = Vector2(0, -2 * T)
-	sprite.position = MapData.cell_to_pixel(top_left) + Vector2(0, 2 * T)
+	sprite.hframes = used.frames
+	sprite.offset = -Vector2(used.pivot)
+	if animated:
+		sprite.set("fps", used.fps)
+		sprite.set_meta("animated", true)
+	if used.is_placeholder:
+		sprite.set_meta("placeholder", true)
 	return sprite
 
 
-## The animated Everflame strip, or null when missing / not a row of 64x64 frames.
-static func shrine_anim_texture() -> Texture2D:
-	var texture: Texture2D = WorldBuilder.load_texture(SHRINE_ANIM_TEXTURE)
-	if texture == null:
-		return null
-	if texture.get_height() != SHRINE_SIZE or texture.get_width() < 2 * SHRINE_SIZE \
-			or texture.get_width() % SHRINE_SIZE != 0:
-		push_warning("WorldProps: %s is not a row of %dx%d frames, using the static shrine" % [
-			SHRINE_ANIM_TEXTURE, SHRINE_SIZE, SHRINE_SIZE])
-		return null
-	return texture
+## StaticBody2D on the "world" layer covering `rect` (relative to the parent's origin).
+static func make_body(rect: Rect2) -> StaticBody2D:
+	var body: StaticBody2D = StaticBody2D.new()
+	body.name = "Collision"
+	body.collision_layer = PhysicsLayers.bit(PhysicsLayers.WORLD)
+	body.collision_mask = 0
+	var shape: RectangleShape2D = RectangleShape2D.new()
+	shape.size = rect.size
+	var collision: CollisionShape2D = CollisionShape2D.new()
+	collision.shape = shape
+	collision.position = rect.get_center()
+	body.add_child(collision)
+	return body
 
 
-## Portal frames texture (64x32: inactive | active).
-static func portal_texture() -> Texture2D:
-	var texture: Texture2D = WorldBuilder.load_texture(PORTAL_TEXTURE)
-	if texture == null:
-		texture = ImageTexture.create_from_image(_paint_portal())
-	return texture
-
-
-static func _paint_shrine() -> Image:
-	var img: Image = Image.create_empty(64, 64, false, Image.FORMAT_RGBA8)
-	img.fill(Color(0, 0, 0, 0))
-	# Warm light pool on the ground (dithered, binary alpha).
-	for y: int in range(44, 64):
-		for x: int in range(4, 60):
-			var d: float = Vector2((x - 32) / 28.0, (y - 54) / 10.0).length()
-			if d < 1.0 and (x + y) % 2 == 0:
-				img.set_pixel(x, y, Color("e6c25a"))
-	img.fill_rect(Rect2i(18, 50, 28, 10), Color("1e2226"))
-	img.fill_rect(Rect2i(19, 51, 26, 8), Color("5b636a"))
-	img.fill_rect(Rect2i(25, 22, 14, 30), Color("1e2226"))
-	img.fill_rect(Rect2i(26, 23, 12, 28), Color("848d93"))
-	img.fill_rect(Rect2i(27, 24, 3, 26), Color("b3bbbe"))
-	img.fill_rect(Rect2i(21, 14, 22, 10), Color("3d2614"))
-	img.fill_rect(Rect2i(22, 15, 20, 8), Color("b88a2e"))
-	img.fill_rect(Rect2i(24, 4, 16, 12), Color("e0513e"))
-	img.fill_rect(Rect2i(27, 2, 10, 12), Color("e6c25a"))
-	img.fill_rect(Rect2i(30, 5, 4, 8), Color("fff0a8"))
-	return img
-
-
-static func _paint_portal() -> Image:
-	var img: Image = Image.create_empty(64, 32, false, Image.FORMAT_RGBA8)
-	img.fill(Color(0, 0, 0, 0))
-	for frame: int in 2:
-		var ox: int = frame * 32
-		var rim: Color = Color("383e44") if frame == 0 else Color("3fd1c4")
-		var core: Color = Color("1e2226") if frame == 0 else Color("a8fff2")
-		img.fill_rect(Rect2i(ox + 3, 6, 26, 22), Color("1c1826"))
-		img.fill_rect(Rect2i(ox + 4, 7, 24, 20), rim)
-		img.fill_rect(Rect2i(ox + 8, 10, 16, 14), core)
-		if frame == 1:
-			img.fill_rect(Rect2i(ox + 14, 2, 4, 6), Color("a8fff2"))
-			img.fill_rect(Rect2i(ox + 12, 13, 8, 8), Color("ffffff"))
-	return img
+## The victory portal of a "W" placement: one sprite for the whole block (new format, frames 0/1),
+## or the legacy one-32x32-sprite-per-cell sheet.
+static func make_portal(placement: Dictionary) -> Node2D:
+	var portal: Node2D = VictoryPortal.new()
+	portal.name = "VictoryPortal"
+	portal.call("setup_placement", placement)
+	return portal

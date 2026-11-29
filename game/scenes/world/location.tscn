@@ -14,4 +14,7 @@ script = ExtResource("1_location")
 [node name="Entities" type="Node2D" parent="."]
 y_sort_enabled = true
 
+[node name="Props" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+
 [node name="Triggers" type="Node2D" parent="."]

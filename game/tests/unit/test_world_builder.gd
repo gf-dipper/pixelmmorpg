@@ -1,6 +1,7 @@
 extends "res://tests/framework/test_case.gd"
-## WorldBuilder: collision exactly on the non-walkable cells (LOC-009 data side), ground on every
-## cell, real tileset PNG + JSON used when present, placeholder fallback per semantic.
+## WorldBuilder: collision exactly on the non-walkable cells (LOC-009 data side) except the cells whose
+## collision is a prop's (B+: lone trees, "o", the shrine), ground on every cell, no tile on the prop cells,
+## real tileset PNG + JSON used when present, placeholder fallback per semantic.
 
 const TMP_ROOT: String = "user://test_world_builder_tiles"
 
@@ -45,6 +46,31 @@ func test_collision_only_on_non_walkable_cells_for_every_location() -> void:
 		assert_true(layers[1].get_cell_tile_data(Vector2i(0, 0)) != null, "%s: corner has a tile" % id)
 
 
+func test_prop_cells_have_no_tile_collision_but_blocks_keep_it() -> void:
+	for id: String in _world.location_ids:
+		var map: MapData = _world.map_for(id)
+		var biome: String = str(_world.location(id)["biome"])
+		var placer: PropPlacer = PropPlacer.place(map, biome, PropLibrary.from_defs({}), _world.location(id).get("props", []))
+		var builder: WorldBuilder = WorldBuilder.new(map, biome)
+		var layers: Array[TileMapLayer] = _layers()
+		builder.populate(layers[0], layers[1], placer.tile_free_cells)
+		var wrong: Array[String] = []
+		for y: int in map.height:
+			for x: int in map.width:
+				var cell: Vector2i = Vector2i(x, y)
+				var expected: bool = not map.is_walkable(cell) and not placer.tile_free_cells.has(cell)
+				if WorldBuilder.cell_has_collision(layers[1], cell) != expected:
+					wrong.append("%s'%s'" % [cell, map.glyph_at(cell)])
+				var glyph: String = map.glyph_at(cell)
+				if "THDo".contains(glyph) and layers[1].get_cell_source_id(cell) == WorldBuilder.SOURCE_TILESET:
+					wrong.append("%s'%s' has a world tile" % [cell, glyph])
+				if (glyph == "H" or glyph == "D") and placer.tile_free_cells.has(cell):
+					wrong.append("%s house cell lost its tile collision" % cell)
+				if glyph == "T" and not PropPlacer.is_lone_tree(map, cell) and placer.tile_free_cells.has(cell):
+					wrong.append("%s forest wall cell lost its tile collision" % cell)
+		assert_true(wrong.is_empty(), "%s: wrong cells: %s" % [id, ", ".join(wrong.slice(0, 10))])
+
+
 func test_tile_set_physics_layer_is_world() -> void:
 	var builder: WorldBuilder = WorldBuilder.new(_world.map_for("spore_crypt"), "crypt")
 	assert_eq(builder.tile_set.get_physics_layers_count(), 1, "one physics layer")
@@ -58,7 +84,10 @@ func test_shrine_cells_collide_without_a_visible_tile_of_their_own() -> void:
 	var builder: WorldBuilder = WorldBuilder.new(map, "village")
 	var layers: Array[TileMapLayer] = _layers()
 	builder.populate(layers[0], layers[1])
-	assert_true(WorldBuilder.cell_has_collision(layers[1], Vector2i(19, 12)), "shrine blocks")
+	assert_true(WorldBuilder.cell_has_collision(layers[1], Vector2i(19, 12)), "shrine blocks (no props passed)")
+	var placer: PropPlacer = PropPlacer.place(map, "village", PropLibrary.from_defs({}))
+	builder.populate(layers[0], layers[1], placer.tile_free_cells)
+	assert_false(WorldBuilder.cell_has_collision(layers[1], Vector2i(19, 12)), "with props: the shrine prop collides instead")
 	assert_false(WorldBuilder.cell_has_collision(layers[1], Vector2i(19, 15)), "P free")
 
 
@@ -94,8 +123,9 @@ func test_real_tileset_is_used_when_present() -> void:
 	builder.populate(layers[0], layers[1])
 	assert_eq(layers[0].get_cell_source_id(Vector2i(5, 5)), WorldBuilder.SOURCE_TILESET, "ground from the PNG")
 	assert_eq(layers[1].get_cell_source_id(Vector2i(19, 15)), WorldBuilder.SOURCE_TILESET, "path from the PNG")
-	assert_eq(layers[1].get_cell_source_id(Vector2i(0, 0)), WorldBuilder.SOURCE_TILESET, "tree from the PNG")
-	assert_true(WorldBuilder.cell_has_collision(layers[1], Vector2i(0, 0)), "real tree tile collides")
+	# B+: the tree is a prop, the forest-wall cell keeps an invisible collision tile (no tree tile).
+	assert_eq(layers[1].get_cell_atlas_coords(Vector2i(0, 0)), TilesetDef.PLACEHOLDER_BLANK, "no tree tile, blank collider")
+	assert_true(WorldBuilder.cell_has_collision(layers[1], Vector2i(0, 0)), "forest wall cell collides")
 	var water: Vector2i = map.first_glyph("~")
 	assert_eq(layers[1].get_cell_source_id(water), WorldBuilder.SOURCE_PLACEHOLDER, "missing water -> placeholder")
 	assert_true(WorldBuilder.cell_has_collision(layers[1], water), "placeholder water collides")

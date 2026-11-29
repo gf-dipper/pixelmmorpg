@@ -13,6 +13,11 @@ atlas cell it pastes on every map cell, and writes one fixture per location:
 The GDScript test (game/tests/unit/test_tileset_reference.gd) compares TilesetDef cell by cell against these,
 so the game and the review sheet show the same picture.
 
+B+ scale (docs/specs/M1_SCALE_BPLUS.md 4.6, 4.8): trees, houses, doors and "o" obstacles are multi-tile props
+(game/scripts/world/prop_placer.gd), the tile layer draws the biome ground under them. The reference is run with
+those glyphs mapped to "ground" (PROP_GLYPHS), so their expected value is the reference's ground variant of the
+cell; every other cell (and the 9-slice neighbourhood of the other semantics) is unchanged.
+
 Requirements: Pillow + numpy (same as tools/art/). Run after a map, legend or tileset JSON change:
   python3 tools/ci/gen_tileset_fixtures.py          # write the fixtures
   python3 tools/ci/gen_tileset_fixtures.py --check  # exit 1 if a fixture is stale
@@ -29,6 +34,8 @@ sys.path.insert(0, str(ROOT / "tools/art"))
 import build_environment_review as ref  # noqa: E402
 
 OUT_DIR = ROOT / "game/tests/fixtures"
+# Glyphs drawn as props (PropPlacer): the tile layer shows the ground there (TilesetDef.PROP_SEMANTICS).
+PROP_GLYPHS = ("T", "H", "D", "o")
 
 
 class _CellRef:
@@ -74,6 +81,7 @@ class _RecordingTileset(ref.Tileset):
 
 def build_fixtures() -> dict[str, str]:
     legend = json.loads((ref.DATA / "legend.json").read_text(encoding="utf-8"))["tiles"]
+    legend = {glyph: ("ground" if glyph in PROP_GLYPHS else name) for glyph, name in legend.items()}
     locations = json.loads((ref.DATA / "locations.json").read_text(encoding="utf-8"))["entries"]
     shim = _ImageShim(ref.Image)
     real_image = ref.Image
