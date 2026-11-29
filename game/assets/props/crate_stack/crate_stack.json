@@ -1,0 +1,42 @@
+{
+  "id": "crate_stack",
+  "variants": [
+    "crate_stack_a.png",
+    "crate_stack_b.png",
+    "crate_stack_c.png"
+  ],
+  "size": [
+    48,
+    48
+  ],
+  "pivot": [
+    24,
+    46
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -16,
+      -12,
+      32,
+      13
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village"
+  ],
+  "height_px": 42,
+  "shadow": {
+    "ellipse": [
+      4,
+      -1,
+      20,
+      5
+    ]
+  }
+}

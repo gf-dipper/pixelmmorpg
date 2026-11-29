@@ -1,0 +1,42 @@
+{
+  "id": "barrel",
+  "variants": [
+    "barrel_a.png",
+    "barrel_b.png",
+    "barrel_c.png"
+  ],
+  "size": [
+    32,
+    48
+  ],
+  "pivot": [
+    16,
+    46
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -12,
+      -8,
+      24,
+      9
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village"
+  ],
+  "height_px": 34,
+  "shadow": {
+    "ellipse": [
+      3,
+      -1,
+      13,
+      4
+    ]
+  }
+}

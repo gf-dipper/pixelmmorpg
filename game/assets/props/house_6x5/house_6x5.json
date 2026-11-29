@@ -1,0 +1,45 @@
+{
+  "id": "house_6x5",
+  "variants": [
+    "house_6x5_d2.png"
+  ],
+  "door_variants": {
+    "2": "house_6x5_d2.png"
+  },
+  "size": [
+    192,
+    192
+  ],
+  "pivot": [
+    96,
+    192
+  ],
+  "footprint": [
+    6,
+    5
+  ],
+  "collision": {
+    "rect": [
+      -96,
+      -160,
+      192,
+      160
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village"
+  ],
+  "main_building": false,
+  "wall_h": 64,
+  "door_rect": {
+    "2": [
+      -29,
+      -50,
+      26,
+      50
+    ]
+  },
+  "note": "Pick door_variants[str(door_col)] (door_col = column of the 'D' cell inside the block, 0-based); fallback variants[0]. door_rect = the door opening relative to the pivot [x, y, w, h]."
+}

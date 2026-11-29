@@ -1,0 +1,27 @@
+{
+  "id": "victory_portal",
+  "variants": [
+    "victory_portal_bplus.png"
+  ],
+  "size": [
+    64,
+    80
+  ],
+  "pivot": [
+    32,
+    76
+  ],
+  "footprint": [
+    2,
+    1
+  ],
+  "collision": null,
+  "frames": 2,
+  "fps": 0,
+  "biomes": [
+    "crypt_sanctum"
+  ],
+  "height_px": 75,
+  "walkable": true,
+  "note": "Frame 0 = inactive, 1 = active. No collision (the W cells are walkable when active)."
+}

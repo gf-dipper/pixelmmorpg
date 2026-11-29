@@ -1,0 +1,44 @@
+{
+  "id": "tree_oak",
+  "variants": [
+    "tree_oak_a.png",
+    "tree_oak_b.png",
+    "tree_oak_c.png"
+  ],
+  "size": [
+    80,
+    96
+  ],
+  "pivot": [
+    40,
+    92
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -8,
+      -6,
+      16,
+      8
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village",
+    "forest"
+  ],
+  "height_px": 92,
+  "shadow": {
+    "ellipse": [
+      6,
+      -1,
+      30,
+      7
+    ]
+  },
+  "note": "Broadleaf, 3 variants. Crown up to 76 px wide: placed 2 cells apart they close into a wall."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "crypt_gate",
+  "variants": [
+    "crypt_gate.png"
+  ],
+  "size": [
+    160,
+    160
+  ],
+  "pivot": [
+    16,
+    156
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -12,
+      -8,
+      24,
+      8
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "forest"
+  ],
+  "height_px": 155,
+  "note": "Pivot = foot of the LEFT pillar (props cell). The right pillar stands 4 cells to the right on a '#' cell (map collision); the 3-cell opening between them is walkable."
+}

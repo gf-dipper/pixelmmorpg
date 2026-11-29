@@ -1,0 +1,43 @@
+{
+  "id": "rock",
+  "variants": [
+    "rock_a.png",
+    "rock_b.png",
+    "rock_c.png"
+  ],
+  "size": [
+    48,
+    48
+  ],
+  "pivot": [
+    24,
+    46
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -16,
+      -12,
+      32,
+      13
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village",
+    "forest"
+  ],
+  "height_px": 34,
+  "shadow": {
+    "ellipse": [
+      3,
+      -1,
+      19,
+      5
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "crypt_pillar",
+  "variants": [
+    "crypt_pillar_a.png",
+    "crypt_pillar_b.png",
+    "crypt_pillar_c.png"
+  ],
+  "size": [
+    32,
+    80
+  ],
+  "pivot": [
+    16,
+    76
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -16,
+      -32,
+      32,
+      32
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "crypt",
+    "crypt_sanctum"
+  ],
+  "height_px": 71,
+  "shadow": {
+    "ellipse": [
+      3,
+      -1,
+      13,
+      4
+    ]
+  },
+  "note": "Full-cell collision (cover against the boss projectiles). c = mycelium-wrapped."
+}

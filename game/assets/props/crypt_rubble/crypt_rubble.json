@@ -1,0 +1,42 @@
+{
+  "id": "crypt_rubble",
+  "variants": [
+    "crypt_rubble_a.png",
+    "crypt_rubble_b.png"
+  ],
+  "size": [
+    48,
+    48
+  ],
+  "pivot": [
+    24,
+    46
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -16,
+      -14,
+      32,
+      15
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "crypt",
+    "crypt_sanctum"
+  ],
+  "height_px": 32,
+  "shadow": {
+    "ellipse": [
+      3,
+      -1,
+      20,
+      4
+    ]
+  }
+}

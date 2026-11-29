@@ -1,0 +1,42 @@
+{
+  "id": "crate",
+  "variants": [
+    "crate_a.png",
+    "crate_b.png"
+  ],
+  "size": [
+    32,
+    48
+  ],
+  "pivot": [
+    16,
+    46
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -14,
+      -10,
+      28,
+      11
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village",
+    "forest"
+  ],
+  "height_px": 32,
+  "shadow": {
+    "ellipse": [
+      3,
+      -1,
+      15,
+      4
+    ]
+  }
+}

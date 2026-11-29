@@ -1,0 +1,42 @@
+{
+  "id": "lamp_post",
+  "variants": [
+    "lamp_post_a.png",
+    "lamp_post_b.png",
+    "lamp_post_c.png"
+  ],
+  "size": [
+    32,
+    64
+  ],
+  "pivot": [
+    16,
+    60
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -6,
+      -5,
+      12,
+      6
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village"
+  ],
+  "height_px": 59,
+  "shadow": {
+    "ellipse": [
+      2,
+      -1,
+      7,
+      3
+    ]
+  }
+}

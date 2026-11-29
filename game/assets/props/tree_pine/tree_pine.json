@@ -1,0 +1,44 @@
+{
+  "id": "tree_pine",
+  "variants": [
+    "tree_pine_a.png",
+    "tree_pine_b.png",
+    "tree_pine_c.png"
+  ],
+  "size": [
+    64,
+    96
+  ],
+  "pivot": [
+    32,
+    92
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -7,
+      -6,
+      14,
+      8
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village",
+    "forest"
+  ],
+  "height_px": 92,
+  "shadow": {
+    "ellipse": [
+      6,
+      -1,
+      24,
+      6
+    ]
+  },
+  "note": "Conifer, 3 variants."
+}

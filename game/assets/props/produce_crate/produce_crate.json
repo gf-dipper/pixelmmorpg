@@ -1,0 +1,42 @@
+{
+  "id": "produce_crate",
+  "variants": [
+    "produce_crate_a.png",
+    "produce_crate_b.png",
+    "produce_crate_c.png"
+  ],
+  "size": [
+    48,
+    48
+  ],
+  "pivot": [
+    24,
+    46
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -16,
+      -10,
+      32,
+      11
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village"
+  ],
+  "height_px": 33,
+  "shadow": {
+    "ellipse": [
+      3,
+      -1,
+      21,
+      4
+    ]
+  }
+}

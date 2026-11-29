@@ -1,0 +1,33 @@
+{
+  "id": "respawn_shrine",
+  "variants": [
+    "respawn_shrine_bplus.png"
+  ],
+  "size": [
+    96,
+    112
+  ],
+  "pivot": [
+    48,
+    108
+  ],
+  "footprint": [
+    3,
+    2
+  ],
+  "collision": {
+    "rect": [
+      -44,
+      -58,
+      88,
+      58
+    ]
+  },
+  "frames": 4,
+  "fps": 6,
+  "biomes": [
+    "village"
+  ],
+  "height_px": 108,
+  "note": "The Everflame, 4 flame frames (strip). Replaces respawn_shrine.png/_anim.png (legacy)."
+}

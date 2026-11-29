@@ -1,0 +1,43 @@
+{
+  "id": "tree_old",
+  "variants": [
+    "tree_old_a.png",
+    "tree_old_b.png"
+  ],
+  "size": [
+    112,
+    128
+  ],
+  "pivot": [
+    56,
+    124
+  ],
+  "footprint": [
+    1,
+    1
+  ],
+  "collision": {
+    "rect": [
+      -14,
+      -8,
+      28,
+      10
+    ]
+  },
+  "frames": 1,
+  "fps": 0,
+  "biomes": [
+    "village",
+    "forest"
+  ],
+  "height_px": 124,
+  "shadow": {
+    "ellipse": [
+      8,
+      -1,
+      46,
+      10
+    ]
+  },
+  "note": "C-size ancient tree. a: village (lanterns), b: forest (hollow, darker crown)."
+}

@@ -2,7 +2,7 @@
 
 > **Tulajdonos:** Art Director. A „Rögzített döntések” csak CD-jóváhagyással módosíthatók.
 > **Ellenőrzés:** `python3 tools/art/validate_assets.py` (szabályok: `tools/art/asset_rules.json`)
-> **Utolsó frissítés:** 2026-11-29 (M1.C3 harci grafika: játékos-harcanimációk, kardív, lények, boss)
+> **Utolsó frissítés:** 2026-11-29 (TASK-M1-A5: B+ propok és házak, 7.6)
 
 ## 1. Stílus röviden
 
@@ -168,6 +168,9 @@ Hozzárendelve (`tools/art/asset_rules.json` → `extra_palettes`): `game/assets
 - Propok (fák, házak, ládák): `game/assets/props/`, a méretük **16 többszöröse** (rugalmasabb, mint a 32, de rácsra illeszkedik).
 - Rétegek: talaj → talajdekoráció → objektumok (y-sort) → felső réteg (lombkorona, tetők).
 - Az M1 tileset-sablonja (a szerződés: `docs/specs/M1_INTERFACES.md` 3. pont) a 7.1–7.5 alpontokban van.
+- **B+ méretrend (GDD D-017):** a fák, a házak és a nagyobb tárgyak többtile-os, y-sortolt propok (7.6, szerződés:
+  `docs/specs/M1_SCALE_BPLUS.md`). A tilesetek fa- és ház-tile-jai visszafelé kompatibilitás miatt a lapon maradnak, de a B+
+  kirakásnál már nem használjuk őket (kivétel: a sűrű `T` tömb talaja, lásd 7.6.4 javaslat).
 
 ### 7.1 Tileset-felépítés és a 9-slice szomszédszabály (M1, ART-E)
 
@@ -242,6 +245,10 @@ A referencia-mock ezt a szabályt használja. A motor saját szabálya ettől el
 
 ### 7.4 Propok és NPC-k (M1)
 
+> **B+ után:** az alábbi két régi fájl (`respawn_shrine.png`, `respawn_shrine_anim.png`, `victory_portal.png`) **legacy**. A jelenlegi
+> `WorldProps` kód és tesztjei még ezeket töltik be, ezért változatlanok. Az új, B+ méretű változat a 7.6 szerint
+> `respawn_shrine_bplus.png` és `victory_portal_bplus.png` (a JSON-ban hivatkozva). Az LP-S átállása után a legacy fájlok törölhetők.
+
 - `game/assets/props/respawn_shrine/respawn_shrine.png` (64×64): **Örökmécses** – kerek kődobogó bronz berakással, kőoszlop,
   bronz tűzkosár meleg lánggal, ditheres fényudvar a dobogón (bináris alfa). Opcionális animáció:
   `respawn_shrine_anim.png` (256×64, 4 lángkocka, az 1. kocka azonos a statikus képpel).
@@ -256,13 +263,96 @@ A referencia-mock ezt a szabályt használja. A motor saját szabálya ettől el
 | Lépés | Parancs |
 |---|---|
 | Tilesetek (mind a 4 biom) | `python3 tools/art/build_tilesets.py [biom …] [--preview]` |
-| Egyedi propok | `python3 tools/art/build_props.py [--preview]` |
+| Egyedi propok (legacy, M1 64×64 / 64×32) | `python3 tools/art/build_props.py [--preview]` |
+| **B+ propok** (fák, lámpa, hordó, ládák, kő, kripta-elemek, Örökmécses, portál, kriptakapu) | `python3 tools/art/build_world_props.py [id …] [--preview]` |
+| **B+ házak** (a falu-térképek `H`/`D` blokkjaiból) | `python3 tools/art/build_houses.py [--prune] [--block WxH:col …] [--preview]` |
+| B+ review-lap + 2 mock | `python3 tools/art/make_props_review.py` → `art/review/props_bplus_review.png`, `props_bplus_village.png`, `props_bplus_forest.png` |
 | NPC-k | `python3 tools/art/build_npc.py keeper_edra elder_halvard scout_liss` |
 | Lefedettség-ellenőrzés (minden térképen előforduló név megvan-e) | `python3 tools/art/build_environment_review.py --check` |
 | Review-lapok | `python3 tools/art/build_environment_review.py` → `art/review/environment_review.png`; `python3 tools/art/make_npc_review.py` → `art/review/npcs_review.png` |
 
 Mindegyik determinisztikus: ugyanabból a forrásból bájtra azonos PNG készül. Közös segédkönyvtár: `tools/art/envlib.py`
-(paletta, zaj, dither, sel-out réteg, 9-slice kulcslogika).
+(paletta, zaj, dither, sel-out réteg, 9-slice kulcslogika); a B+ propok rajzolókönyvtára: `tools/art/proplib.py`.
+
+### 7.6 B+ propok (TASK-M1-A5, GDD D-017)
+
+Szerződés: `docs/specs/M1_SCALE_BPLUS.md` 2. pont. Mérce: `art/review/props_bplus_review.png` (minden prop 2×-ben a játékossal
+egy talpvonalon + a Lámpásvölgy főtere és az erdőszél 640×360-as mockja).
+
+**7.6.1 Formátum és konvenciók**
+- `game/assets/props/<id>/<id>.json` + PNG(-ek). A `variants` lista egyenrangú, azonos méretű PNG-ket sorol fel; a motor a
+  `tile_hash` alapján választ. Animált vagy állapotos propnál (`frames` > 1) egyetlen vízszintes csík a fájl, `frames` darab
+  `size` méretű kockával.
+- **Pivot:** a kép azon pontja, amely a lenyomat alsó élére, vízszintesen a lenyomat közepére esik (y-sort vonal, a Node origója;
+  a textúra eltolása `-pivot`). A tárgy talpvonala a pivot fölötti pixelsor (`pivot.y - 1`); gyökér, lépcső vagy fény 1–3 px-rel
+  lenyúlhat alá. A házaknál a pivot y-ja **egyenlő a kép magasságával** (a kép alsó éle = a blokk alsó éle).
+- **Ütközés:** `collision.rect` = `[x, y, w, h]` a pivothoz képest. `null` = nincs ütközés (`victory_portal`). A fáknál csak a
+  törzs töve, a kis propoknál a talp, a házaknál és a pilléreknél a teljes lenyomat.
+- **Opcionális mezők (a motor figyelmen kívül hagyhatja):** `height_px` (mért magasság a pivottól), `shadow.ellipse`
+  = `[dx, dy, rx, ry]` talajárnyék-javaslat a pivothoz képest (a motor félig átlátszó ellipszisként rajzolhatja, a sprite alfája
+  bináris marad), `note`, `walkable`.
+- Paletta: csak `studio_base.hex`; bináris alfa; minden méret 16 többszöröse; fény balról-felülről; rétegenként 1 px-es sel-out
+  (a fény felőli oldalon a kitöltésnél 1–2 fokkal sötétebb, az árnyékos oldalon a rámpa legsötétebb színe).
+
+**7.6.2 Katalógus**
+
+| `<id>` | Méret (kocka) | Pivot | Lenyomat | Ütközés (rect) | Magasság | Variáns / kocka | Biom |
+|---|---|---|---|---|---|---|---|
+| `tree_oak` | 80×96 | 40,92 | 1×1 | -8,-6,16,8 | 89–92 px | a, b, c | village, forest |
+| `tree_pine` | 64×96 | 32,92 | 1×1 | -7,-6,14,8 | 81–92 px | a, b, c | village, forest |
+| `tree_old` (C) | 112×128 | 56,124 | 1×1 | -14,-8,28,10 | 123–124 px | a (falu: lámpások), b (erdő: odú) | village, forest |
+| `lamp_post` | 32×64 | 16,60 | 1×1 | -6,-5,12,6 | 57–59 px | a (lámpa a tetején), b (pásztorbot-kampó), c (szalaggal) | village |
+| `barrel` | 32×48 | 16,46 | 1×1 | -12,-8,24,9 | 34 px | a (fedeles), b (nyitott, víz), c (zsákkal) | village |
+| `crate` | 32×48 | 16,46 | 1×1 | -14,-10,28,11 | 32 px | a (merevítő), b (lámpásjel + kötél) | village, forest |
+| `crate_stack` | 48×48 | 24,46 | 1×1 | -16,-12,32,13 | 38–42 px | a, b (zsákok), c | village |
+| `rock` | 48×48 | 24,46 | 1×1 | -16,-12,32,13 | 25–34 px | a (szürke), b (mohos, páfránnyal), c (kőcsoport) | village, forest |
+| `produce_crate` | 48×48 | 24,46 | 1×1 | -16,-10,32,11 | 30–33 px | a (alma + körte), b (káposzta), c (sárgatök) | village |
+| `crypt_pillar` | 32×80 | 16,76 | 1×1 | -16,-32,32,32 (teljes cella, fedezék) | 71 px | a (ép), b (repedt, gyökér, gomba), c (micéliummal) | crypt, crypt_sanctum |
+| `crypt_bones` | 48×32 | 24,30 | 1×1 | -16,-10,32,11 | 19 px | a, b (urna, gombák) | crypt, crypt_sanctum |
+| `crypt_rubble` | 48×48 | 24,46 | 1×1 | -16,-14,32,15 | 26–32 px | a (kőtömbök), b (oszlopdob) | crypt, crypt_sanctum |
+| `respawn_shrine` (Örökmécses) | 96×112, **4 kocka** (`respawn_shrine_bplus.png`, 384×112), 6 fps | 48,108 | **3×2** | -44,-58,88,58 | 105–108 px | lángkockák 0–3 | village |
+| `victory_portal` | 64×80, **2 kocka** (`victory_portal_bplus.png`, 128×80) | 32,76 | 2×1 | `null` (járható) | 73–75 px | 0 = inaktív, 1 = aktív | crypt_sanctum |
+| `crypt_gate` (C) | 160×160 | **16,156** (a BAL pillér talpa) | 1×1 | -12,-8,24,8 (csak a bal pillér) | 155 px | 1 | forest |
+| `house_<w>x<h>` | w·32 × (h·32 + 32) | w·16, h·32+32 | w×h | a teljes blokk | fal 64 px (főépület 88 px) + tető | ajtóoszloponként 1 PNG | village |
+
+Megjegyzések:
+- **Fák:** a lombkorona 64–76 px széles, átlóg a szomszéd cellákra. A pivot alatt 3 px gyökér van.
+- **`respawn_shrine`:** kétszintes kerek kődobogó bronz rúnagyűrűvel, két fogadalmi lámpás, faragott kőoszlop világító
+  lámpásreliefel, bronz tűzkosár. A fényudvar és a szikrák a lánggal együtt változnak. Magassága ~105 px (a B ~95 és a C ~127 között,
+  a 112 px-es vászon miatt).
+- **`victory_portal`:** kőív + talapzat + nagy lámpás, előtte padló-rúnakör. Inaktív: kihunyt lámpás, micéliumfonalak. Aktív:
+  arany fény, izzó rúnák, fénysugarak. Nincs ütközés, a `W` cellák a portál aktiválásakor járhatók.
+- **`crypt_gate`** (WD-brief: `docs/world/whispering_wilds.md`): a `locations.json → props` cellája a **bal** pillér cellája
+  (whispering_wilds (38,3)), a pivot a bal pillér talpa. A jobb pillér 4 cellával jobbra, egy `#` cellán áll (az ütközését a térkép
+  adja). A 3 cellás nyílás (96 px) járható, a karakter az ív alatt átsétál. Rideg kő, moha és gyökerek, a zárókövön a repedt, kihunyt
+  lámpásjel halvány zöld fénnyel és micéliumfonalakkal. Meleg szín nincs rajta. Statikus.
+
+**7.6.3 Házak (`build_houses.py`)**
+- A generátor a `locations.json` minden `village` biomú helyszínének térképéről beolvassa a `H`/`D` téglalap-blokkokat, és
+  **méretenként** (`house_<w>x<h>`) egy mappát ír. **Ajtóoszloponként külön PNG készül:** `house_<w>x<h>_d<col>.png`, ahol `col` a
+  `D` cella oszlopa a blokkon belül (0-tól, balról). A JSON `door_variants` objektuma: `{"<col>": "<fájl>"}`. **A motor ezt
+  keresi:** `door_variants[str(door_col)]`, ha hiányzik, akkor `variants[0]`. A `door_rect` mező az ajtónyílás téglalapja a
+  pivothoz képest (későbbi interakcióhoz).
+- Méret: pontosan `w·32 × h·32` a blokk, plusz 32 px kéményhely felül. A tető a blokk felső élénél kezdődik, a fal alja a blokk alsó éle.
+- **Főépület:** a legnagyobb területű blokk (több azonos méretű esetén mind) C-méretű: 88 px-es kétszintes, kiugró emeletes fal,
+  kétszárnyú ajtó (34×58), cégér a lámpásjellel, emeleti ablaksor. A többi ház fala 64 px (3 soros blokknál 56 px, mert a tetőnek
+  legalább 40 px kell), az ajtó 26×50 px. A tető kontyolt (bal kontyfelület világos, jobb sötét), nádfedés kötegelt gerinccel és
+  vastag, rojtos ereszperemmel; a moha, a foltozás, a zsalugáter színe és a kémény oldala a ház kulcsából determinisztikus.
+- Ha a `D` nem a blokk alsó sorában van (a régi M1-térkép hátsó ajtói), a generátor figyelmeztet, és ugyanabba az oszlopba elülső ajtót rajzol.
+- Futtatás a WD új térképei után: `python3 tools/art/build_houses.py --prune` (a `--prune` törli a már nem használt `house_*` mappákat).
+  Tesztblokk: `--block 7x5:3`, külön mappába: `--out build/previews/houses`.
+
+**7.6.4 Erdőfal (sűrű `T` tömb)**
+- A fákat az LP-S rakja ki (2×2 cellánként egy fa, ±8 px hash-eltolás, soronként egy cellával eltolva). A `tree_oak` (76 px
+  széles korona) és a `tree_pine` (56–62 px széles alsó ág) így oldalt összeér, a hátsó sor koronája a mögötte lévő rést takarja.
+- **Javaslat (LP-S, koordinátor):** a sűrű tömb celláin a talajréteg ne a biom füve legyen, hanem a tileset régi `tree` tile-ja
+  (sötét lombtalaj). A fák közötti réseken így sötét lomb látszik, és a fal zárt. Az erdőszél-mock (`props_bplus_forest.png`) így
+  készült; világos fűvel a rések foltosak. Ez eltér a szerződés 4.8 pontjától (ott a `T` cella várt értéke a talaj), ezért a
+  koordinátor dönt.
+
+**7.6.5 Falmagasság (nyitott)**
+- A kripta, a szentély és az erdei sziklafal falfelülete ma 24 px (7.1). A 2 tile magas falarc (`face_upper` / `face_lower` kulcsok)
+  ebben a feladatban **nem készült el**, későbbi feladat (ART + LP).
 
 ## 8. Asset pipeline
 
@@ -306,7 +396,11 @@ Mindegyik determinisztikus: ugyanabból a forrásból bájtra azonos PNG készü
 | NPC-források (pixeltérképek, sávok) | `art/source/characters/npc_*/` | Kész | Art Director (ART-E) | 2026-11-29 |
 | Környezeti generátorok | `tools/art/envlib.py`, `build_tilesets.py`, `build_props.py`, `build_npc.py`, `build_environment_review.py`, `make_npc_review.py` | Kész | Art Director (ART-E) | 2026-11-29 |
 | CD-áttekintő lapok (nem játékasset) | `art/review/environment_review.png`, `art/review/npcs_review.png` | Kész | Art Director (ART-E) | 2026-11-29 |
-| Méretarány-tanulmány (nem játékasset, A/B/C/D változat, TASK-M1-A4) | `art/review/scale_study*.png`, `art/review/scale_study_notes.md`, `art/source/scale_study/`, `tools/art/scale_study_*.py` | Tanulmány, CD-döntésre vár (a végleges arányokat nem rögzíti) | Art Director | 2026-11-29 |
+| Méretarány-tanulmány (nem játékasset, A/B/C/D változat, TASK-M1-A4) | `art/review/scale_study*.png`, `art/review/scale_study_notes.md`, `art/source/scale_study/`, `tools/art/scale_study_*.py` | Tanulmány, a CD a B+ változatot választotta (D-017) | Art Director | 2026-11-29 |
+| B+ propok: `tree_oak`, `tree_pine`, `tree_old`, `lamp_post`, `barrel`, `crate`, `crate_stack`, `rock`, `produce_crate`, `crypt_pillar`, `crypt_bones`, `crypt_rubble`, `respawn_shrine` (B+), `victory_portal` (B+), `crypt_gate` | `game/assets/props/<id>/` | M1 – kész, CD-review-ra vár (TASK-M1-A5) | Art Director | 2026-11-29 |
+| B+ házak: `house_9x6` (főépület), `house_7x5`, `house_6x5` (a WD B+ blokkjai), valamint `house_5x3`, `house_6x4`, `house_7x4` (a régi térképek blokkjai, `--prune`-nal törlődnek) | `game/assets/props/house_*/` | M1 – kész, a WD új térképeivel újrafuttatandó | Art Director | 2026-11-29 |
+| B+ generátorok | `tools/art/proplib.py`, `build_world_props.py`, `build_houses.py`, `make_props_review.py` | Kész | Art Director | 2026-11-29 |
+| B+ CD-áttekintő lapok (nem játékasset) | `art/review/props_bplus_review.png`, `props_bplus_village.png`, `props_bplus_forest.png` | Kész | Art Director | 2026-11-29 |
 
 ### Karakterprototípus-validálás (M1.B1, 2026-11-29)
 
