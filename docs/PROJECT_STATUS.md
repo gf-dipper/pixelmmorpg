@@ -3,32 +3,50 @@
 > **Tulajdonos:** Technical Writer. **Utolsó frissítés:** 2026-11-29
 
 ## Röviden
-**M0 lezárva** (a CI első futása sikeres). **M1 – vertical slice: folyamatban.** A CD döntései (D-013 – D-016) rögzítve vannak.
+**M0 lezárva.** **M1 – vertical slice: tartalmilag kész, lezárásra vár.** A slice elejétől a végéig játszható (város → erdő →
+dungeon → boss → vissza a városba), a tesztek zöldek. A lezáráshoz CD-döntések kellenek (lásd „Döntésre vár”), és egy S3 hiba
+javítása folyamatban van. Részletes beszámoló: [`docs/reports/M1/M1_REPORT.md`](reports/M1/M1_REPORT.md).
 
 ## Aktuális mérföldkő
 | Mérföldkő | Állapot |
 |---|---|
-| M0 – AI Studio infrastruktúra | ✅ Kész. GitHub Actions [#1](https://github.com/gf-dipper/pixelmmorpg/actions/runs/46209560551): **success** (minden ellenőrzés lefutott: 19 Python-teszt, 7 Godot-teszt) |
-| M1 – Grafikai és technikai vertical slice | 🔄 Folyamatban (1. fázis: párhuzamos tervezés és prototípus) |
+| M0 – AI Studio infrastruktúra | ✅ Kész. GitHub Actions [#1](https://github.com/gf-dipper/pixelmmorpg/actions/runs/46209560551): **success** |
+| M1 – Grafikai és technikai vertical slice | 🔄 Lezárásra vár. QA-javaslat: **jelenleg nem elfogadható** (balansz-döntés és manuális P1-ellenőrzések hiányoznak; nyitott S1/S2 nincs). A kritériumok: `ROADMAP.md` → M1 |
 
-## Kész
-- M0: agentcsapat, szabályzat, dokumentáció, Godot-projektváz, CI.
-- A CD M1-döntéseinek rögzítése (GDD D-013 – D-016, ARCHITECTURE A-008, A-009, ART_BIBLE 3–4. pont).
-- A QA írási korlátozása 4 rétegben, a shellre is (AGENT_RULES 2.1). 12 új automatizált teszt fedi.
-- Biztonságos `.claude/settings.json` (CD-jóváhagyással): a tesztparancsok engedélyezve, a visszafordíthatatlan műveletek tiltva vagy jóváhagyáskötelesek.
-- Kiegészítő paletták támogatása a validátorban (D-016).
+## Kész (M1)
+- Mozgás, harc (D-013), ellenség-AI, boss (2 minta), 4 helyszín, 3 NPC párbeszéddel, halál és újraéledés (D-014), HUD. Lásd `docs/systems/`.
+- Grafika: játékos (6 animáció), 3 lény, 2 effekt, 4 tileset, 2 prop, 3 NPC – determinisztikus generátorokból, validátoron átmenve.
+- Tesztek: `run_all_checks.sh` → `ALL CHECKS PASSED` (212/212 Godot-teszt, 33 + 55 Python-eszközteszt); `tools/qa/run_e2e.sh` →
+  `ALL PLAYTHROUGHS PASSED` (bemenet-alapú bot, 71,6 s, determinisztikus; halálos futás: újraéledés pontosan 90 tick).
+- Képernyőképek: 8 jelenet × 1280×720 és 1920×1080, 16/16 pixel-perfect (`docs/reports/M1/screenshots/`).
+- Hibák: BUG-0001 – BUG-0005 javítva és QA által lezárva.
+- Dokumentáció: rendszerleírások (`docs/systems/`), M1-beszámoló.
 
 ## Folyamatban
-- M1, 1. fázis: World Designer (4 helyszín), Art Director (64×64 karakterprototípus), Lead Programmer (mozgásrendszer), QA (tesztterv és grafikai validálás).
+- **BUG-0006 (S3)** – a kijárat-zónába lökött játékos bármely lépése helyszínt vált. Javítás folyamatban: Lead Programmer, TASK-M1-P6.
+- A végső GitHub Actions-eredmény ellenőrzése: lásd a koordinátori beszámolót. (M1 alatt: #8–#10 failure, javítva; #11, #12 success.)
 
 ## Blokkolt
-- Nincs.
+- **M1.E6 (CD-elfogadás)**: a „Döntésre vár” 1–9. pontjára vár.
+- **M1.E2 (grafikai ellenőrzés az Art Bible alapján)**: manuális, QA + Art Director; még nem indult.
 
 ## Döntésre vár (Creative Director)
 | # | Kérdés | Javaslat | Forrás |
 |---|---|---|---|
-| – | Jelenleg nincs nyitott döntés | | |
+| 1 | 64×64-es karaktervászon elfogadása (D-007, M1.B2) | Maradjon; a kardív külön effekt-sprite (Art Director) | ART_BIBLE 9., GDD Q-004 |
+| 2 | Boss 128×128-as vászna mint a D-007 alóli kivétel | Elfogadás; jelenleg ideiglenesen használjuk | ART_BIBLE 6.5, GDD Q-005 |
+| 3 | Billentyűkiosztás (WASD/nyilak, J/bal egér, K/Shift, E; a Space szabad) | Elfogadás (Lead Programmer) | ARCHITECTURE 7., GDD Q-006 |
+| 4 | Mozgási sebesség 120 px/s (QA-cél: 80–100) | 120 marad: 2 px/tick, egyenletes lépés (Lead Programmer) | ARCHITECTURE 9.1, GDD Q-007 |
+| 5 | Nevek és világ-keret (Aldmor, Mohaszél, helyszínek, lények, NPC-k) | Elfogadás vagy csere (World Designer) | WORLD 2.1, 3–5., GDD Q-008 |
+| 6 | Győzelmi feltétel: portál (lámpásoltár) vissza a faluba + „Győzelem!” | Elfogadás az M1-re | WORLD 6., GDD Q-009 |
+| 7 | Boss-balansz és spórás sebzés (BAL-002/003) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA) | QA-jelentés 6., GDD Q-010 |
+| 8 | Gyógyulás az M1-ben (jelenleg csak a halál tölt vissza) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | QA-jelentés 6., GDD Q-011 |
+| 9 | Manuális P1-ellenőrzések (emberi E2E-jegyzőkönyv, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás az M1-ben (QA) | QA-jelentés 11.4, GDD Q-012 |
+| 10 | Végleges cím | – | GDD Q-003 |
+| 11 | M2 előtt: hálózat (P-003) és backend (P-004) | Lásd ARCHITECTURE 2. | ARCHITECTURE 2. |
 
 ## Ismert kockázatok és megjegyzések
-- A QA Bash-hook heurisztikus elemző. A garanciát a worktree-elkülönítés és a változásaudit/integrációs kapu adja (AGENT_RULES 2.1).
-- A 64×64-es karaktervászon validálása az M1.B2 feladat.
+- Részletesen: `docs/reports/M1/M1_REPORT.md` 9. pont.
+- A QA Bash-hook heurisztikus. A garanciát a worktree-elkülönítés és az integrációs kapu adja (AGENT_RULES 2.1). A QA-t a koordinátor
+  mindig explicit worktree-vel indítja, mert az első futásnál a frontmatter `isolation` beállítása nem érvényesült.
+- GitHub Actions: Node 20 elavulási figyelmeztetés (az actionök frissítése később).

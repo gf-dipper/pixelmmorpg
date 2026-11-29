@@ -3,9 +3,83 @@
 > **Tulajdonos:** Technical Writer. A legújabb bejegyzés kerül felülre.
 > Formátum: `## YYYY-MM-DD – <cím>`, utána: ki, mit, melyik commitban, milyen ellenőrzéssel.
 
+## 2026-11-29 – M1: dokumentáció lezárása és fejlesztési beszámoló
+
+**Végezte:** Technical Writer (TASK-M1-T1). Ezzel párhuzamosan: Lead Programmer – BUG-0006 javítása (TASK-M1-P6) [ellenőrizendő: commit].
+
+- Részletes M1-beszámoló a CD-nek: `docs/reports/M1/M1_REPORT.md` (rendszerek, kritériumok, képernyőképek, tesztek, hibák, együttműködés, döntések).
+- Rendszerleírások: `docs/systems/movement.md`, `combat.md`, `world.md`, `pipeline.md`.
+- `PROJECT_STATUS.md`, `ROADMAP.md` (M1-kritériumok állapota), `GDD.md` 6. pont (Q-004 – Q-012 nyitott kérdések), `README.md` („Játék futtatása”).
+- Ellenőrzés: `bash tools/ci/run_all_checks.sh` → `ALL CHECKS PASSED` (212/212 Godot-teszt).
+
+## 2026-11-29 – M1: QA-utóellenőrzés és kilépési döntés (`4bba546`)
+
+**Végezte:** QA Engineer (TASK-M1-Q4), integrálta a koordinátor (`qa_integration_gate`: 15 engedélyezett, 0 elutasított fájl).
+
+- A BUG-0001 – BUG-0005 javításait függetlenül ellenőrizte, mutációs teszttel is (a javítás előtti `0453f96` fáján a tesztek elbuknak). Mind az 5 jegy lezárva.
+- A halálos végigjátszás bekerült a CI-be (`test_e2e_death_playthrough.gd`, 4,6 s); az újraéledés pontosan 90 tick.
+- Új hibajegy: **BUG-0006 (S3)** – a kijárat-zónába lökött játékos bármely lépése helyszínt vált.
+- M1 kilépési döntés: nincs nyitott S1/S2, a CI zöld, a megjelenítés pixel-perfect, de a balansz (BAL-002/003) CD-döntésre vár, és
+  a manuális P1-ellenőrzések hiányoznak → **jelenleg nem elfogadható** (`docs/qa/reports/2026-11-29-m1-e2e.md` 11.).
+- Ellenőrzés: `run_all_checks.sh` → `ALL CHECKS PASSED`, 212/212 Godot-teszt (51,6 s); `run_e2e.sh` 2× → `ALL PLAYTHROUGHS PASSED`.
+
+## 2026-11-29 – M1: hibajavítások és új képernyőképek (`9d59589`, `4796b00`, `9b10514`)
+
+**Végezte:** Lead Programmer (TASK-M1-P5); a jegyek állapota és a képernyőképek: koordinátor.
+
+- BUG-0001 (S2): a boss HP-sávja nem ragad be halál vagy kilépés után. BUG-0002 (S3): helyszínváltás csak szándékos mozgásra.
+  BUG-0003 (S4): a párbeszéd és az újraéledés nem írja felül a külső vezérlést. BUG-0005 (S4): tickalapú újraéledés (90 tick).
+- A „Győzelem!” felirat a képernyő felső harmadába került. Regressziós tesztek: `test_bugfix_*.gd`.
+- A 16 képernyőkép újra felvéve a javítás után, mind pixel-perfect.
+
+## 2026-11-29 – M1: végigjátszó bot, balanszelemzés, 5 hibajegy (`0453f96`)
+
+**Végezte:** QA Engineer (TASK-M1-Q3), integrálta a koordinátor (26 engedélyezett, 0 elutasított fájl).
+
+- Csak bemenetet használó E2E-bot: a teljes út 71,6 s játékidő alatt, 0 sebzéssel, különböző gyorsításon tick-azonosan.
+- Halál/újraéledés-tesztek (DTH), `tools/qa/balance_sim.py` és valódi szimulációs balansz-teszt.
+- Balansz: a TTK a célon belül; a boss-harc túl rövid (~22,7 s optimális / ~37,9 s átlagos vs. 60–120 s), a spórás túl kíméletes (13 találat vs. 6–10).
+- Hibajegyek: BUG-0001 (S2), BUG-0002 (S3), BUG-0003 – BUG-0005 (S4).
+
+## 2026-11-29 – M1: képernyőképek, tile-egyezés, sprite-szabályok (`d01f664`, `ef8eb0a`, `b12ce87`)
+
+**Végezte:** QA Engineer (TASK-M1-Q2), Lead Programmer (TASK-M1-P4), koordinátor – párhuzamosan.
+
+- QA: adatvezérelt magasságszabályok a `sprite_metrics.py`-ban (a lényekre és a fekvő pózra), ez javította a GitHub Actions #8–#10 hibáját; utána #11, #12 success.
+- Lead Programmer: a tile-kirakás cellára pontosan követi az Art Director referencia-implementációját (kiterjesztett 9-slice kulcsok,
+  `connects_with`, variánsok, azonos hash); fixtúra-generátor és cellánkénti teszt mind a 4 helyszínre (BUG-0004 is megoldva).
+- Koordinátor: `tools/ci/capture_m1_screens.sh` – 8 jelenet × 2 felbontás, minden kép ellenőrizve (0 hibás blokk).
+
+## 2026-11-29 – M1: harc, AI, boss, helyszínek és környezeti grafika (`409429c` – `e603a72`)
+
+**Végezte:** négy párhuzamos munkafolyam a `docs/specs/M1_INTERFACES.md` szerződése alapján, utána koordinátori integráció.
+
+- Lead Programmer – LP-W (TASK-M1-P3, `409429c`): helyszínek ASCII-térképekből, helyszínváltás, spawn, NPC-párbeszéd, `GameFlow` (halál → újraéledés, boss-aréna, győzelmi portál), fejlesztői kapcsolók.
+- Art Director – ART-C (`fd64b4c`): a játékos harcanimációi, kardív és spóragömb effekt, Spórás, Kriptaspórás, Spóraanya (128×128, CD-jóváhagyásra vár), `ext_mycelium` kiegészítő paletta.
+- Lead Programmer – LP-C (TASK-M1-P2, `ddee308`): valós idejű harc, ellenség- és boss-AI, HUD, 51 új teszt.
+- Art Director – ART-E (`e603a72`): 4 tileset, Örökmécses, győzelmi portál, 3 NPC.
+- Koordinátor (`92fa2e7`): integrációs hiba javítása – a `GameFlow` a HUD-ot a Player jelenetfába kerülése előtt kötötte → `SCRIPT ERROR`; lusta modell-inicializálás és regressziós teszt.
+
+## 2026-11-29 – M1: interfész-szerződés és CI-bővítés (`06589a9`, `f924b9c`)
+
+**Végezte:** koordinátor.
+
+- `docs/specs/M1_INTERFACES.md`: fájltulajdon, sprite- és tileset-konvenció, harc ↔ világ API, harcértékek a párhuzamos munkához.
+- A QA-eszközök tesztjei és a `sprite_metrics.py` bekerültek a `run_all_checks.sh`-ba.
+
+## 2026-11-29 – M1: 1. párhuzamos szakasz – tervezés és prototípusok
+
+**Végezte:** négy agent párhuzamosan.
+
+- World Designer (`be56f0d`): 4 helyszín pontos méretű ASCII-térképpel, közös jelmagyarázat, lény-, NPC- és helyszínadat, helyszínenkénti leírás (`docs/world/`). A nevek és a világ-keret javaslatok.
+- QA Engineer (`4429f61`): M1 tesztterv, `sprite_metrics.py`, `screenshot_check.py` 27 teszttel, 9 Godot-teszt a megjelenítési és bemeneti beállításokra.
+  Tanulság: az agent frontmatterében megadott worktree-izoláció nem érvényesült; azóta a koordinátor explicit worktree-vel indítja a QA-t (`CLAUDE.md`). Az integrációs kapu: 8 engedélyezett, 0 elutasított fájl.
+- Lead Programmer (TASK-M1-P1, `a2a66b1`): 4 irányú mozgás, Player, sprite-betöltő placeholderrel, fejlesztői tesztszoba, `player.json` (120 px/s).
+- Art Director (M1.B1, `c582263`, `7608a95`): 64×64-es játékosprototípus (`idle`, `walk`, 4 irány), determinisztikus generátor, CD-review lap, Godot import-beállítások.
+
 ## 2026-11-29 – M1 indítása: CD-döntések, QA-sandbox, biztonságos engedélyek
 
-**Végezte:** koordinátor
+**Végezte:** koordinátor (`6fe7f80`)
 
 - **M0 CI:** a GitHub Actions [#1](https://github.com/gf-dipper/pixelmmorpg/actions/runs/46209560551) futás **success**. A naplóban
   ellenőrizve: Studio check OK, 19/19 Python-teszt, 7/7 Godot 4.7.2-teszt, `ALL CHECKS PASSED`.
@@ -20,7 +94,7 @@
 
 ## 2026-11-29 – M0: Az AI Studio infrastruktúrájának felállítása
 
-**Végezte:** koordinátor (a CD megbízásából)
+**Végezte:** koordinátor (a CD megbízásából, `559b98b`)
 
 - Létrejött az öt subagent (`.claude/agents/`): Art Director, Lead Programmer, World Designer, QA Engineer, Technical Writer.
 - A szabályzat (`docs/AGENT_RULES.md`): jogosultsági mátrix, három jóváhagyási szint (High Autonomy), git-szabályok, átadási formátum.

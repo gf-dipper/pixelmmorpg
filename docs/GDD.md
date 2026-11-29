@@ -89,6 +89,15 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | Q-001 | Harcmodell | – | **Eldöntve:** D-013 |
 | Q-002 | Halálbüntetés mértéke (prototípus) | – | **Eldöntve:** D-014 (a végleges játékban újra kell tárgyalni) |
 | Q-003 | Végleges cím | – | Nyitott |
+| Q-004 | A 64×64-es karaktervászon elfogadása (D-007 validálása, M1.B2) | Maradjon; a kardív külön effekt-sprite, nem nagyobb vászon (Art Director, `ART_BIBLE.md` 9.) | Nyitott |
+| Q-005 | A boss 128×128-as vászna mint a D-007 alóli kivétel | Elfogadás; az M1-ben ideiglenesen használjuk (`ART_BIBLE.md` 6.5) | Nyitott |
+| Q-006 | Billentyűkiosztás: WASD/nyilak, J/bal egérgomb (támadás), K/Shift (kitérés), E (interakció); a Space szabad | Elfogadás (Lead Programmer, `ARCHITECTURE.md` 7.) | Nyitott |
+| Q-007 | Mozgási sebesség: 120 px/s (a QA célja 80–100 px/s) | 120 px/s: 60 Hz-en pontosan 2 px/tick (Lead Programmer, `ARCHITECTURE.md` 9.1) | Nyitott |
+| Q-008 | Nevek és világ-keret (Aldmor, Mohaszél, a helyszínek, lények és NPC-k nevei) | A World Designer javaslata (`WORLD.md` 2.1, 3–5.) | Nyitott |
+| Q-009 | Győzelmi feltétel az M1-ben: a boss halála után a lámpásoltár (portál) visszavisz a faluba | Elfogadás az M1-re (`WORLD.md` 6.) | Nyitott |
+| Q-010 | Boss-harc hossza és a spórás sebzése (BAL-002/003: ~22,7–37,9 s vs. 60–120 s; 13 vs. 6–10 találat) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA, `docs/qa/reports/2026-11-29-m1-e2e.md` 6.) | Nyitott |
+| Q-011 | Gyógyulás az M1-ben (most csak a halál tölti vissza a HP-t) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | Nyitott |
+| Q-012 | Manuális P1-ellenőrzések az M1-ben (emberi végigjátszás, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás (QA) | Nyitott |
 
 ## 7. Változásnapló
 
