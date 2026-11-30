@@ -1,97 +1,385 @@
-# Világ és lore – tervezési javaslat (T1)
+# Világ és lore – tervezési dokumentum (T1, 2. változat)
 
-> **Tulajdonos:** World Designer. **Állapot:** tervezési javaslat a CD-nek. **Semmit nem rögzít.** Minden új név és kánonelem
-> **„Javaslat – CD-jóváhagyásra vár”**, kivéve, ahol a szöveg kifejezetten elfogadott kánonra hivatkozik (W-001 – W-003, D-019).
+> **Tulajdonos:** World Designer. **Állapot:** a CD döntései (GDD **D-030**, **D-031**, 2026-11-30) rögzítve, az új részletek
+> **javaslatok**. A rögzített pilléreket a `docs/WORLD.md` 1. pontja (W-004 – W-008) tartalmazza, ez a dokumentum kidolgozza őket.
 > **Keretek:** GDD pillérek 1–12, D-014 (újraéledés), D-019 (Aldmor, Mohaszél, „fény kontra micélium”), D-023 (egyedül is
-> teljesíthető), D-024 – D-029 (felszerelés-alapú fejlődés, 7 iskola, stílusok, stílusváltás az Örökmécsesnél).
-> `WORLD.md` 2.1: a „fény kontra micélium” **helyi** konfliktus, nem a világ alaptörvénye. Ez a dokumentum ezt tiszteletben tartja.
-> **Kapcsolódó:** `docs/design/PROGRESSION.md` (iskolák, stílusok, Q-016), `docs/world/*.md` (az M1 helyszínei).
+> teljesíthető), D-024 – D-029 (felszerelés-alapú fejlődés, 7 iskola, stílusok, stílusváltás az Örökmécsesnél), D-030 (a Három Erő
+> és a világ pillérei), D-031 (a szerverdöntések nem zárnak ki tartalmat), D-032 (tárgy- és gazdasági irány).
+> **Kapcsolódó:** `docs/design/PROGRESSION.md` (iskolák, stílusok), `docs/design/ITEMS_ECONOMY.md` (Unique), `docs/world/*.md` (az M1
+> helyszínei).
 > **Utolsó frissítés:** 2026-11-30
 
-Jelölés: **[J]** = új javaslat (CD-jóváhagyásra vár) · **[K]** = elfogadott kánon · Fokozat: **I–V** (nehézség; lásd 3.3).
+Jelölés: **[K]** = elfogadott kánon (W-001 – W-008, D-019, D-030, D-031) · **[I]** = irányként elfogadva, munkaverzió (D-030) ·
+**[J]** = új javaslat (CD-jóváhagyásra vagy későbbi pontosításra vár) · Fokozat: **I–V** (nehézség; lásd 5.3).
+
+**A CD pontosításai (2026-11-30), amelyekhez a dokumentum minden szakasza igazodik:**
+1. A szerverek közösségi döntései alakítják a régiók történetét, de **véglegesen nem zárnak ki teljes tartalmat**. A korábbi
+   régióállapotok más módon továbbra is felfedezhetők (→ 8. pont).
+2. A Három Erő és a hét képességiskola kapcsolatát pontosan ki kell dolgozni (→ 3. pont).
+3. A micélium **erkölcsileg semleges, titokzatos erő** marad, nem egyszerűen gonosz fertőzés (→ 4. pont).
+
+**Változások az 1. változathoz képest:** a 2.A kozmológia rögzítve, a B és a C a függelékbe került. Új szakaszok: 3. (a Három Erő és
+a hét iskola), 4. (a micélium semlegessége), 8. (szerverdöntések és a régiók emlékezete). A frakciók, a régiók és a Q-016 szövege a
+semleges micéliumhoz igazodik. A stílusok térképe a 3.6 pontba került.
 
 ## 1. Összefoglaló
 
-**Aldmor [K]** egy körforgásban élő világ. Minden korszakát egy láng gyújtja meg, és minden korszakát a föld alatti
-**micélium [K]** nyeli el. Ami elpusztul, azt a fonal megőrzi: a holtak emlékei a gombahálóban élnek tovább. A mostani korszak
-öregszik. A szent lángok halványulnak, a régi pecsétek kihunynak, a micélium pedig felébred, és suttogni kezd. Ebben a
-világban jelennek meg a **kötött vándorok [J]** (a játékosok): emberek, akiket a lángok a halálból is visszahívnak. Nem
-választott hősök, hanem *sokan vannak*, és senki sem tudja, miért éppen most. A vándorok térképezik fel a világot, az ő
-döntéseik írják a korszak utolsó fejezeteit, és ezek a döntések szerverenként mások lehetnek (pillér 8).
+**Aldmor [K]** egy körforgásban élő világ, amelyet **három őserő [K]** alakít: a **Láng** gyújt, a **Fonat** visszavesz és emlékezik,
+a **Dér** megőriz és csendet hoz. Egyik sem jó vagy gonosz. Minden korszakot egy láng gyújt meg, és minden korszakot a Fonat nyel el.
+Ennek a Fonatnak a teste a föld alatti **micélium [K]**: nem ellenség, hanem a világ emlékezete és lebontó, visszaforgató szerve.
+Ami elpusztul, azt a fonal megőrzi: a holtak emlékei a gombahálóban élnek tovább.
+
+A mostani, **Ötödik Lángkor** öregszik. A szent lángok halványulnak, a régi pecsétek kihunynak, és a háló ott is mozgolódni kezd, ahol
+eddig aludt. Ebben a világban jelennek meg a **kötött vándorok [K]** (a játékosok): emberek, akiket a lángok a halálból is
+visszahívnak. Nem választott hősök, hanem *sokan vannak*, és senki sem tudja, miért éppen most. Ők térképezik fel a világot, és az ő
+döntéseik írják a korszak fejezeteit. Ezek a döntések szerverenként mások, és a **Szerverkrónika [K]** őrzi őket (pillér 8). Egy
+döntés megváltoztatja a régió jelenét, de semmit nem töröl el véglegesen: amit a Fonat egyszer látott, arra emlékszik (D-031).
+A szerver legritkább kincsei, a Unique tárgyak, az **Elnyelt Korok ereklyéi [K]**: négy elmúlt civilizáció emlékei.
 
 **Hangulat (5 kulcsszó):** lámpásfényes · elmúló · titokzatos · élő vadon · reményteli.
 
 A kontraszt a hangulat lényege: meleg, emberi fény a nagy, öreg, lassan lélegző sötétben. A sötét nem gonosz, csak idegen és
-türelmes. A világ nem a „jó a gonosz ellen” történet, hanem az, hogy „mit őrzünk meg, és mit engedünk el”.
+türelmes. A világ nem a „jó a gonosz ellen” története, hanem az, hogy „mit őrzünk meg, és mit engedünk el”.
 
-## 2. Kozmológia – három változat
+## 2. Kozmológia: a Három Erő [K – D-030, W-004]
 
-Mindhárom megtartja a kánont: a lámpásőrzők lángjai visszatartják a spórákat, és visszahívják a hozzájuk kötődő vándorokat
-(D-014). A különbség az, hogy *mi* a fény, *mi* a micélium, és *miért* forog a világ körbe.
+### 2.1 Az erők
 
-### 2.A „A Három Erő” – Láng, Fonat, Dér **(javasolt)**
+| Erő | EN | Lényege | Ami a világban jelöli | Amit a félelem mond róla | Amit a tisztelet mond róla |
+|---|---|---|---|---|---|
+| **Láng** | the Flame | keletkezés, változás, akarat | tűz, fény, szent lángok, a vér melege, a szándék | „mindent felemészt” | „életet gyújt, és visszahív” |
+| **Fonat** | the Weave | bomlás, emlékezet, visszaforgatás | a micélium, a gomba, a korhadás, a termőföld, az álom | „elnyeli a holtakat” | „semmit nem felejt, és mindent visszaad” |
+| **Dér** | the Rime | csend, megőrzés, szünet | jég, hideg, kő, a mozdulatlanság, a korszakok közötti csend | „megfagyasztja az életet” | „megóvja azt, ami múlandó” |
 
-- **A világ három őserőből áll [J]:** a **Láng** (keletkezés, változás, akarat), a **Fonat** (bomlás, emlékezet, visszaforgatás:
-  ennek testi formája a micélium) és a **Dér** (csend, megőrzés, a korszakok közötti szünet). Egyik sem jó vagy gonosz.
-- **A körforgás [J]:** a Láng meggyújt egy korszakot, élet és civilizáció nő. A Fonat mindent visszavesz, ami elhal, és megőrzi az
-  emlékét. Amikor a Láng elfogy, a Fonat „elnyeli” a korszakot (**Elnyelés**), majd a Dér csendje következik, amíg egy új szikra
-  meg nem gyújtja a következőt. Aldmor most az **Ötödik Lángkorban [J]** él.
-- **Istenek nincsenek, csak erők és ereklyék.** A kultúrák megszemélyesítik őket (a falvakban „Anya-Láng”, a lápon „a Nagy Fonó”),
-  de a játék sosem mondja ki, kinek van igaza.
-- **Játékmenet:** az iskolák háttere tiszta: **fény és tűz** a Lánghoz, **természet** a Fonathoz, **jég** a Dérhez kötődik (ezzel
-  megoldódik a jégiskola nyitott eredete, PROGRESSION 3.2). A **penge, tőr és íj** halandó mesterség, erő nélküli: bárki forgathatja,
-  és a stílusokban ezek „kötik össze” az erőket. Stílusok: Lámpásőrző (Láng), Spóraszavú (Fonat), Parázstáncos (Láng + halandó
-  tánc). Régiók: minden erőnek van „szívterülete” (3. pont). Endgame: mi volt az előző négy korszak, ki gyújtja meg a következőt?
-- **Kockázat:** a hármas szerkezet kissé „rendszerszagú”. Ezt a nyelvezet ellensúlyozza: a játékban senki nem beszél „három erőről”,
-  csak lángról, fonalról és dérről, a népi hit szavaival. A rendszert a játékosok rakják össze.
+- **Egyik erő sem jó vagy gonosz [K].** Mindegyik nélkülözhetetlen, és mindegyik túlsúlya baj: a Láng Fonat nélkül felperzsel (nincs
+  visszaforgatás), a Fonat Láng nélkül mindent elnyel (nincs új kezdet), a Dér a kettő nélkül mozdulatlan, halott csend.
+- **Istenek nincsenek, csak erők és ereklyék [K].** A kultúrák megszemélyesítik őket (a falvakban „Anya-Láng”, a lápon „a Nagy Fonó”,
+  Dérbércen „a Hallgatag”), de a játék sosem mondja ki, kinek van igaza.
+- **Nyelvezet:** a játékban senki nem beszél „három erőről” vagy „rendszerről”. A népek a lángról, a fonalról és a dérről beszélnek,
+  a saját hitük szavaival. A szerkezetet a játékosok rakják össze (a jelírásokból, a reliefekből és a mesteri szintekből, 3. pont).
 
-### 2.B „A Hamvadó Isten”
+### 2.2 A körforgás [K]
 
-- **[J]** Aldmor egy halott fényisten teste (a név jelentése a régi nyelven: „az Elhunyt”). A szent lángok a szívének parázsszilánkjai,
-  a micélium a sírásó, amely lassan megemészti a testet, és közben új életet növeszt belőle. Az isten minden korszak végén újjászülethet,
-  ha a parázs összegyűlik.
-- **Játékmenet:** erős központi cél (a parázsszilánkok gyűjtése szerverszintű közös projekt lehet), egyértelmű egyházak és eretnekek
-  (frakciók), a bossok „isteni testrészek” köré szervezhetők. A Unique tárgyak parázsszilánkok.
-- **Kockázat:** a fény a „jó”, a micélium a „rossz”: ez a Spóraszavú-stílust és a Q-016-ot eretnekséggé szűkíti. A „feltámasztjuk az
-  istent” egyszeri csúcspont, amelyet nehéz évadokon át újra és újra felhúzni. Vallási hangsúlyú, kevésbé rejtélyes.
+```
+        ┌─────────────► LÁNG gyújt ────────────────┐
+        │          (egy korszak születik:          │
+        │           élet, városok, akarat)         ▼
+   DÉR csendje                                FONAT visszavesz
+   (szünet a korszakok                        (ami elhal, azt lebontja,
+    között; ami fontos,                        és emlékként megőrzi)
+    megőrződik)                                    │
+        ▲                                          │
+        └──────── ELNYELÉS: a láng elfogy, ◄───────┘
+                  a Fonat az egész korszakot
+                  „hazaviszi”
+```
 
-### 2.C „Az Álmodó Háló”
+Aldmor most az **Ötödik Lángkorban [K]** él. A négy korábbi korszak (az **Elnyelt Korok [K]**) civilizációi a Fonatban élnek
+tovább emlékként, a Dér által megőrzött romokban és az **ereklyékben** (9.4).
 
-- **[J]** A micélium Aldmor elméje és emlékezete. A fény *emberi találmány*: az első lámpásőrzők rájöttek, hogy a fonalból kivont
-  emlék elégethető, és lánggá változik. A szent lángok emlékből égnek. **Ezért hívják vissza a holtakat:** a láng őrzi a vándor
-  emlékét, és újraírja őt. A micélium ébredése valójában az, hogy a háló visszaköveteli az ellopott emlékeit.
-- **Játékmenet:** a legerősebb rejtély és erkölcsi csavar („a gyógyító fény lopott emlék”). A halálbüntetés (T4) világon belül
-  magyarázható: minden visszahíváskor egy kis emlék elég. A Spóraszavú teljes jogú nézőpont.
-- **Kockázat:** a fény elveszíti az ártatlanságát, a lámpásfényes, meleg hangulatot (és Edrát, D-019) utólag gyanússá teszi. Korán
-  elárulva elrontja a felfedezést, későn elárulva sokan sosem tudják meg.
+### 2.3 A kötött vándorok helye a kozmológiában [K – W-005]
 
-### 2.D Összehasonlítás és javaslat
+A kötött vándor a szent lángokhoz kötött ember. Ha meghal, a láng visszahívja (D-014). A kötés kettős: **a Láng visszahívja, a Fonat
+ismeri.** Minden halál nyomot hagy a hálóban, ezért a vándorok olyasmire is képesek, amire más halandó nem: beléphetnek a Fonat
+emlékeibe (Fonatemlék, 8.2). Hogy a lángok miért kötnek most egyszerre ennyi idegent, az a fő történet első nagy rejtélye (7.2).
 
-| Szempont | A – Három Erő | B – Hamvadó Isten | C – Álmodó Háló |
+### 2.4 A „fény kontra micélium” helye (W-003 értelmezése) [K]
+
+A W-003 „fény kontra micélium” kerete érvényes, de **helyi, emberi nézőpont**: Mohaszél falvai így élik meg a Láng és a Fonat
+határán zajló súrlódást. A világ alaptörvénye a Három Erő egyensúlya. A játékos Mohaszélen a falu szemével látja a micéliumot
+(veszély a kripta mélyén), később egyre több nézőpontot ismer meg (lápiak, dérőrök, Spóraszavú-stílus). A slice története így
+változatlanul igaz marad, csak a világ nagyobb lesz körülötte (4.3).
+
+### 2.5 Nyitott réteg: a lángok és az emlékek [J – nyitott kérdés, 12. pont]
+
+Az elvetett C kozmológiából (A. függelék) egyetlen elem lehet még releváns: az a rejtett, endgame-szintű felfedezés, hogy **a szent
+lángok emlékkel is táplálhatók**. Az Örökmécses háromszáz éves égése mögött talán az áll, hogy a lámpásőrzők a holtak emlékeiből
+is „olajat” vontak ki a Fonattól. Ez nem a teljes igazság, és nem teszi a fényt gonosszá: kérdést vet fel (ki kitől vesz, és mit
+ad vissza?), amelyről a játékosok vitatkozhatnak. A semleges micélium (W-006) ezt a réteget erősíti, mert a Fonat így nem áldozat és
+nem gonosz, hanem egy alku másik fele. Ha a CD megtartja, csak az V. fokozatban, töredékesen bukkanjon fel. Ha elveti, a Lámpásőrzők
+titka (6.2) egy másik rejtéllyel pótolható (például az Ötödik Gyújtás valódi körülményeivel).
+
+## 3. A Három Erő és a hét iskola [J – a CD kérésére kidolgozva]
+
+### 3.1 Alapelv
+
+- **A négy mágiaiskola egy-egy erőből merít.** A mágus nem birtokolja az erőt, hanem *kölcsönveszi*: a bot és a fókusz hangolja rá.
+- **A három fegyvernem (penge, tőr, íj) halandó mesterség.** Erőt nem használ: a test, a kéz és a hagyomány tudása. Ezért bárki
+  forgathatja, és ezért köti össze az erőket a stílusokban.
+- **Egy iskola nem az erő „jó” vagy „rossz” oldala**, hanem az erő egy *módja*. A tűz és a fény ugyanannak a Lángnak két arca: az
+  egyik a változást, a másik a megtartó akaratot hangsúlyozza.
+- **Árnyalat:** két iskola a fő erején kívül egy második erő árnyalatát is hordozza. Ez magyarázza, miért gyógyít a fény és a
+  természet, és kitölti a Három Erő háromszögét (3.3).
+
+### 3.2 Az iskolák és az erők
+
+| Iskola | ID (javaslat) | Forrás | Árnyalat | A lore magyarázata (mi az iskola lényege) | Hogyan magyarázza a képességeket (PROGRESSION 3.2) |
+|---|---|---|---|---|---|
+| **Tűz** | `fire` | **Láng** | – (tiszta) | A Láng mint **emésztő változás**: ami ég, átalakul. A legrégebbi és legvadabb mágia. | Robbanás (Tűzgolyó), égés (Gyújtás), terjedés (Parázsnyom, Lángcsóva): a változás nem áll meg. A Lánggyűrű az akarat határa: „ne gyere közelebb”. |
+| **Fény** | `light` | **Láng** | **Dér** | A Láng mint **megtartott akarat**: a láng, amely nem fogyaszt, hanem világít és visszahív. A Dér árnyalata „megőrzi” a lángot: ezért ég az Örökmécses háromszáz éve. | Gyógyítás (Mécsesfény, Fénysziget): a Láng újrakezdése a sebben. Védelem (Oltalom): a Dér megtartó csendje. Vakítás (Vakító villanás): az akarat egy pillanatra elnémítja a másikét. |
+| **Jég** (dérmágia) | `frost` | **Dér** | – (tiszta) | A Dér mint **megállítás és megőrzés**: a jég nem öl, hanem megállítja az időt egy darab világban. | Lassítás, fagyás (Fagynóva, Hóvihar), falak (Jégfal), páncél (Jégpáncél): mind a mozgás és a változás megtagadása. A Jégcsúszás a mozdulatlan felszínen való suhanás. |
+| **Természet** | `nature` | **Fonat** | **Láng** | A Fonat mint **visszaforgatás**: amit a bomlás felszabadít, abból a Láng szikrája új életet hajt. Gyökér, moha, tövis: a háló élő, napfényes felszíne. | Gyökerezés (Gyökérfonat): a háló megtartja, ami rajta jár. Lassú gyógyulás (Mohaburok): a Fonat visszaadja, amit elvett. Tövis és szél (Tövisbokor, Szélroham): a vadon önvédelme. |
+| **Penge** | `blade` | halandó | – | A kardcsarnokok hagyománya: fegyelem, frontvonal, a társ védelme. | Nincs erő: a hárítás, a roham és a forgás betanult mozdulatrend. |
+| **Tőr** | `dagger` | halandó | – | Az utcák és a titkok tudása: gyorsaság, észrevétlenség, a gyenge pont. | Nincs erő: a hátbaszúrás és az árnylépés ügyesség, a méreg és a füst mesterség (alkímia, nem mágia). |
+| **Íj** | `bow` | halandó | – | A vadászok és felderítők tudása: türelem, távolság, a terep ismerete. | Nincs erő: a csapda, a jelzőnyíl és a nyílzápor terepismeret és kitartás. |
+
+**Botok és fókuszok (lore):** a tűzbot parázsló keményfa, a lámpásbot lámpást tartó bot, a dérbot jégbe zárt kő, a gyökérbot élő,
+micéliummal átszőtt gyökér. A fókusz (parázskő, lámpás, dérkristály, magtok) az erő egy darabja, amelyet a viselője magánál tart.
+
+### 3.3 Az erőháromszög
+
+```
+                         LÁNG
+                        (Tűz)
+                        /    \
+            Fény       /      \      Természet
+      (Láng + Dér)    /        \    (Fonat + Láng)
+                     /          \
+                  DÉR ────────── FONAT
+                 (Jég)    ???    (– még nincs tiszta iskola)
+                        (Dér + Fonat:
+                        még nincs iskola)
+
+          A középen, erő nélkül: PENGE · TŐR · ÍJ (halandó mesterség)
+```
+
+- A háromszög **csúcsai** a tiszta erők, az **élei** a kevert iskolák. Négy hely foglalt, kettő üres: a **tiszta Fonat** (bomlás és
+  emlékezet mint mágia) és a **Dér–Fonat** él (megőrzött emlék). Ez **bővítési tartalék, nem javaslat**: egy későbbi kiegészítő
+  (például az Éjföld, 5.1) itt nyithat új iskolát, a meglévő hét iskola átírása nélkül. Addig ezeket a réseket a stílusok érintik
+  (Spóraszavú: a Fonat mélye; *Emlékőrző* ötlet: Dér + Fonat, 3.6).
+- **Miért nem kötelező semmi:** a háromszög nem kő-papír-olló. Egyik erő sem „üti” a másikat, csak *másképp hat* rá (3.8).
+
+### 3.4 A mesteri szintek a lore-ban
+
+A mesteri szint (D-025: használatból nő, szélességet ad, nem nyers sebzést) a világban **hangolódás**:
+
+| Szint (PROGRESSION 3.1) | Mágiaiskolánál | Fegyvernemnél |
+|---|---|---|
+| 1–3 | **Hallás:** a mágus érzi az erőt maga körül. A 3. szinten olvassa az erő jelírását (3.5). | **Alapállás:** a mozdulatrend alapjai. A 3. szinten olvassa a mesterség vésett jeleit. |
+| 4–6 | **Beszéd:** az erő többféleképpen felel. Ágválasztás = ugyanaz az erő két formában. | **Iskola:** két hagyomány közül választ (ágválasztás), például a mécsvári vagy a révhazai vívóiskola. |
+| 7–9 | **Áramlás:** a kis passzív. Az erő magától is segít, amíg a mágus használja. | **Kézemlék:** a test magától reagál (passzív). |
+| 10 | **Egység:** cím és látható aura. Az erő elfogadta a viselőjét; ez a stílusok kapuja. | **Mester:** cím; a mozdulatot már taníthatná. |
+
+**Miért nem ad nyers sebzést a mesteri szint (lore):** „a mesterség nem erősebb láng, hanem több út a lánghoz”. Az erő mindenkinek
+ugyanannyi, a mester csak többféleképpen hívja. A nyers erőt a felszerelés hordozza (a bot, a penge minősége, az ereklyék).
+
+### 3.5 Jelírások: melyik iskola melyik írást olvassa
+
+| Jelírás | Erő | Hogyan jelenik meg | Ki olvassa (mesteri szint ≥ 3) | Mélyebb réteg | Kerülőút (D-023: előny, nem feltétel) |
+|---|---|---|---|---|---|
+| **Lámpásjel [K]** | Láng | fényből „írt” jel kövön, kihunyva halvány karc | **Fény** vagy **Tűz** | Fény ≥ 5: újragyújtható (a Lámpásőrző-stílus rejtett útjai); Tűz ≥ 5: a jel égés nyomából a *régi* írás is kiolvasható | másolás a Vándornaplóba, és egy lámpásőrző (Edra, Mécsvár) megfejti |
+| **Fonatjel [J]** | Fonat | gombanövésből, mohából, gyökérből kirajzolódó minta, amely lassan változik | **Természet** | Természet ≥ 5 (vagy Spóraszavú): a jel „suttog”, és micélium-emléket idéz | egy fonathallgató (Fonókert) meghallgatja helyetted |
+| **Dérrúna [J]** | Dér | jégbe, zúzmarába, hideg kőbe zárt jel; csak hidegben látható | **Jég** | Jég ≥ 5: a rúna mögé zárt pillanat (dérkép) megtekinthető | egy dérőr (Csendkolostor) leolvassa; vagy fagyasztott tárgy segítségével (lásd lent) |
+| **Vésett jel [J]** | – (halandó) | kőbe, fába vésett céh- és vadászjel | **Penge** (kardcsarnoki jelek), **Tőr** (ködkézjelek), **Íj** (vadászjelek) | ≥ 5: a jel a rejtett raktárakhoz, rövidítésekhez vezet | a céh vagy a frakció NPC-je (a hírnévtől függően) |
+
+- **Csoportban** a jelet bárki olvashatja, aki rendelkezik a szükséges szinttel, és a csoport minden tagja megkapja a nyomot
+  (a Vándornaplóba kerül). Így a különböző buildek kiegészítik egymást.
+- **Egyetlen titok sem áll csak jelírásból.** A 9.1 elv szerint minden titoknak legalább három nyoma van, legalább két
+  különböző típusban. A jelírás a gyorsabb út, nem a kötelező.
+- **Kerülőtárgyak [J]:** a „hideg vas” vagy a „parázsolaj” (fogyóeszköz, crafting) egyetlen jelet ideiglenesen láthatóvá tesz. Ez a
+  mesterségeknek ad értéket (pillér 4), de lassabb és drágább, mint a mesteri szint.
+
+### 3.6 Kombinációk: a stílusok mint találkozások
+
+Egy stílus (D-024, PROGRESSION 4.) a lore-ban **két hatalom találkozása** egy ember testében. Háromféle találkozás van:
+
+| Típus | Jelentés | Példa |
+|---|---|---|
+| **Mélység** | egyetlen iskola, a végletekig | Lámpásőrző (fény), Spóraszavú (természet) |
+| **Két erő** | két erő ugyanabban a mozdulatban | *Dérvirrasztó* (jég + fény) |
+| **Kéz és erő** | egy halandó mesterség, amely egy erőt hordoz | Parázstáncos (tőr + tűz) |
+
+**Stílusok térképe** [J – a meglévő három a PROGRESSION 4. pontjából, a többi ötlet]:
+
+| Stílus | Iskolák | Találkozás | Erők | Első lánc | Mélyebb fejezet | Ár (irány) |
+|---|---|---|---|---|---|---|
+| **Lámpásőrző** | fény | mélység | Láng (+ Dér) | Mohaszél (reliefek, Edra) | Mécsvár: a rend titkos levéltára | nincs tűz, kötelező lámpás |
+| **Parázstáncos** | tőr + tűz | kéz és erő | halandó + Láng | Mohaszél (égett fa, napló) | Hamuhegység: a vadász sírja | −HP, nincs pajzs |
+| **Spóraszavú** | természet | mélység | Fonat (+ Láng) | Mohaszél (öreg fák, spóraszív) | Sóhajláp, Fonókert | nincs fény, a falusiak gyanakodnak |
+| *Dérvirrasztó* (ötlet) | jég + fény | két erő | Dér + Láng | Dérbérc | „A fagyott lámpás”: a holtak megőrzése fénnyel | nincs tűz, lassabb mozgás |
+| *Emlékőrző* (ötlet) | jég + természet | két erő | Dér + Fonat | Dérbérc ↔ Sóhajláp | a dérőrök és a fonathallgatók közös titka: emlékek megőrzése jégben | nincs tűz és nincs fény |
+| *Szélvadász* (ötlet) | íj + természet | kéz és erő | halandó + Fonat | Mohaszél / Partőrtorony | Szürkevadászok | nincs nehézpáncél |
+| *Hamvasztó-penge* (ötlet) | penge + tűz | kéz és erő | halandó + Láng | Hamuhegység | a Hamvasztók beavatása | nagy társadalmi ár: a lápiak és a fonathallgatók elutasítják |
+| *Ködjáró* (ötlet) | tőr + jég | kéz és erő | halandó + Dér | Révpart, Ködkéz | Ködszigetek (kiegészítő) | nincs gyógyítás |
+
+Elv: **egy stílus = egy találkozás + egy régió + egy szertartás + egy ár**. Az ár a stílus *világnézete*, nem büntetés: a Lámpásőrző
+lángja nem pusztít, a Spóraszavú nem gyújt fényt a háló közelében. A *Hamvasztó-penge* ára emberi (a frakciók viszonya), nem az, hogy
+a Láng „torzult” volna: az erő semleges, a Hamvasztók szándéka szélsőséges.
+
+### 3.7 A régiók „szívterületei”
+
+Minden erőnek van egy szívterülete, ahol a világban a legsűrűbb. A halandó mesterségeknek nincs szívterületük, nekik
+**otthonuk** van (az a régió, ahol a hagyományuk született).
+
+| Régió | Erő / otthon | Mit jelent a világban | Mesterek és tanítók |
 |---|---|---|---|
-| A kánonnal (2.1: helyi konfliktus) | ✅ illeszkedik | ⚠️ a fény/micélium ellentét világtörvénnyé válik | ✅ illeszkedik |
-| A 7 iskola eredete | ✅ mind a 7 (a jég is) | ⚠️ a jég és a természet nehezen | ⚠️ a jég nehezen |
-| Q-016 (Spóraszavú) | ✅ természetes | ❌ eretnekség | ✅ központi |
-| Hosszú távú (évadok) | ✅ ciklus, 4 elnyelt korszak romjai | ⚠️ egy csúcspont | ✅ rétegzett rejtély |
-| Hangulat (meleg fény) | ✅ megmarad | ✅ megmarad | ⚠️ megkérdőjeleződik |
+| **Mohaszél** (I) [K] | **Küszöb:** mindhárom erő, gyengén | a Láng (mécsesek) és a Fonat (Rengeteg) határa, a kripták hidegében egy kis Dér. Ezért jó kezdőhely: minden iskola kipróbálható | íj: Szürkevadászok, Partőrtorony (Liss) · fény: Edra (kezdő) |
+| **Kalászföld** (I–II) | otthon: **penge** · a Láng emberi központja (Mécsvár, Nagy Láng) | a mezők és a Korona földje | penge: Mécsvári Kardcsarnok · fény: a lámpásőrzők székháza |
+| **Révpart** (II) | otthon: **tőr** | a kereskedelem és a titkok partja | tőr: Ködkéz, Révhaza |
+| **Sóhajláp** (II–III) | **Fonat** (élő határ) | a Fonat legsűrűbb *lakott* vidéke: itt él együtt a háló az emberekkel | természet: Fonókert (fonathallgatók) |
+| **Hamuhegység** (III) | **Láng** szívterülete | a föld maga is ég, a micélium alig él meg | tűz: Üllőkő lángkovácsai |
+| **Dérbérc** (IV) | **Dér** szívterülete | a holtak nem bomlanak el, a Fonat nem éri el őket | jég: Csendkolostor (dérőrök) |
+| **Elnyelt Mélység** (V) | **Fonat** szíve | az elnyelt Negyedik Kor, a háló legmélyebb emlékezete | – (endgame, minden iskola) |
 
-**Javaslat:** az **A** legyen az alap. A **C** igazsága *részben* rejtett, endgame-szintű felfedezés lehet („a lángok emlékkel is
-táplálhatók”), de nem a teljes igazság. Így a játékosok vitatkozhatnak róla, a meleg alaphangulat pedig megmarad.
+**A szívterület mechanikai jelentése [J]:**
+1. **Nincs régiós sebzésbónusz vagy -büntetés** az iskolákra. Egy jégmágus a Hamuhegységben ugyanakkorát üt, mint otthon.
+2. Ami változik: **az erő jelírásai sűrűbbek**, a **környezeti reakciói** (3.8) gyakoribbak és látványosabbak, itt vannak a
+   **mestertanítók** (a mesteri szint felzárkózó gyorsítása, ha a régióban gyakorolsz [J]: +25%, a PROGRESSION 3.1-es felzárkózással
+   nem halmozódik) és a stílusláncok **mélyebb fejezetei**. A régió *jutalom* annak, aki odamegy, nem feltétel.
+3. A **környezeti veszélyek** (Dérbérc hidege, a Hamuhegység hősége) ellen mindig van **iskolafüggetlen** megoldás (lámpás, meleg
+   étel, menedék, hőálló köpeny, crafting), és több iskolás is (tűz, fény, egy Dér-páncél a hőségben). Egy iskola sem a belépőjegy.
 
-## 3. Földrajz
+### 3.8 Mechanika: címkék, környezeti reakciók, ellenfélcsaládok [J]
 
-### 3.1 Aldmor nagy képe [J]
+**Erőcímkék.** Minden képesség az iskolája alapján kap egy **erőcímkét** (a meglévő `school` és `tags` mezőkre építve, lásd
+`PROGRESSION_TECH.md`). Javasolt értékek (a végleges sémát a Lead Programmer adja):
+
+| Címke | Iskolák | Mire jó |
+|---|---|---|
+| `force_flame` | tűz, fény | környezeti reakció, jelírás, stílus- és ereklye-módosítók („a Láng-képességeid…”) |
+| `force_weave` | természet | ugyanígy |
+| `force_rime` | jég | ugyanígy |
+| `mortal` | penge, tőr, íj | ugyanígy; a „kéz és erő” stílusok ezzel kötik össze a fegyvert és az erőt |
+| `shade_rime`, `shade_flame` | fény (Dér-árnyalat), természet (Láng-árnyalat) | csak ritka esetekben (például egy dérrúna a fény ≥ 7 Oltalmára is felel). Elhagyható, ha túl bonyolult |
+
+**Környezeti reakciók (erőnként, minden régióban):** a reakció *utat, lehetőséget* nyit, nem kötelező kulcs. Minden reakciónak van
+erő nélküli megoldása is (kötél, fejsze, kerülőút).
+
+| Erő | Reakció | Példa |
+|---|---|---|
+| Láng | meggyújt, megolvaszt, megvilágít | száraz bozót leég (rövidítés), jégfal megolvad, sötét terem kivilágosodik |
+| Fonat | megnöveszt, összeköt, emlékeztet | gyökérhíd nő a szakadék fölé, moha elfedi a csapdát, egy öreg fa emléket mutat |
+| Dér | befagyaszt, megállít, megőriz | a láp vize befagy (új út), a lezúduló víz megáll, a romló nyom megőrződik |
+| halandó | vág, mászik, olvas | kötél, fejsze, vésett jel |
+
+**Ellenfélcsaládok.** Egyik erő sem jó vagy gonosz, ezért a gyengeségek **nem erkölcsiek**: senki nem „gyenge a fényre, mert
+sötét”. Az erő *másképp* hat a teremtményre, és ez taktikai ablakot nyit.
+
+| Család | Erő | Fő régiók | Ellenállás (II. fokozattól) | Láng | Fonat | Dér | Halandó mesterség |
+|---|---|---|---|---|---|---|---|
+| **Spóralények** (őrspórák, 4.2) | Fonat | Mohaszél, Sóhajláp, Kalászföld (üszög) | természet −15% | **égés**, de a kalap kipattan: spórafelhő, amely mindenkit lassít a közelben (a játékost is) – kockázat és jutalom; fény: megzavarja a háló érzékelését, a lény 1 s-ig elveszti a célpontot | a gyökér tovább tart rajtuk; a lény nem hív segítséget (a háló „rokonnak” érzi a mozdulatot) | a spóraérés lelassul: a lövedékes minták windupja hosszabb | penge: a windup alatt a kalapra mért ütés megszakít; íj: felhúzott lövés a kalap alá; tőr: hátulról a tönk a gyenge pont |
+| **Fagyottak** (Dérbérc holtjai) | Dér | Dérbérc | jég −15% | olvadás: gyorsabb lesz, de a jégpáncélja lehull (kockázat és jutalom); fény: a benne őrzött emlék „felriad”, rövid tétovázás | a bomlás elindul: lassú, tartós sebzés, és a holt „megnyugszik” (lore-jutalom) | a lassítás rövidebb | penge (Megtörő csapás) és íj (felhúzott lövés): a páncél megreped |
+| **Hamulények** (elementálok, szalamandrák) | Láng | Hamuhegység | tűz −15% | – (a saját erejük); fény: a hamuhéj átlátszik, a gyenge pont látszik | a hamu termőfölddé válik: a lény nem regenerál | kéreg képződik rajtuk: lassabbak, de a következő ütés nem szakítja meg őket | tőr: a hűlő kéreg repedései; íj: a lángmag távolról |
+| **Emlékalakok** (az elnyelt korok emlékei gombából) | Fonat + emlék | Elnyelt Mélység | nincs | felismerik a lángot: egy pillanatra megállnak (régi életük emléke) | a Spóraszavú beszélhet velük | a Dér egy pillanatra „visszaállítja” az eredeti alakjukat: ebben a formában máshol sebezhetők | a régi korok fegyveres mozdulatait viszonozzák: a hárítás és a kitérés kiemelten jutalmazott |
+| **Halandók és vadak** (útonállók, kalózok, Hamvasztók, farkasok, rákok) | – | mindenhol | nincs | – | – | – | a képességek *szerepe* számít (kontroll, sebzés, védekezés), nem az erő |
+
+### 3.9 Balanszkorlátok: egyik iskola sem kötelező [J]
+
+A PROGRESSION ismert kockázata: „a tűziskola kötelezővé válhat Mohaszélen”. Ellenszerek:
+
+1. **Az I. fokozatban nincs erőfüggő sebzésmódosító.** Mohaszélen (és minden I. fokozatú tartalomban) a családi ellenállás és a
+   reakciók *sebzésszorzója* 0. Csak a semleges taktikai reakciók élnek (például a fény 1 s-os célpontvesztése), és ezek mind a
+   négy erőből és a fegyvernemekből is elérhetők. Így a kezdő játékos semmit nem „választ rosszul”.
+2. **A II. fokozattól** a sebzésmódosító legfeljebb **±15%**, és csak **a saját erő ellenállása** létezik. Erőfüggő sebezhetőségi
+   szorzó nincs. A reakciók mindig cserealkuk (például a tűz égetése spórafelhőt szabadít fel).
+3. **Immunitás nincs** az alaptartalomban. Raidben egy-egy boss *fázisa* kérhet „más erőt” (például a hamuóriás páncélját valami
+   lehűti), de mindig legalább két különböző erő vagy egy erő és egy mesterség felel rá, és van környezeti megoldás is (például egy
+   aktiválható gejzír).
+4. **Mérés:** a PROGRESSION 7. pontjának mércéje régiós szinten is: egy régió tipikus tartalmán egyik iskolapárosítás sem lehet
+   30%-nál gyorsabb a mediánnál (QA-szimuláció).
+5. **Lore-ban sincs kötelező iskola:** a Mohaszélen élők a *lángot* tisztelik (mécses, lámpás), nem a tűzmágiát. A falusiak a
+   tűzmágust inkább gyanakvással nézik („aki erdőt gyújt, az a Hamvasztók útján jár”). A PROGRESSION tűziskolai lore-sora („a spórák
+   égnek, ezért Mohaszélen kedvelt”) ennek megfelelően átírandó (4.4).
+
+## 4. A micélium semlegessége [K – D-030, W-006; a részletek javaslatok]
+
+### 4.1 Mi a micélium
+
+A micélium a **Fonat teste**: az élő gombafonal-hálózat Aldmor talajában, a romokban és a holtakban. Három dolgot tesz, és mindhárom
+szükséges a világ körforgásához:
+
+| A Fonat lényege | Amit a micélium tesz | Amit az ember lát belőle |
+|---|---|---|
+| **Bomlás** | lebontja, ami elhalt: holtat, fát, romot, kimerült földet | „elnyeli a holtakat”, gombák a sírokon |
+| **Emlékezet** | amit lebont, annak emlékét megőrzi a hálóban | suttogás az erdőben, visszhangok, alakok a sötétben |
+| **Visszaforgatás** | a lebontottból termőföld, új élet, új lény lesz | dús erdő, gyógyító moha, de spóralények is |
+
+**Nincs szándéka, de vannak reflexei.** A háló nem gyűlöl és nem hódít. Érzékel (rezgést, meleget, sérülést), emlékezik, és ha
+megsebzik vagy felriasztják, *véd*. Úgy működik, mint egy hatalmas, öreg élőlény immunrendszere. Ezért lehet egyszerre életadó (a
+lápiak kertjei, a Mohaburok) és veszélyes (a felriasztott kripta).
+
+**Miért fél tőle az ember:** mert a Fonat visszaveszi, amit az ember a magáénak hisz: a halottait, a földjét, a régi városait. És mert
+a háló *emlékezik*: a suttogásban a holtak hangja szól. Ez félelmetes, de nem gonosz.
+
+**Fény és micélium:** a régi tanítás („a láng visszatartja a spórákat”) igaz, csak másképp, mint gondolják. A háló a sötétben és
+a hűvösben érlel. A fény megzavarja az érzékelését, ezért a háló *kerüli* a lángot, nem *fél* tőle. A mécsesek határt húznak: a
+Láng azt mondja a Fonatnak, hogy „itt még élet van, várj”.
+
+### 4.2 Miért támadnak a spóralények
+
+A spóralények a háló teremtményei, de nem katonák. Három okból válnak veszélyessé, és mindhárom magyarázható:
+
+| Ok | Mi történik | Viselkedés a játékban | Példa |
+|---|---|---|---|
+| **1. Immunválasz** | ahol a hálót sérülés éri (kihunyt pecsét, égetés, sírrablás, erőszakos ásás), a háló **őrspórákat** növeszt | **területvédő:** járőrözik, a meleget és a mozgást támadja a seb közelében, és nem követ messzire | Spórás: 64 px-es járőrözés, 128 px-es észlelés, 288 px után visszatér (ez pontosan a meglévő AI) |
+| **2. Felriasztott emlékek** | egy hirtelen felébredt helyen a háló a holtak emlékeiből formál testet; a lény a régi ember szokásait ismétli | **ismétlődő, régies minták:** őrjárat, roham, kapuőrzés | Kriptaspórás: a kalapján csontdarabok, a régi kriptaőrök emlékét viseli, ezért őrzi a kaput és rohamoz, ahogy ők |
+| **3. Góc és anyalény** | ahol nagyon sok emlék gyűlt össze (kripta, csatatér, elnyelt város), és a csomópont (**góc**) hirtelen felébred, a háló **anyalényt** formál, amely a gócot védi és „megemészti” | **helyhez kötött őrző:** nem hagyja el a gócot, mindenkit támad, aki behatol | Spóraanya: nem hagyja el az arénát; a maszkszerű arc a háló kísérlete arra, hogy emberi arcot formáljon az alapítók emlékeiből |
+
+**Ami a háló nem:** nem hadsereg, nem tervez, nem „terjeszkedik” akaratból. Ahol a lángok halványulnak, oda természetes módon
+visszanő, ahogy az erdő a felhagyott szántóra. A veszély ott keletkezik, ahol ez a visszanövés hirtelen vagy erőszakos (kihunyt
+pecsét, felgyújtott erdő, a Szürke Fonat beavatkozása, 6.2).
+
+**A Spóraszavú-stílus ennek a következménye:** aki a háló ritmusát megtanulja, azt a közönséges őrspórák nem érzik betolakodónak, ezért
+nem támadják meg elsőként (PROGRESSION 4.3). Az anyalények és az elitek viszont gócot védenek, ők mindenkit megtámadnak.
+
+### 4.3 Az M1-tartalom újraolvasva (nincs ellentmondás)
+
+| Elem (elfogadott, D-019) | Eddigi olvasat | Semleges olvasat | Ellentmondás? |
+|---|---|---|---|
+| Micélium (WORLD 2.1: „elnyeli a holtakat és a fénytelen helyeket, spórákból új lényeket formál”) | fenyegető erő | a Fonat bomlása és visszaforgatása | nincs, a szöveg semleges |
+| Kihunyt pecsétek (lámpásjelek) | börtön a gonosznak | **határjel**: a Láng nyelvén „itt még élet van, várj”. Kihunyva a háló egyszerre ébredt fel a háromszáz év halottjain | nincs |
+| Spórakripta („a micélium fészke”) | a gonosz fészke | **góc**: az alapítók emlékeinek csomópontja | nincs; a szójegyzék szövege pontosítva (WORLD 8.) |
+| Spórás | ellenség | őrspóra, immunválasz (4.2/1) | nincs; a meglévő AI (járőr, visszatérés) pont ezt mutatja |
+| Kriptaspórás | elit ellenség | felriasztott emlék (4.2/2) | nincs; a vizuális brief csontdarabjai alátámasztják |
+| Spóraanya | a gonosz anyalény | a góc anyalénye (4.2/3) | nincs; „a mélyben megszületett” (WORLD 2.1) változatlanul igaz |
+| Suttogó Rengeteg („a suttogás a spórák nesze”) | baljós nesz | a háló „beszéde”: a holtak emlékeinek visszhangja | nincs |
+| Micéliumszentély („baljós · lüktető · fenséges”) | gonosz trónterem | a góc szíve; a hangulat a játékos (falu) nézőpontja | nincs |
+| Győzelem: a lámpásoltár újragyullad | a gonosz legyőzve | **új határ**: a góc elcsendesedik, a háló visszaalszik, az Örökmécses és a kripta között újra áll a Láng jele | nincs |
+| „A kihunyt pecsétek” (`story_spore_mother`) | szörnyirtás | a falu megvédése és a határ megújítása | nincs |
+| Edra: „A spórák félnek a fénytől.” | igazság | népi mondás, félig igaz (kerülik, nem félnek) | nincs; a szereplő hite, nem a narrátoré |
+
+### 4.4 Szövegek, amelyeket érdemes átírni (most nem módosítva)
+
+A kánonnal egyik sem ellentétes. A finomítás a semleges hangot erősíti. A `game/data/` fájljaihoz most nem nyúltam (a feladat
+szerint), a többi dokumentumot a feladat szerint nem módosítottam.
+
+| Fájl | Hely | Most | Javaslat | Sürgősség |
+|---|---|---|---|---|
+| `game/data/world/npcs.json` | `keeper_edra.dialogue[2]` | „A spórák félnek a fénytől. Ezért ég ez a láng már háromszáz éve.” | Maradhat (népi hang). Ha finomítjuk: „A spórák kerülik a fényt. Ezért ég ez a láng már háromszáz éve.” | alacsony |
+| `game/data/world/npcs.json` | `elder_halvard`, új sor (győzelem után) | – | Javasolt epilógus-sor (a dialógusrendszer állapotfüggő sorai után): „A kripta elcsendesedett. Az ősök újra alszanak… remélem, most már békében.” | alacsony (M3+) |
+| `game/data/world/creatures.json` | `sporeling.visual_brief` | „slightly comical but hostile” | „slightly comical but territorial” (Art Director-brief, a viselkedés változatlan) | alacsony |
+| `docs/world/spore_crypt.md` | Leírás | „a kripta mélyén formálódott meg a Spóraanya” | kiegészítés: „…a háló, amely a halottak emlékeit őrzi, a pecsétek kihunytával egyszerre ébredt fel” | alacsony |
+| `docs/design/PROGRESSION.md` | 3.2, Tűz lore-sor (227. sor) | „a spórák égnek, ezért Mohaszélen kedvelt. Erre vigyázni kell” | „A Láng emésztő változása. Mohaszélen a falusiak gyanakodva nézik, mert az erdőtüzet a Hamvasztókhoz kötik (WORLD_LORE 3.9).” | közepes (a kockázat lezárása) |
+| `docs/design/PROGRESSION.md` | 3.2, Fény (251. sor) | „Gyógyítás, védelem, a micélium ellen.” | „Gyógyítás, védelem, megvilágítás. A Láng megtartó arca, Dér-árnyalattal (WORLD_LORE 3.2).” | közepes |
+| `docs/design/PROGRESSION.md` | 3.2, Jég (239–240. sor) | „Hogy honnan ered a hagyomány, … eldöntésére vár.” | „A Dér iskolája; otthona Dérbérc (WORLD_LORE 3.2, 3.7).” | alacsony |
+| `docs/design/PROGRESSION.md` | 4.3 Spóraszavú, lore és „Miért kánon-kérdés” | „a micélium nemcsak pusztít…”, „kánon-kérdés” | „A micélium nem pusztít, hanem visszavesz és emlékszik (W-006)”; a kánon-kérdés eldöntve (D-030: stílus, frakció nélkül) | közepes |
+
+### 4.5 Irányelvek íróknak és az Art Directornak
+
+- **Szóhasználat:** a narrátor (UI, leírások) semleges szavakat használ: *visszavesz, emlékszik, felriad, őriz*. A *fertőzés,
+  romlás, gonosz* csak szereplők szájában hangozhat el (Hamvasztók, rémült falusiak), és ott is jellemez, nem igazságot mond ki.
+- **A micélium legyen szép is:** biolumineszcens zöld, krémfehér fonalak, lassú lüktetés, a lápi kertekben virágszerű gombák. A
+  veszélyes helyeken (góc) sűrű, lüktető, de nem rothadó-véres. A beteg lila-fekete „fertőzés” vizuális nyelvét kerüljük.
+- **A Spóraanya és társai** fenségesek és idegenek, nem undorítóak. A maszkszerű arc szomorú is lehet, nem csak fenyegető.
+- A legyőzött góc után a terület **megnyugszik**, nem „megtisztul”: a gombák maradnak, csak elcsendesednek (vizuálisan: a lüktetés
+  és a fény lassul).
+
+→ Átadás: Art Director – a fenti vizuális irány felvétele a micélium-elemekre (a meglévő sprite-ok nem igényelnek változtatást).
+
+## 5. Földrajz [I – D-030: Elmora 7 régióval, munkaverzió]
+
+### 5.1 Aldmor nagy képe
 
 Az ismert világ egy nagy kontinens és a körülötte lévő tengerek. A kiadáskor egy kontinens játszható, a többi kiegészítőkben nyílik.
 
 | Kontinens | Szerep | Rövid kép |
 |---|---|---|
-| **Elmora** [J] (kezdő) | Kiadás | Mérsékelt égövi, emberlakta föld, a közepén az előző korszak elnyelt szívével. Ezen fekszik Mohaszél. |
+| **Elmora** [I] (kezdő) | Kiadás | Mérsékelt égövi, emberlakta föld, a közepén az előző korszak elnyelt szívével. Ezen fekszik Mohaszél. |
 | **Ködszigetek** [J] | 1. kiegészítő | Szigetvilág, ahol a Fonat a tengerben nő (korallszerű micéliumzátonyok, világító apály). Hajózás, kalózok, víz alatti romok. |
-| **Éjföld** [J] | 2. kiegészítő | Kontinens, ahol az előző korszakban a Láng kialudt, és sosem gyulladt újra. Népe a micéliummal együtt él: a „másik oldal” (Q-016, 7. pont). |
+| **Éjföld** [J] | 2. kiegészítő | Kontinens, ahol az előző korszakban a Láng kialudt, és sosem gyulladt újra. Népe a micéliummal együtt él: a Fonat nézőpontja, frakcióválasztás nélkül (D-030, 10. pont). Az erőháromszög üres helyeinek (3.3) lehetséges otthona. |
 | **Fehér Csend** [J] | Késői kiegészítő / endgame | Déli jégkontinens, a Dér birodalma. Az előző korszakok romjai ide fagytak be, épen. A ciklus végső titkai. |
 
-### 3.2 Elmora térképvázlata [J]
+### 5.2 Elmora térképvázlata [I]
 
 ```
                                    ÉSZAK
@@ -109,104 +397,91 @@ Az ismert világ egy nagy kontinens és a körülötte lévő tengerek. A kiadá
 ```
 
 Elmora kb. a Mélység körüli gyűrű. Minél közelebb jársz a közepéhez, annál sűrűbb a micélium, annál öregebb a világ, és annál
-nehezebb a tartalom. **Mohaszél neve így szó szerint értelmezhető:** a „moha széle”, ahol a Mélység felől terjedő zöld határ eléri az
-emberlakta nyugati partvidéket. A kánon (2.1) szerint Mohaszél a kontinens peremén van, ez a vázlat ezt megtartja.
+nehezebb a tartalom. **Mohaszél neve így szó szerint értelmezhető:** a „moha széle”, ahol a Mélység felől visszanövő zöld határ eléri
+az emberlakta nyugati partvidéket. A kánon (WORLD 2.1) szerint Mohaszél a kontinens peremén van, ez a vázlat ezt megtartja.
 
-### 3.3 Nehézségi fokozatok
+### 5.3 Nehézségi fokozatok
 
 A globális karakterszint (Q-014) nyitott, ezért a régiók **fokozatot** kapnak. Ha a CD szintet választ, ez a javasolt sáv (max. 50).
 
 | Fokozat | Jelentés | Szintsáv, ha lesz szint [J] | Tipikus tartalom |
 |---|---|---|---|
-| I | Bevezető, egyedül könnyű | 1–10 | 1–2 dungeon, telegraph-iskola |
+| I | Bevezető, egyedül könnyű; **erőfüggő sebzésmódosító nélkül** (3.9) | 1–10 | 1–2 dungeon, telegraph-iskola |
 | II | Nyílt világ, csoport jól jön | 10–20 | elit csoportok, első világfőnök |
 | III | Komoly kihívás, összetett mechanikák | 20–35 | 3–4 dungeon, első raid |
 | IV | Kemény, környezeti veszélyek (hideg, hőség) | 35–50 | nehéz dungeonök, világfőnök |
 | V | Endgame, horizontális fejlődés (pillér 11) | 50 + mesteri szintek | raidek, ereklyék, évadesemények |
 
-Az alacsonyabb fokozatú régiók sem válnak haszontalanná: rejtett titkaik, gyűjtőanyagaik és stílusláncaik mindvégig értékesek.
+Az alacsonyabb fokozatú régiók sem válnak haszontalanná: rejtett titkaik, gyűjtőanyagaik, stílusláncaik és emlékeik (8. pont) mindvégig
+értékesek.
 
-### 3.4 Elmora régiói (7) [J – Mohaszél kivételével]
+### 5.4 Elmora régiói (7) [I – Mohaszél: K]
 
-| Régió | Biom | Hangulat | Fő fenyegetés | Fok. | Iskola / stílus | Kulcshelyszín |
+| Régió | Biom | Hangulat | Fő veszély | Fok. | Erő / otthon (3.7) | Kulcshelyszín |
 |---|---|---|---|---|---|---|
-| **Mohaszél** [K] | lombos erdő, dombok, patakok | meleg · nyugtalan · suttogó | ébredő micélium, spóralények | I | fény, természet, íj · Lámpásőrző, Spóraszavú, Parázstáncos | Lámpásvölgy, Suttogó Rengeteg, Spórakripta [K] |
-| **Kalászföld** | búzamezők, folyóvölgy, szélmalmok | napos · szorgos · feszült | üszög (micéliumos gabonavész), útonállók, hamufarkasok | I–II | penge, íj | **Mécsvár**, a főváros a Nagy Lánggal |
+| **Mohaszél** [K] | lombos erdő, dombok, patakok | meleg · nyugtalan · suttogó | felriasztott gócok, őrspórák | I | küszöb (mindhárom) · íj | Lámpásvölgy, Suttogó Rengeteg, Spórakripta [K] |
+| **Kalászföld** | búzamezők, folyóvölgy, szélmalmok | napos · szorgos · feszült | üszög, útonállók, hamufarkasok | I–II | penge · a Láng emberi központja | **Mécsvár**, a főváros a Nagy Lánggal |
 | **Révpart** | sziklás tengerpart, kikötők, világítótornyok | nyüzsgő · sós · ravasz | kalózok, csempészek, zátonyrákok | II | tőr | **Révhaza**, a céhek kikötővárosa |
-| **Sóhajláp** | mocsár, gyökérerdő, cölöpfalvak | ködös · párás · kétértelmű | lidércfények, lápi spóralények, a Fonat szélsőséges hívei | II–III | természet, tőr · Spóraszavú | **Fonókert**, cölöpváros a fonathallgatók szentélyével |
-| **Hamuhegység** | vulkáni fennsík, salakmezők, hőforrások | izzó · kemény · harsány | hamuelementálok, szalamandrák, a Hamvasztók | III | tűz, penge · Parázstáncos | **Üllőkő**, a kovácsváros a hegy gyomrában |
-| **Dérbérc** | hegycsúcsok, gleccserek, jégbarlangok | csendes · tiszta · magányos | fagyottak (a jégben megőrzött holtak), hóviharok, jégférgek | IV | jég, fény | **Csendkolostor**, a dérőrök rendháza |
-| **Elnyelt Mélység** | óriási beszakadt kráter, gombaerdők, az előző korszak romjai | fenséges · lüktető · ősi | a Fonat szíve, az elnyelt korszak emlékei mint lények | V | mind (endgame) | **Az Ötödik Kapu**, raid a kráter fenekén |
+| **Sóhajláp** | mocsár, gyökérerdő, cölöpfalvak | ködös · párás · kétértelmű | lidércfények, a Szürke Fonat, felriasztott lápi gócok | II–III | Fonat (élő határ) | **Fonókert**, cölöpváros a fonathallgatók szentélyével |
+| **Hamuhegység** | vulkáni fennsík, salakmezők, hőforrások | izzó · kemény · harsány | hamuelementálok, szalamandrák, a Hamvasztók | III | Láng (szív) | **Üllőkő**, a kovácsváros a hegy gyomrában |
+| **Dérbérc** | hegycsúcsok, gleccserek, jégbarlangok | csendes · tiszta · magányos | fagyottak, hóviharok, jégférgek | IV | Dér (szív) | **Csendkolostor**, a dérőrök rendháza |
+| **Elnyelt Mélység** | óriási beszakadt kráter, gombaerdők, az előző korszak romjai | fenséges · lüktető · ősi | a Fonat szíve, emlékalakok | V | Fonat (szív) | **Az Ötödik Kapu**, raid a kráter fenekén |
 
-**Régiónkénti jegyzetek** (fő lények, NPC-k és vizuális irány: részletes `docs/world/<régió>.md` csak a CD döntése után készül):
+**Régiónkénti jegyzetek** (részletes `docs/world/<régió>.md` csak a CD döntése után készül):
 
 - **Mohaszél (I) [K + J]:** a meglévő M1-lánc (Lámpásvölgy → Suttogó Rengeteg → Spórakripta → Micéliumszentély) a régió *első
   negyede*. Bővítés [J]: **Égettfa-irtás** (a Parázstáncos legendás vadászának égett erdőrésze), **Partőrtorony** (Liss felderítőinek
-  bázisa a nyugati parton), **Hársszurdok** (második dungeon, „kihunyt pecsétek” 2. fejezet). Új lények: mohaszarvas (semleges), gyökeres
-  (gyökérlábú spóralény), lidércmoly. Paletta: meleg sárga lámpásfény a hideg zöld félhomályban.
-- **Kalászföld (I–II):** a kontinens éléskamrája és a politikai központ. **Mécsvár** a Nagy Láng köré épült fallal kerített város:
-  céhcsarnokok, piac, aréna (PvP, pillér 9), a lámpásőrzők hanyatló székháza. A fő gond az **üszög**: a micélium a gabonán át szivárog
-  a városba. Vizuális irány: arany mezők, piros tetők, szélmalmok, de a mezők szélén szürke foltok. Dungeon: **A Malom alatt**.
+  bázisa a nyugati parton), **Hársszurdok** (második dungeon, „A kihunyt pecsétek” 2. fejezete: kiderül, hogy a pecsétek egyikét
+  valaki szándékosan oltotta ki – a Szürke Fonat első nyoma). Új lények: mohaszarvas (semleges), gyökeres (gyökérlábú őrspóra),
+  lidércmoly. Paletta: meleg sárga lámpásfény a hideg zöld félhomályban.
+- **Kalászföld (I–II):** a kontinens éléskamrája és a politikai központ. **Mécsvár** a Nagy Láng köré épült, fallal kerített város:
+  céhcsarnokok, piac, aréna (PvP, pillér 9), a lámpásőrzők hanyatló székháza, és a **Krónikacsarnok** (8.2). A fő gond az **üszög**:
+  a háló ott veszi vissza a földet, ahol a Korona adója miatt pihentetés nélkül, évről évre kizsigerelik. A pihentetett, ugaron
+  hagyott földeket nem bántja. Az üszög tehát nem támadás, hanem jel, de ezt a Korona nem akarja hallani. Vizuális irány: arany mezők,
+  piros tetők, szélmalmok, a mezők szélén szürke foltok. Dungeon: **A Malom alatt**.
 - **Révpart (II):** a játékospiac és a hajózás kapuja (pillér 6), a Ködszigetek felé induló hajók kikötője. Itt van a **Ködkéz**
   (tolvajcéh) rejtett székháza a tőrös stílusokhoz. Lények: zátonyrák, sirályraj, kalóz-kapitányok (elitek). Világfőnök [J]:
   **Sósörvény**, hullámokból formálódó tengeri lény, nyílt esemény (D-023). Vizuális irány: kék-fehér, kötélzet, lámpás világítótornyok.
-- **Sóhajláp (II–III):** a Fonat legsűrűbb, de nem ellenséges vidéke. A lápiak tisztelik a micéliumot: nem égetnek lángot a
-  halottaik mellett, hanem „a fonalnak adják” őket. A Spóraszavú-stílus második, mélyebb fejezete itt van. Fenyegetés: lidércfények,
-  amelyek a holtak hangján csalogatnak, és a **Szürke Fonat** szekta (lásd 4.3). Dungeon: **Elsüllyedt Harangtorony**.
-- **Hamuhegység (III):** a Láng „szívterülete”: itt a föld maga is ég, a micélium nem él meg. Kovácsok és bányászok földje (T2:
-  crafting-központ). A **Hamvasztók** innen indulnak hadjáratra, hogy mindent felgyújtsanak, amit a Fonat megérintett. A Parázstáncos
-  második fejezete, valamint a tűziskola mesterei (Üllőkő). Vizuális irány: fekete kő, narancs izzás, hamueső.
-- **Dérbérc (IV):** a Dér „szívterülete”. A jégben a holtak nem bomlanak el, a Fonat nem éri el őket: a **dérőrök** szándékosan ide
-  temetik a halottakat, hogy megőrizzék őket a felejtéstől. A régi temetők fagyottai néha felkelnek. A jégiskola itt született.
-  Környezeti veszély [J]: hideg (meleg nélkül lassan fogy a HP: lámpás, tűz vagy menedék kell). Vizuális irány: fehér, halványkék, ezüst,
-  nagyon kevés szín: ez a világ legcsendesebb helye, kevés zenével.
+- **Sóhajláp (II–III):** a Fonat legsűrűbb lakott vidéke, ahol a háló és az ember együtt él. A lápiak nem égetnek lángot a halottaik
+  mellett, hanem „a fonalnak adják” őket, és a háló cserébe gyógyító mohát, termést ad. A Spóraszavú-stílus második, mélyebb fejezete
+  itt van. Veszély: lidércfények, amelyek a holtak hangján csalogatnak (felriasztott emlékek), és a **Szürke Fonat** szekta, amely a
+  lápi gócokat szándékosan ébreszti fel (6.2). Dungeon: **Elsüllyedt Harangtorony**. Az évados szerverdöntés példája (8.3).
+- **Hamuhegység (III):** a Láng szívterülete: itt a föld maga is ég, a micélium alig él meg. Kovácsok és bányászok földje (T2:
+  crafting-központ). A **Hamvasztók** innen indulnak, hogy mindent felégessenek, amit a Fonat megérintett. A Parázstáncos második
+  fejezete, valamint a tűziskola mesterei (Üllőkő). Vizuális irány: fekete kő, narancs izzás, hamueső.
+- **Dérbérc (IV):** a Dér szívterülete. A jégben a holtak nem bomlanak el, a Fonat nem éri el őket: a **dérőrök** szándékosan ide
+  temetik a halottakat, hogy megőrizzék őket. A régi temetők fagyottai néha felkelnek: a jégbe zárt emlék nem tud a hálóba
+  „hazatérni”, és nyugtalanná válik. A jégiskola itt született. Környezeti veszély [J]: hideg (meleg nélkül lassan fogy a HP); ellene
+  lámpás, meleg étel, menedék, tűz- vagy fénykészség egyaránt jó (3.7). Vizuális irány: fehér, halványkék, ezüst, nagyon kevés szín:
+  a világ legcsendesebb helye, kevés zenével.
 - **Elnyelt Mélység (V):** az előző, Negyedik Lángkor fővárosa, amelyet a Fonat egészben elnyelt. Óriási kráter, a falain lefelé
-  spirálozó romváros, a fenekén a **Fonat szíve**. Itt a lények az elnyelt korszak emlékei: lovagok, polgárok, állatok gombából formálva,
-  akik még a régi életüket élik. Raid: **Az Ötödik Kapu**. A ciklus nagy kérdése itt dől el (5. pont).
+  spirálozó romváros, a fenekén a **Fonat szíve**. Itt a lények az elnyelt korszak emlékei: lovagok, polgárok, állatok gombából
+  formálva, akik még a régi életüket élik (emlékalakok, 3.8). Nem ellenségesek, amíg a játékos nem zavarja meg az emléküket.
+  Raid: **Az Ötödik Kapu**. A ciklus nagy kérdése itt dől el (7.3).
 
-### 3.5 Régiók és iskolák – a „mesterek útja”
+## 6. Népek és frakciók
 
-Minden iskolának van egy régiója, ahol a legmagasabb mesteri szint tanítói, a különleges kiegészítők és a stílusláncok mélyebb
-fejezetei várnak. A mesteri szint használatból nő (D-025): a régió nem *feltétel*, hanem *jutalom* annak, aki odamegy.
+### 6.1 Népek [I – D-030: csak ember, 5 kultúra]
 
-| Iskola | „Otthona” | Tanítói rend / hely |
-|---|---|---|
-| Penge | Kalászföld | Mécsvári Kardcsarnok (a Korona őrsége) |
-| Tőr | Révpart | Ködkéz (tolvajcéh), Révhaza |
-| Íj | Mohaszél | Szürkevadászok, Partőrtorony (Liss) |
-| Tűz | Hamuhegység | Üllőkő lángkovácsai |
-| Jég | Dérbérc | Csendkolostor (dérőrök) |
-| Fény | Mohaszél → Mécsvár | Lámpásőrzők (Edra, a mécsvári székház) |
-| Természet | Sóhajláp | Fonókert (fonathallgatók) |
+Csak ember, 5 regionális kultúrával: **mohaszéli, kalászföldi, révparti, lápi, hegyi** (dérbérci és hamuhegyi ágon). A kultúra a
+megjelenésben (haj, bőrszín, arc), a kezdő ruhában és a nyelvezetben látszik, statot nem ad. A B változat két „érintett” népe
+(**hamvérűek**, Üllőkő; **fonatszülöttek**, Fonókert) NPC-kultúraként jelenhet meg [J], és egy későbbi kiegészítő játszható néppé
+teheti, ha a rétegezett sprite-pipeline beválik.
+→ Átadás (később): Art Director + Lead Programmer – rétegezett (paper doll) felszerelés-sprite megvalósíthatósága (T4/T9).
 
-## 4. Népek, fajok és frakciók
-
-### 4.1 Változatok
-
-| | **A – Egy faj, sok kultúra** (javasolt) | **B – Ember + 1–2 rokon nép, közös vázon** | **C – Több, eltérő testalkatú nép** |
-|---|---|---|---|
-| Lényeg | Csak ember, 5 regionális kultúra: mohaszéli, kalászföldi, révparti, lápi, hegyi (dérbérci/hamuhegyi). A kultúra a megjelenésben (haj, bőrszín, arc), a kezdő ruhában és a nyelvezetben látszik, statot nem ad. | Az ember mellett pl. **hamvérűek** (izzó erezetű, a Hamuhegység lángjától érintett emberek) és **fonatszülöttek** (a lápon született, gombaszerű hajú, halványan világító bőrű emberek). Ugyanaz a csontváz és sziluett, csak a fej, a bőr és az effekt más. | Nem ember népek eltérő arányokkal: törpeszerű, magas erdei nép, állatnép. |
-| Lore | Tiszta, emberi léptékű, a fény-motívummal egyezik. | Az erők a testen is nyomot hagynak (illik a 2.A-hoz). | Klasszikus fantasy, kevésbé egyedi. |
-| Art-költség (PixelLab) | **1×**. A testtípus és a felszerelés egyszer készül. | **~1,2–1,5×**, *ha* a felszerelés rétegezett (paper doll): népenként csak a fej- és bőrréteg, plusz az effekt új. Ha a sprite-ok egyben sültek, **~2–3×**. | **~N×**: minden nép × minden felszerelés × irány × animáció újra. 4 irányban egy páncélszett kb. 6 animáció × 6 képkocka × 4 irány ≈ 150 képkocka; 8 irányban (Q-013) ≈ 300; 3 néppel ≈ 450–900. |
-| Kockázat | Kevésbé „exotikus” választás a karakteralkotáskor. | A rétegezett pipeline-t a T9-ben validálni kell. | A 64×64-es vásznon (D-007) az eltérő arányok olvashatósága gyenge, a tartalomgyártás lelassul. |
-
-**Javaslat:** az **A** a kiadásra. A B két népét NPC-kultúraként már most beépítjük a világba (Üllőkő, Fonókert), és egy későbbi
-kiegészítő játszható népként nyithatja meg, ha a rétegezett sprite-pipeline beválik. A C-t nem javaslom.
-→ Átadás (később): Art Director + Lead Programmer: rétegezett (paper doll) felszerelés-sprite megvalósíthatósága (T4/T9).
-
-### 4.2 Frakciók [J]
+### 6.2 Frakciók [J – irány; a semleges micéliumhoz igazítva]
 
 | Frakció | Típus | Erő / iskola | Székhely | Cél | Játékos szerepe |
 |---|---|---|---|---|---|
-| **Lámpásőrzők** [K] | régi rend, hanyatló | Láng · fény | Mécsvár, falvak mécsesei | A lángok gondozása, a pecsétek megújítása | Fő történeti szövetséges, a Lámpásőrző-stílus, az újraéledés „gazdái” |
+| **Lámpásőrzők** [K] | régi rend, hanyatló | Láng · fény | Mécsvár, falvak mécsesei | A lángok gondozása, a határok (pecsétek) megújítása | Fő történeti szövetséges, a Lámpásőrző-stílus, az újraéledés „gazdái” |
 | **Kalászkorona** | világi hatalom (királyság) | – · penge | Mécsvár | Rend és adó. A lámpásolajat a Korona adóztatja, a rendet lassan kiszorítja | Küldetések, hírnév, aréna, kardcsarnok |
-| **Céhszövetség** | kereskedők, mesteremberek | – · minden | Révhaza | Kereskedelem, a hajózás, a mesterségek | Crafting és piac (T2), céhek (T7) |
+| **Céhszövetség** | kereskedők, mesteremberek | – · minden | Révhaza | Kereskedelem, hajózás, mesterségek | Crafting és piac (T2), céhek (T7) |
 | **Szürkevadászok** | vadonjárók, felderítők | – · íj, természet | Partőrtorony | A vadon egyensúlya, utak és határok | Felfedező-küldetések, Liss köre |
 | **Ködkéz** | tolvaj- és orgyilkoscéh | – · tőr | Révhaza alatt | Titkok, csempészet, információ | Rejtett küldetések, tőrstílusok |
-| **Hamvasztók** | szélsőséges lángkultusz | Láng · tűz | Hamuhegység | „Égjen el minden, amit a Fonat megérintett”: erdők, temetők, falvak | Ellenfél és kísértés: a tűz ereje, nagy árral |
+| **Hamvasztók** | szélsőséges lángkultusz | Láng · tűz | Hamuhegység | „Égjen el minden, amit a Fonat megérintett”: erdők, temetők, lápok | Ellenfél és kísértés: a tűz ereje, nagy árral |
 | **Dérőrök** | szerzetesrend | Dér · jég | Csendkolostor | A holtak megőrzése a jégben, a Fonat és a Láng nélkül | Semleges „harmadik út”, a jégiskola |
-| **Fonathallgatók** | lápi hitközösség | Fonat · természet | Fonókert | A micélium emlékeinek meghallgatása, a holtak „fonalnak adása” | Spóraszavú-stílus, lore-felfedezés |
-| **Szürke Fonat** | titkos szekta | Fonat (torzult) | rejtve, a Mélység peremén | Siettetni az Elnyelést: a korszak „hazatérése” a hálóba | A fő ellenséges frakció. Tőlük ébred a Spóraanya-féle anyalények sora |
+| **Fonathallgatók** | lápi hitközösség | Fonat · természet | Fonókert | A háló emlékeinek meghallgatása, a holtak „fonalnak adása” | Spóraszavú-stílus, lore-felfedezés |
+| **Szürke Fonat** | titkos emberi szekta | Fonat (szélsőséges tanítás) | rejtve, a Mélység peremén | Siettetni az Elnyelést: a korszak „hazatérése” a hálóba | A fő ellenséges frakció. **A háló nem szolgálja őket:** a pecsétek kioltásával és a gócok felriasztásával a háló immunreflexeit fordítják az emberek ellen |
 
 **Kapcsolatok (vázlat):**
 
@@ -217,30 +492,31 @@ kiegészítő játszható népként nyithatja meg, ha a rétegezett sprite-pipel
       ▼  │                                    ▼                            ▼
  Fonathallgatók ◄──eretneknek tartja── Hamvasztók ──nyílt háború──► Szürke Fonat
       │                                                                    ▲
-      └──── elhatárolódik, de rokon tanítás ───────────────────────────────┘
+      └──── elhatárolódik: „a hálót hallgatni kell, nem sürgetni” ──────────┘
  Dérőrök: mindenkivel semleges · Szürkevadászok: a Lámpásőrzők barátai · Ködkéz: mindenkinek dolgozik
 ```
 
 A tervezési elv: **minden frakciónak van igaza valamiben**, és egyik sem tökéletes. A Lámpásőrzők mentik az embereket, de a lángjaik
-fogynak, és a titkaikat (2.C-réteg) eltitkolják. A Hamvasztók valóban megállítják a micéliumot, csak az árat nem nézik. A
-fonathallgatók a holtak emlékeit őrzik, de a tanításuk vezet el a Szürke Fonathoz.
+fogynak, és a titkaikat eltitkolják (2.5). A Hamvasztók valóban megállítják a háló visszanövését, csak az árat nem nézik: a felégetett
+föld sem a Lángé, sem a Fonaté, csak üres. A fonathallgatók a holtak emlékeit őrzik, de a tanításuk szélsőséges olvasata vezet a Szürke
+Fonathoz. **A gonoszság, ha van, mindig emberi döntés, nem erő.**
 
-## 5. Történelem és a fő konfliktus
+## 7. Történelem és a fő konfliktus
 
-### 5.1 Idővonal [J]
+### 7.1 Idővonal [K: a korszakok szerkezete (D-030) · J: a részletek]
 
 | # | Korszak | Mikor (a jelenhez képest) | Mi történt | Nyoma a játékban |
 |---|---|---|---|---|
 | 1 | **Az Első Csend** | a korszakok előtt | Csak a Dér volt. | Dérrúnák a Fehér Csend jegében (késői tartalom) |
-| 2 | **Az Elnyelt Korok** (I–IV. Lángkor) | több tízezer év | Négy civilizáció született és nyelődött el. Mindegyikből maradt egy-egy ereklye és sok emlék a Fonatban. | Romok, fosszíliák, ereklyék (Unique, 6.4), micélium-emlékek |
+| 2 | **Az Elnyelt Korok** (I–IV. Lángkor) [K] | több tízezer év | Négy civilizáció született és nyelődött el. Mindegyikből maradtak ereklyék és sok emlék a Fonatban. | Romok, fosszíliák, ereklyék (Unique, 9.4), micélium-emlékek |
 | 3 | **A Hosszú Éj** (a IV. Lángkor vége) | kb. 1200 éve | A Negyedik Korszak fővárosa beszakadt: az Elnyelt Mélység. Évtizedekig sötét és hideg. | Az Elnyelt Mélység, a fagyott temetők Dérbércen |
 | 4 | **Az Ötödik Gyújtás** | kb. 1000 éve | Egy ismeretlen (a legendákban „a Lámpásvivő”) új lángot gyújtott a Mélység peremén. Ebből a lángból ered minden szent láng. | Az Első Mécses helye: endgame-rejtély |
 | 5 | **A Mécsesek Kora** | kb. 900–400 éve | A lámpásőrzők szétvitték a lángot. A falvak a mécsesek köré épültek, megszületett Mécsvár és a Kalászkorona. | Lámpásvölgy, Mécsvár, mécsesutak |
-| 6 | **A Pecsétek Kora** | kb. 400–250 éve | A rend a csúcson. Lámpásjelekkel lepecsételték a kriptákat és a fonal „gócait”. Lámpásvölgy Örökmécsese kb. 300 éve ég [K, Edra]. | Lámpásjel-reliefek, pecsétek [K] |
+| 6 | **A Pecsétek Kora** | kb. 400–250 éve | A rend a csúcson. Lámpásjelekkel jelölték meg a kripták és a gócok határát. Lámpásvölgy Örökmécsese kb. 300 éve ég [K, Edra]. | Lámpásjel-reliefek, pecsétek [K] |
 | 7 | **A Hamvadás** | kb. 150 éve – ma | A Korona átveszi a hatalmat, a rend elszegényedik, a lángok és a pecsétek halványulnak. Megalakulnak a Hamvasztók és a Szürke Fonat. | Kihunyt pecsétek [K], romos mécsesek |
-| 8 | **A Visszatérő Suttogás** (jelen) | most | A micélium felébred (Spóraanya [K]). A lángok egyszerre sok idegent kezdenek „megkötni”: megjelennek a kötött vándorok. | A játék kezdete |
+| 8 | **A Visszatérő Suttogás** (jelen) | most | A háló több helyen egyszerre felriad (Spóraanya [K]). A lángok egyszerre sok idegent kezdenek „megkötni”: megjelennek a kötött vándorok [K]. | A játék kezdete |
 
-### 5.2 A jelen fő feszültsége
+### 7.2 A jelen fő feszültsége
 
 **A kérdés: véget ér-e az Ötödik Lángkor, és ha igen, mi jön utána?**
 - A lángok fogynak. A rend tudja (vagy sejti), hogy egy új gyújtás nélkül a korszak elnyelődik.
@@ -249,157 +525,205 @@ fonathallgatók a holtak emlékeit őrzik, de a tanításuk vezet el a Szürke F
 - A **kötött vándorok** a mérleg nyelve. Hogy miért ébreszt most ennyi vándort a láng, az a fő történet első nagy rejtélye.
   Javasolt válasz [J]: a lángok érzik a korszak végét, és „segítséget hívnak”, de nem mindegyik ugyanazt akarja.
 
-### 5.3 Hosszú távú történet és szervertörténelem [J]
-
-**Szerkezet:**
+### 7.3 Hosszú távú történet [K: Szerverkrónika és szerverdöntések (W-007) · J: a szerkezet]
 
 | Szint | Hossz | Tartalom |
 |---|---|---|
 | **Fő történet** (kiadás) | a kiadáskor | Mohaszéltől az Elnyelt Mélység kapujáig: a pecsétek, a Szürke Fonat felfedése, a vándorok eredete. Egyedül végigjátszható (D-023). |
-| **Évad** | 3–4 hónap | Egy régió „ébred fel”: új esemény, világfőnök, frakcióverseny. A végén a **szerver közössége dönt** a régió sorsáról. |
+| **Évad** | 3–4 hónap | Egy régió „felébred”: új esemény, világfőnök, frakcióverseny. A végén a **szerver közössége dönt** a régió jelenéről (8. pont). |
 | **Kiegészítő** | 1–2 év | Új kontinens (Ködszigetek → Éjföld → Fehér Csend), új iskola vagy stílus, a ciklus egy újabb rétege. |
 
-**Szerverdöntés – példa: „A Sóhajláp sorsa” (évad):**
-1. Az évad alatt a játékosok három frakció egyikének gyűjtenek hozzájárulást: **égetés** (Hamvasztók), **lepecsételés**
+**Hosszú ív (javaslat):** a kiegészítők a ciklus kérdése felé tartanak. A végső kérdés (**„Gyújtunk-e Hatodik Lángot, vagy hagyjuk,
+hogy a korszak hazatérjen?”**) egy sok évvel későbbi, szerverenkénti döntés lehet, amely után a szerver „új korszakba” lép
+(kozmetikai és tartalmi új kezdet, a karakterek megmaradnak). A D-031 itt is érvényes: az Ötödik Lángkor nem tűnik el, hanem a
+Fonat emlékévé válik, és Fonatemlékként bejárható marad.
+
+## 8. Szerverdöntések és a régiók emlékezete [K – D-031, W-007; a megoldás javaslat]
+
+### 8.1 Alapelv: a történelem kizárólagos, a tartalom nem
+
+| Ami a szerver döntése után **kizárólagos** marad (pillér 8) | Ami **soha nem vész el** (D-031) |
+|---|---|
+| a régió **jelen** állapota a nyílt világban | a korábbi állapotok helyszínei, küldetései, bossai |
+| a Szerverkrónika bejegyzései, nevek, „elsőként” eredmények | a nem választott kimenetek egyedi tartalma (bossok, küldetések, receptek) |
+| szervertörténelmi címek (például „a döntő lángot gyújtotta”) | az évad fő történetfejezete |
+| a valódi állapot kozmetikumainak „eredeti” változata | stílusláncok, ereklye-láncok, mesteri tanítók |
+
+### 8.2 A három út: minden erő őriz valamit [J]
+
+A D-031 megoldása a kozmológiából következik: **a Fonat emlékszik arra, ami volt, a Láng álmodik arról, ami lehetett volna, a Dér
+megőrzi a pillanatot.**
+
+| Út | Erő | Mit mutat | Hol érhető el | Mit ad | Mit nem ad |
+|---|---|---|---|---|---|
+| **Fonatemlék** | Fonat | a régió **korábbi** állapotait, ahogy valóban voltak (például a Sóhajláp a felégetés előtt) | a régió **emlékkútjánál**: a háló egy csomója, ahol a régió múltja él | a korábbi állapot teljes tartalmát (küldetések, dungeon, boss) instance-ként, a résztvevőkhöz igazítva (D-023); normál fejlődési jutalom | szervertörténelmi címet, krónikabejegyzést |
+| **Parázsálom** | Láng | a **nem választott** kimeneteket: „mi lett volna, ha…” (például a pecsételt vagy a gondozott láp) | a régió szent lángjánál (mécses): a láng álmát a kötött vándor beléphetően látja | a nem választott állapot egyedi tartalmát, instance-ként; normál fejlődési jutalom; az állapotfüggő kozmetikum **„álom” változatát** (eltérő árnyalat) [J] | szervertörténelmi címet, az „eredeti” kozmetikumot |
+| **Dérkép / Krónikacsarnok** | Dér | a szerver **döntő pillanatait** befagyasztva: jégszobor-jelenetek, a hozzájárulók nevei | **Krónikacsarnok** Mécsvárban + egy-egy dérkép a régióban, ahol a döntés történt | látványt, történetet, a Szerverkrónika olvasását a világban (és a játékon kívül, ha a Lead Programmer exportot készít) | játékmeneti jutalmat (lore-jutalom: Vándornapló-bejegyzés) |
+
+**Kiegészítő elemek [J]:**
+- **Évadfejezet mint egyéni történet:** minden évad fő történetfejezete az évad után is végigjátszható egyéni (vagy csoportos,
+  skálázott) story-instance-ként. A záró jelenet a szerver *tényleges* kimenetelét mutatja (a krónikából olvasva), a többi kimenetel a
+  Parázsálomban érhető el.
+- **Visszhangok:** a lezárt évadok világeseményei (világfőnök, eseményküldetések) rövidített formában visszatérnek a nyílt világba
+  (például évente egy „Visszhanghét” a régi évadok forgásában). Ez a később érkezőknek közösségi élményt ad: a világfőnök nyílt esemény
+  marad (D-023).
+- **Állapotfüggetlen láncok:** a stílusláncok és az ereklye-láncok egy-egy nyoma minden régióállapotban megtalálható (más formában:
+  égett láp → elszenesedett relief; gondozott láp → fonatjel a kertben). Ha egy nyom csak egy korábbi állapotban létezett, a
+  Fonatemlékben ott van.
+
+### 8.3 Példa: „A Sóhajláp sorsa” (évad) – D-031 szerint átdolgozva
+
+1. **Az évad alatt** a játékosok három frakció egyikének gyűjtenek hozzájárulást: **égetés** (Hamvasztók), **lepecsételés**
    (Lámpásőrzők), **gondozás** (Fonathallgatók). Hozzájárulás: küldetések, gyűjtött anyagok, események, világfőnök-sebzés.
-2. Az évad végén a győztes kimenet **véglegesen** átalakítja a régiót azon a szerveren: égett láp hamuval és új bányákkal; pecsételt
-   láp lámpásokkal és biztonságos utakkal; gondozott láp világító kertekkel és barátságos lápi lényekkel.
-3. A **Szerverkrónika** [J] (pillér 8) rögzíti: „A Sóhajlápot 2027 telén a Hamvasztók égették fel, a döntő lángot X gyújtotta”.
+2. **Az évad végén** a győztes kimenet átalakítja a régió *jelenét* azon a szerveren: égett láp hamuval és új bányákkal; pecsételt láp
+   lámpásokkal és biztonságos utakkal; gondozott láp világító kertekkel és barátságos lápi lényekkel. Egyik sem „jó” vagy „rossz”
+   vég: mindegyiknek van ára (az égett lápon nincs gyógyító moha, a pecsételt lápon a fonathallgatók elköltöznek, a gondozott lápon a
+   Hamvasztók portyáznak).
+3. **A Szerverkrónika** rögzíti: „A Sóhajlápot 2027 telén a Hamvasztók égették fel, a döntő lángot X gyújtotta.” A pillanat dérképként
+   a Krónikacsarnokba kerül.
+4. **Ami megmarad:** a Fonatemlékben az *eredeti* láp (az évad előtti állapot és az évad fő eseményei); a Parázsálomban a pecsételt és a
+   gondozott láp egyedi tartalma; az évadfejezet egyéni story-instance-ként; a világfőnök a Visszhanghéten.
+5. **Egy fél évvel később érkező játékos** a felégetett lápot látja, a Krónikacsarnokban megtudja, mi történt, az emlékkútnál bejárja a
+   régi lápot, a mécsesnél „megálmodja” a másik két utat, és mindhárom állapot bossát legyőzheti. Ami nem jár neki: a „döntő láng”
+   címe és az eredeti, „valódi” égett-lápi kozmetikum, mert az történelem, nem tartalom.
 
-**Költségkorlát (fontos):** régiónként és évadonként legfeljebb **3 előre megtervezett állapot**, ugyanazon a térképen tile- és
-propcserével, valamint NPC-változással. Az utána következő tartalom mindhárom állapotra működjön (az állapot hangulatot, utat,
-gyűjtőanyagot és kozmetikát változtat, nem a fő történetet). Ez Lead Programmer-kérdés is (állapotfüggő zónák, T3).
+**Költségkorlát (változatlan):** régiónként és évadonként legfeljebb **3 előre megtervezett állapot**, ugyanazon a térképen tile-,
+prop- és NPC-cserével. A D-031 ezért alig drágább: a három állapot úgyis elkészül, a Fonatemlék és a Parázsálom ugyanazt a térképet
+tölti be egy állapotkulccsal, instance-ként. Új költség: a belépési pont (emlékkút, mécses), a csoportméret-skálázás és a
+jutalomtábla.
+→ Átadás: Lead Programmer – állapotkulccsal betölthető zóna-instance (ugyanaz a térkép több állapotban), a T3 szerverarchitektúra
+részeként; a Szerverkrónika olvasható exportja.
 
-**Hosszú ív (javaslat):** a kiegészítők a ciklus kérdése felé tartanak. A végső kérdés (**„Gyújtunk-e Hatodik Lángot, vagy
-hagyjuk, hogy a korszak hazatérjen?”**) egy sok évvel későbbi, szerverenkénti döntés lehet, amely után a szerver „új korszakba”
-lép (kozmetikai és tartalmi új kezdet, a karakterek megmaradnak).
+### 8.4 Változatok (röviden)
 
-## 6. Rejtett felfedezések rendszere
+| | **A – Három út** (javasolt) | B – Csak krónika + visszhang | C – Forgó állapotok |
+|---|---|---|---|
+| Lényeg | Fonatemlék + Parázsálom + Krónikacsarnok, évadfejezet, Visszhanghét | a nyílt világ egy állapotban marad, a többi csak a krónikában és rövid visszhang-eseményekben él | a régió évadonként végigforog az állapotain; a közösség csak a sorrendet és az időtartamot dönti el |
+| D-031 | ✅ minden tartalom játszható marad | ⚠️ a nem választott állapotok egyedi tartalma elvész – a D-031-et sérti | ✅ minden állapot visszatér |
+| A döntés súlya | ✅ nagy: a *jelen* és a történelem a közösségé | ✅ nagy | ❌ kicsi: „úgyis visszajön” |
+| Költség | közepes (instance-belépés, skálázás) | alacsony | alacsony–közepes (élő állapotváltás) |
+| Lore | ✅ a Három Erőből következik | semleges | ⚠️ magyarázatra szorul |
 
-### 6.1 Elvek
-1. **Minden titoknak legalább három nyoma van**, legalább két különböző helyen (pl. relief + NPC-mondat + napló). Senkinek ne kelljen
-   wikit olvasnia, de a közösség gyorsabb legyen.
+**Javaslat: A.** A B olcsóbb, de a D-031-gyel ütközik. A C megtartja a tartalmat, de elveszi a döntés súlyát, ami a pillér 8
+lényege.
+
+## 9. Rejtett felfedezések rendszere
+
+### 9.1 Elvek
+1. **Minden titoknak legalább három nyoma van**, legalább két különböző helyen és típusban (például relief + NPC-mondat + napló). Senkinek
+   ne kelljen wikit olvasnia, de a közösség gyorsabb legyen.
 2. **A nyom a világban van**, nem küldetésnaplóban. A **Vándornapló** [J] rögzíti, amit láttál (szöveg, kép), de nem fejti meg.
-3. **A felfedezés jutalom, nem erő** (pillér 2): stílus, lore, rövidítés, kozmetika, cím. A nyers erő a mesteri szintből jön.
-4. **Az iskolák látni engednek:** egyes jelek csak a megfelelő mesteri szinttel olvashatók. Így a különböző buildek különböző
-   titkokat találnak, ezért érdemes beszélgetni és csapatban felfedezni (D-023: előny, nem feltétel).
+3. **A felfedezés jutalom, nem erő** (pillér 2): stílus, lore, rövidítés, kozmetika, cím. A nyers erő a felszerelésből jön.
+4. **Az iskolák látni engednek** (3.5): egyes jelek csak a megfelelő mesteri szinttel olvashatók. Így a különböző buildek különböző
+   titkokat találnak, ezért érdemes beszélgetni és csapatban felfedezni. Mindig van lassabb, iskola nélküli kerülőút (D-023).
+5. **Nincs elveszett titok** (D-031): ha egy nyom egy régióállapottal együtt eltűnne, a Fonatemlékben megtalálható (8.2).
 
-### 6.2 A nyomok típusai [J]
+### 9.2 A nyomok típusai [J]
 
 | Típus | Példa | Kapcsolat |
 |---|---|---|
 | **Lore-töredék** | napló, sírfelirat, levél, NPC harmadik sora | Edra: „háromszáz éve” [K]; a Parázstáncos elszenesedett naplója |
-| **Jelírás (4 írás)** | **lámpásjel** (Láng), **fonatjel** (Fonat: gombanövésből kirajzolódó minta), **dérrúna** (Dér), **vésett jel** (halandó, céhek) | Fény ≥ 3 → a kihunyt lámpásjelek halványan izzanak; Természet ≥ 3 → a fonatjelek „suttognak”; Jég ≥ 3 → a dérrúnák olvashatók |
+| **Jelírás** (4 írás) | lámpásjel, fonatjel, dérrúna, vésett jel | 3.5 |
 | **Relief / tárgy** | érinthető falkép, oltár, szobor, öreg fa | Spórakripta reliefjei [K] (Lámpásőrző), öreg fák (Spóraszavú) |
 | **Szertartás** | adott helyen, adott feltétellel végzett cselekvés | mozdulatlan állás fény nélkül; láng vitele sérülés nélkül; teliholdkor kioltott tűz |
-| **Környezeti rejtvény** | eltérő növényzet, hiányzó fa a sorban, rossz irányba eső árnyék | rejtett ösvény, rejtett terem |
-| **Micélium-emlék** | a holtak „visszhangja”: rövid jelenet egy elnyelt korból | Spóraszavú és fonathallgatók; a 2.C-réteg darabkái |
-| **Közösségi rejtvény** | több régióba szórt darabok, időzített jel (évszak, napszak) | ereklyék (6.4), szervertörténelmi „elsőként” |
+| **Környezeti rejtvény** | eltérő növényzet, hiányzó fa a sorban, rossz irányba eső árnyék; erőreakció (3.8) | rejtett ösvény, rejtett terem |
+| **Micélium-emlék** | a holtak „visszhangja”: rövid jelenet egy elnyelt korból | Spóraszavú és fonathallgatók; a 2.5-réteg darabkái (ha a CD megtartja) |
+| **Közösségi rejtvény** | több régióba szórt darabok, időzített jel (évszak, napszak) | ereklyék (9.4), szervertörténelmi „elsőként” |
 
-### 6.3 Stílusok térképe (vázlat) [J – a meglévő három a PROGRESSION 4. pontjából]
+### 9.3 Stílusok
 
-| Stílus | Iskolák | Erő | Első lánc | Mélyebb fejezet |
-|---|---|---|---|---|
-| Lámpásőrző | fény | Láng | Mohaszél (reliefek, Edra) | Mécsvár: a rend titkos levéltára |
-| Parázstáncos | tőr + tűz | Láng + halandó | Mohaszél (égett fa, napló) | Hamuhegység: a vadász sírja |
-| Spóraszavú | természet | Fonat | Mohaszél (öreg fák, spóraszív) | Sóhajláp, Fonókert |
-| *Dérvirrasztó* (ötlet) | jég + fény | Dér + Láng | Dérbérc | „A fagyott lámpás” – a holtak megőrzése fénnyel |
-| *Szélvadász* (ötlet) | íj + természet | halandó + Fonat | Mohaszél / Partőrtorony | Szürkevadászok |
-| *Hamvasztó-penge* (ötlet) | penge + tűz | Láng (torzult) | Hamuhegység | a Hamvasztók beavatása, nagy ár |
-| *Ködjáró* (ötlet) | tőr + jég | halandó + Dér | Révpart, Ködkéz | Ködszigetek (kiegészítő) |
+A stílusok térképe a 3.6 pontban van (a Három Erő találkozásai szerint).
 
-Elv: **egy stílus = egy erő- vagy iskolakombináció + egy régió + egy szertartás + egy ár** (PROGRESSION 4.).
+### 9.4 Unique tárgyak: az Elnyelt Korok ereklyéi [K – W-008; a részletek javaslatok]
 
-### 6.4 Unique tárgyak: **az Elnyelt Korok ereklyéi** [J – CD-jóváhagyás kell]
+- A szerverenként egyetlen példányban létező Unique tárgyak (pillér 7) az előző négy korszak **ereklyéi**: egy hős, egy mester vagy egy
+  uralkodó emléke, amelyet a Fonat megőrzött vagy a Dér befagyasztott. Példák [J]: **A Lámpásvivő mécsese** (Ötödik Gyújtás), **a
+  Negyedik Korszak királyának jégbe zárt koronája**, **az Első Kovács üllőkalapácsa**.
+- **Erő és ereklye [J]:** minden ereklye egy erőhöz vagy a halandó mesterséghez kötődik, és az ehhez tartozó címkéjű képességeket
+  módosítja (3.8; ITEMS_ECONOMY 2.4: a Unique **más**, nem **több**). Például *Parázsél*: a Láng-címkéjű képességek a pengére égnek.
+- **Megszerzés:** hosszú felfedezési lánc (9.2 minden típusa), a végén egy próba. A lánc darabjai közös tudásként terjedhetnek, de a
+  tárgyat csak egy játékos kapja meg, és a Szerverkrónika rögzíti.
+- **Személyes emlék:** mindegyik ereklyéhez tartozik egy rövid micélium-emlék, amelyet csak a tulajdonos láthat.
+- **D-031 és az ereklyék [J]:** az ereklye-lánc nem kötődhet egyetlen régióállapothoz. Ha egy szerverdöntés megváltoztatja a régiót, a
+  lánc nyomai az új állapotban más formában is megvannak, vagy a Fonatemlékben elérhetők.
+- **Gazdasági szabályok:** a T2 (`ITEMS_ECONOMY.md` 3.) és a D-032 pontosítandó tételei (a visszatérés biztonsági szabályai,
+  tulajdonosi figyelmeztetés) szerint. Lore-keret [J]: ha a tulajdonos sokáig inaktív, az ereklye „visszatér a Fonatba”, és új lánc
+  nyílik meg érte; a krónika a korábbi hordozókat megőrzi.
 
-- Javaslat: a szerverenként egyetlen példányban létező Unique tárgyak (pillér 7) az előző négy korszak **ereklyéi**: egy hős,
-  egy mester vagy egy uralkodó emléke, amelyet a Fonat megőrzött. Példák: **A Lámpásvivő mécsese** (Ötödik Gyújtás), **a Negyedik
-  Korszak királyának jégbe zárt koronája**, **az Első Kovács üllőkalapácsa**.
-- **Megszerzés:** hosszú felfedezési lánc (6.2 minden típusa), a végén egy próba. A lánc darabjai közös tudásként terjedhetnek, de
-  a tárgyat csak egy játékos kapja meg, és a Szerverkrónika rögzíti.
-- **Miért jó a lore-nak:** az ereklyék „emlékek”, ezért mindegyikhez tartozik egy rövid micélium-emlék, amelyet csak a tulajdonos
-  láthat: egyedi, személyes történet. Az ereklye képességet *módosít* (D-025: ritka/Unique fegyver módosíthatja a képességet), és
-  egy stílushoz illik.
-- **Nyitott (T2, gazdaság):** kereskedhető-e, elveszíthető-e, mi történik, ha a tulajdonos abbahagyja a játékot. Javaslat: az
-  ereklye **„visszatér a Fonatba”**, ha a tulajdonos hosszú ideig inaktív, és egy új lánc nyílik meg érte. Ez gazdasági szabály, CD-döntés.
+## 10. Q-016 – Spóraszavú [K – D-030: csak stílus, frakció nélkül]
 
-## 7. Q-016 – Spóraszavú: lehet-e a micélium játszható oldal?
+A micélium nem játszható frakció, a Spóraszavú **egy stílus** (PROGRESSION 4.3), amely megérti a hálót, de nem szolgálja. A
+fonathallgatók semleges/kétes frakció, a Szürke Fonat emberi szekta és a fő ellenséges frakció. A semleges micélium (W-006) mellett a
+Spóraszavú nem „áruló”: egy nézőpont, amelyet a falusiak gyanúval néznek (társadalmi ár, PROGRESSION 4.3). Az Éjföld-kiegészítő (5.1)
+később megnyithatja a micéliummal együtt élő nép *lore-oldalát*, de frakcióválasztás és frakció-PvP nélkül: a karakter továbbra is
+szabadon felveheti és leteheti a stílust (D-024, D-028).
 
-A kánon (2.1) már most kimondja, hogy a „fény kontra micélium” helyi konfliktus. A kérdés az, hogy a játékos *mennyire* állhat a
-másik oldalra.
+## 11. Névadás és lokalizáció [K – D-030: magyar forrás + átköltött angol, kulcsalapú lokalizáció]
 
-| | **1. változat – „Hallgató, nem áruló”** (javasolt) | **2. változat – „Teljes oldal”** |
-|---|---|---|
-| Lényeg | A micélium nem ellenség és nem szövetséges: idegen erő emlékezettel. A Spóraszavú **egy stílus** (PROGRESSION 4.3), amely megérti, de nem szolgálja. A fonathallgatók semleges/kétes frakció, a Szürke Fonat az ellenség. | A micélium-oldal **teljes frakció**: saját települések (Fonókert, később Éjföld), saját újraéledési pont (spóraszív a mécses helyett), saját történetszál, hírnév, esetleg külön PvP-oldal. |
-| Hatás a kánonra | Kicsi. A W-003 értelmezése: a fény és a micélium konfliktusa emberi nézőpont. A Spóraanya és a spóralények ellenségek maradnak (a Szürke Fonat és a felébredt gócok teremtményei). | Nagy. A W-003 kétpólusú világgá válik. Az újraéledés (D-014) két forrásból jön, ezt lore-ban és rendszerben is kezelni kell. |
-| Játékmenet | A társadalmi ár (Edra elfordul, az Örökmécses nem gyógyít) erős szerepjátékot ad, de senki nem zárja ki magát a tartalomból. Felfelé nyitott. | Erős identitás, de **megduplázza a tartalmat** (két történetszál, két hub). Frakció-PvP esetén a közösség kettéválik: ez kis szervereken veszélyes (D-023). |
-| Költség | Alacsony | Magas (kb. +30–50% narratív és hub-tartalom) |
-
-**Javaslat:** az **1. változat** a kiadásra. Az Éjföld-kiegészítő (3.1) később megnyithatja a 2. változat *lore-oldalát*
-(micéliummal együtt élő nép, saját települések), de **frakcióválasztás és frakció-PvP nélkül**: a karakter továbbra is szabadon
-felveheti és leteheti a stílust (D-024). A Spóraszavú ára (fényképesség nélkül, az Örökmécses nem gyógyít) így kánonon belül marad.
-
-## 8. Névadási irányelvek és lokalizáció
-
-### 8.1 Változatok
-
-| | **A – Csak magyar** | **B – Magyar forrás + átköltött angol** (javasolt) | **C – Angol forrás, magyar fordítás** |
-|---|---|---|---|
-| Leírás | Minden név magyar, fordítás nélkül. | A tervezés és az írás nyelve magyar. Minden helynév és fogalom **átköltött** angol párt kap (nem szó szerinti fordítást). A nagy tulajdonnevek változatlanok. | Minden új név angolul születik, a magyar a fordítás. |
-| Előny | Egyedi, a CD hangja. | Megmarad a magyar „lélek”, és nemzetközileg is ér. | Egyszerűbb nemzetközi marketing. |
-| Hátrány | A nemzetközi közönség nem érti a beszélő neveket (Mohaszél, Spóraanya). | Kétszeres névgondozás: minden név két nyelven. | A meglévő (elfogadott) magyar nevek másodlagossá válnak, a CD hangja elhalványul. |
-
-### 8.2 Szabályok (a B változathoz) [J]
 1. **Nagy tulajdonnevek** (világ, kontinensek, régi korok személyei): kitalált, mindkét nyelven kiejthető szavak, **ékezet nélkül**,
    és nem fordítjuk őket: *Aldmor*, *Elmora*.
-2. **Helynevek és fogalmak**: beszélő magyar összetételek, átköltött angol párral: Lámpásvölgy → *Lanternhollow*, Mohaszél →
-   *Mossmarch*, Suttogó Rengeteg → *Whispering Wilds*, Spórakripta → *Spore Crypt*, Micéliumszentély → *Mycelium Sanctum*,
-   Örökmécses → *Everflame*, Spóraanya → *Spore Mother*, kötött vándor → *Flamebound*, Lámpásőrzők → *Lanternwardens*,
-   Elnyelt Mélység → *the Swallowed Deep*. (Az M1 azonosítói, pl. `lantern_hollow`, `whispering_wilds`, már ezt a rendet követik.)
-3. **Személynevek**: rövidek, nemzetközileg kiejthetők, nem fordítjuk őket: *Edra, Halvard, Liss*. A ragadványnév fordítható
-   („Edra, a mécsesőr” → *Edra the Lampkeeper*). Kultúránként hangzásrend: mohaszéli (rövid, puha: Liss, Edra), kalászföldi
-   (régies, -vard, -mund), lápi (lágy, hosszú magánhangzók), hegyi (kemény mássalhangzók).
-4. **Kódazonosítók** angol `snake_case` (marad a mostani rend).
-5. **Szójegyzék két oszloppal** (HU, EN). A szövegek kulcsalapú lokalizációs fájlba kerülnek (Lead Programmer: Godot
-   `TranslationServer`/CSV, a T3/T8 része). Új nevet csak mindkét alakkal veszünk fel.
-6. Kerülendő: valódi földrajzi nevekhez túl közeli nevek, más játékok védjegyes fogalmai, és a csak ékezettel értelmes tulajdonnév.
+2. **Helynevek és fogalmak**: beszélő magyar összetételek, átköltött angol párral (nem szó szerinti fordítás): Lámpásvölgy →
+   *Lanternhollow*, Mohaszél → *Mossmarch*, Örökmécses → *Everflame*, kötött vándor → *Flamebound*, Láng/Fonat/Dér → *the Flame / the
+   Weave / the Rime*. Az M1 azonosítói (`lantern_hollow`, `whispering_wilds`) már ezt a rendet követik.
+3. **Személynevek**: rövidek, nemzetközileg kiejthetők, nem fordítjuk őket (*Edra, Halvard, Liss*). A ragadványnév fordítható
+   („Edra, a mécsesőr” → *Edra the Lampkeeper*). Kultúránként hangzásrend: mohaszéli (rövid, puha), kalászföldi (régies, -vard,
+   -mund), lápi (lágy, hosszú magánhangzók), hegyi (kemény mássalhangzók).
+4. **Kódazonosítók** angol `snake_case`.
+5. **Szójegyzék két nyelven** (`WORLD.md` 8.). A szövegek kulcsalapú lokalizációs fájlba kerülnek (Lead Programmer, T3/T8). Új nevet
+   csak mindkét alakkal veszünk fel.
+6. Kerülendő: valódi földrajzi nevekhez túl közeli nevek, más játékok védjegyes fogalmai, a csak ékezettel értelmes tulajdonnév.
 
-**Javaslat:** **B**. Kiadáskor magyar és angol, a magyar a forrásnyelv. A további nyelvek az angolból fordíthatók.
-
-## 9. Döntésre vár (CD)
+## 12. Döntésre vár (CD) – csak az új, nyitott kérdések
 
 | # | Kérdés | Lehetőségek | Javaslat |
 |---|---|---|---|
-| 1 | Kozmológia | A: Három Erő / B: Hamvadó Isten / C: Álmodó Háló | **A**, a C rejtett endgame-rétegként, részlegesen |
-| 2 | Kezdő kontinens: *Elmora* (munkanév) és a 7 régió (Mohaszél, Kalászföld, Révpart, Sóhajláp, Hamuhegység, Dérbérc, Elnyelt Mélység) | elfogad / módosít (név, régiószám) | Elfogadás munkaverzióként |
-| 3 | Játszható népek | A: csak ember, 5 kultúra / B: + 1–2 rokon nép közös vázon / C: több testalkat | **A** a kiadásra, a B nyitva egy kiegészítőnek |
-| 4 | Q-016: a micélium mint játszható oldal | 1: stílus, frakció nélkül / 2: teljes oldal | **1**, az Éjföld később bővíti, frakció-PvP nélkül |
-| 5 | A játékosok kánonbeli szerepe: **kötött vándorok** (sokan, a lángok hívják őket, ez magyarázza az újraéledést) | igen / más keret | **Igen** |
-| 6 | Szervertörténelem: a közösség dönthet egy régió sorsáról (évadonként, max. 3 előre tervezett állapot) | igen / csak kozmetikai / nem | **Igen**, a 3 állapotos korláttal |
-| 7 | Unique tárgyak = az Elnyelt Korok ereklyéi (egy példány / szerver, felfedezési lánc, Szerverkrónika) | igen / más | **Igen**. A gazdasági szabályai (kereskedés, inaktivitás) a T2-ben |
-| 8 | Névadás és lokalizáció | A: csak magyar / B: magyar forrás + átköltött angol / C: angol forrás | **B** |
+| 1 | Az iskolák és az erők kapcsolata (3.2–3.3): tűz = Láng, fény = Láng + Dér-árnyalat, jég = Dér, természet = Fonat + Láng-árnyalat; penge, tőr, íj = erő nélküli halandó mesterség; a háromszög két üres helye bővítési tartalék | elfogad / módosít | **Elfogadás** |
+| 2 | Ellenfél-ellenállási szabály (3.8–3.9): az I. fokozatban nincs erőfüggő sebzésmódosító; a II. fokozattól legfeljebb ±15%, csak a saját erő ellenállása, sebezhetőségi szorzó és immunitás nincs, a többi hatás cserealkus reakció | elfogad / szigorúbb (soha nincs módosító) / lazább (gyengeségek is) | **Elfogadás** (a számok a QA mérése után) |
+| 3 | A D-031 megoldása (8.): **A** – Fonatemlék + Parázsálom + Krónikacsarnok, évadfejezet story-instance-ként, Visszhanghét / B – csak krónika + visszhang / C – forgó állapotok | A / B / C | **A** |
+| 4 | Jutalom a nem választott kimenetekből (8.2): a Parázsálom teljes fejlődési jutalmat ad, az állapotfüggő kozmetikumot csak „álom” változatban; szervertörténelmi cím csak a valódi eseményből | elfogad / az álom-változat se / teljes egyenlőség | **Elfogadás** (gazdasági szabály, a T2-vel összehangolva) |
+| 5 | A C-réteg (2.5): maradjon-e rejtett endgame-felfedezés, hogy „a szent lángok emlékkel is táplálhatók” | igen, töredékesen, csak V. fokozatban / elvetés | **Igen, töredékesen**; a semleges micéliummal ez alku, nem bűn |
 
-## 10. Új fogalmak (javaslat – a CD döntése után kerülnek a `WORLD.md` szójegyzékébe)
+## 13. Fogalmak
+
+### 13.1 Elfogadott fogalmak (felvéve a `WORLD.md` 8. pontjába)
+
+Három Erő, Láng, Fonat, Dér, Lángkor, Ötödik Lángkor, Elnyelés, Elnyelt Korok, kötött vándor, Szerverkrónika, ereklye, Elmora és a
+7 régió (munkaverzió), a 7 iskola (D-025). A pontos HU–EN pár a `WORLD.md` szójegyzékében van.
+
+### 13.2 Új javaslatok (a CD döntése vagy a tartalom elfogadása után kerülnek a szójegyzékbe)
 
 | Fogalom (HU) | EN-javaslat | Jelentés |
 |---|---|---|
-| Láng, Fonat, Dér | the Flame, the Weave, the Rime | A három őserő (2.A) |
-| Lángkor, Ötödik Lángkor | Flame Age, Fifth Age | Egy korszak a két Elnyelés között; a jelen |
-| Elnyelés | the Swallowing | Egy korszak vége, amikor a Fonat mindent visszavesz |
-| Kötött vándor | Flamebound | A játékos: a szent lángokhoz kötött, visszahívható idegen |
-| Elmora | Elmora | A kezdő kontinens (munkanév) |
-| Kalászföld, Mécsvár | the Sheaflands, Wickhold | Mezőgazdasági régió és a főváros a Nagy Lánggal |
-| Révpart, Révhaza | the Ferry Coast, Havenhome | Kikötői régió és a céhek városa |
-| Sóhajláp, Fonókert | Sighing Fen, Weaver's Garden | Mocsárvidék és a fonathallgatók cölöpvárosa |
-| Hamuhegység, Üllőkő | the Ashpeaks, Anvilstone | Vulkáni régió és a kovácsváros |
-| Dérbérc, Csendkolostor | Rimecrest, the Hushed Cloister | Jeges hegyvidék és a dérőrök rendháza |
-| Elnyelt Mélység | the Swallowed Deep | Az előző korszak elnyelt fővárosa, endgame |
-| Ködszigetek, Éjföld, Fehér Csend | Mist Isles, Nightland, the White Hush | Későbbi kontinensek |
-| Kalászkorona, Céhszövetség, Szürkevadászok, Ködkéz | Sheaf Crown, Guild Concord, the Grey Rangers, the Mist Hand | Frakciók |
-| Hamvasztók, Dérőrök, Fonathallgatók, Szürke Fonat | Ashbringers, Rimewardens, Weavelisteners, the Grey Weave | Frakciók |
-| Üszög | the Blight | A gabonán át terjedő micéliumvész Kalászföldön |
-| Fonatjel, dérrúna | weave-sign, rime-rune | Rejtett jelírások (6.2) |
-| Vándornapló | Wanderer's Journal | A talált nyomokat rögzítő napló (megfejtés nélkül) |
-| Szerverkrónika | Server Chronicle | A szerver történelmének nyilvános rögzítése (pillér 8) |
-| Ereklye | Relic | Unique tárgy, egy elnyelt korszak emléke (6.4) |
-| Lámpásvivő | the Lanternbearer | Az Ötödik Gyújtás legendás alakja |
+| Árnyalat | shade | Egy iskola második erejének nyoma (fény: Dér, természet: Láng) (3.1) |
+| Halandó mesterség | mortal craft | Erő nélküli fegyvernem: penge, tőr, íj (3.1) |
+| Hangolódás | attunement | A mesteri szint lore-neve mágiaiskoláknál (3.4) |
+| Szívterület | heartland | Egy erő legsűrűbb régiója (3.7) |
+| Küszöb | the Threshold | Mohaszél szerepe: mindhárom erő gyenge találkozása (3.7) |
+| Fonatjel, dérrúna, vésett jel | weave-sign, rime-rune, carved mark | Jelírások (3.5) |
+| Őrspóra | warden spore | Az immunválaszként növesztett spóralény (4.2) |
+| Góc | knot | Az emlékek csomópontja a hálóban (4.2) |
+| Anyalény | mother-bloom | A gócot védő nagy spóralény, például a Spóraanya (4.2) |
+| Emlékalak | memory-shape | Gombából formált emlék az elnyelt korokból (3.8) |
+| Fonatemlék | Weave-memory | Instance egy régió korábbi állapotáról (8.2) |
+| Emlékkút | Memory Well | A Fonatemlék belépési pontja (8.2) |
+| Parázsálom | Emberdream | Instance a nem választott kimenetekről (8.2) |
+| Dérkép, Krónikacsarnok | rime-image, Hall of Chronicles | A szervertörténelem befagyasztott pillanatai és kiállítóhelye Mécsvárban (8.2) |
+| Visszhanghét | Echo Week | A lezárt évadok eseményeinek időszakos visszatérése (8.2) |
+| Kalászkorona, Céhszövetség, Szürkevadászok, Ködkéz | Sheaf Crown, Guild Concord, the Grey Rangers, the Mist Hand | Frakciók (6.2) |
+| Hamvasztók, Dérőrök, Fonathallgatók, Szürke Fonat | Ashbringers, Rimewardens, Weavelisteners, the Grey Weave | Frakciók (6.2) |
+| Mécsvár, Révhaza, Fonókert, Üllőkő, Csendkolostor | Wickhold, Havenhome, Weaver's Garden, Anvilstone, the Hushed Cloister | Városok és rendházak (5.4) |
+| Ködszigetek, Éjföld, Fehér Csend | Mist Isles, Nightland, the White Hush | Későbbi kontinensek (5.1) |
+| Üszög | the Blight | A háló visszanövése a kizsigerelt földeken Kalászföldön (5.4) |
+| Vándornapló | Wanderer's Journal | A talált nyomokat rögzítő napló (9.1) |
+| Lámpásvivő | the Lanternbearer | Az Ötödik Gyújtás legendás alakja (7.1) |
+
+## A. függelék: elvetett kozmológiák (D-030 előtti változatok, röviden)
+
+A CD a D-030-ban az **A** változatot (a Három Erő) választotta. A másik kettő csak dokumentációs célból marad itt.
+
+- **B – „A Hamvadó Isten”:** Aldmor egy halott fényisten teste, a szent lángok a szívének parázsszilánkjai, a micélium a sírásó.
+  Elvetve, mert a fényt „jóvá”, a micéliumot „rosszá” tette volna (ellentétes a W-006-tal), és egyetlen csúcspontra („feltámasztjuk az
+  istent”) épült, amelyet évadokon át nehéz fenntartani.
+- **C – „Az Álmodó Háló”:** a micélium Aldmor elméje, a fény emberi találmány, a szent lángok a hálóból kivont emlékből égnek.
+  Elvetve mint alapkozmológia, mert a meleg, lámpásfényes hangulatot és Edrát utólag gyanússá tette volna. **Egy eleme nyitott
+  kérdésként él tovább:** a „lángok emlékkel is táplálhatók” rejtett endgame-réteg (2.5, 12. pont 5. kérdés).

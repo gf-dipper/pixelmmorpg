@@ -1,7 +1,7 @@
 # Világ – kánon és tartalom
 
 > **Tulajdonos:** World Designer. A „Rögzített döntések” (alapkánon) csak CD-jóváhagyással módosíthatók.
-> **Utolsó frissítés:** 2026-11-29
+> **Utolsó frissítés:** 2026-11-30
 
 ## 1. Rögzített döntések (alapkánon)
 
@@ -9,9 +9,16 @@
 |---|---|---|
 | W-001 | Zsáner | Fantasy |
 | W-002 | Lépték | Hatalmas, felfedezhető univerzum, több kontinenssel és biommal |
-| W-003 | Világ és régió | Aldmor / Mohaszél, „fény kontra micélium” (D-019) |
+| W-003 | Világ és régió | Aldmor / Mohaszél, „fény kontra micélium” (D-019). A „fény kontra micélium” helyi, emberi nézőpont, nem a világ alaptörvénye (lásd W-004, W-006). |
+| W-004 | Kozmológia | **A Három Erő:** a **Láng** (keletkezés, változás, akarat), a **Fonat** (bomlás, emlékezet, visszaforgatás; testi formája a micélium) és a **Dér** (csend, megőrzés, a korszakok közötti szünet). Egyik sem jó vagy gonosz. Istenek nincsenek, csak erők és ereklyék. A korszakokat a Láng gyújtja, a Fonat nyeli el (Elnyelés), a Dér csendje választja el; a jelen az Ötödik Lángkor (D-030, 2026-11-30) |
+| W-005 | A játékosok szerepe | **Kötött vándorok:** sok ember, akit a szent lángok magukhoz kötnek, és a halálból is visszahívnak (a D-014 újraéledés világon belüli magyarázata) (D-030, 2026-11-30) |
+| W-006 | A micélium | **Erkölcsileg semleges, titokzatos erő**, a Fonat teste, nem gonosz fertőzés. A spóralények veszélyessége a háló védekező reflexeiből (immunválasz, felriasztott emlékek) fakad, nem gonosz szándékból (D-030, 2026-11-30) |
+| W-007 | Szervertörténelem | **Szerverkrónika:** a szerver közösségének döntései alakítják a régiók történetét, és a krónika rögzíti őket (pillér 8). A döntések **véglegesen nem zárhatnak ki tartalmat**: a korábbi és a nem választott régióállapotok más módon (emlékek, instance-ok, krónika) felfedezhetők maradnak (D-030, D-031, 2026-11-30) |
+| W-008 | Unique tárgyak | **Az Elnyelt Korok ereklyéi:** a szerverenként egyetlen példányban létező Unique tárgyak a négy elmúlt korszak emlékei (pillér 7); a gazdasági szabályaik a T2 / D-032 szerint (D-030, 2026-11-30) |
 
-A világ neve (Aldmor) és az M1 régiója (Mohaszél) eldöntve (W-003). A kozmológia, a fő frakciók és a kontinensek **még nincsenek eldöntve**. A World Designer javaslatot tesz, a CD dönt.
+A világ neve (Aldmor), az M1 régiója (Mohaszél) és a kozmológia (Három Erő) eldöntve. **Irányként elfogadva, munkaverzió (D-030):**
+Elmora kontinens 7 régióval, csak ember 5 kultúrával, a micélium csak stílus (frakció nélkül), magyar forrásnevek + átköltött angol,
+kulcsalapú lokalizáció. A frakciók, a további kontinensek és a részletek javaslatok: `docs/design/WORLD_LORE.md`.
 
 ## 2. Felépítés
 
@@ -37,6 +44,7 @@ kapcsolatok (bejáratok, útvonalak), és egy vizuális brief az Art Directornak
 - Az emberek a **fény** köré építik a településeiket. A régi lámpásőrzők tanítása szerint a láng visszatartja a spórákat, a falvak szent lángjai pedig a hozzájuk kötődő vándorokat a halálból is visszahívják. Ez a D-014 szerinti, büntetés nélküli újraéledés világon belüli magyarázata.
 - Mohaszélen a falu ősei egykor lámpásjelekkel pecsételték le a régi kriptát. A pecsétek kihunytak, a micélium felébredt, és a mélyben megszületett a Spóraanya.
 - A keret nyitva hagyja a nagyobb kozmológiát (istenek, frakciók, kontinensek). A „fény kontra micélium” ellentét egy régió helyi konfliktusa, nem a teljes világ alaptörvénye.
+- **Kiegészítés (D-030, W-004 – W-006, 2026-11-30):** a nagyobb kozmológia a Három Erő. A micélium semleges: a kihunyt pecsétek határjelek voltak, nem börtönök; kihunyásuk után a háló egyszerre ébredt fel a kripta háromszáz évnyi halottjának emlékein, és a góc védelmére formálta a Spóraanyát. A slice története változatlanul igaz, a falu nézőpontjából elmondva. Részletek: `docs/design/WORLD_LORE.md` 4.
 
 ## 3. Vertical slice (M1) helyszínei
 
@@ -128,23 +136,42 @@ Az M1-ben nincs küldetésrendszer. A slice narratív kerete egyetlen, szóban e
 
 ## 8. Szójegyzék
 
-| Fogalom | Jelentés |
-|---|---|
-| Aldmor | A világ neve (W-003, Elfogadva (CD, D-019, 2026-11-29)). |
-| Mohaszél | Erdős határvidék Aldmoron, a vertical slice régiója (W-003, Elfogadva (CD, D-019, 2026-11-29)). |
-| Micélium | A föld alatti, élő gombafonal-hálózat, amely a holtakból és a sötétből spóralényeket formál. |
-| Lámpásvölgy (`lantern_hollow`) | Kis falu Mohaszélen, a slice kiindulópontja és újraéledési helye. |
-| Örökmécses | Lámpásvölgy szent lángja a falu terén, az újraéledési pont (térképjel: `S`, 3×2-es blokk; a kezdőpont, `P`, előtte van). |
-| Gyűlésház | Lámpásvölgy főépülete a falu északnyugati részén, Halvard, a falu öregjének csarnoka (C-méretű, 9×6-os `H` blokk). Az M1-ben díszlet. |
-| Lámpásőrzők | A fény őrzőinek régi rendje, a falvak szent lángjait gondozzák. Edra is közéjük tartozik. |
-| Suttogó Rengeteg (`whispering_wilds`) | Öreg erdő Lámpásvölgytől keletre. A fák közötti suttogás a spórák nesze. |
-| Spórakripta (`spore_crypt`) | A falu alapítóinak ősi kriptája az erdő északi részén, mára a micélium fészke. |
-| Micéliumszentély (`mycelium_sanctum`) | A kripta legmélyebb terme, a Spóraanya arénája. |
-| Lámpásjel | A falu ősei által a kripta lezárására használt, fényből „írt” pecsétjel. Mára kihunyt. |
-| Kriptakapu (`crypt_gate`) | Boltíves kőkapu a Suttogó Rengeteg északi sziklafalában, a Spórakripta bejárata; a zárókövén kihunyt lámpásjel (C-méretű prop). |
-| Öreg fa (`tree_old`) | A Suttogó Rengeteg néhány kiemelt, C-méretű, mohos óriásfája; tájékozódási pontok. |
-| Spórás (`sporeling`) | Sétáló gombalény, a slice alap ellensége. |
-| Kriptaspórás (`crypt_sporeling`) | A spórás nagyobb, rohamozó, elit változata a kriptában. |
-| Spóraanya (`spore_mother`) | A kripta mélyén megszületett gombaanya, a slice bossa. |
-| Telegraph | Egy támadás előtti, jól látható figyelmeztető jelzés (animáció, talajjelölés). A hossza a `windup`. |
-| Győzelmi portál | A szentély lámpásoltára, amely a boss halála után felgyullad, és visszaviszi a játékost Lámpásvölgybe (térképjel: `W`). |
+> Kétnyelvű (D-030 névadás: magyar forrás + átköltött angol). Új fogalom csak mindkét alakkal kerülhet be. A még el nem fogadott
+> javaslatok a `docs/design/WORLD_LORE.md` 13.2 pontjában vannak.
+
+| Fogalom (HU) | EN (átköltés) | Jelentés |
+|---|---|---|
+| Aldmor | Aldmor | A világ neve (W-003, Elfogadva (CD, D-019, 2026-11-29)). |
+| Mohaszél | Mossmarch | Erdős határvidék Aldmoron, a vertical slice régiója (W-003, Elfogadva (CD, D-019, 2026-11-29)). |
+| Három Erő | the Three Forces | A világ három őserője: Láng, Fonat, Dér; egyik sem jó vagy gonosz (W-004, D-030). A játékon belül senki nem nevezi így, csak a játékosok. |
+| Láng | the Flame | Őserő: keletkezés, változás, akarat. A tűz- és a fényiskola forrása (W-004). |
+| Fonat | the Weave | Őserő: bomlás, emlékezet, visszaforgatás; testi formája a micélium. A természetiskola forrása (W-004). |
+| Dér | the Rime | Őserő: csend, megőrzés, a korszakok közötti szünet. A jégiskola forrása (W-004). |
+| Lángkor, Ötödik Lángkor | Flame Age, the Fifth Age | Egy korszak két Elnyelés között; a jelen az Ötödik Lángkor (W-004). |
+| Elnyelés | the Swallowing | Egy korszak vége, amikor a Fonat mindent visszavesz (W-004). |
+| Elnyelt Korok | the Swallowed Ages | A négy korábbi Lángkor, amelyek civilizációi a Fonatban élnek tovább emlékként (W-004, W-008). |
+| Kötött vándor | Flamebound | A játékos: a szent lángokhoz kötött, a halálból visszahívható ember; sokan vannak (W-005). |
+| Szerverkrónika | Server Chronicle | A szerver történelmének nyilvános rögzítése: közösségi döntések, „elsőként” eredmények, ereklyék hordozói (W-007, pillér 8). |
+| Ereklye | Relic | Unique tárgy, egy elnyelt korszak emléke; szerverenként egy példány (W-008). |
+| Micélium | the mycelium | A Fonat teste: föld alatti, élő gombafonal-hálózat. Lebontja a holtakat és a fénytelen helyeket, megőrzi az emlékeiket, és spórákból új lényeket formál. Erkölcsileg semleges (W-006). |
+| Elmora | Elmora | A kezdő kontinens (munkanév, D-030 irány). |
+| Kalászföld, Révpart, Sóhajláp, Hamuhegység, Dérbérc, Elnyelt Mélység | the Sheaflands, the Ferry Coast, Sighing Fen, the Ashpeaks, Rimecrest, the Swallowed Deep | Elmora további régiói Mohaszél mellett (munkaverzió, D-030 irány; `WORLD_LORE.md` 5.4). |
+| Penge, Tőr, Íj | Blade, Dagger, Bow | A három fegyvernem; erő nélküli, halandó mesterségek (D-025). |
+| Tűz, Jég (dérmágia), Fény, Természet | Fire, Frost, Light, Nature | A négy mágiaiskola (D-025); az erőkhöz fűződő kapcsolatuk javaslat (`WORLD_LORE.md` 3.). |
+| Stílus | Style | Felfedezhető, fel- és letehető rejtett specializáció (D-024); csak az Örökmécsesnél cserélhető (D-028). |
+| Mesteri szint | Mastery | Fegyvernemenkénti vagy iskolánkénti, használatból növő szint; szélességet ad, nem nyers sebzést (D-025). |
+| Lámpásvölgy (`lantern_hollow`) | Lanternhollow | Kis falu Mohaszélen, a slice kiindulópontja és újraéledési helye. |
+| Örökmécses | the Everflame | Lámpásvölgy szent lángja a falu terén, az újraéledési pont (térképjel: `S`, 3×2-es blokk; a kezdőpont, `P`, előtte van). |
+| Gyűlésház | the Moot Hall | Lámpásvölgy főépülete a falu északnyugati részén, Halvard, a falu öregjének csarnoka (C-méretű, 9×6-os `H` blokk). Az M1-ben díszlet. |
+| Lámpásőrzők | the Lanternwardens | A fény őrzőinek régi rendje, a falvak szent lángjait gondozzák. Edra is közéjük tartozik. |
+| Suttogó Rengeteg (`whispering_wilds`) | the Whispering Wilds | Öreg erdő Lámpásvölgytől keletre. A fák közötti suttogás a spórák nesze: a háló emlékeinek visszhangja. |
+| Spórakripta (`spore_crypt`) | the Spore Crypt | A falu alapítóinak ősi kriptája az erdő északi részén. Ma a háló egyik felriadt gócpontja: itt őrzi az alapítók emlékeit. |
+| Micéliumszentély (`mycelium_sanctum`) | the Mycelium Sanctum | A kripta legmélyebb terme, a Spóraanya arénája. |
+| Lámpásjel | lantern-sign | A falu ősei által a kripta lezárására használt, fényből „írt” pecsétjel: a Láng határjele a Fonat felé. Mára kihunyt. |
+| Kriptakapu (`crypt_gate`) | the Crypt Gate | Boltíves kőkapu a Suttogó Rengeteg északi sziklafalában, a Spórakripta bejárata; a zárókövén kihunyt lámpásjel (C-méretű prop). |
+| Öreg fa (`tree_old`) | elder tree | A Suttogó Rengeteg néhány kiemelt, C-méretű, mohos óriásfája; tájékozódási pontok. |
+| Spórás (`sporeling`) | Sporeling | Sétáló gombalény, a slice alap ellensége: a háló területvédő őrlénye. |
+| Kriptaspórás (`crypt_sporeling`) | Crypt Sporeling | A spórás nagyobb, rohamozó, elit változata a kriptában; a régi kriptaőrök emlékét viseli. |
+| Spóraanya (`spore_mother`) | the Spore Mother | A kripta mélyén megszületett gombaanya, a slice bossa: a felriadt góc védelmezője. |
+| Telegraph | telegraph | Egy támadás előtti, jól látható figyelmeztető jelzés (animáció, talajjelölés). A hossza a `windup`. |
+| Győzelmi portál | Victory Portal | A szentély lámpásoltára, amely a boss halála után felgyullad, és visszaviszi a játékost Lámpásvölgybe (térképjel: `W`). |
