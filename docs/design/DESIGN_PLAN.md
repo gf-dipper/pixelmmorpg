@@ -1,0 +1,36 @@
+# Tervezési térkép – „papíron előbb mindent”
+
+> **Tulajdonos:** koordinátor. **Indult:** 2026-11-30, a CD kérésére: a PixelLab-előfizetés előtt a játék minden
+> fontos rendszerét papíron megtervezzük, és csak utána építünk.
+>
+> **Módszer:** minden témához egy tervdokumentum készül (`docs/design/<TÉMA>.md`). Mindegyik 2–3 változatot ad
+> előnyökkel, hátrányokkal, példákkal és egy javaslattal, a végén pedig rövid, eldönthető kérdéseket a CD-nek.
+> A CD döntései a GDD-be kerülnek (D-xxx). A témák csomagokban haladnak, csomagonként legfeljebb 3, hogy a
+> kérdések kezelhetők maradjanak.
+
+## A témák és a sorrend
+
+| # | Téma | Dokumentum | Írja | Függ ettől | Állapot |
+|---|---|---|---|---|---|
+| T0 | Karakterfejlődés (képességek, iskolák, stílusok) | `PROGRESSION.md`, `PROGRESSION_TECH.md` | WD + LP | – | ✅ D-025 – D-029; nyitott: Q-013 – Q-016 |
+| **1. csomag – alapok** | | | | | |
+| T1 | **Világ és lore** – kozmológia, kontinensek, régiók, frakciók, népek/fajok, történelem, a fő konfliktus, régiók szintsávjai | `WORLD_LORE.md` | WD | – | ⏳ |
+| T2 | **Felszerelés, crafting és gazdaság** – tárgytípusok, ritkaság, statok, tartósság, Unique tárgyak (pillér 7), gyűjtés és mesterségek, pénznem, NPC-árusok, játékospiac, árukivonás (gold sink), Buy-to-Play elvek | `ITEMS_ECONOMY.md` | WD | T0 | ⏳ |
+| T3 | **MMO technikai architektúra** – hálózati modell (P-003), szerver és backend, adatbázis (P-004), régiók/zónák/instance-ok, skálázás, mentés, csalás elleni védelem, interest management, telegraph és késleltetés (D-013) | `TECH_ARCHITECTURE.md` | LP | T0 | ⏳ |
+| **2. csomag – karakter és játékmenet** | | | | | |
+| T4 | **Karakter** – létrehozás és megjelenés, népek, globális szint (Q-014), statok, erőforrás (Q-015), halál és büntetés a teljes játékban (D-014 csak a prototípusé) | `CHARACTER.md` | WD + LP | T0, T1 | ⏳ |
+| T5 | **Harc és PvP** – PvE-mélység (elit, boss-mechanikák), PvP-formák (aréna, nyílt világ, zónák, beleegyezés), egeres célzás és sprite-irányok (Q-013), státuszhatások | `COMBAT_PVP.md` | LP + WD | T0, T3 | ⏳ |
+| T6 | **Tartalom** – küldetések, dungeonök, raidek, világfőnökök, események, felfedezés, régiók tartalomsűrűsége, NPC-társak (D-023), endgame és horizontális fejlődés (pillér 11) | `CONTENT.md` | WD | T1, T4 | ⏳ |
+| **3. csomag – közösség és élmény** | | | | | |
+| T7 | **Közösség** – csapat, céh, céhház, saját ház (pillér 5), hírnév, címek, szervertörténelem (pillér 8), chat, barátok | `SOCIAL_HOUSING.md` | WD + LP | T2, T3 | ⏳ |
+| T8 | **UI/UX** – HUD, hotbar (5 hely), inventory, képességfák, térkép, párbeszéd, menük, 640×360-as olvashatóság, billentyű- és kontrollerkiosztás (Q-006) | `UI_UX.md` | AD + LP | T0, T4–T7 | ⏳ |
+| T9 | **Művészeti irány 2.0 és hang** – PixelLab-pipeline, stílushorgony, 8 irány, effektek (vfx_workbench), régiónkénti vizuális nyelv, zene és hangeffektek | `ART_AUDIO.md` | AD | T1, T5 | ⏳ |
+| **4. csomag – kiadás** | | | | | |
+| T10 | **Üzlet és kiadás** – Buy-to-Play ár, kiegészítők és DLC, platformok (Steam, web), alfa/béta menet, szerverüzemeltetés költsége, közösségépítés | `BUSINESS.md` | TW + LP | T3, T7 | ⏳ |
+| T11 | **Fejlesztési ütemterv** – mérföldkövek M2-től a kiadásig a fenti döntések alapján | `ROADMAP.md` (frissítés) | koordinátor + TW | minden | ⏳ |
+
+## Szabályok
+- Minden dokumentum magyarul készül, tömören, példákkal; a számok javaslatok.
+- Új név vagy kánonelem csak „Javaslat – CD-jóváhagyásra vár” jelöléssel kerülhet be.
+- Ha egy javaslat egy meglévő döntéssel (D-xxx) ütközik, a dokumentum ezt jelzi; csendben nem írja felül.
+- A tervezés alatt nem írunk játékkódot.
