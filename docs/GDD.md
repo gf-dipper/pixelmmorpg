@@ -43,6 +43,10 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-027 | Gyógyítás harc közben | **Képességből igen** (pl. Mécsesfény). A D-021 passzív regenerációja továbbra is csak harcon kívül működik. | 2026-11-30 |
 | D-028 | Stílusváltás | Stílust **csak az Örökmécsesnél**, szertartásként lehet felvenni és cserélni (fegyver és képességek: harcon kívül bárhol) | 2026-11-30 |
 | D-029 | Célzás | **Egérrel, szabad irányban** (nem csak 4 irányba). A mozgás és a sprite-irányok külön kérdés (lásd Q-013). | 2026-11-30 |
+| D-030 | Kozmológia és a világ pillérei | **A Három Erő** (Láng, Fonat, Dér; egyik sem jó vagy gonosz), a **kötött vándorok** (a játékosok), a **Szerverkrónika** és az **Elnyelt Korok Unique ereklyéi** a világ alapvető pillérei (`docs/design/WORLD_LORE.md`). A **micélium erkölcsileg semleges, titokzatos erő**, nem egyszerű gonosz fertőzés. A T1 többi javaslata irányként elfogadva: Elmora 7 régióval (munkaverzió), csak ember 5 kultúrával, a micélium csak stílus (Q-016, frakció nélkül), magyar forrásnevek + átköltött angol, kulcsalapú lokalizáció. | 2026-11-30 |
+| D-031 | Szerverdöntések a régiókról | A közösség döntései alakítják a régiók történetét, de **véglegesen nem zárhatnak ki tartalmat**: a korábbi régióállapotok más módon (pl. emlékek, instance-ok, krónika) továbbra is felfedezhetők. | 2026-11-30 |
+| D-032 | Tárgy- és gazdasági irány | A T2 javaslatai irányként elfogadva (`docs/design/ITEMS_ECONOMY.md`): hibrid ritkaság (minőség 1–5 + 0–2 jegy, képességmódosító csak Nevezetes/Unique tárgyon), javítható kopás, hibrid kötődés, 2 mesterfokú mesterség, standok + szerverszintű piactábla, 1 arany + kötött hírnév-jelvények. Pontosítandó (CD-kérés): a Unique-visszatérés biztonsági szabályai és tulajdonosi figyelmeztetése, a valódi gazdasági specializáció fenntartása, konkrét pénznyelő-rendszer. | 2026-11-30 |
+| D-033 | Fizetős bolt | **Kizárólag kozmetikai tárgyak és karakterhelyek.** Nincs fizetős erő, nincs játékbeli előny (kényelmi előny sem), prémium valuta soha. (A kiegészítők mint önálló Buy-to-Play megvásárlások a T10 kérdése.) | 2026-11-30 |
 
 ## 3. Játéktervezési pillérek
 
@@ -114,7 +118,7 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | Q-013 | Mozgás és sprite-irányok az egeres célzás mellett (D-029): marad-e a 4 irányú mozgás, és 4 vagy 8 irányú karakter-sprite kell-e | Lead Programmer + Art Director javaslatot ad | Nyitott |
 | Q-014 | Globális karakterszint | A CD át szeretné gondolni („látsszon a beletett munka”); javaslat készül | Nyitott |
 | Q-015 | Képesség-erőforrás: mana vagy csak cooldown | M3-ban mindkettő kipróbálható (adatvezérelten kapcsolható) | Nyitott |
-| Q-016 | Spóraszavú-stílus: lehet-e a micélium játszható oldal (W-003 értelmezése) | – | Nyitott |
+| Q-016 | Spóraszavú-stílus: lehet-e a micélium játszható oldal (W-003 értelmezése) | – | **Eldöntve:** D-030 (csak stílus, frakció nélkül) |
 
 ## 7. Változásnapló
 
@@ -127,3 +131,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | 2026-11-29 | D-021 (gyógyulás, a CD felhatalmazásával a koordinátor), D-022 (spórás 12 sebzés); a CD kézi végigjátszása | CD |
 | 2026-11-30 | D-023 (4. pillér: segítség előny, nem feltétel), D-024 (fejlődés iránya: felszerelés-alapú, szabadon váltható, felfedezhető stílusok); a 3. és 4. pillér szövege frissítve | CD |
 | 2026-11-30 | D-025 – D-029: B fejlődési változat iskolánkénti kis fákkal, 5 képességhely, gyógyítás képességből harcban, stílusváltás az Örökmécsesnél, egeres célzás | CD |
+| 2026-11-30 | D-030 – D-033: Három Erő kozmológia és világpillérek, a szerverdöntések nem zárnak ki tartalmat, a T2 gazdasági irány pontosításokkal, a bolt csak kozmetika + karakterhely | CD |
