@@ -60,7 +60,7 @@ A mérést vagy playtestet igénylő kérdések listája, a mérőszámokkal, a 
 - **TV-001** – mana / Fókusz vs. csak cooldown (Q-015): M3 előtt nem véglegesíthető (D-042).
 - **TV-002 – TV-004** – a 8 irányú mozgás, az egeres célzás és a harcérzet külön tesztje (D-042).
 - **TV-005** – a 0,45 s-os PvP-előrejelzés mérése (D-038).
-- **F-001** – a grafikai költségbecslés újraszámolása a teljes rétegezett felszerelési rendszerrel (Art Director, T9).
+- **F-001** – a grafikai költségbecslés újraszámolása a teljes rétegezett felszerelési rendszerrel – **kész** (`ART_AUDIO.md` 8.2); az F-002 próba pontosítja.
 
 ## Nyitott összehangolási feladatok (nem CD-döntés)
 A 2026-11-30-i döntések után maradt ellentmondások. A Technical Writer ezeket nem oldotta fel, mert a gazda-dokumentum másé,

@@ -151,7 +151,7 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 
 | # | Feladat | Ki | Hol | Forrás |
 |---|---|---|---|---|
-| F-001 | A grafikai költségbecslés **újraszámolása a teljes rétegezett felszerelési rendszerrel** (8 irány × rétegek × animációk; a tükrözés kérdése) | Art Director | T9, `docs/design/ART_AUDIO.md` (készül) | D-042, `CHARACTER.md` 1.2, `COMBAT_PVP.md` 2.2 |
+| F-001 | A grafikai költségbecslés **újraszámolása a teljes rétegezett felszerelési rendszerrel** (8 irány × rétegek × animációk; a tükrözés kérdése) | Art Director | **Kész:** `docs/design/ART_AUDIO.md` 8.2 (javasolt B változat, 8 irány: ~17 400 generálás; teljes 5 régiós kiadás ~40 100) – a számokat az F-002 próba pontosítja | D-042, `CHARACTER.md` 1.2, `COMBAT_PVP.md` 2.2 |
 | F-002 | PixelLab-próbák: rétegezett paper doll (1 test, 2 haj, 1 ruha, 1 fegyver, `idle` + `walk`) és szobagenerálás; a karakterlétrehozás pipeline-ja csak ezután véglegesíthető | Art Director | T9 | `CHARACTER.md` 1.2, 8. pont 6.; `CONTENT.md` 8.2 |
 
 ## 7. Változásnapló
