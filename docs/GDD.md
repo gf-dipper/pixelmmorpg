@@ -36,13 +36,15 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-020 | Boss-harc hossza | A CD szerint a 450 HP-s Spóraanya-harc túl rövid. Cél: a QA-tesztterv 60–120 s-os sávja átlagos játékossal. A pontos értéket a QA mérése után a World Designer hangolja (`creatures.json`). | 2026-11-29 |
 | D-021 | Gyógyulás (M1) | A CD kérésére a koordinátor döntötte el: (1) az Örökmécses közelében teljes gyógyulás; (2) harcon kívüli regeneráció: 6 s sebződés és támadás nélkül után 2 HP/s; (3) harc közben nincs gyógyulás. Az értékek a `game/data/player.json`-ban hangolhatók. | 2026-11-29 |
 | D-022 | A spórás erősítése | A spórás sebzése 8 → 12 (BAL-002; a CD könnyűnek találta a játékot) | 2026-11-29 |
+| D-023 | „Segítség előny, nem feltétel” | A 4. pillér átfogalmazva: minden lényeges tartalom (történet, fejlődés, a legtöbb dungeon) egyedül is teljesíthető, a dungeonök a résztvevők számához igazodnak; a csoportos tartalom (raid, világfőnök) bónusz, a világfőnök nyílt esemény; a crafting-specializáció értékes, de nem kötelező (NPC-tartalék, a játékospiac jobb árat és ritkább árut ad); kevés játékos esetére bérelhető NPC-társak. | 2026-11-30 |
+| D-024 | Karakterfejlődés iránya | Nincs kaszt. A felszerelés határozza meg a képességeket (fő fegyver + kiegészítő + szabad hely, kevés aktív képességhely), harcon kívül bármikor váltható, a fejlődés fegyvernemenként/iskolánként megmarad (horizontális). A rejtett specializációk felfedezhető, fel- és letehető **stílusok** (kombinációkból és titkokból nyílnak), nem bezárt kasztok. A részleteket a fejlődési tervdokumentum (TASK-D1) és a CD választása dönti el. | 2026-11-30 |
 
 ## 3. Játéktervezési pillérek
 
 1. **Szabad karakterfejlődés:** nincs előre kiválasztott kaszt. A karakter abból fejlődik, amit csinál.
 2. **Hatalmas, felfedezhető fantasy univerzum:** a felfedezés önmagában is jutalom.
-3. **Rejtett specializációk:** a játékosok által felfedezhető kasztok és specializációk, amelyeket a közösség térképez fel.
-4. **Mély crafting- és mesterségrendszer:** a specializáció korlátozott, ezért a játékosok egymásra vannak utalva.
+3. **Rejtett specializációk:** a játékosok által felfedezhető **stílusok** (D-024), amelyeket a közösség térképez fel; fel- és letehetők, nem zárnak be.
+4. **Mély crafting- és mesterségrendszer:** a specializáció értékes és korlátozott, de nem kötelező. **A segítség előny, nem feltétel** (D-023): a játékosok együttműködése jutalmazott, egyedül is lehet haladni.
 5. **Házak és céhházak:** fejleszthető saját házak és közösségi céhházak.
 6. **Játékosok közötti kereskedelem:** a gazdaság a játékosokra épül.
 7. **Unique tárgyak:** szerverenként egyetlen példányban megszerezhető, egyedi tárgyak.
@@ -114,3 +116,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | 2026-11-29 | D-017: B+ méretrend a böngészős M1-build kipróbálása és a méretarány-tanulmány után | CD |
 | 2026-11-29 | D-018 – D-020: 120 px/s, nevek és világ-keret elfogadva, a boss-harc hosszabb lesz | CD |
 | 2026-11-29 | D-021 (gyógyulás, a CD felhatalmazásával a koordinátor), D-022 (spórás 12 sebzés); a CD kézi végigjátszása | CD |
+| 2026-11-30 | D-023 (4. pillér: segítség előny, nem feltétel), D-024 (fejlődés iránya: felszerelés-alapú, szabadon váltható, felfedezhető stílusok); a 3. és 4. pillér szövege frissítve | CD |
