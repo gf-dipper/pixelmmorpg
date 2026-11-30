@@ -22,8 +22,8 @@
 | T5 | **Harc és PvP** – PvE-mélység (elit, boss-mechanikák), PvP-formák (aréna, nyílt világ, zónák, beleegyezés), egeres célzás és sprite-irányok (Q-013), státuszhatások | `COMBAT_PVP.md` | LP + WD | T0, T3 | ✅ (D-035, D-036 – D-042) |
 | T6 | **Tartalom** – küldetések, dungeonök, raidek, világfőnökök, események, felfedezés, régiók tartalomsűrűsége, NPC-társak (D-023), endgame és horizontális fejlődés (pillér 11) | `CONTENT.md` | WD | T1, T4 | ✅ (D-036 – D-042) |
 | **3. csomag – közösség és élmény** | | | | | |
-| T7 | **Közösség** – csapat, céh, céhház, saját ház (pillér 5), hírnév, címek, szervertörténelem (pillér 8), chat, barátok | `SOCIAL_HOUSING.md` | WD + LP | T2, T3 | ✅ kész, CD-döntésre vár (10. pont) |
-| T8 | **UI/UX** – HUD, hotbar (5 hely), inventory, képességfák, térkép, párbeszéd, menük, 640×360-as olvashatóság, billentyű- és kontrollerkiosztás (Q-006) | `UI_UX.md` | AD + LP | T0, T4–T7 | 🔄 folyamatban |
+| T7 | **Közösség** – csapat, céh, céhház, saját ház (pillér 5), hírnév, címek, szervertörténelem (pillér 8), chat, barátok | `SOCIAL_HOUSING.md` | WD + LP | T2, T3 | 🔄 átdolgozás a D-044 szerint |
+| T8 | **UI/UX** – HUD, hotbar (5 hely), inventory, képességfák, térkép, párbeszéd, menük, 640×360-as olvashatóság, billentyű- és kontrollerkiosztás (Q-006) | `UI_UX.md` | AD + LP | T0, T4–T7 | ✅ kész, CD-döntésre vár (10. pont) |
 | T9 | **Művészeti irány 2.0 és hang** – PixelLab-pipeline, stílushorgony, 8 irány, effektek (vfx_workbench), régiónkénti vizuális nyelv, zene és hangeffektek | `ART_AUDIO.md` | AD | T1, T5 | ✅ kész, CD-döntésre vár (9. pont); 8 irányú pipeline (D-036), költségbecslés a rétegezett felszereléssel (8.2, F-001) |
 | **4. csomag – kiadás** | | | | | |
 | T10 | **Üzlet és kiadás** – Buy-to-Play ár, kiegészítők és DLC, platformok (Steam, web), alfa/béta menet, szerverüzemeltetés költsége, közösségépítés | `BUSINESS.md` | TW + LP | T3, T7 | ⏳ |

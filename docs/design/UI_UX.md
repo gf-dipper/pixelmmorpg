@@ -555,7 +555,7 @@ logikáját használja, így determinisztikus, és a validátor ellenőrzi.
 | 4 | A kimenő sebzésszám arany, a telegraph színe szintén sárga-arany (`fff0a8`) | `hud.gd`, `CombatFx` | LP: fehér szám, a krit arany (2.6) |
 | 5 | A HUD-font az ékezetet alapbetűre cseréli, a párbeszéd a Godot tartalékfontját használja | `hud_pixel_font.gd`, `pixel_ui.gd` | a saját font után cserélni (M3) |
 | 6 | Az ART_AUDIO 6. ikonokra a `create_1_direction_object`-et javasolja (10–15 gen/db) | `ART_AUDIO.md` 6. | AD: pixen 24×24, 1 gen (7.4) |
-| 7 | A COMBAT 3.5 még „Mítikus” nevet használ | `COMBAT_PVP.md` | a gazda frissítse: Mélyülő 1–10 |
+| 7 | ~~A COMBAT 3.5 régi dungeon-fokozat neve~~ | `COMBAT_PVP.md` | **Megoldva:** D-041, „Mélyülő 1–10” (2026-11-30) |
 | 8 | A ház fiókszintű, a mesterfok karakterszintű: melyik karakter mesterfoka határozza meg a fejlett műhelyt (a belépő karakteré, vagy a fiók összes mesterfoka)? | D-044, ITEMS 4.3 | WD: a SOCIAL_HOUSING átdolgozásakor; a UI mindkettőt kezeli (a „Műhely” fül a mesterfokok listájából épül) |
 | 9 | A 4. szakasz a SOCIAL_HOUSING régi (E-C közös utcás) szövegére épült; a D-044 szerint nincs közös utca | `SOCIAL_HOUSING.md` (átdolgozás alatt) | a szakaszhivatkozásokat a WD új változata után kell pontosítani |
 
