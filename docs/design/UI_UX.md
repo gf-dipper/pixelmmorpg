@@ -11,8 +11,8 @@
 > (Vándorkamra → Kunyhó → Ház → Udvarház) méretkategóriája kötött, a belső elrendezés szabad. A Vándorkamrában mind a 8 mesterségnek saját,
 > 4 állapotú munkaállomása van. A városi műhely ugyanazt az alapfunkciót adja. A céhház külön rendszer. A Unique kiállítása nyitott kérdés.
 > **Kapcsolódó:** `ART_BIBLE.md`, `ARCHITECTURE.md` 7., `PROGRESSION.md`, `CHARACTER.md` (3.3, 4.3, 7.2), `COMBAT_PVP.md` (2.3, 4.,
-> 6.), `CONTENT.md` (2.2, 3.3, 4.), `ITEMS_ECONOMY.md` (2., 3.3, 4.3, 5.8), `SOCIAL_HOUSING.md` (4–5., 8.), `ART_AUDIO.md` (4.3, 6.),
-> `TECH_ARCHITECTURE.md`. A mostani HUD: `game/scripts/ui/hud.gd`, `hud_bar.gd`, `hud_pixel_font.gd`, `world/dialogue_box.gd`.
+> 6.), `CONTENT.md` (2.2, 3.3, 4.), `ITEMS_ECONOMY.md` (2., 3.3, 4.3, 5.8), `SOCIAL_HOUSING.md` (3. változat: 2., 4–6., 8.), `TECH_ARCHITECTURE.md` 9. (ház), `ART_AUDIO.md` (4.3, 6.).
+> A mostani HUD: `game/scripts/ui/hud.gd`, `hud_bar.gd`, `hud_pixel_font.gd`, `world/dialogue_box.gd`.
 > **Utolsó frissítés:** 2026-11-30 · Jelölés: **[J]** = javaslat · **[E]** = ellenőrizendő · minden méret a 640×360-as vásznon, px-ben.
 
 ## 0. Összefoglaló
@@ -306,7 +306,7 @@ széles; az összevetés két tooltip egymás mellett.
 | **Felszerelés és táska** (I, C) | paper doll: fej, test, kéz, láb, nyaklánc, 2 gyűrű, fő fegyver, kiegészítő; „Megjelenés” fül 6 kozmetikai hellyel és festékkel; a 3 fő stat, a hatékony HP, a sebzésszorzó, a Vándorrang (statok nélkül) és a felszerelés-sáv; táska 8×6 slot 26 px-es rácson, szűrőfülekkel | 2 közepes ablak, lásd a vázlatot. Tooltip: összevetés nyíllal (CHARACTER 3.3), jegyek, képességmódosító, mesterjel, kötődés, tartósság, Unique-állapot („Az ereklye nyugodt”, halványuló keret) | **M4** (az M3-ban egy minimális változat) |
 | **Képességfák** (K) | 7 iskola listája mesteri szinttel (1–10) és XP-vel; a kiválasztott kis fa (5–8 csomópont: új képesség, ágválasztás bármikor átkapcsolva, passzív, cím); loadout: 5 hely + alap + kitérés + stílus; 3 profil (I–III); build-kód másolása | nagy ablak, 3 oszlop (vázlat lent). A húzás csak érvényes helyre sikerül (fegyverképesség a fegyverhelyre, mágia a szabad helyre). Harc közben a loadout zárva van | **M3** (3 iskola) |
 | **Stílusok** (Örökmécses) | csak a felfedezett stílusok: név, auraelőnézet, szabály, ár pirossal, átalakított képességek (előtte → utána); „Felveszem” szertartás | közepes ablak a mécses mellé dokkolva, a szertartás animációja a világban játszódik (2–3 s, másodszorra átugorható). **A felfedezetlen stílusok száma nem látszik** (10/6.) | **M3** (1 stílus) |
-| **Mesterség és crafting** (**közös munkaállomás-UI**: ugyanaz a jelenet a házi és a városi állomáson, D-044) | az állomás állapota (tétlen, dolgozik, kész, hideg); receptlista szűrővel és keresővel; anyagválasztás minőséggel; részegységhely; szerszámzat (0/5/10); a várható minőség sávja a küszöbökkel (Durva…Remek); választott jegy; mesterjel-előnézet; kísérletezés (3 hely, „meleg/hideg” mérő); megrendelések; mesterségpanel: szintek, **mesterfok 2/2 (karakter), mesterpecsét 3/3 (fiók)**, mesterág, mesterhírnév-fok | a munkaállomás-UI **oldalra dokkolt** közepes ablak (vázlat lent). A kamera eltolódik, hogy az állomás és a karakter a szabad félen látsszon, mert az állomás látványa a jutalom (SOCIAL 4.3) | **M4** |
+| **Mesterség és crafting** (**közös munkaállomás-UI**: ugyanaz a jelenet a házi és a városi állomáson, D-044) | az állomás állapota (tétlen, dolgozik, kész, hideg); receptlista szűrővel és keresővel; anyagválasztás minőséggel; részegységhely; szerszámzat (0/5/10); a várható minőség sávja a küszöbökkel (Durva…Remek); választott jegy; mesterjel-előnézet; kísérletezés (3 hely, „meleg/hideg” mérő); megrendelések; mesterségpanel: szintek, **mesterfok 2/2 (karakter), mesterpecsét 3/3 (fiók)**, mesterág, mesterhírnév-fok | a munkaállomás-UI **oldalra dokkolt** közepes ablak (vázlat lent). A kamera eltolódik, hogy az állomás és a karakter a szabad félen látsszon, mert az állomás látványa a jutalom (SOCIAL 4.3–4.4; közös `CraftingService`, TECH 9.4.2) | **M4** |
 | **Piac és standok** | piactábla: keresés, szűrők (kategória, sáv, minőség, jegy, ár), találati lista (ár/db, mennyiség, stand, város, távoli vásárlásnál +5%); fülek: Vásárlás · Vételi megbízás · Megrendeléstábla · Saját eladások; árgrafikon (7/30 nap); saját stand berendezése a padlóár-tippel; közvetlen csere két oszlopban, a végén összegzéssel; posta | nagy ablak; a stand a világban kicsi ablakot nyit | **M4** (árgrafikon: később) |
 | **Térkép és minitérkép** (M) | világtérkép (Elmora, régiók, fokozatok), régiótérkép felfedezési köddel; mécsesek (**mécses-utazás rangkapu nélkül**, D-037), területkörök (J-B), saját jegyzettűk (20/régió), csapattagok, világfőnök-ablakok időzítővel, a fiók házának kapuja (egy jel fiókonként, D-044) | nagy ablak; a minitérkép 2.1 szerint; a minitérképen nincs ellenfél-pötty (felfedezés, olvasás a világban) | minitérkép **M2**, térkép **alfa** |
 | **Küldetésnapló és Vándornapló** (J) | fülek: Küldetések (fő, régió, frakció, munka; szöveges útmutatás), Vándornapló (nyomok régiónként, kis vázlatképek, hallott hírek, ismert stílusok, receptek; régiónként %-os teljesség a hiányzók felsorolása nélkül), Kódex | közepes ablak párban (lista + részlet) | **alfa** |
@@ -344,13 +344,13 @@ széles; az összevetés két tooltip egymás mellett.
  └────────────────────────────────┘
 ```
 
-## 4. Házszerkesztő UI (D-044; SOCIAL_HOUSING átdolgozás alatt)
+## 4. Házszerkesztő UI (D-044; SOCIAL_HOUSING 2., 4–6.; TECH 9.1–9.4)
 
-**Keret (D-044):** a ház **fiókszintű** (fiókonként 1), külön instance. A kapunál a homlokzat, a név és a címer látszik; az
-interakcióval (G) egy kis ablak nyílik: „Belépés” (a fiók bármely karakterével) vagy „Látogatás” (barát, a jogosultság szerint).
-A homlokzat nevét és címerét a szerkesztő „Ház” fülén lehet beállítani. A fokozat **mérete kötött**, ezért a szerkesztő nem bővít:
-a keret a fokozat alaprajza, és a fokozatlépés külön ablakban történik (ár, új alaprajz-előnézet). Karakterválasztóban és térképen
-nincs karakterenkénti ház.
+**Keret (D-044):** a ház **fiókszintű** (fiókonként 1, SOCIAL 2.5), külön instance (SOCIAL 2.1). A világban kapuk vezetnek hozzá:
+a kamraajtó a fogadóban, a negyedkapu a keresővel, a homlokzat-hely és a címerfal (SOCIAL 2.2). Az interakció (G) egy kis ablakot
+nyit: „Belépés” (a fiók bármely karakterével) vagy „Látogatás” (a jogosultság szerint, SOCIAL 2.4). A fokozat **mérete kötött**
+(SOCIAL 3.1), ezért a szerkesztő nem bővít: a keret a fokozat alaprajza, a fokozatlépés pedig külön ablakban történik (ár, új
+alaprajz-előnézet). A karakterválasztóban és a térképen nincs karakterenkénti ház.
 
 A szerkesztő a saját fiók házában vagy jogosultsággal nyílik meg (B). Asztali gépre tervezzük, egérrel és billentyűzettel; a
 mobilbarátság nem cél (bőven használunk lebegtetést és jobb gombot).
@@ -374,19 +374,29 @@ mobilbarátság nem cél (bőven használunk lebegtetést és jobb gombot).
 | Funkció | Megoldás [J] |
 |---|---|
 | Eszköztár | módok: Elhelyez, Mozgat, Fal (belső falak húzása a cellahatárokon, ajtó, boltív, a kötött alaprajzon belül), Fest (anyag + palettaszín, D-016), **Fény** (fényforrások sugara és színe), Kert, Ház (név, címer, homlokzat); napszak-előnézet (reggel, délután, este, éjjel); vázlat mentése vagy elvetése |
-| Rétegek | rétegezett dekoráció (D-044), javaslat: 8 réteg (padló, fal, padlódísz, bútor, felület, fali, mennyezeti, kültéri); kapcsolók: „csak az aktív réteg szerkeszthető”, a többi elhalványul (2×2 dither). Szám-billentyűk: 1–8 |
+| Rétegek | rétegezett dekoráció (D-044), javaslat: 8 réteg (SOCIAL 5.2: padló, fal, padlódísz, bútor, felület, fali, mennyezeti, kültéri); kapcsolók: „csak az aktív réteg szerkeszthető”, a többi elhalványul (2×2 dither). Szám-billentyűk: 1–8 |
 | Interaktív bútorok | az elhelyezett szék, ágy, ajtó, kandalló, tároló és munkaállomás interakcióját (pl. ajtójog) az info-sor „Beállítások” gombja nyitja |
-| Munkaállomások | a Vándorkamrában mind a 8 mesterség állomása megvan; az állapot (tétlen, dolgozik, kész, hideg) a katalógusban és az alaprajzon is ikonnal látszik. A **mesterfokú mesterségek fejlett műhelye** külön „Műhely” fület kap (kiegészítők, díszítés). Ugyanaz a munkaállomás-UI nyílik, mint a városban (3.) |
-| Unique-kiállítás | **nyitott CD-kérdés**: a UI-ban nincs rá végleges hely; ha a döntés megszületik, egy „kiállító” bútorkategóriaként illeszthető be |
-| Rács és finom eltolás | a lenyomat a 32 px-es cellához tapad (zöld ✓ vagy piros × sraffozás); a sprite a nyilakkal 1 px-enként, Shift+nyíllal 4 px-enként tolható ±16 px-ig; a G-vel ki-be kapcsolható a rács |
+| Munkaállomások | mind a 8 mesterség alapállomása megvan (SOCIAL 4.1, 4.3); az állapot (tétlen, dolgozik, kész, hideg; TECH 9.4.1) a katalógusban és az alaprajzon is ikonnal látszik. A **fejlett műhely** a fiók mesterfokaiból épül, legfeljebb 3 (SOCIAL 4.4, TECH 9.4.3), és külön „Műhely” fület kap. Ugyanaz a munkaállomás-UI nyílik, mint a városban (3.) |
+| Unique-kiállítás | **nyitott CD-kérdés** (SOCIAL 6., 10/11.): a UI-ban nincs rá végleges hely; ha a döntés megszületik, egy „kiállító” bútorkategóriaként illeszthető be |
+| Rács és finom eltolás | a lenyomat a 32 px-es cellához tapad (zöld ✓ vagy piros × sraffozás); a sprite a nyilakkal 1 px-enként, Shift+nyíllal 4 px-enként tolható ±16 px-ig (a tartomány adat, SOCIAL 5.1, TECH 9.3.5); a G-vel ki-be kapcsolható a rács |
 | Forgatás | R: 4 irány (irányos bútor) · T: tükrözés (szimmetrikus bútor) · szabad szög nincs (D-009) |
 | Foglalatok | felületi vagy fali tárgy tartásakor a szabad foglalatok ◇ jellel kigyulladnak |
 | Katalógus és keresés | kategória, szobatéma, forrás (craft, NPC, felfedezés, bolt), „van a tárolóban” szűrő, színszűrő; a bélyegkép az 1×-es sprite, szkript vágja a 32×32-es cellába (0 gen) |
-| Sablonok | 5 mentett elrendezés; **elrendezés-kód** importálásakor „bevásárlólista” jelenik meg a hiányzó darabokkal és egy „Keresés a piacon” gombbal |
-| Visszavonás | Ctrl+Z / Ctrl+Y, 50 lépés; a vázlat csak mentéskor kerül a szerverre |
+| Sablonok | 5 mentett elrendezés; **szoba- és ház-sablon** (SOCIAL 5.6). Megosztás rövid kóddal (pl. `HZ-4K7P-9QDM`) vagy szövegkóddal (TECH 9.3.4). Import után a vázlatba kerül, és egy jelentés-ablak mutatja: a **bevásárlólistát** a hiányzó darabokkal és egy „Keresés a piacon” gombbal, valamint a keretbe nem fért, kimaradt elemeket |
+| Visszavonás | Ctrl+Z / Ctrl+Y, 50 lépés (TECH 9.3.3); ha a szerver elutasít egy inverz lépést, az info-sor megmondja, miért állt meg a verem. A vázlat szerveroldalon él, a mentés egy tranzakció; ütközéskor a hibás elemek kijelölve maradnak (TECH 9.3.2). „Visszaállítás”: az utolsó 5 mentés listája |
 | Látogatói mód | egy kapcsoló elrejti a szerkesztőt, és a ház idegen szemmel látszik a beállított jogosultságokkal (belső tér, műhely, kert) |
 | Kamera | WASD vagy a szélre húzott egér görget; nagyítás nincs (csak egész skála lehetne, és az a teljes képet érintené); a felső sarokban 4 px/cella sematikus alaprajz |
-| Hibák | „a lenyomat ütközik”, „a keret megtelt”, „ehhez az ajtóhoz jogosultság kell”: a sorban, ikonnal, nem felugró ablakban |
+| Hibák | „a lenyomat ütközik”, „a keret megtelt”, „ehhez az ajtóhoz jogosultság kell”, „a bejárat nem érhető el” (TECH 9.3.5/7): a sorban, ikonnal, nem felugró ablakban |
+
+**A SOCIAL_HOUSING 3. változatából adódó új UI-igények [J]:**
+
+| Igény | UI-javaslat [J] |
+|---|---|
+| Kapu és homlokzat-hely a külvilágban (SOCIAL 2.2, TECH 9.1.5) | a homlokzat-helyen a név (`ui_regular`, körvonalas) és a 16×16-os címer az ajtó fölött; Alt-ra vagy lebegtetésre egy kis kártya: ház neve, képviselő karakter, fokozat, „Nyitott”/„Barátoknak” jel. A **negyedkapu** kicsi ablaka keresővel (név, képviselő karakter, céh, barát) és a „Nyitott kapuk” listájával. A **címerfal**: rácsos lista címerrel, lámpásszámmal (Házak tablója) |
+| Képviselő karakter és kijelölt karakterek (SOCIAL 2.5, 6.) | a szerkesztő „Ház” fülén: név, címerszerkesztő (mező, címerkép, 2 palettaszín), **képviselő karakter** legördülő listája (vagy „nincs”), és a fiók karaktereinek listája jelölőnégyzettel: „Megjelenhet a házban”. Az alapérték csak a képviselő. A nem kijelölt karakterek falai a szerkesztőben áthúzott szem ikonnal, „csak neked látszik” felirattal jelennek meg. A látogatói mód ezt pontosan így mutatja |
+| A Vándorkamra 8 kompakt állomása (SOCIAL 4.3) | a Vándorkamra katalógusa egy „Mesterségek” fülön mind a 8 kompakt állomást mutatja (1×1 / 2×1). Ha egy állomás nincs lerakva, a fül figyelmeztet („Az Alkimista állomása a bútorraktárban van”), mert a garancia: mind a 8 elérhető. A nagyobb fokozatban kompakt ↔ teljes méretű változat cseréje egy kattintással |
+| A fejlett műhely 3 variánsa (SOCIAL 4.4) | a „Műhely” fülön mesterségenként (legfeljebb 3): a **műhelygazda** választása a mesterfokú karakterek közül, a 3 regionális variáns (gerendás, vakolt, kovácsoltvas) előnézettel, a kiegészítők foglalatai és a szint (Mester → Ágcsúcs → Hírnév). Szunnyadó műhely (a pecsét áthelyezése után): szürke kártya „Újraépítés” gombbal. Gazdasági számot (minőség, sebesség) a fül **nem** mutat, mert nincs ilyen különbség |
+| Vendégmester-jogosultság (céhház, SOCIAL 7.) | a céhház külön rendszer, ezért nem a házszerkesztőben, hanem a Közösség ablak **Céh** fülén (5.2): „Vendégjogok” alfül (látogató, vendégmester, szövetséges), időkorlátos meghívó és napló. A saját házban a vendég csak a 4 jogosultsági szintet kapja (zárt, barátok, céh, nyitott; belső tér, műhely, kert külön; SOCIAL 2.4) |
 
 ## 5. Közösségi UI
 
@@ -405,7 +415,7 @@ mobilbarátság nem cél (bőven használunk lebegtetést és jobb gombot).
 | Fül | Tartalom | Prioritás |
 |---|---|---|
 | Csapat | meghívás név alapján vagy a jobb gombos menüből, készenléti ellenőrzés, szerep- és „tanulós” címke, NPC-társak (bérlet ideje, parancs); **csapatkereső**: hirdetés (tevékenység, fokozat, keresett szerepek), lista szűrőkkel | **M2** (csapat), **alfa** (kereső) |
-| Céh | Áttekintés (napi üzenet, céhház – **külön rendszer**, D-044 –, kaláka-projektek haladása), Tagok (rang, online, mesterségek), Rangok és jogok (a SOCIAL 7. táblázata kapcsolókkal), Céhbank (rekeszek, napló), Naptár, Krónika, Szövetség | **alfa** |
+| Céh | Áttekintés (napi üzenet, céhház – **külön rendszer**, D-044 –, kaláka-projektek haladása), Tagok (rang, online, mesterségek), Rangok és jogok (a SOCIAL 7. táblázata kapcsolókkal), Céhbank (rekeszek, napló), Vendégjogok (látogató, vendégmester, szövetséges; SOCIAL 7.), Naptár, Krónika, Szövetség | **alfa** |
 | Barátok | fiókszintű lista; a karakter csak akkor látszik, ha a barát engedi; jegyzet; üzenet, meghívás, **házlátogatás**; letiltottak listája | **M2** |
 | Levelezés | beérkezett üzenetek (rendszerlevél külön ikonnal: Unique-figyelmeztetés, megrendelés kézbesítése), küldés 1–5 tárggyal és díjjal, lejárati idő | **M4** |
 
@@ -556,8 +566,8 @@ logikáját használja, így determinisztikus, és a validátor ellenőrzi.
 | 5 | A HUD-font az ékezetet alapbetűre cseréli, a párbeszéd a Godot tartalékfontját használja | `hud_pixel_font.gd`, `pixel_ui.gd` | a saját font után cserélni (M3) |
 | 6 | Az ART_AUDIO 6. ikonokra a `create_1_direction_object`-et javasolja (10–15 gen/db) | `ART_AUDIO.md` 6. | AD: pixen 24×24, 1 gen (7.4) |
 | 7 | ~~A COMBAT 3.5 régi dungeon-fokozat neve~~ | `COMBAT_PVP.md` | **Megoldva:** D-041, „Mélyülő 1–10” (2026-11-30) |
-| 8 | A ház fiókszintű, a mesterfok karakterszintű: melyik karakter mesterfoka határozza meg a fejlett műhelyt (a belépő karakteré, vagy a fiók összes mesterfoka)? | D-044, ITEMS 4.3 | WD: a SOCIAL_HOUSING átdolgozásakor; a UI mindkettőt kezeli (a „Műhely” fül a mesterfokok listájából épül) |
-| 9 | A 4. szakasz a SOCIAL_HOUSING régi (E-C közös utcás) szövegére épült; a D-044 szerint nincs közös utca | `SOCIAL_HOUSING.md` (átdolgozás alatt) | a szakaszhivatkozásokat a WD új változata után kell pontosítani |
+| 8 | ~~Melyik karakter mesterfoka határozza meg a fejlett műhelyt?~~ | D-044, ITEMS 4.3 | **Megoldva:** a fiók összes mesterfoka, legfeljebb 3 (D-044, SOCIAL_HOUSING 4.4, TECH 9.4.3); a „Műhely” fül a 4. szerint |
+| 9 | ~~A 4. szakasz a SOCIAL_HOUSING régi, közös utcás szövegére épült~~ | `SOCIAL_HOUSING.md` 3. változat | **Megoldva:** a hivatkozások a 3. változatra és a TECH 9. szakaszra mutatnak (2026-11-30) |
 
 ## 10. Döntésre vár (CD)
 
