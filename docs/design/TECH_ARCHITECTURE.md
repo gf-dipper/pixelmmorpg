@@ -959,7 +959,7 @@ ellentmondott a D-044-nek (a céhház külön rendszer, a ház a fióké). Ebben
 | 22 | 7. | Céhház-vendégszintek időkorlátos meghívóval és naplóval; a saját céh homlokzata mindig látszik | **Átvéve:** `guild_hall_invite` (9.5) |
 | 23 | 2.5, 10/3. | **Új eltérés – lakótárs:** két fiók egy házban, a lakótárs saját háza „alvó”. A fiókonkénti egy ház kényszere (`UNIQUE (realm_id, account_id)` a `house`-on) így nem tartható, mert a lakótárs fiókjának két háza lenne (egy alvó) | **[J], a CD 10/3. döntésétől függ:** ha elfogadja, az egyediség a `house_owner (realm_id, account_id)` PK-ra kerül (fiókonként egy **lakhely**), a lakótárs saját háza `parked` állapotú lesz: nem lakhely, nem látogatható, nem termel, nincs fejlett műhelye, a tárgyai érintetlenek, és kiköltözéskor újra lakhely lesz. A „fiókonként egy ház” így „fiókonként egy aktív lakhely”-re szűkülne: ezt a CD-nek kifejezetten jóvá kell hagynia (D-044 értelmezése). Termelőhely továbbra is egy marad (9.4.4/6.) |
 | 24 | 9/14., 4.2 | Időigényes-e a gyártás | **[NY], marad** (T2/WD). A 9.4.4/2. feltétel a városi padra ettől függ |
-| 25 | 9/13. | A `UI_UX.md` házszerkesztő-hivatkozásai a régi E-C szövegre mutatnak | nem ennek a dokumentumnak a része; a `UI_UX.md` gazdái (AD + LP) a T7 3. változatához igazítsák |
+| 25 | 9/13. | A `UI_UX.md` házszerkesztő-hivatkozásai a régi E-C szövegre mutatnak | **feloldva (`1b9f42c`):** a `UI_UX.md` 4. a T7 3. változatához és a TECH 9-hez igazítva |
 
 **Más dokumentumok:** a `CHARACTER.md` 7.2 sora a `70cb422` szerint már „fiók (D-044), realmenként [J]”; az `ITEMS_ECONOMY.md`
 4.5 a műhelybónuszt [J]-ként jelöli, a CD döntéséig (T7 10/6.) nyitott; az `ITEMS_ECONOMY.md` 6.6 „öszvér” ellenszere a fiókházzal

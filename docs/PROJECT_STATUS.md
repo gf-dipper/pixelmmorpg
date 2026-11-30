@@ -31,8 +31,8 @@ dokumentumokban nincs rögzítve [ellenőrizendő]. Részletes beszámoló: [`do
 - **Javaslat kész, CD-döntésre vár:** T8 UI/UX (`UI_UX.md`), T9 művészeti irány 2.0 és hang (`ART_AUDIO.md`).
 
 ## Folyamatban
-- A D-044 utáni összehangolás a tervdokumentumokban (`SOCIAL_HOUSING.md`, `TECH_ARCHITECTURE.md`, `UI_UX.md`, `ART_AUDIO.md`): a
-  koordinátor szerint más agentek párhuzamosan igazítják [ellenőrizendő az integrálás után]; lásd A-11 – A-14.
+- A D-044 utáni összehangolás kész: a `SOCIAL_HOUSING.md` 3. változata, a `TECH_ARCHITECTURE.md` 9. (`775a768`) és a `UI_UX.md` 4.
+  (`1b9f42c`) egymással konzisztens. Nyitott: A-14 és a lakótárs-kérdés (T7/3).
 - A 2026-11-30-i döntések (D-036 – D-044) többi összehangolása: lásd „Nyitott összehangolási feladatok”.
 
 ## Blokkolt
@@ -65,7 +65,7 @@ Q-014 (D-037). A Q-015 nem CD-döntésre, hanem tesztre vár (lásd lent).
 |---|---|---|---|
 | Q-017 | **A Unique kiállítása a házban és a céhházban** – a CD szerint nyitott, nem elfogadott döntés (D-044 (7)) | (a) nem tehető házba / **(b)** csak a hordozó, csak kiállításként, kölcsönzés nélkül; amíg a CD nem dönt, egyik sem érvényes | SH 6., 10/11.; TECH 9.2.6; `ITEMS_ECONOMY.md` 3.3.5 |
 | Q-018 | Az 1 ház realmenként vagy fiókonként összesen értendő? | **realmenként 1** (`UNIQUE (realm_id, account_id)`); azonos a TECH 9.9/1-gyel | SH 2.5, 10/2. |
-| T7/3 | Lakótárs: összeköltözhet-e két fiók egy házba? | **igen**; a lakótárs saját háza alvó, a házban legfeljebb 3 fejlett műhely | SH 2.5, 10/3. |
+| T7/3 | Lakótárs: összeköltözhet-e két fiók egy házba? | **igen**; a lakótárs saját háza alvó, a házban legfeljebb 3 fejlett műhely. **Figyelem:** ütközik a D-044 „fiókonként 1 ház” kényszerével; a Lead Programmer javaslata „fiókonként egy *aktív* lakhely” (a lakótárs saját háza `parked`: nem termel, nem látogatható, a tárgyai érintetlenek) – ez a D-044 pontosítása, kifejezett CD-jóváhagyás kell | SH 2.5, 10/3.; TECH 9.8/23. |
 | T7/4 | A fejlett műhely tartalma | **látvány + szociális funkciók** (többelemes műhely, 3 variáns, díszítés, mesterjel, Mester → Ágcsúcs → Hírnév; „Rendelj tőlem”, javítópad, házi inas); gazdasági bónusz nincs (D-023) | SH 4.4, 10/4. |
 | T7/5 | A fenntartás összegei | Vándorkamra 0, **Kunyhó 60** (a T2-ben 120), Ház 300, Udvarház 600 arany/hét; elhanyagolt 2, alvó 8 hét után; mérés: TV-011 | SH 3.4–3.5, 10/5.; `ITEMS_ECONOMY.md` 5.3 |
 | T7/6 | Hordozható szerszámzat és padbér | **hordozható szerszámzat, városi padbérrel** (a ház kényelem, nem gazdasági kényszer); mérés: TV-011 | SH 4.2, 10/6.; `ITEMS_ECONOMY.md` 4.5 |
@@ -138,9 +138,9 @@ vagy érdemi tervezést igényelnek.
 | A-8 | Az 5 régiós indulás pontos régiólistája („I–IV + a Mélység első rétege” vs. „a Dérbérc és a teljes Mélység évadokban”) | `CONTENT.md` 8.2, 9. pont 8. | World Designer + koordinátor (T11) |
 | A-9 | PvP-zónás és céhháborús szövegek a D-035 után (a döntési táblák jelölve, a törzsszöveg nem átírva): `COMBAT_PVP.md` 5.1–5.3, 5.5; `CHARACTER.md` 5.2 (H-C); `ITEMS_ECONOMY.md` 7. | lásd ott | Lead Programmer + World Designer |
 | A-10 | Edra sora „büntetés nélküli újraéledést” ígér; a H-A (kopás) irányként elfogadva (D-043) | `WORLD.md` 5. | World Designer |
-| A-11 | Az állomás-állapotfüggvény: elhanyagolt vagy alvó házban is „dolgozik”/„kész”, ha van nyitott munka; „hideg” csak tétlenül (SH 9/12.) | TECH 9.4.1 | Lead Programmer |
-| A-12 | A fejlett műhely a **fiók** mesterfokait követi (≤ 3, D-044), a UI 9/8. kérdése ezzel megválaszolt; a 4. szakasz hivatkozásai még a SH régi (közös utcás) változatára mutatnak (SH 9/13.) | UI 4., 9/8–9. | Art Director + Lead Programmer |
-| A-13 | A 9. fejléce és a 9.8 eltéréslistája a SH-t „átdolgozás alatt”-ként, a 2. változat szerint írja le; a 3. változat mind a tíz eltérést átvette (SH 9/11.) | TECH 9., 9.8 | Lead Programmer |
+| ~~A-11~~ | **Feloldva (`775a768`).** Az állomás-állapotfüggvény: elhanyagolt vagy alvó házban is „dolgozik”/„kész”, ha van nyitott munka; „hideg” csak tétlenül (SH 9/12.) | TECH 9.4.1 | Lead Programmer |
+| ~~A-12~~ | **Feloldva (`1b9f42c`).** A fejlett műhely a **fiók** mesterfokait követi (≤ 3, D-044), a UI 9/8. kérdése ezzel megválaszolt; a 4. szakasz hivatkozásai még a SH régi (közös utcás) változatára mutatnak (SH 9/13.) | UI 4., 9/8–9. | Art Director + Lead Programmer |
+| ~~A-13~~ | **Feloldva (`775a768`).** A 9. fejléce és a 9.8 eltéréslistája a SH-t „átdolgozás alatt”-ként, a 2. változat szerint írja le; a 3. változat mind a tíz eltérést átvette (SH 9/11.) | TECH 9., 9.8 | Lead Programmer |
 | A-14 | Időigényes-e a gyártás (TECH 9.4.1 [NY]); a ház mindkét esetben működik (SH 9/14.) | `ITEMS_ECONOMY.md` 4. | World Designer (T2), később |
 
 **Feloldva (2026-11-30):**
