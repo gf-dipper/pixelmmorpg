@@ -38,6 +38,11 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-022 | A spórás erősítése | A spórás sebzése 8 → 12 (BAL-002; a CD könnyűnek találta a játékot) | 2026-11-29 |
 | D-023 | „Segítség előny, nem feltétel” | A 4. pillér átfogalmazva: minden lényeges tartalom (történet, fejlődés, a legtöbb dungeon) egyedül is teljesíthető, a dungeonök a résztvevők számához igazodnak; a csoportos tartalom (raid, világfőnök) bónusz, a világfőnök nyílt esemény; a crafting-specializáció értékes, de nem kötelező (NPC-tartalék, a játékospiac jobb árat és ritkább árut ad); kevés játékos esetére bérelhető NPC-társak. | 2026-11-30 |
 | D-024 | Karakterfejlődés iránya | Nincs kaszt. A felszerelés határozza meg a képességeket (fő fegyver + kiegészítő + szabad hely, kevés aktív képességhely), harcon kívül bármikor váltható, a fejlődés fegyvernemenként/iskolánként megmarad (horizontális). A rejtett specializációk felfedezhető, fel- és letehető **stílusok** (kombinációkból és titkokból nyílnak), nem bezárt kasztok. A részleteket a fejlődési tervdokumentum (TASK-D1) és a CD választása dönti el. | 2026-11-30 |
+| D-025 | Fejlődési rendszer | A `docs/design/PROGRESSION.md` **B változata**: fő fegyver (2 hely) + kiegészítő (1 hely) + 2 szabad hely bármely mágiaiskola képességeinek; **iskolánkénti kis képességfák** (5–8 csomópont) mutatják a mesteri szintet, amely használatból nő és szélességet ad, nem nyers sebzést. Később ritka/Unique fegyverek módosíthatják a képességeket. 3 mentett összeállítás, harcon kívül bárhol váltható. | 2026-11-30 |
+| D-026 | Aktív képességhelyek | **5** (2 fegyver + 1 kiegészítő + 2 szabad), plusz alaptámadás, kitérés és stílus | 2026-11-30 |
+| D-027 | Gyógyítás harc közben | **Képességből igen** (pl. Mécsesfény). A D-021 passzív regenerációja továbbra is csak harcon kívül működik. | 2026-11-30 |
+| D-028 | Stílusváltás | Stílust **csak az Örökmécsesnél**, szertartásként lehet felvenni és cserélni (fegyver és képességek: harcon kívül bárhol) | 2026-11-30 |
+| D-029 | Célzás | **Egérrel, szabad irányban** (nem csak 4 irányba). A mozgás és a sprite-irányok külön kérdés (lásd Q-013). | 2026-11-30 |
 
 ## 3. Játéktervezési pillérek
 
@@ -106,6 +111,10 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | Q-010 | Boss-harc hossza és a spórás sebzése (BAL-002/003: ~22,7–37,9 s vs. 60–120 s; 13 vs. 6–10 találat) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA, `docs/qa/reports/2026-11-29-m1-e2e.md` 6.) | **Eldöntve:** D-020 és D-022 |
 | Q-011 | Gyógyulás az M1-ben (most csak a halál tölti vissza a HP-t) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | **Eldöntve:** D-021 |
 | Q-012 | Manuális P1-ellenőrzések az M1-ben (emberi végigjátszás, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás (QA) | **Részben:** a CD kézi végigjátszása megtörtént (többször, 0 halál; a támadások könnyen kiismerhetők); a GFX-011/ANI-007 ellenőrzőlista a QA-ra vár |
+| Q-013 | Mozgás és sprite-irányok az egeres célzás mellett (D-029): marad-e a 4 irányú mozgás, és 4 vagy 8 irányú karakter-sprite kell-e | Lead Programmer + Art Director javaslatot ad | Nyitott |
+| Q-014 | Globális karakterszint | A CD át szeretné gondolni („látsszon a beletett munka”); javaslat készül | Nyitott |
+| Q-015 | Képesség-erőforrás: mana vagy csak cooldown | M3-ban mindkettő kipróbálható (adatvezérelten kapcsolható) | Nyitott |
+| Q-016 | Spóraszavú-stílus: lehet-e a micélium játszható oldal (W-003 értelmezése) | – | Nyitott |
 
 ## 7. Változásnapló
 
@@ -117,3 +126,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | 2026-11-29 | D-018 – D-020: 120 px/s, nevek és világ-keret elfogadva, a boss-harc hosszabb lesz | CD |
 | 2026-11-29 | D-021 (gyógyulás, a CD felhatalmazásával a koordinátor), D-022 (spórás 12 sebzés); a CD kézi végigjátszása | CD |
 | 2026-11-30 | D-023 (4. pillér: segítség előny, nem feltétel), D-024 (fejlődés iránya: felszerelés-alapú, szabadon váltható, felfedezhető stílusok); a 3. és 4. pillér szövege frissítve | CD |
+| 2026-11-30 | D-025 – D-029: B fejlődési változat iskolánkénti kis fákkal, 5 képességhely, gyógyítás képességből harcban, stílusváltás az Örökmécsesnél, egeres célzás | CD |
