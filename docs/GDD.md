@@ -47,6 +47,7 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-031 | Szerverdöntések a régiókról | A közösség döntései alakítják a régiók történetét, de **véglegesen nem zárhatnak ki tartalmat**: a korábbi régióállapotok más módon (pl. emlékek, instance-ok, krónika) továbbra is felfedezhetők. | 2026-11-30 |
 | D-032 | Tárgy- és gazdasági irány | A T2 javaslatai irányként elfogadva (`docs/design/ITEMS_ECONOMY.md`): hibrid ritkaság (minőség 1–5 + 0–2 jegy, képességmódosító csak Nevezetes/Unique tárgyon), javítható kopás, hibrid kötődés, 2 mesterfokú mesterség, standok + szerverszintű piactábla, 1 arany + kötött hírnév-jelvények. Pontosítandó (CD-kérés): a Unique-visszatérés biztonsági szabályai és tulajdonosi figyelmeztetése, a valódi gazdasági specializáció fenntartása, konkrét pénznyelő-rendszer. | 2026-11-30 |
 | D-033 | Fizetős bolt | **Kizárólag kozmetikai tárgyak és karakterhelyek.** Nincs fizetős erő, nincs játékbeli előny (kényelmi előny sem), prémium valuta soha. (A kiegészítők mint önálló Buy-to-Play megvásárlások a T10 kérdése.) | 2026-11-30 |
+| D-034 | MMO technikai architektúra | A T3 javaslatai elfogadva (`docs/design/TECH_ARCHITECTURE.md`): Godot headless zónaszerverek + Nakama OSS + PostgreSQL, a Nakama-modul TypeScript (szűk kivétel az A-002 alól), Hetzner EU, asztali elsődleges platform, CCU-célok és hálózati telegraph-szabály. Rögzítve: ARCHITECTURE A-010 – A-015. | 2026-11-30 |
 
 ## 3. Játéktervezési pillérek
 
@@ -132,3 +133,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | 2026-11-30 | D-023 (4. pillér: segítség előny, nem feltétel), D-024 (fejlődés iránya: felszerelés-alapú, szabadon váltható, felfedezhető stílusok); a 3. és 4. pillér szövege frissítve | CD |
 | 2026-11-30 | D-025 – D-029: B fejlődési változat iskolánkénti kis fákkal, 5 képességhely, gyógyítás képességből harcban, stílusváltás az Örökmécsesnél, egeres célzás | CD |
 | 2026-11-30 | D-030 – D-033: Három Erő kozmológia és világpillérek, a szerverdöntések nem zárnak ki tartalmat, a T2 gazdasági irány pontosításokkal, a bolt csak kozmetika + karakterhely | CD |
+| 2026-11-30 | D-034: a T3 technikai architektúra elfogadva (ARCHITECTURE A-010 – A-015) | CD |

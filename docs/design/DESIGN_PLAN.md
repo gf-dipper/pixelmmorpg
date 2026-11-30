@@ -14,9 +14,9 @@
 |---|---|---|---|---|---|
 | T0 | Karakterfejlődés (képességek, iskolák, stílusok) | `PROGRESSION.md`, `PROGRESSION_TECH.md` | WD + LP | – | ✅ D-025 – D-029; nyitott: Q-013 – Q-016 |
 | **1. csomag – alapok** | | | | | |
-| T1 | **Világ és lore** – kozmológia, kontinensek, régiók, frakciók, népek/fajok, történelem, a fő konfliktus, régiók szintsávjai | `WORLD_LORE.md` | WD | – | ⏳ |
-| T2 | **Felszerelés, crafting és gazdaság** – tárgytípusok, ritkaság, statok, tartósság, Unique tárgyak (pillér 7), gyűjtés és mesterségek, pénznem, NPC-árusok, játékospiac, árukivonás (gold sink), Buy-to-Play elvek | `ITEMS_ECONOMY.md` | WD | T0 | ⏳ |
-| T3 | **MMO technikai architektúra** – hálózati modell (P-003), szerver és backend, adatbázis (P-004), régiók/zónák/instance-ok, skálázás, mentés, csalás elleni védelem, interest management, telegraph és késleltetés (D-013) | `TECH_ARCHITECTURE.md` | LP | T0 | ⏳ |
+| T1 | **Világ és lore** – kozmológia, kontinensek, régiók, frakciók, népek/fajok, történelem, a fő konfliktus, régiók szintsávjai | `WORLD_LORE.md` | WD | – | ✅ irány elfogadva (D-030, D-031); pontosítás folyamatban |
+| T2 | **Felszerelés, crafting és gazdaság** – tárgytípusok, ritkaság, statok, tartósság, Unique tárgyak (pillér 7), gyűjtés és mesterségek, pénznem, NPC-árusok, játékospiac, árukivonás (gold sink), Buy-to-Play elvek | `ITEMS_ECONOMY.md` | WD | T0 | ✅ irány elfogadva (D-032, D-033); pontosítás folyamatban |
+| T3 | **MMO technikai architektúra** – hálózati modell (P-003), szerver és backend, adatbázis (P-004), régiók/zónák/instance-ok, skálázás, mentés, csalás elleni védelem, interest management, telegraph és késleltetés (D-013) | `TECH_ARCHITECTURE.md` | LP | T0 | ✅ elfogadva (D-034, ARCHITECTURE A-010 – A-015) |
 | **2. csomag – karakter és játékmenet** | | | | | |
 | T4 | **Karakter** – létrehozás és megjelenés, népek, globális szint (Q-014), statok, erőforrás (Q-015), halál és büntetés a teljes játékban (D-014 csak a prototípusé) | `CHARACTER.md` | WD + LP | T0, T1 | ⏳ |
 | T5 | **Harc és PvP** – PvE-mélység (elit, boss-mechanikák), PvP-formák (aréna, nyílt világ, zónák, beleegyezés), egeres célzás és sprite-irányok (Q-013), státuszhatások | `COMBAT_PVP.md` | LP + WD | T0, T3 | ⏳ |

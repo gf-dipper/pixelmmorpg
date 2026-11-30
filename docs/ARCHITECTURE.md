@@ -16,13 +16,17 @@
 | A-007 | Tesztelés | Minden ellenőrzés a `tools/ci/run_all_checks.sh` szkripttel fut, helyben és a GitHub Actionsben is. |
 | A-008 | Felbontás | 640×360 belső felbontás, alapértelmezett ablak 1280×720, `viewport` stretch, egész számú skálázás (CD, 2026-11-29). |
 | A-009 | Renderelő | Godot **Compatibility** renderer (OpenGL 3 / WebGL 2) (CD, 2026-11-29). |
+| A-010 | Hálózati modell | Godot 4.7.2 **headless zónaszerverek** futtatják a szimulációt ugyanazzal a GDScript-harcmaggal, mint a kliens (szerver-authoritatív, A-006); sim 60 Hz, snapshot 20 Hz; ENet saját, tömör replikációs protokollal (nem MultiplayerSynchronizer). Részletek: `docs/design/TECH_ARCHITECTURE.md` (CD, 2026-11-30, D-034). |
+| A-011 | Backend és adatbázis | Saját üzemeltetésű **Nakama OSS** (fiók, chat, céh, tárolás) + **PostgreSQL**; játékadat a `game` sémában, csak a Nakama-modul írja; a Unique-egyediség adatbázis-kényszer (`PRIMARY KEY (realm_id, template_id)`); kettős könyvelésű ledger, `tx_id`-idempotencia, append-only szervertörténelem (CD, 2026-11-30, D-034). |
+| A-012 | Szerveroldali nyelvek | A zónaszerver **GDScript** (A-002 kiterjesztése). **Szűk kivétel az A-002 alól:** a Nakama-modul **TypeScript**, a kritikus gazdasági műveletek Postgres-függvényben/kényszerben; Go csak mérés indokolta esetben, külön CD-döntéssel (CD, 2026-11-30, D-034). |
+| A-013 | Hosting és üzemeltetés | **Hetzner EU** (GDPR), Docker; alfa: 1 VPS (~15–25 €/hó); menedzselt backend nincs. Új gyökérmappa: `server/` (Nakama-modul, migrációk, compose). Nincs új Godot-addon: saját vékony Nakama-kliens a `game/`-ben (CD, 2026-11-30, D-034). |
+| A-014 | Platformok | Elsődleges: asztali (Steam), ENet/UDP. A webes build csak playtest (WebSocket) (CD, 2026-11-30, D-034). |
+| A-015 | Hálózati telegraph-szabály (D-013) | Ellenséges windup ≥ 0,35 s; a telegraph a szerver kezdő tickjét hordozza; 100 ms-os védekezői türelem (a korábbi időbélyegű kitérés nyer); PvP-visszatekerés ≤ 150 ms (a T5 pontosítja). CCU-célok: alfa 50, béta 300–500, kiadás 1000–2000/realm (az M2-es terhelésmérés után megerősítendő) (CD, 2026-11-30, D-034). |
 
 ## 2. Javasolt döntések (CD-jóváhagyásra vár)
 
 | # | Javaslat | Indoklás |
 |---|---|---|
-| P-003 | Hálózat (M2-től): Godot high-level multiplayer (ENet), dedikált headless szerver | Natív, GDScriptből használható. A prototípus után újraértékeljük az MMO-léptékhez. |
-| P-004 | Adatbázis és backend | Nyitott, az M2 előtt döntünk (perzisztencia, fiókok, kereskedelem). |
 
 ## 3. Mappaszerkezet
 

@@ -43,7 +43,7 @@ javítása folyamatban van. Részletes beszámoló: [`docs/reports/M1/M1_REPORT.
 | 8 | Gyógyulás az M1-ben (jelenleg csak a halál tölt vissza) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | QA-jelentés 6., GDD Q-011 |
 | 9 | Manuális P1-ellenőrzések (emberi E2E-jegyzőkönyv, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás az M1-ben (QA) | QA-jelentés 11.4, GDD Q-012 |
 | 10 | Végleges cím | – | GDD Q-003 |
-| 11 | M2 előtt: hálózat (P-003) és backend (P-004) | Lásd ARCHITECTURE 2. | ARCHITECTURE 2. |
+| 11 | ~~M2 előtt: hálózat (P-003) és backend (P-004)~~ | **Eldöntve:** D-034 (ARCHITECTURE A-010 – A-015), 2026-11-30 | GDD |
 
 ## Ismert kockázatok és megjegyzések
 - Részletesen: `docs/reports/M1/M1_REPORT.md` 9. pont.
