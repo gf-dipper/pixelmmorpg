@@ -175,3 +175,4 @@ Az M1-ben nincs küldetésrendszer. A slice narratív kerete egyetlen, szóban e
 | Spóraanya (`spore_mother`) | the Spore Mother | A kripta mélyén megszületett gombaanya, a slice bossa: a felriadt góc védelmezője. |
 | Telegraph | telegraph | Egy támadás előtti, jól látható figyelmeztető jelzés (animáció, talajjelölés). A hossza a `windup`. |
 | Győzelmi portál | Victory Portal | A szentély lámpásoltára, amely a boss halála után felgyullad, és visszaviszi a játékost Lámpásvölgybe (térképjel: `W`). |
+| Vándorkamra, Kunyhó, Ház, Udvarház | Wayfarer's Room, Cottage, House, Manor | A saját ház fejlődési fokozatai; a Vándorkamra ingyenes, fiókonként egy ház (D-044; `docs/design/SOCIAL_HOUSING.md` 3.1). |

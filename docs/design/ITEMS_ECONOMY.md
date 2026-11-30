@@ -10,6 +10,9 @@
 > **Utolsó frissítés:** 2026-11-30
 > **CD-döntések (2026-11-30):** D-040 (karakterenként 2, fiókonként 3 mesterfok; a Unique nem adható át; a fizetős karakterhely
 > semleges), a többi javaslat irányként (D-043). A döntési tábla: 9. pont.
+> **Házak:** (D-044 szerint frissítve, 2026-11-30) a házakról a `SOCIAL_HOUSING.md` (T7) szól: **fiókonként 1 ház**, Vándorkamra → Kunyhó → Ház →
+> Udvarház, ingyenes Vándorkamra, a városi műhely azonos alapfunkciója (D-044). Az e dokumentumban szereplő házas számok és a
+> műhely-szerszámzat házhoz kötése **[J]**, a Unique házban való kiállítása **nyitott kérdés [NY]** (T7 10. pont).
 >
 > Minden szám **javaslat**; a végleges értékeket a QA balansztesztje után rögzítjük.
 
@@ -27,6 +30,7 @@
 | Pénznem | 1 kereskedhető arany + kötött hírnév-jelvények; prémium valuta soha (D-032, D-033) | – | 5.1 |
 | Infláció | Mért beáramlás és kivonás (D-032) | **pénzforgalmi modell, konkrét nyelők számokkal, indikátorok, beavatkozási lépcső, szimuláció** | 5.2–5.6 |
 | Fizetős bolt | **Csak kozmetika és karakterhely**, nincs fizetős erő, nincs kényelmi előny, prémium valuta soha (D-033) | tiltólista, véletlen nélküli vásárlás, játékkal szerezhető kozmetika, a karakterhelyek mellékhatásainak kezelése | 6. |
+| Ház (T7) (D-044 szerint frissítve, 2026-11-30) | Fiókonként 1 ház, fokozatok, ingyenes Vándorkamra, büntetés nélküli fenntartás, a városi műhely azonos alapfunkciója (D-044) | a fenntartás összegei és a szerszámzat házhoz kötése [J]; a Unique kiállítása [NY] (T7 3.5, 4.2, 9., 10.) | 4.5, 5.3, 6.6 |
 
 **Változások az 1. változathoz képest:** a CD által eldöntött kérdések változat-összehasonlító táblázatait egy-egy sorra rövidítettük
 („elfogadva: …, elvetve: …”). A 3.3, 4.3, 4.7, 5.2–5.6 és 6. fejezet új. Az 5.8 (régi bolt-táblázat) helyére a 6. fejezet lépett:
@@ -257,7 +261,7 @@ napon az ereklye visszakerül hozzá „hordozott” állapotba, a számláló 0
 
 | Védelem | Szabály |
 |---|---|
-| Nem mozdítható | A Unique **nem** cserélhető, nem postázható, nem tehető piacra, céhbankba vagy házba, nem dobható el, nem szedhető szét, nem semmisíthető meg. A karakter saját bankjába tehető |
+| Nem mozdítható | A Unique **nem** cserélhető, nem postázható, nem tehető piacra vagy céhbankba, nem dobható el, nem szedhető szét, nem semmisíthető meg. A karakter saját bankjába tehető. (D-044 szerint frissítve, 2026-11-30) **A házban vagy céhházban való kiállítás nyitott kérdés [NY]** (CD, 2026-11-30): nem döntés, a tervek nem számolnak vele; a lehetőségeket és a javaslatot a `SOCIAL_HOUSING.md` 10. pont 11. kérdése tartalmazza |
 | Egyetlen önkéntes kiút | **Lemondás** az Örökmécsesnél: kétlépcsős megerősítés (beírandó ereklyenév), majd **24 óra visszagondolási idő**, ami alatt a hordozó visszavonhatja. A krónikába „átadta a lángot” bejegyzés kerül |
 | Biztonsági zár | Ha a fiókon **72 órán belül** biztonsági esemény volt (új eszközről belépés, jelszó- vagy e-mail-csere, 2FA kikapcsolása), a lemondás, a pihentetés indítása és az örökségátadás (D-040 szerint frissítve, 2026-11-30: örökségátadás nincs, a Unique nem adható át) **le van zárva**. Bekapcsolt 2FA esetén a lemondás 2FA-kódot kér |
 | Helyreállítás (rollback-szabály) | Ha egy feltörés vagy támogatási hiba miatt került ki az ereklye, a támogatás **30 napon belül** visszaállíthatja. A visszaállítás **nem** adatbázis-visszagörgetés, hanem egy új, ellentételező átmenet saját `tx_id`-vel (`unique_custody`, 3.3.9). A krónika csak hozzáfűzhető: az eredeti bejegyzés mellé „visszavonva: fiókvédelmi helyreállítás” bejegyzés kerül, és a nyilvános nézet elrejti a visszavont sort |
@@ -478,6 +482,9 @@ A piactábla része (5.8), minden városból elérhető.
 `minőségpont = mesterségszint×8 + alapanyag-minőség átlaga×6 + műhely (0/5/10) + részegység (0/5) + véletlen (0–10)` → < 40 Durva,
 40–69 Rendes, 70–94 Finom, 95–114 Mesteri, ≥ 115 Remek (**csak ágcsúcson**, 4.3.3). Maximum: 80 + 30 + 10 + 5 + 10 = 135.
 Katalizátor (ritka alapanyag): a mesterember **választja** a jegyet.
+(D-044 szerint frissítve, 2026-11-30) A „műhely (0/5/10)” tag és a ház kapcsolata **[J]**: a D-044 szerint a városi műhely ugyanazokat az alapfunkciókat adja,
+mint a házi, ezért a T7 hordozható szerszámzatot javasol városi padbérrel (`SOCIAL_HOUSING.md` 4.2; jelzés: 9. pont, CD-kérdés:
+10. pont 6.). Amíg a CD nem dönt, a tag házhoz kötése sem végleges.
 
 ### 4.6 D-023: NPC-tartalék [E]
 
@@ -545,7 +552,7 @@ függ tőle):
 | Erdész | **öreg fa szíve**, ritka gyanta | – (a Remek bot/íj nélküle is Mesteri lehet) |
 | Füvesember | **ritka gomba és spóra**, szezonális növények | alap gyógyfű NPC-áron |
 | Kovács | **javítókészlet** és **gyűjtőszerszám** | NPC-javítás 100% díjjal; NPC-szerszám Rendes minőségben |
-| Fafaragó | **műhely-szerszámzat** (a ház/céhház műhelybónusza 0/5/10, 4.5) és bútor | alap-szerszámzat NPC-től (+0 bónusz helyett +3) |
+| Fafaragó | **műhely-szerszámzat** (a műhelybónusz 0/5/10, 4.5; (D-044 szerint frissítve, 2026-11-30) a házhoz kötése [J], `SOCIAL_HOUSING.md` 4.2 és 9.) és bútor | alap-szerszámzat NPC-től (+0 bónusz helyett +3) |
 | Szabó | **táskák** az alaptáska felett, köpenyek, Divatmester-szettek | NPC-alaptáska; a nagyobb táska kényelmi, nem erő (és nem bolti, 6.3) |
 | Alkimista | **áldozati gyertya**, festék, fegyverolaj | NPC-gyertya 3× áron (a stílus-szertartás sosem akad el, D-028) |
 | Ékszerész | **jegyvésés**, **katalizátor-finomítás** | nincs jegyvésés NPC-nél; a nyers katalizátor finomítás nélkül is működik, de csak 1 jegy közül lehet választani 3 helyett |
@@ -661,9 +668,9 @@ Minden érték az `economy.json`-ban hangolható (a kulcs a táblázat végén);
 | Távoli vásárlás (piactábla) | +5% a vevőnek | a városi standok értéke megmarad | `market.remote_fee` |
 | Vételi megbízás | 1% feladási díj, a letét visszajár | | `market.buy_order_fee` |
 | Megrendelés (4.3.5) | 1% feladás + 2% közvetítés | | `orders.post_fee`, `orders.broker_fee` |
-| **Ház fenntartása** | kis ház 120, közepes 300, nagy 600 arany/hét | a házak a pillér 5 tartós nyelői; a telekár egyszeri (2 000–20 000) | `housing.upkeep` |
+| **Ház fenntartása** | (D-044 szerint frissítve, 2026-11-30) fiókonként 1 ház (D-044); Vándorkamra **0** (ingyenes, D-044), Kunyhó **120** [J], Ház 300 [J], Udvarház 600 [J] arany/hét. A T7 a Kunyhóra 60-at javasol (`SOCIAL_HOUSING.md` 3.5 és 9.) | a házak a pillér 5 tartós nyelői; az építési díj egyszeri (2 000–20 000) [J] | `housing.upkeep` |
 | **Céhház fenntartása** | 800–3 000 arany/hét a mérettől és a műhelyektől függően | közös költség, a céh tagjai osztják | `guildhall.upkeep` |
-| Fenntartás elmaradása | 2 hét után „elhanyagolt”: a műhely- és díszbónusz kikapcsol; **tárgy és bútor soha nem vész el**, a ház nem vész el | a nyelő ne legyen büntető veszteség | `housing.neglect_weeks` |
+| Fenntartás elmaradása | (D-044 szerint frissítve, 2026-11-30) **nincs adósság és tárgyvesztés; elhanyagolt és alvó állapot** (D-044). A részletek [J]: 2 hét után elhanyagolt, 8 hét után alvó; a ház legalább Vándorkamra-szinten használható marad (`SOCIAL_HOUSING.md` 3.4) | a nyelő ne legyen büntető veszteség | `housing.neglect_weeks` |
 | Stand bérlése | 50 arany/hét (kisváros), 150 (Révhaza) | | `market.stall_rent` |
 | **Utazás** | mécses-ugrás: 2 + 3 × sáv arany; régión belül 50% | kényelmi szolgáltatás aranyért; a gyaloglás mindig ingyenes. **Nem a boltban** (6.3) | `travel.base`, `travel.per_tier` |
 | NPC-társ bérlése | 2 + sáv arany/óra/társ (III: 5) | az egyedül játszó bevételének legfeljebb ≈ 15%-a (D-023) | `companions.hourly` |
@@ -831,6 +838,7 @@ A karakterhely önmagában nem erő, de egy MMO-ban rejtett előnyt adhat. Ezeke
 | Több tárolóhely („öszvér”-karakterek) | bőkezű, **ingyenes fiókszintű közös bank** realmenként, így az öszvérkarakternek nincs értelme |
 | Több Unique | fiókonként és realmenként legfeljebb 2 (3.3.2) |
 | Több piaci stand | standbérlés fiókonként legfeljebb 2 |
+| Több ház, műhely vagy termelőhely több karakterrel | (D-044 szerint frissítve, 2026-11-30) **fiókonként 1 ház** (D-044), a fiók minden karaktere használja; a fejlett műhely a fiók mesterfokaihoz igazodik (legfeljebb 3, D-040); a házi termelés plafonja a fiók egy házához tartozik [J] (`SOCIAL_HOUSING.md` 2.5, 4.4, 4.6) |
 | Kevés ingyenes hely kényszerítő hatása | bőkezű alapkeret (javaslat: realmenként 6 ingyenes hely; a pontos szám és ár a T10 témája) |
 
 ### 6.7 Bolti ellenőrzőlista (minden új bolti tárgyhoz)
@@ -883,6 +891,10 @@ A meglévő `{"entries": [...]}` formában, `snake_case` azonosítókkal (`PROGR
  "inflation": {"i1_weekly_green": 0.03, "i1_weekly_red": 0.06, "i2_band": [0.9, 1.0]}}
 ```
 
+(D-044 szerint frissítve, 2026-11-30) A `housing.upkeep` értékei **[J]**: a Vándorkamra 0 (D-044), a Kunyhó 120 vagy 60 nyitott
+(`SOCIAL_HOUSING.md` 3.5, 10. pont 5.); a `housing` kulcs további mezőit (az elhanyagolt és az alvó állapot küszöbe, a házanként értett heti
+termelési keret) a T7 5.9 és a `TECH_ARCHITECTURE.md` 9.2 sorolja fel.
+
 **Átadás a Lead Programmernek (új igények):** (1) `unique_item` állapotmezők + `unique_custody` napló + feltételes UPDATE a
 Visszhang-keresésre (3.3.9); (2) `character_activity_day` összesítés és semleges-nap számítás; (3) letét-számla a ledgerben a
 megrendelésekhez és vételi megbízásokhoz; (4) a tárgypéldányon `maker` (karakterazonosító + név-pillanatkép) és `co_maker`
@@ -901,6 +913,7 @@ Csak az új, valóban nyitott kérdések; minden más javaslat a CD vétójáig 
 | 3 | Örökségátadás: átadhatja-e a hordozó az ereklyét egy céhtársának? | nem / igen, szigorúan | **Igen, de csak** évente 1×, legalább 30 napja hordozott ereklyével, céhtársnak, akinek fiókja ≥ 30 napos és nincs Unique-ja; 72 órás várakozás, biztonsági zár, nyilvános krónika-bejegyzés. (Ha a CD nem kéri, az indulásnál kimaradhat.) | **Eldöntve: D-040 – nem:** a Unique nem adható át |
 | 4 | E-mail értesítés az ereklye halványulásáról (3.3.3) | csak játékon belül / **opt-in e-mail EU-s levelezőszolgáltatóval** | **Opt-in e-mail**; ez új külső szolgáltatás (adatfeldolgozási szerződéssel), ezért CD-jóváhagyás kell | Nyitott: új külső szolgáltatás, külön CD-jóváhagyás kell (AGENT_RULES 3.) [ellenőrizendő] |
 | 5 | Dinamikus eladási adó (5.5) | **automatikus heti lépés 4–8% között, előre bejelentve** / csak kézi hangolás | **Automatikus**, szűk sávban, kikapcsolható adatkapcsolóval | Irányként elfogadva: D-043 |
+| 6 | (D-044 szerint frissítve, 2026-11-30) A ház gazdasági szabályai (T7) | – | a fenntartás összegei, a hordozható szerszámzat és a padbér, a Unique kiállítása | **Eldöntve: D-044** (fiókonként 1 ház, fokozatok, büntetés nélküli fenntartás, azonos városi alapfunkció); a többi nyitott: `SOCIAL_HOUSING.md` 10. pont |
 
 ## 10. Új fogalmak (javaslat – a CD döntése után kerülnek a `WORLD.md` szójegyzékébe)
 
@@ -924,7 +937,7 @@ Csak az új, valóban nyitott kérdések; minden más javaslat a CD vétójáig 
 | Fegyverkovács, Páncélkovács, Szerszám- és javítómester, Íjász-mester, Botfaragó, Műhelyépítő, Bőrvarga, Posztós, Divatmester, Gyógyszerész, Fegyverolaj-mester, Festékmester, Gyűrűmíves, Jegyvéső, Kőcsiszoló | A javasolt mesterágak (4.3.3). |
 | Mesterség-kóstoló | Rövid kezdő feladat minden mester-NPC-nél, hogy az új játékos kipróbálja a mesterséget. |
 | Céhszövetségi megbízás | Napi NPC-megrendelés a városi táblán, a kínálathiányos mesterségek felé súlyozva (4.7.3). |
-| Műhely-szerszámzat | A ház/céhház műhelybónuszát adó, használattal kopó berendezés (Fafaragó, Kovács). |
+| Műhely-szerszámzat | A műhelybónuszt (0/5/10) adó, használattal kopó berendezés (Fafaragó, Kovács). (D-044 szerint frissítve, 2026-11-30) A házhoz kötése vagy hordozhatósága [J] (`SOCIAL_HOUSING.md` 4.2). |
 | Mesterjel | A craftolt tárgyon látható „Készítette: …” felirat és a készítő jele. |
 | Mesterhírnév, Ágmester | A készítő karakterhez kötött hírneve; az ág legjobb 3 mesterének címe realmenként. |
 | Közös mű | Több mesterember részegységéből készült tárgy, mindegyikük jelével. |
