@@ -46,6 +46,8 @@ dokumentumokban nincs rögzítve [ellenőrizendő]. Részletes beszámoló: [`do
 Rövidítések: SH = `SOCIAL_HOUSING.md`, TECH = `TECH_ARCHITECTURE.md`, UI = `UI_UX.md`, AA = `ART_AUDIO.md`. A „Javaslat” oszlop a
 tervdokumentum javaslata, nem döntés.
 
+**T12 – Képességrendszer 2.0 (új, 2026-11-30):** a kérdések az `ABILITIES.md` 11. pontjában (Q1–Q10: erőtérkép, 2+2+1-es sáv – a D-026 módosítása, gyógyító végső, hordmódok, Vadásztáska, rejtett specializáció V1/V2/V3 – a D-024/D-028 sorsa, 16 pálya és Vándorrang 0–70, indulási kör 8+8 vs. 8+6+6, elemkő, ellenállás), az `ABILITIES_TECH.md` 10. pontjában (6 technikai kérdés) és az `ART_AUDIO.md` 10. pontjában (5 grafikai kérdés). Megjegyzés: a WD indulásra 6+6-ot javasol (tervezési okból), az AD szerint a 6+6 csak 1–2%-kal olcsóbb a 8+8-nál.
+
 ### Korábbi kérdések (M1, T2, T5)
 | # | Kérdés | Javaslat | Forrás |
 |---|---|---|---|
