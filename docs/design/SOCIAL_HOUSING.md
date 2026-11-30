@@ -4,8 +4,8 @@
 > **semmit nem rögzít**. A CD a változatok közül választ, a döntést a Technical Writer veszi fel a GDD-be (D-xxx).
 > **Keretek:** pillér 4–6, 8, 12; D-017 (B+ méretrend), D-023 (segítség előny, nem feltétel), D-028 (stílus csak az Örökmécsesnél),
 > D-030 – D-035 (különösen D-033: a bolt csak kozmetika + karakterhely; D-035: nincs PvP-zóna és céhháború).
-> **A CD 2026-11-30-i pontosításai, amelyekhez a dokumentum igazodik:** (1) a Unique nem adható át: házban és céhházban **csak
-> kiállítható**, nem kölcsönözhető; (2) a fizetős karakterhely semmilyen gazdasági vagy fejlődési előnyt nem adhat: **több karakter
+> **A CD 2026-11-30-i pontosításai, amelyekhez a dokumentum igazodik:** (1) a Unique nem adható át (D-040). *Javaslat – CD-jóváhagyásra vár:* házban és céhházban
+> **csak kiállítható**, nem kölcsönözhető; (2) a fizetős karakterhely semmilyen gazdasági vagy fejlődési előnyt nem adhat: **több karakter
 > nem jelent több házat, műhelyt vagy termelőhelyet**; (3) mesterfok: karakterenként 2, fiókonként 3; (4) a Vándorrang 0–70, nem ad
 > statot, és nem zárhat el tartalmat; **a ház fejlesztése sem kötődik hozzá**; (5) a dungeon-létra neve „Mélyülő 1–10”; (6) a raid
 > rugalmas 6–10 fős, a Krónika-fokozat fix 8 fős.
@@ -382,7 +382,7 @@ A számok a `economy.json` `housing` kulcsa alatt (T2 8.).
 
 | Trófea | Honnan | Hol | Szabály |
 |---|---|---|---|
-| **Ereklye-kiállítás** | a hordozó saját Unique-ja | ereklyeoltár a karakterszobában vagy a céhházban | **csak kiállítás** (CD 1): nem kölcsönözhető, nem adható át, csak a hordozó teheti fel és veheti le; kiállítás közben nem viselhető; a figyelmeztetési lánc és a visszatérés (T2 3.3) ugyanúgy fut, visszatéréskor az oltár üres lesz, a krónikalap marad |
+| **Ereklye-kiállítás** | a hordozó saját Unique-ja | ereklyeoltár a karakterszobában vagy a céhházban | **csak kiállítás** (javaslat; a nem átadhatóság a D-040): nem kölcsönözhető, nem adható át, csak a hordozó teheti fel és veheti le; kiállítás közben nem viselhető; a figyelmeztetési lánc és a visszatérés (T2 3.3) ugyanúgy fut, visszatéréskor az oltár üres lesz, a krónikalap marad |
 | **Árnyékmásolat** | előző hordozó (T2 3.3.7) | ugyanott, áttetsző fénnyel | stat nélküli, kötött |
 | **Főnöktrófea** | raid- és Mélyülő-főnökök első karakterenkénti legyőzése | fali vagy talapzat | kötött; **Krónika-fokozaton** aranykeretes változat |
 | **Krónikalap** | minden saját Szerverkrónika-bejegyzés | bekeretezett lap a falon | a szöveg a krónikából generálódik („Az első, aki…”) |
@@ -484,7 +484,7 @@ Nincs céhháború, ostrom és PvP-zóna. Helyette:
 
 | # | Mi | Hol | Teendő |
 |---|---|---|---|
-| 1 | A T2 a Unique-ot „nem tehető házba”-ként írja; a CD 2026-11-30-i döntése szerint házban és céhházban **kiállítható** (csak a hordozó, csak kiállítás) | `ITEMS_ECONOMY.md` 3.3.5 | WD: a T2 pontosításakor átírni |
+| 1 | A T2 a Unique-ot „nem tehető házba”-ként írja; a T7 javaslata szerint házban és céhházban **kiállítható** (csak a hordozó, csak kiállítás; a CD csak a nem átadhatóságot döntötte el, D-040) – CD-jóváhagyásra vár | `ITEMS_ECONOMY.md` 3.3.5 | WD: a T2 pontosításakor átírni |
 | 2 | A szerszámzat-bónusz (0/5/10) a T2-ben házhoz/céhházhoz kötött; itt hordozható, városi padbérrel (4.2) | `ITEMS_ECONOMY.md` 4.5, 4.7.3 | CD-döntés (10/3.), utána WD |
 | 3 | Kunyhó-fenntartás 120 helyett 60 (3.5) | `ITEMS_ECONOMY.md` 5.3 | CD-döntés (10/6.), QA-szimuláció |
 | 4 | A T5 még céhháborút és ostromot említ; a D-035 ezt elvetette | `COMBAT_PVP.md` 5.1–5.3, 9. | TW: „felváltva: D-035” jelölés |
