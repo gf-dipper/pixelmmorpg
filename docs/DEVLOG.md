@@ -3,6 +3,33 @@
 > **Tulajdonos:** Technical Writer. A legújabb bejegyzés kerül felülre.
 > Formátum: `## YYYY-MM-DD – <cím>`, utána: ki, mit, melyik commitban, milyen ellenőrzéssel.
 
+## 2026-11-30 – Tervezés: T7 3. változat és D-044 (saját ház), a házak technikai terve, T8 és T9 kész
+
+**Végezte:** World Designer (`SOCIAL_HOUSING.md` 3. változat, `70cb422`), Lead Programmer (`TECH_ARCHITECTURE.md` 9., `50e9869`),
+Art Director + Lead Programmer (T8 `UI_UX.md`, `cd50205`), Art Director (T9 `ART_AUDIO.md`, `0246e72`), Technical Writer (rögzítés a koordinátor felhatalmazásával,
+a CD 2026-11-30-i szövege alapján; korábbi állapotfrissítések: `3cf545b`, `7623d07`).
+
+- **D-044 – saját ház:** Vándorkamra → Kunyhó → Ház → Udvarház, ingyenes Vándorkamra, **fiókonként 1 ház** (a CD ugyanaznapi
+  módosítása a „karakterenként egyetlen főotthon” helyett), méretkategóriák, adósság és tárgyvesztés nélküli fenntartás (elhanyagolt,
+  alvó). Különálló instance-ok világbeli kapukkal, kívül látható homlokzattal, névvel és címerrel. Mind a 8 mesterség saját,
+  4 állapotú (tétlen, dolgozik, kész, hideg) munkaállomással a Vándorkamrában; a városi műhely azonos alapfunkciót ad; a fejlett műhely
+  a fiók mesterfokait követi (legfeljebb 3, D-040). Építkezés: 32 px-es rács, finom eltolás, forgatás és tükrözés, rétegek, festés,
+  fény, napszak, kert, sablonok, 50 lépéses visszavonás. Cél: 200 bútor + 5 építőkészlet, előtte 30–40 bútoros mintacsomag (F-003).
+  A céhház külön rendszer. **A Unique kiállítása nyitott (Q-017).** A teljes housing-implementáció még nem indul.
+- **T7 3. változat (WD):** a dokumentum [D]/[J]/[NY] jelöléssel választja szét a döntést, a javaslatot és a nyitott kérdést; a
+  mintacsomag tételes listája (33 bútor és dísz + 8 alapállomás + építőkészlet + Mohaporta-kunyhó + kert), sorrendje és elfogadási
+  feltételei (P-1 – P-13); nyitott kérdések: 10/2–10/11.
+- **TECH 9. (LP):** a házak technikai terve: instance-életciklus, `house`/`guild_hall` adatmodell, szerveroldali vázlat egy
+  tranzakciós mentéssel, állapotok időbélyegből, közös `CraftingService`, a D-040 védelme a fiók egyetlen házával, mintacsomag-mérés
+  (V1 – V10), szűk prototípus terve (csak külön CD-jóváhagyással). Core architektúra (A-xxx) nem változik. Kérdések: 9.9.
+- **T8 (AD + LP):** UI/UX javaslat (640×360-as „UI = játékpixel”, harci zóna, 8 helyes képességsáv, KB-A kiosztás, saját pixelfont);
+  8 CD-kérdés (`UI_UX.md` 10.). **T9 (AD):** PixelLab-pipeline, H-3 stílushorgony, B horgonyos paper doll, hang hibrid modellje,
+  költségbecslés (F-001 kész); 8 CD-kérdés (`ART_AUDIO.md` 9.).
+- Dokumentáció: `GDD.md` D-044, Q-017 – Q-020, 6.1 TV-010 – TV-012 és F-003, változásnapló; `PROJECT_STATUS.md` „Döntésre vár”
+  témánként (korábbi, T7 házak, T7 technika, T8, T9), A-11 – A-14 és a feloldott tételek; `DESIGN_PLAN.md` T7 ✅. A `WORLD.md`
+  szójegyzéke (a négy fokozatnév) egyezik a D-044-gyel.
+- Ellenőrzés: `python3 tools/ci/check_studio.py`.
+
 ## 2026-11-30 – Tervezés: a T4, T5, T6 elfogadása, D-036 – D-043, tesztelésre váró kérdések
 
 **Végezte:** Technical Writer (a koordinátor felhatalmazásával, a CD 2026-11-30-i szövege alapján). Forrás-commitok: `9826e31` (T1),
