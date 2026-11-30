@@ -5,8 +5,9 @@
 ## Röviden
 **Tervezési fázis („papíron előbb mindent”).** A CD kérésére a PixelLab-előfizetés előtt a játék minden fontos rendszerét
 papíron tervezzük meg; ez alatt nem írunk játékkódot (`docs/design/DESIGN_PLAN.md`). Kész és elfogadott: **T0 – T7**
-(D-023 – D-044). A T7-ben a CD 2026-11-30-án döntött a saját házról (**D-044**: fiókonként 1 ház, instance kapukkal, mind a
-8 munkaállomás a Vándorkamrában, 30–40 bútoros mintacsomag); a T7 nyitott kérdései lent vannak. **A teljes housing-implementáció
+(D-023 – D-045). A T7-ben a CD 2026-11-30-án döntött a saját házról (**D-044**: fiókonként 1 ház, instance kapukkal, mind a
+8 munkaállomás a Vándorkamrában, 30–40 bútoros mintacsomag; **D-045**: realmenként 1 ház, nincs lakótárs, a Unique
+szellemváltozata kiállítható, a valódi tárgy a hordozónál marad); a T7 maradék nyitott kérdései lent vannak. **A teljes housing-implementáció
 még nem indul:** előbb a design és a technikai architektúra konzisztenciája. **T8 (UI/UX) és T9 (művészet és hang): kész, CD-döntésre
 vár.** Hátravan: T10, T11. Ami papíron nem dönthető el, az a `GDD.md` 6.1 „Tesztelésre váró kérdések” táblájában van (D-042).
 
@@ -27,12 +28,13 @@ dokumentumokban nincs rögzítve [ellenőrizendő]. Részletes beszámoló: [`do
   képernyőkép. BUG-0001 – BUG-0007 javítva. Lásd `docs/systems/` és `DEVLOG.md`.
 - **Tervezés:** T0 fejlődés (D-025 – D-029), T1 világ és lore (D-030, D-031), T2 tárgyak és gazdaság (D-032, D-033, D-040),
   T3 technikai architektúra (D-034, ARCHITECTURE A-010 – A-015), T4 karakter, T5 harc és PvP, T6 tartalom (D-035 – D-043),
-  T7 közösség és házak (D-044; `SOCIAL_HOUSING.md` 3. változat, technikai terv: `TECH_ARCHITECTURE.md` 9.).
+  T7 közösség és házak (D-044, D-045; `SOCIAL_HOUSING.md` 3. változat, technikai terv: `TECH_ARCHITECTURE.md` 9.).
 - **Javaslat kész, CD-döntésre vár:** T8 UI/UX (`UI_UX.md`), T9 művészeti irány 2.0 és hang (`ART_AUDIO.md`).
 
 ## Folyamatban
 - A D-044 utáni összehangolás kész: a `SOCIAL_HOUSING.md` 3. változata, a `TECH_ARCHITECTURE.md` 9. (`775a768`) és a `UI_UX.md` 4.
-  (`1b9f42c`) egymással konzisztens. Nyitott: A-14 és a lakótárs-kérdés (T7/3).
+  (`1b9f42c`) egymással konzisztens. A D-045 (2026-11-30) átvezetve a T7, TECH 9., UI 4., `ITEMS_ECONOMY.md` és
+  `CHARACTER.md` 7.2 érintett pontjain. Nyitott: A-14.
 - A 2026-11-30-i döntések (D-036 – D-044) többi összehangolása: lásd „Nyitott összehangolási feladatok”.
 
 ## Blokkolt
@@ -63,9 +65,9 @@ Q-014 (D-037). A Q-015 nem CD-döntésre, hanem tesztre vár (lásd lent).
 ### T7 – házak és közösség (SH 10.)
 | # | Kérdés | Javaslat | Forrás |
 |---|---|---|---|
-| Q-017 | **A Unique kiállítása a házban és a céhházban** – a CD szerint nyitott, nem elfogadott döntés (D-044 (7)) | (a) nem tehető házba / **(b)** csak a hordozó, csak kiállításként, kölcsönzés nélkül; amíg a CD nem dönt, egyik sem érvényes | SH 6., 10/11.; TECH 9.2.6; `ITEMS_ECONOMY.md` 3.3.5 |
-| Q-018 | Az 1 ház realmenként vagy fiókonként összesen értendő? | **realmenként 1** (`UNIQUE (realm_id, account_id)`); azonos a TECH 9.9/1-gyel | SH 2.5, 10/2. |
-| T7/3 | Lakótárs: összeköltözhet-e két fiók egy házba? | **igen**; a lakótárs saját háza alvó, a házban legfeljebb 3 fejlett műhely. **Figyelem:** ütközik a D-044 „fiókonként 1 ház” kényszerével; a Lead Programmer javaslata „fiókonként egy *aktív* lakhely” (a lakótárs saját háza `parked`: nem termel, nem látogatható, a tárgyai érintetlenek) – ez a D-044 pontosítása, kifejezett CD-jóváhagyás kell | SH 2.5, 10/3.; TECH 9.8/23. |
+| ~~Q-017~~ | ~~A Unique kiállítása a házban~~ | **Eldöntve: D-045** – a Unique **szellemváltozata** kiállítható (statok nélkül, nem használható, nem átadható), a valódi tárgy a hordozónál marad. Maradék [J]: a szellemváltozat sorsa a Unique visszatérésekor; a céhház trófeatermére a CD szövege nem tér ki, a javaslat ugyanez a szabály [ellenőrizendő] | SH 6., 7., 10/11.; TECH 9.2.6; `ITEMS_ECONOMY.md` 3.3.5, 3.3.7 |
+| ~~Q-018~~ | ~~Az 1 ház realmenként vagy fiókonként összesen értendő?~~ | **Eldöntve: D-045** – realmenként (szerverenként) 1, `UNIQUE (realm_id, account_id)` | SH 2.5, 10/2.; TECH 9.9/1. |
+| ~~T7/3~~ | ~~Lakótárs: összeköltözhet-e két fiók egy házba?~~ | **Eldöntve: D-045** – nincs lakótárs; a „fiókonként egy aktív lakhely” (`parked`) javaslat tárgytalan | SH 2.5, 10/3.; TECH 9.8/23. |
 | T7/4 | A fejlett műhely tartalma | **látvány + szociális funkciók** (többelemes műhely, 3 variáns, díszítés, mesterjel, Mester → Ágcsúcs → Hírnév; „Rendelj tőlem”, javítópad, házi inas); gazdasági bónusz nincs (D-023) | SH 4.4, 10/4. |
 | T7/5 | A fenntartás összegei | Vándorkamra 0, **Kunyhó 60** (a T2-ben 120), Ház 300, Udvarház 600 arany/hét; elhanyagolt 2, alvó 8 hét után; mérés: TV-011 | SH 3.4–3.5, 10/5.; `ITEMS_ECONOMY.md` 5.3 |
 | T7/6 | Hordozható szerszámzat és padbér | **hordozható szerszámzat, városi padbérrel** (a ház kényelem, nem gazdasági kényszer); mérés: TV-011 | SH 4.2, 10/6.; `ITEMS_ECONOMY.md` 4.5 |
@@ -74,12 +76,12 @@ Q-014 (D-037). A Q-015 nem CD-döntésre, hanem tesztre vár (lásd lent).
 | T7/9 | A „forgatás” értelmezése | **90°-os, előre rajzolt irányok + tükrözés** (a szabad szög a D-009-et sértené) | SH 5.1, 10/9. |
 | T7/10 | Céhméret és versengés | **3 fős alapítás**, ingyenes Céhterem, 100 fő (mérés után 200), nem harci versengés (D-035) | SH 7., 8.2, 8.6, 10/10. |
 
-A GDD-ben: Q-017, Q-018, Q-019 (T7/3 – T7/10 összesítve), Q-020 (TECH 9.9/2–5).
+A GDD-ben: Q-017 és Q-018 (eldöntve: D-045), Q-019 (T7/4 – T7/10 összesítve; a T7/3 eldöntve: D-045), Q-020 (TECH 9.9/2–5).
 
 ### T7 – technika (TECH 9.9)
 | # | Kérdés | Javaslat (Lead Programmer) | Forrás |
 |---|---|---|---|
-| 9.9/1 | A ház egyediségi kulcsa | = Q-018 (realmenként egy) | TECH 9.9/1. |
+| ~~9.9/1~~ | ~~A ház egyediségi kulcsa~~ | **Eldöntve: D-045** (= Q-018, realmenként egy) | TECH 9.9/1. |
 | 9.9/2 | Kié a név és a címer a homlokzaton? | a ház neve és címere a fiók házáé; mellette opcionálisan egy képviselő karakter; a többi karakter nem jelenik meg (alt-adatvédelem) | TECH 9.1.5, 9.9/2. |
 | 9.9/3 | Szerkesztési modell: szerveroldali vázlat egy tranzakciós mentéssel; elfogadható-e, hogy a nem mentett vázlat kapcsolatbontáskor elvész? | **igen**; a mentett állapot és az utolsó 5 mentés visszaállítható | TECH 9.3.2–9.3.3, 9.9/3. |
 | 9.9/4 | Homlokzat a külvilágban: nézőfüggő homlokzat-helyek kártyaadattal, nem élő épület | **elfogadás**; a kiválasztási sorrendet a World Designer javasolja (SH 11.) | TECH 9.1.5, 9.9/4. |
@@ -134,7 +136,7 @@ vagy érdemi tervezést igényelnek.
 | A-4 | Egeres célzás az M3-ban: a `PROGRESSION_TECH.md` 1.2 szerint nem része az M3-nak, a D-042 külön célzástesztet kér (TV-003) | `PROGRESSION_TECH.md` 1.2, `PROGRESSION.md` 6. pont 8. | Lead Programmer + koordinátor (T11) |
 | A-5 | A Mélyülő 1–10 tartalma: a `COMBAT_PVP.md` 3.5 heti forgó módosítókat és szigorúbb puha időkorlátot ír, a `CONTENT.md` 3.3 fonatjegyeket és „időkorlát nincs”-et (a név már egységes, lásd „Feloldva”) | `COMBAT_PVP.md` 3.5, `CONTENT.md` 3.3 | World Designer + Lead Programmer |
 | A-6 | A D-031 tartalmi formái két néven: Fonatemlék, Parázsálom, Krónikacsarnok, Visszhanghét vs. visszhang-instance, krónikatárlat, emlékszilánk; az „Emlékszilánk” és az „Emlékfoszlány” angolul egyaránt *Memory Shard* | `WORLD_LORE.md` 8., 13.2; `CONTENT.md` 5.2, 10.; `CHARACTER.md` 10. | World Designer |
-| A-7 | Az ingyenes karakterhelyek száma (4 vs. 6), és hogy a fiókszintű alt-segítség (+50% mesteri XP, közös Vándornapló-tudás) összefér-e a D-040-nel. **Részben feloldva:** a ház sora kész (`CHARACTER.md` 7.2: fiók, D-044) | `CHARACTER.md` 7.1–7.2, `ITEMS_ECONOMY.md` 6.6 | World Designer (T10) |
+| A-7 | Az ingyenes karakterhelyek száma (4 vs. 6), és hogy a fiókszintű alt-segítség (+50% mesteri XP, közös Vándornapló-tudás) összefér-e a D-040-nel. **Részben feloldva:** a ház sora kész (`CHARACTER.md` 7.2: fiók, realmenként 1, D-044, D-045) | `CHARACTER.md` 7.1–7.2, `ITEMS_ECONOMY.md` 6.6 | World Designer (T10) |
 | A-8 | Az 5 régiós indulás pontos régiólistája („I–IV + a Mélység első rétege” vs. „a Dérbérc és a teljes Mélység évadokban”) | `CONTENT.md` 8.2, 9. pont 8. | World Designer + koordinátor (T11) |
 | A-9 | PvP-zónás és céhháborús szövegek a D-035 után (a döntési táblák jelölve, a törzsszöveg nem átírva): `COMBAT_PVP.md` 5.1–5.3, 5.5; `CHARACTER.md` 5.2 (H-C); `ITEMS_ECONOMY.md` 7. | lásd ott | Lead Programmer + World Designer |
 | A-10 | Edra sora „büntetés nélküli újraéledést” ígér; a H-A (kopás) irányként elfogadva (D-043) | `WORLD.md` 5. | World Designer |
@@ -148,9 +150,12 @@ vagy érdemi tervezést igényelnek.
   szerepel, a kivezetés tényeként.
 - A ház sora a karakter–fiók táblában: `CHARACTER.md` 7.2 → „fiók (D-044)” (SH 9/6.).
 - A ház és a céhház szétválasztása az adatmodellben: `TECH_ARCHITECTURE.md` 3.5, 4.2 (`50e9869`; SH 9/7.).
-- A T2 házas szövegei a D-044-hez igazítva (fokozatnevek, a Unique kiállítása [NY], a szerszámzat és a Kunyhó-fenntartás [J]):
+- A T2 házas szövegei a D-044-hez igazítva (fokozatnevek, a Unique kiállítása [NY] – ezt a D-045 zárta –, a szerszámzat és a Kunyhó-fenntartás [J]):
   `ITEMS_ECONOMY.md` (SH 9/1–4.).
 - A négy házfokozat neve a `WORLD.md` szójegyzékében, a D-044-gyel egyezően (fiókonként egy ház).
+- A D-045 átvezetése (Q-017, Q-018, lakótárs): GDD, SH 0., 2.5, 2.6, 3.4, 5.9, 6., 7., 9., 10., 12.; TECH 9. fejléc, 9.0, 9.2.1, 9.2.6, 9.4.4, 9.5,
+  9.8, 9.9; UI 0., 4.; `ITEMS_ECONOMY.md` fejléc, 0., 3.3.5, 9.; `CHARACTER.md` 7.2. A TECH 9.8/23. (lakótárs) és a „fiókonként egy
+  aktív lakhely” / `parked` javaslat: elvetve (D-045).
 
 ## Ismert kockázatok és megjegyzések
 - Részletesen: `docs/reports/M1/M1_REPORT.md` 9. pont.

@@ -333,7 +333,7 @@ más realm, más mesterségpáros, „friss kezdés” élménye.
 | Unique | karakter (max 1), az inaktivitás is karakterre (T2 3.3) | parkoltatás ellen |
 | Címek, Szerverkrónika-bejegyzések | karakter (a tett a karakteré); a *cím-gyűjtemény* fiókszintű kijelzése nem | pillér 8 |
 | Hírnév, frakció-jelvények | karakter | kötött jelvények (T2 5.1) |
-| Ház | **fiók** (D-044 szerint frissítve, 2026-11-30): fiókonként 1 ház, a fiók minden karaktere használja; realmenként értendő [J] | `SOCIAL_HOUSING.md` 2.5; a D-040 (a karakterhely semleges) így teljesül |
+| Ház | **fiók, realmenként 1 (D-044, D-045)** (D-045 szerint frissítve, 2026-11-30): a fiók minden karaktere használja; lakótárs nincs | `SOCIAL_HOUSING.md` 2.5; a D-040 (a karakterhely semleges) így teljesül |
 | Beállítások (billentyűk, UI) | fiók | Nakama storage (T3 4.1) |
 
 ## 8. Döntésre vár (CD)

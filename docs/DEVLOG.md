@@ -3,6 +3,22 @@
 > **Tulajdonos:** Technical Writer. A legújabb bejegyzés kerül felülre.
 > Formátum: `## YYYY-MM-DD – <cím>`, utána: ki, mit, melyik commitban, milyen ellenőrzéssel.
 
+## 2026-11-30 – D-045: a Unique szellemváltozata, realmenként 1 ház, nincs lakótárs
+
+**Végezte:** Technical Writer (rögzítés és átvezetés a koordinátor felhatalmazásával, a CD 2026-11-30-i szövege alapján; az alap:
+`3ad0a0b`; a commit hash-e a git logban).
+
+- **D-045:** (1) Q-017: a házban a Unique **szellemváltozata** állítható ki (statok nélkül, nem használható, nem átadható), a valódi
+  tárgy a hordozónál marad, ugyanúgy használható (D-040 változatlan); (2) Q-018: **realmenként (szerverenként) 1 ház**,
+  `UNIQUE (realm_id, account_id)`; (3) **nincs lakótárs**: a T7 2.5 javaslata, a TECH 9.8/23. és a „fiókonként egy aktív lakhely” /
+  `parked` változat elvetve.
+- Javaslat maradt [J]: a szellemváltozat sorsa a Unique visszatérésekor (az egykori hordozó árnyékmásolataként, krónikalappal), az
+  egységes elnevezés (szellemváltozat), a TECH 9.2.6 adatvázlata, és a céhház trófeaterme [ellenőrizendő].
+- Dokumentáció: `GDD.md` (D-045, a D-044 (7) jelölése, Q-017 – Q-020, változásnapló), `PROJECT_STATUS.md`, `SOCIAL_HOUSING.md`,
+  `TECH_ARCHITECTURE.md` 9., `ITEMS_ECONOMY.md`, `UI_UX.md`, `CHARACTER.md` 7.2; minden tervdokumentumbeli módosítás
+  „(D-045 szerint frissítve, 2026-11-30)” jelölést kapott.
+- Ellenőrzés: `bash tools/ci/run_all_checks.sh`.
+
 ## 2026-11-30 – Tervezés: T7 3. változat és D-044 (saját ház), a házak technikai terve, T8 és T9 kész
 
 **Végezte:** World Designer (`SOCIAL_HOUSING.md` 3. változat, `70cb422`), Lead Programmer (`TECH_ARCHITECTURE.md` 9., `50e9869`),

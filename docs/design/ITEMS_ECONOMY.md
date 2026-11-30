@@ -12,7 +12,8 @@
 > semleges), a többi javaslat irányként (D-043). A döntési tábla: 9. pont.
 > **Házak:** (D-044 szerint frissítve, 2026-11-30) a házakról a `SOCIAL_HOUSING.md` (T7) szól: **fiókonként 1 ház**, Vándorkamra → Kunyhó → Ház →
 > Udvarház, ingyenes Vándorkamra, a városi műhely azonos alapfunkciója (D-044). Az e dokumentumban szereplő házas számok és a
-> műhely-szerszámzat házhoz kötése **[J]**, a Unique házban való kiállítása **nyitott kérdés [NY]** (T7 10. pont).
+> műhely-szerszámzat házhoz kötése **[J]**. (D-045 szerint frissítve, 2026-11-30) **Realmenként 1 ház, nincs lakótárs**; a házban
+> a Unique **szellemváltozata** állítható ki, a valódi tárgy a hordozónál marad (D-045, 3.3.5).
 >
 > Minden szám **javaslat**; a végleges értékeket a QA balansztesztje után rögzítjük.
 
@@ -30,7 +31,7 @@
 | Pénznem | 1 kereskedhető arany + kötött hírnév-jelvények; prémium valuta soha (D-032, D-033) | – | 5.1 |
 | Infláció | Mért beáramlás és kivonás (D-032) | **pénzforgalmi modell, konkrét nyelők számokkal, indikátorok, beavatkozási lépcső, szimuláció** | 5.2–5.6 |
 | Fizetős bolt | **Csak kozmetika és karakterhely**, nincs fizetős erő, nincs kényelmi előny, prémium valuta soha (D-033) | tiltólista, véletlen nélküli vásárlás, játékkal szerezhető kozmetika, a karakterhelyek mellékhatásainak kezelése | 6. |
-| Ház (T7) (D-044 szerint frissítve, 2026-11-30) | Fiókonként 1 ház, fokozatok, ingyenes Vándorkamra, büntetés nélküli fenntartás, a városi műhely azonos alapfunkciója (D-044) | a fenntartás összegei és a szerszámzat házhoz kötése [J]; a Unique kiállítása [NY] (T7 3.5, 4.2, 9., 10.) | 4.5, 5.3, 6.6 |
+| Ház (T7) (D-044 szerint frissítve, 2026-11-30) | Fiókonként 1 ház, fokozatok, ingyenes Vándorkamra, büntetés nélküli fenntartás, a városi műhely azonos alapfunkciója (D-044) | a fenntartás összegei és a szerszámzat házhoz kötése [J]; a Unique kiállítása: szellemváltozat, realmenként 1 ház, nincs lakótárs (D-045 szerint frissítve, 2026-11-30) (T7 3.5, 4.2, 6., 9., 10.) | 4.5, 5.3, 6.6 |
 
 **Változások az 1. változathoz képest:** a CD által eldöntött kérdések változat-összehasonlító táblázatait egy-egy sorra rövidítettük
 („elfogadva: …, elvetve: …”). A 3.3, 4.3, 4.7, 5.2–5.6 és 6. fejezet új. Az 5.8 (régi bolt-táblázat) helyére a 6. fejezet lépett:
@@ -261,7 +262,7 @@ napon az ereklye visszakerül hozzá „hordozott” állapotba, a számláló 0
 
 | Védelem | Szabály |
 |---|---|
-| Nem mozdítható | A Unique **nem** cserélhető, nem postázható, nem tehető piacra vagy céhbankba, nem dobható el, nem szedhető szét, nem semmisíthető meg. A karakter saját bankjába tehető. (D-044 szerint frissítve, 2026-11-30) **A házban vagy céhházban való kiállítás nyitott kérdés [NY]** (CD, 2026-11-30): nem döntés, a tervek nem számolnak vele; a lehetőségeket és a javaslatot a `SOCIAL_HOUSING.md` 10. pont 11. kérdése tartalmazza |
+| Nem mozdítható | A Unique **nem** cserélhető, nem postázható, nem tehető piacra vagy céhbankba, nem dobható el, nem szedhető szét, nem semmisíthető meg. A karakter saját bankjába tehető. (D-044 szerint frissítve, 2026-11-30) (D-045 szerint frissítve, 2026-11-30) **Kiállítás a házban: csak a szellemváltozata** (D-045): statok nélküli, nem használható, nem átadható kiállítási másolat, a valódi tárgy közben a hordozónál marad, és ugyanúgy viselhető és használható; a tárgy tehát nem mozdul, és ez a védelem érintetlen. A fogalom a 3.3.7 statok nélküli **árnyékmásolatához** kapcsolódik; a visszatéréskor a kiállított szellemváltozat az egykori hordozó árnyékmásolataként maradhat [J] (`SOCIAL_HOUSING.md` 6., 12.). A céhházra: [J] ugyanez [ellenőrizendő] |
 | Egyetlen önkéntes kiút | **Lemondás** az Örökmécsesnél: kétlépcsős megerősítés (beírandó ereklyenév), majd **24 óra visszagondolási idő**, ami alatt a hordozó visszavonhatja. A krónikába „átadta a lángot” bejegyzés kerül |
 | Biztonsági zár | Ha a fiókon **72 órán belül** biztonsági esemény volt (új eszközről belépés, jelszó- vagy e-mail-csere, 2FA kikapcsolása), a lemondás, a pihentetés indítása és az örökségátadás (D-040 szerint frissítve, 2026-11-30: örökségátadás nincs, a Unique nem adható át) **le van zárva**. Bekapcsolt 2FA esetén a lemondás 2FA-kódot kér |
 | Helyreállítás (rollback-szabály) | Ha egy feltörés vagy támogatási hiba miatt került ki az ereklye, a támogatás **30 napon belül** visszaállíthatja. A visszaállítás **nem** adatbázis-visszagörgetés, hanem egy új, ellentételező átmenet saját `tx_id`-vel (`unique_custody`, 3.3.9). A krónika csak hozzáfűzhető: az eredeti bejegyzés mellé „visszavonva: fiókvédelmi helyreállítás” bejegyzés kerül, és a nyilvános nézet elrejti a visszavont sort |
@@ -913,7 +914,7 @@ Csak az új, valóban nyitott kérdések; minden más javaslat a CD vétójáig 
 | 3 | Örökségátadás: átadhatja-e a hordozó az ereklyét egy céhtársának? | nem / igen, szigorúan | **Igen, de csak** évente 1×, legalább 30 napja hordozott ereklyével, céhtársnak, akinek fiókja ≥ 30 napos és nincs Unique-ja; 72 órás várakozás, biztonsági zár, nyilvános krónika-bejegyzés. (Ha a CD nem kéri, az indulásnál kimaradhat.) | **Eldöntve: D-040 – nem:** a Unique nem adható át |
 | 4 | E-mail értesítés az ereklye halványulásáról (3.3.3) | csak játékon belül / **opt-in e-mail EU-s levelezőszolgáltatóval** | **Opt-in e-mail**; ez új külső szolgáltatás (adatfeldolgozási szerződéssel), ezért CD-jóváhagyás kell | Nyitott: új külső szolgáltatás, külön CD-jóváhagyás kell (AGENT_RULES 3.) [ellenőrizendő] |
 | 5 | Dinamikus eladási adó (5.5) | **automatikus heti lépés 4–8% között, előre bejelentve** / csak kézi hangolás | **Automatikus**, szűk sávban, kikapcsolható adatkapcsolóval | Irányként elfogadva: D-043 |
-| 6 | (D-044 szerint frissítve, 2026-11-30) A ház gazdasági szabályai (T7) | – | a fenntartás összegei, a hordozható szerszámzat és a padbér, a Unique kiállítása | **Eldöntve: D-044** (fiókonként 1 ház, fokozatok, büntetés nélküli fenntartás, azonos városi alapfunkció); a többi nyitott: `SOCIAL_HOUSING.md` 10. pont |
+| 6 | (D-044 szerint frissítve, 2026-11-30) A ház gazdasági szabályai (T7) | – | a fenntartás összegei, a hordozható szerszámzat és a padbér, a Unique kiállítása | **Eldöntve: D-044** (fiókonként 1 ház, fokozatok, büntetés nélküli fenntartás, azonos városi alapfunkció) és **D-045** (D-045 szerint frissítve, 2026-11-30: realmenként 1 ház, nincs lakótárs, a Unique szellemváltozata kiállítható); a többi nyitott: `SOCIAL_HOUSING.md` 10. pont |
 
 ## 10. Új fogalmak (javaslat – a CD döntése után kerülnek a `WORLD.md` szójegyzékébe)
 

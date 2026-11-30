@@ -9,7 +9,7 @@
 > karakterenként 2, fiókonként 3, Mélyülő 1–10. **Ház (D-044, CD 2026-11-30):** külön instance, a világban egy kapu vezet hozzá
 > (kívülről a homlokzat, a név és a címer látszik), **fiókonként 1 ház**, amelyet a fiók minden karaktere használhat. A fokozatok
 > (Vándorkamra → Kunyhó → Ház → Udvarház) méretkategóriája kötött, a belső elrendezés szabad. A Vándorkamrában mind a 8 mesterségnek saját,
-> 4 állapotú munkaállomása van. A városi műhely ugyanazt az alapfunkciót adja. A céhház külön rendszer. A Unique kiállítása nyitott kérdés.
+> 4 állapotú munkaállomása van. A városi műhely ugyanazt az alapfunkciót adja. A céhház külön rendszer. (D-045 szerint frissítve, 2026-11-30) Realmenként 1 ház, lakótárs nincs; a Unique szellemváltozatként állítható ki, a valódi tárgy a hordozónál marad (D-045).
 > **Kapcsolódó:** `ART_BIBLE.md`, `ARCHITECTURE.md` 7., `PROGRESSION.md`, `CHARACTER.md` (3.3, 4.3, 7.2), `COMBAT_PVP.md` (2.3, 4.,
 > 6.), `CONTENT.md` (2.2, 3.3, 4.), `ITEMS_ECONOMY.md` (2., 3.3, 4.3, 5.8), `SOCIAL_HOUSING.md` (3. változat: 2., 4–6., 8.), `TECH_ARCHITECTURE.md` 9. (ház), `ART_AUDIO.md` (4.3, 6.).
 > A mostani HUD: `game/scripts/ui/hud.gd`, `hud_bar.gd`, `hud_pixel_font.gd`, `world/dialogue_box.gd`.
@@ -377,7 +377,7 @@ mobilbarátság nem cél (bőven használunk lebegtetést és jobb gombot).
 | Rétegek | rétegezett dekoráció (D-044), javaslat: 8 réteg (SOCIAL 5.2: padló, fal, padlódísz, bútor, felület, fali, mennyezeti, kültéri); kapcsolók: „csak az aktív réteg szerkeszthető”, a többi elhalványul (2×2 dither). Szám-billentyűk: 1–8 |
 | Interaktív bútorok | az elhelyezett szék, ágy, ajtó, kandalló, tároló és munkaállomás interakcióját (pl. ajtójog) az info-sor „Beállítások” gombja nyitja |
 | Munkaállomások | mind a 8 mesterség alapállomása megvan (SOCIAL 4.1, 4.3); az állapot (tétlen, dolgozik, kész, hideg; TECH 9.4.1) a katalógusban és az alaprajzon is ikonnal látszik. A **fejlett műhely** a fiók mesterfokaiból épül, legfeljebb 3 (SOCIAL 4.4, TECH 9.4.3), és külön „Műhely” fület kap. Ugyanaz a munkaállomás-UI nyílik, mint a városban (3.) |
-| Unique-kiállítás | **nyitott CD-kérdés** (SOCIAL 6., 10/11.): a UI-ban nincs rá végleges hely; ha a döntés megszületik, egy „kiállító” bútorkategóriaként illeszthető be |
+| Unique-kiállítás | (D-045 szerint frissítve, 2026-11-30) a Unique **szellemváltozatként** állítható ki (D-045; SOCIAL 6., TECH 9.2.6): a „kiállító” bútorkategória foglalatába kerül, áttetsző effekttel; a valódi tárgy a hordozónál marad, ezért a kiállítás nem veszi el a felszerelésből. A pontos UI-elemek javaslatok |
 | Rács és finom eltolás | a lenyomat a 32 px-es cellához tapad (zöld ✓ vagy piros × sraffozás); a sprite a nyilakkal 1 px-enként, Shift+nyíllal 4 px-enként tolható ±16 px-ig (a tartomány adat, SOCIAL 5.1, TECH 9.3.5); a G-vel ki-be kapcsolható a rács |
 | Forgatás | R: 4 irány (irányos bútor) · T: tükrözés (szimmetrikus bútor) · szabad szög nincs (D-009) |
 | Foglalatok | felületi vagy fali tárgy tartásakor a szabad foglalatok ◇ jellel kigyulladnak |

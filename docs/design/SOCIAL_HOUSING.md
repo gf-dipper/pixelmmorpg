@@ -11,7 +11,8 @@
 > **Párdokumentumok:** `ITEMS_ECONOMY.md` (T2: mesterségek, mesterágak, mesterjel, nyelők, bolt), `TECH_ARCHITECTURE.md` (T3: 3.5
 > instance, 4.2 `house` tábla), `ART_AUDIO.md` (T9: PixelLab-pipeline 1., F-002 próba), `WORLD_LORE.md` (T1), `CONTENT.md` (T6),
 > `CHARACTER.md` (T4), `ART_BIBLE.md` (7.6).
-> **Utolsó frissítés:** 2026-11-30 (3. változat: D-044, a CD módosításával: fiókonként 1 ház)
+> **Utolsó frissítés:** 2026-11-30 (3. változat: D-044, a CD módosításával: fiókonként 1 ház; D-045 szerint frissítve, 2026-11-30:
+> realmenként 1 ház, nincs lakótárs, a Unique szellemváltozata kiállítható)
 >
 > **Jelölés (az egész dokumentumban):**
 > **[D]** = végleges döntés. Jelölés nélkül a **D-044**-re utal (a CD 2026-11-30-i housing-szövege); a korábbi döntéseknél az
@@ -49,6 +50,11 @@
 az ingyenes Vándorkamra is fiókonként jár; a fiók minden karaktere beléphet a házba és használhatja a munkaállomásokat; a
 fejlett műhely a **fiók** mesterfokaihoz igazodik (D-040: fiókonként legfeljebb 3); a D-040-nel való ütközés megszűnt.
 
+**A CD döntése a nyitott kérdésekről (2026-11-30, szó szerint; GDD D-045):** „Q-017 – a Unique tárgyak kiállítása a házban: … ki
+lehessen a szellemváltozatot, a tényleg közben nálad maradhat / Q-018 – fiókonként összesen 1 ház, vagy szerverenként 1?
+szerverenként / lakótárs – ne legyen lakótárs”. Vagyis: a Unique **szellemváltozata** kiállítható, a valódi tárgy a hordozónál
+marad (6.); **realmenként 1 ház** (2.5); **nincs lakótárs** (2.5). (D-045 szerint frissítve, 2026-11-30)
+
 **A CD eredeti kérése (2026-11-30), amelyből a T7 indult:** „a saját házakat hogy lehetne a legjobban megoldani? a saját
 mesterségeket mindig lehessen a saját házban is művelni és legyen is látványa, saját házat is minél jobban lehessen szerkeszteni”.
 Ebből lett a három követelmény: **(K1)** minden mesterség művelhető a saját házban, **(K2)** látványosan, **(K3)** a ház a lehető
@@ -59,14 +65,14 @@ legszabadabban szerkeszthető.
 | Téma | [D] Végleges (D-044, ha nincs más jelölve) | [J] Javaslat | [NY] Nyitott | Fejezet |
 |---|---|---|---|---|
 | Elhelyezés | A ház **különálló instance**; a világban látogatható **kapuk és bejáratok** vezetnek hozzá; a **homlokzat, a név és a címer** kívül is megjelenhet; nem lesz kizárólag közös utcás, fizikai házrendszer | lakónegyedek mint kapuhelyek és hangulat, NPC-háztartásokkal; néző szerinti homlokzat-helyek; Vándorkamra-ajtó minden fogadóban | – | 2.1–2.4 |
-| Tulajdon | **Fiókonként 1 ház**; a fiók minden karaktere belép és használja a munkaállomásokat | a ház realmenként értendő; minden saját karakter tulajdonosi joggal; a név és a címer a házé, mellette opcionális képviselő karakter; csak a kijelölt karakterek trófeái látszanak; lakótárs; a házban nincs harc | realmenként vagy fiókonként összesen 1 ház (10/2.) | 2.5 |
+| Tulajdon | **Fiókonként 1 ház**; a fiók minden karaktere belép és használja a munkaállomásokat; **realmenként 1 ház, nincs lakótárs** [D · D-045] (D-045 szerint frissítve, 2026-11-30) | minden saját karakter tulajdonosi joggal; a név és a címer a házé, mellette opcionális képviselő karakter; csak a kijelölt karakterek trófeái látszanak; a házban nincs harc | – | 2.5 |
 | Fokozatok | **Vándorkamra → Kunyhó → Ház → Udvarház**; az ingyenes Vándorkamra (fiókonként); előre meghatározott **méretkategóriák** | belső méretek, keretek, modulok a fokozaton belül, kaláka, megszerzés | – | 3.1–3.3 |
 | Fenntartás | elmaradása **nem okoz adósságot és tárgyvesztést**; **elhanyagolt** és **alvó** állapot | 2 és 8 hét; „az alvó ház sosem rosszabb a Vándorkamránál”; összegek 60/300/600 | a fenntartás összegei (10/5.) | 3.4–3.5 |
 | Mesterség otthon | **mind a 8 mesterség a Vándorkamrában**; mindegyiknek **saját interaktív munkaállomása**; a **városi műhely azonos alapfunkciót** ad; **4 állapot**: tétlen, dolgozik, kész, hideg | állapot-kiváltók, kompakt Vándorkamra-állomások, gyűjtő mesterségek otthon, hozamplafon | hordozható szerszámzat és padbér (10/6.); saját házbónusz (10/7., javaslat: nincs) | 4.1–4.3, 4.5–4.7 |
 | Fejlett műhely | a **mesterfokú mesterség fejlettebb, személyre szabható műhelyt** kap, a többi teljes értékű marad; a fiókszintű ház miatt a fiók mesterfokaihoz igazodik, **legfeljebb 3** (D-040 + D-044) | mesterségenként egy műhely, műhelygazda-karakter, variánsok, díszítés, mesterjel, bővülő látvány; gazdasági előny nélkül | a fejlett műhely pontos tartalma (10/4.) | 4.4 |
 | Szerkesztés | **32 px-es rács, finom pixeleltolás, forgatás és tükrözés, rétegezett dekoráció, festés, fény és napszak, kert, interaktív bútorok, megosztható sablonok, 50 lépéses visszavonás**; a méret kategóriához kötött, a belső elrendezés szabad | ±16 px alapérték (a tartomány adat), 8 réteg, szabad belső falak a kategória keretén belül, szerveroldali vázlat egy tranzakciós mentéssel, látogatói mód | a „forgatás” értelmezése: 90°-os, előre rajzolt irányok (10/9.) | 5.1–5.6 |
 | Grafika | cél: **200 bútor és 5 regionális építőkészlet**; előtte **mintacsomag**: 30–40 bútor, 1 teljes ház, mind a 8 munkaállomás, 1 kert, PixelLab MCP + Godot validálással | a mintacsomag tételes listája, sorrendje és elfogadási feltételei; gyártás a PixelLab-előfizetés után | bolti díszítő témák aránya (10/8.) | 5.7–5.8 |
-| Trófeák | – | karakterhez kötött trófeák a fiók házában, karakterfalakon | **a Unique kiállítása a házban (10/11.)** | 6. |
+| Trófeák | a Unique **szellemváltozata** kiállítható, a valódi tárgy a hordozónál marad [D · D-045] (D-045 szerint frissítve, 2026-11-30) | karakterhez kötött trófeák a fiók házában, karakterfalakon; a szellemváltozat sorsa a Unique visszatérésekor; egységes elnevezés | – | 6. |
 | Céhház | a céhház a személyes otthontól **különálló rendszer** | közös építés, céhes rangsorok, vendégjogosultságok, trófeatermek; instance kapukkal a Céhsoron | céhméret és versengés (10/10.) | 7. |
 | Közösség | [D · D-035] nincs céhháború és PvP-zóna | csapat, céh, barátok, chat, hírnév, versengés harc nélkül | – | 8. |
 
@@ -163,9 +169,9 @@ homlokzatok kirakata, hangulat**. Az indulásnál 5 negyed (a D-041 öt régiój
 - **[D]** A fiók **minden karaktere beléphet** a házba, és **használhatja a munkaállomásokat**.
 - **[D · D-040]** A fizetős karakterhely nem ad gazdasági vagy fejlődési előnyt: több karakter **nem** jelent több házat, műhelyt,
   kertet vagy termelőhelyet. A D-040-nel való korábbi ütközés (karakterenkénti ház) ezzel **megszűnt**.
-- **[J] Realmenként egy ház.** A realm saját gazdasággal, Unique-kal és Mesterpecséttel él (TECH 3.1, D-040), és egy realm
-  karaktere nem léphet be egy másik realm zónáiba. Ha a fióknak két realmon vannak karakterei, mindkét realmon egy-egy háza lehet.
-  A másik lehetőség: fiókonként összesen egy ház, és a többi realmon csak Vándorkamra. **[NY]** → 10/2.
+- **[D · D-045] Realmenként (szerverenként) egy ház** (D-045 szerint frissítve, 2026-11-30). A realm saját gazdasággal,
+  Unique-kal és Mesterpecséttel él (TECH 3.1, D-040), és egy realm karaktere nem léphet be egy másik realm zónáiba. Ha a fióknak két
+  realmon vannak karakterei, mindkét realmon egy-egy háza lehet. Kulcs: `UNIQUE (realm_id, account_id)` (TECH 9.2.1).
 - **[J] Jogok a saját karakterek között:** minden saját karakter tulajdonosi jogú (szerkesztés, fenntartás, tároló, munkaállomás).
   Külön „ki mit szerkeszthet” beállítás nincs, mert ugyanaz a játékos.
 - **[J] Név és címer: a házé, azaz fiókszintű.** A ház nevét és címerét a tulajdonos választja; a címer adatelemekből áll
@@ -177,9 +183,8 @@ homlokzatok kirakata, hangulat**. Az indulásnál 5 negyed (a D-041 öt régiój
   tulajdonos **kijelöli**, mely saját karakterei jelenhetnek meg a házban (alapértelmezés: csak a képviselő karakter). A vendég
   csak a kijelölt karakterek falait és trófeáit látja; a többi karakter fala csak a fiók saját karaktereinek látszik.
 - **[J] Mesterjel a házban:** a fejlett műhelyen a **műhelygazda** karakter mesterjele látszik (4.4).
-- **[J] Közös otthon (lakótárs):** két fiók összeköltözhet (egy ház, két tulajdonos-fiók, közös fenntartás). Ettől **egyik sem kap**
-  több termelőhelyet vagy fejlett műhelyet: a lakótárs a saját házát alvó állapotba teszi (3.4), és a házban a két fiók mesterfokai
-  közül legfeljebb 3 kap fejlett műhelyt.
+- **[D · D-045] Nincs lakótárs** (D-045 szerint frissítve, 2026-11-30): két fiók nem költözhet egy házba; a ház egyetlen fióké.
+  A korábbi „közös otthon” javaslat elvetve (2.6).
 
 ### 2.6 A korábbi változatok (történeti kontextus)
 
@@ -191,7 +196,8 @@ A döntés előtti javaslatok, hogy követhető legyen, mi lett belőlük. Egyik
 | E-B: nyílt világú telkek | a házak egy valódi zónában, véges telken | **Elvetve:** telekhiány, szellemváros; a CD kizárta („ne alakítsátok át … fizikai házakká”) |
 | E-C: hibrid – közös utca + instance-belső | régiónként egy lakónegyed-zóna, a homlokzat és az előkert az utcán állt, csak a belső volt instance | **Átalakítva → 2.2–2.3 [J]:** a negyed megmaradt világépítő elemnek (kapu, homlokzat-helyek, hangulat), de a ház nem áll az utcán; az előkert és a kert az instance része |
 | 16 telkes negyed-példány | a lakónegyed csatornaszerű példányokra oszlott, példányonként 16 telekkel és NPC-háztartással a „Kiadó” telkeken | **Elvetve:** telek és negyed-példány nincs; helyette néző szerinti homlokzat-helyek (2.2) |
-| Fiókszintű ház (T7 1. változat) | fiókonként és realmenként 1 ház, karakterszobákkal | **Visszatért → 2.5 [D]:** a CD végül ezt választotta; a realmenkénti értelmezés [J] |
+| Fiókszintű ház (T7 1. változat) | fiókonként és realmenként 1 ház, karakterszobákkal | **Visszatért → 2.5 [D]:** a CD végül ezt választotta; a realmenkénti értelmezés is [D · D-045] (D-045 szerint frissítve, 2026-11-30) |
+| Közös otthon (lakótárs, T7 3. változat) | két fiók egy házban, a lakótárs saját háza alvó (a TECH 9.8/23. szerint `parked`, „fiókonként egy aktív lakhely”) | **Elvetve (D-045):** „ne legyen lakótárs” (D-045 szerint frissítve, 2026-11-30) |
 | Karakterenkénti főotthon (D-044 első szövege) | karakterenként egyetlen főotthon, a D-040 miatt ellensúllyal | **Felülírva:** a CD módosítása szerint fiókonként 1 ház |
 | Átalakítható munkapad | egyetlen pad, amely mind az 5 készítő mesterséget kezeli, állapotváltással | **Elvetve:** a D-044 szerint minden mesterségnek saját munkaállomása van |
 
@@ -256,7 +262,9 @@ céhházhoz is megtartja, 7.)
 **Szabály [J]: az alvó ház sosem rosszabb a Vándorkamránál.** A D-044 szerint mind a 8 mesterség gyakorolható az ingyenes
 Vándorkamrában, ezért a fizetős fokozat elmaradt fenntartása sem veheti el ezt a minimumot.
 
-(A Unique kiállításának kérdése elhanyagolt házban: lásd 6. és 10/11. **[NY]**.)
+(A Unique elhanyagolt vagy alvó házban: a házban csak a **szellemváltozata** állhat, a valódi tárgy a hordozónál van [D · D-045],
+ezért a fenntartási állapot az ereklyét nem érinti; a szellemváltozat a többi trófeához hasonlóan a helyén marad, 6. – D-045 szerint
+frissítve, 2026-11-30.)
 
 ### 3.5 Jelzés a T2 számaihoz [J]
 
@@ -683,7 +691,7 @@ igazságforrás.
 | Kapuk és bejáratok, kilépés a belépés helyén (2.1–2.2) | 9.1.4 |
 | Néző szerinti homlokzat-helyek, homlokzat-kártya (név, címer, képviselő karakter, állapot, cégér, ablakfény) (2.2, 2.5) | 9.1.5 |
 | A lakónegyed és az NPC-háztartás csak zónatartalom; nincs telek és negyed-példány (2.3) | 9.1.6 |
-| **Fiókonként egy ház:** `UNIQUE (realm_id, account_id)` [J]; hogy a realm a kulcs része legyen-e: **[NY]** (10/2.) | 9.2.1, 9.9/1. |
+| **Fiókonként és realmenként egy ház:** `UNIQUE (realm_id, account_id)` [D · D-045]; nincs lakótárs (D-045 szerint frissítve, 2026-11-30) | 9.2.1, 9.9/1. |
 | A bútor tárgy, levéve soha nem vész el; a kötött tárgyat csak az elhelyező karakter veheti le | 9.2.2 |
 | Fenntartási állapot időbélyegből; nincs adósság (3.4) | 9.2.2 |
 | Szerveroldali vázlat, egytranzakciós mentés, 50 lépéses visszavonás inverz parancsokkal (5.6) | 9.3.2–9.3.3 |
@@ -696,7 +704,7 @@ igazságforrás.
 | A céhház külön entitás (7.) | 9.5 |
 | Bútordefiníció, y-sort, munkaállomás-animációk, festés, fény, napszak (5.2, 5.4, 5.7) | 9.6 |
 | A mintacsomag technikai validálása (5.8) | 9.7 |
-| A Unique kiállítása csak bővítési pont **[NY]** (6.) | 9.2.6 |
+| A Unique **szellemváltozatának** kiállítása: csak a `unique_item`-re hivatkozik, a tárgyat nem mozgatja [D · D-045]; a megvalósítás [J] (6.) (D-045 szerint frissítve, 2026-11-30) | 9.2.6 |
 
 **Adatfájlok (tartalom: World Designer, séma: Lead Programmer):** `game/data/housing/furniture.json`, `workstations.json`
 (alap- és kompakt kinézet, 4 állapot, munkahely-cella, munka-mozdulat, a fejlett műhely elemei és szintjei, csak látványmezők),
@@ -710,8 +718,8 @@ karakterek trófeáit látja, hogy az alt karakterek ne lepleződjenek le (TECH 
 
 | Trófea | Honnan | Hol | Szabály |
 |---|---|---|---|
-| **Ereklye-kiállítás** | a hordozó saját Unique-ja | – | **[NY] Nyitott kérdés (CD 7. pont, 10/11.)**; nem döntés, és a tervek nem számolnak vele. Lehetőségek: (a) a Unique házba nem tehető (a T2 3.3.5 mostani szabálya); (b) csak a hordozó, csak kiállításként (nem viselhető közben, nem kölcsönözhető, nem adható át, D-040), a figyelmeztetési lánc és a visszatérés (T2 3.3) ugyanúgy fut, elhanyagolt vagy alvó háznál a hordozó bankjába kerül |
-| **Árnyékmásolat** | előző hordozó (T2 3.3.7) | karakterfal, áttetsző fénnyel | stat nélküli, kötött kozmetika; nem maga a Unique |
+| **Ereklye-kiállítás: a Unique szellemváltozata** (D-045 szerint frissítve, 2026-11-30) | a hordozó saját Unique-ja | karakterfal vagy kiállító (vitrin, talapzat), a hordozó karakteréhez kötve | **[D · D-045]** A házban a Unique **szellemváltozata** állítható ki: statok nélküli, nem használható, nem átadható kiállítási másolat. **A valódi tárgy közben a hordozónál marad**, ugyanúgy viselhető és használható; a tárgy nem kerül a házba, a figyelmeztetési lánc és a visszatérés (T2 3.3) változatlanul fut. A Unique nem adható át (D-040). A láthatóság a kijelölt karakterek szabályát követi (2.5, TECH 9.2.5). **[J]** Ha a Unique visszatér a világba (T2 3.3.7), a kiállított szellemváltozat az **egykori hordozó árnyékmásolataként** marad a helyén, egy krónikalappal („a(z) {ereklye} egykori hordozója”) |
+| **Árnyékmásolat** | előző hordozó (T2 3.3.7) | karakterfal, áttetsző fénnyel | stat nélküli, kötött kozmetika; nem maga a Unique. **[J]** Elnevezés: lásd 12. (szellemváltozat) (D-045 szerint frissítve, 2026-11-30) |
 | **Főnöktrófea** | raid- és Mélyülő-főnökök első karakterenkénti legyőzése | fali vagy talapzat | kötött; **Krónika-fokozaton** aranykeretes változat |
 | **Krónikalap** | minden saját Szerverkrónika-bejegyzés | bekeretezett lap a falon | a szöveg a krónikából generálódik („Az első, aki…”) |
 | **Dérkép-miniatúra** | évados döntő esemény hozzájárulói (T1 8.2) | talapzat | jégszobor kicsiben |
@@ -737,7 +745,7 @@ Nem számít bele a fiókonkénti egy házba, és nem lehet senkinek a háza. **
 | Fokozatok | **Céhterem** (bérelt terem a Céhszövetség-csarnokban, 3 főtől, 7×6 × 2, fenntartás 0) → **Céhház** (800/hét) → **Céhudvar** (1 500–3 000/hét a modulok szerint, T2) |
 | Közös műhely | mind a 8 mesterség munkaállomása, a 4 állapottal; a T2 +3-as céh-bónusza, ha a céhben ≥ 3 különböző ágcsúcs van. Minden állomás mutatja, ki dolgozott rajta utoljára |
 | **Közös építés** | **céh-kaláka**: fokozat, modul és **céh-mesterremek** (óriáslámpás, harang, kőkert, kovácsolt kapu) hetekig tartó, anyagigényes építése; a hozzájárulók neve a projekt tábláján, a kész projekt krónika-bejegyzést kap |
-| **Trófeaterem** | raid-elsőségek (Krónika-fokozat, fix 8 fő), Mélyülő-elsőségek, évados hozzájárulás, céhzászló (Szabó), céhpecsét (Ékszerész), a tagok trófeái. A tagok ereklyéinek kiállítása: **[NY]** (10/11.) |
+| **Trófeaterem** | raid-elsőségek (Krónika-fokozat, fix 8 fő), Mélyülő-elsőségek, évados hozzájárulás, céhzászló (Szabó), céhpecsét (Ékszerész), a tagok trófeái. A tagok ereklyéinek kiállítása: a D-045 a házról szól; a céhházra **[J]** ugyanez a szabály (csak a szellemváltozat, a valódi tárgy a hordozónál) [ellenőrizendő: a CD szövege a céhházra nem tér ki] (D-045 szerint frissítve, 2026-11-30) |
 | **Vendégjogosultságok** | vendégszintek a céhen kívülieknek: **látogató** (csak a nyitott termek), **vendégmester** (a közös műhely használata a céh meghívására, pl. szövetséges céh mesterembere), **szövetséges** (a szövetség tagjai, 8.2); időkorlátos meghívó, napló |
 | Céhbank | rekeszek rangonkénti jogokkal, napi kivételi limittel, teljes naplóval |
 | Fenntartás | a céhbankból; a tagi hozzájárulás önkéntes. Elhanyagolás: mint a háznál (3.4), semmi nem vész el; a céh megszűnésekor a tárgyak a betevőkhöz kerülnek vissza postán |
@@ -820,12 +828,12 @@ jár: céh alapításáért, Céhudvar elkészültéért, céh-mesterremekért, 
 
 | # | Mi | Hol | Teendő |
 |---|---|---|---|
-| 1 | A Unique házban való kiállítása **[NY]** (CD 7.). A T2 3.3.5 eddig „nem tehető házba”-ként írta, a T7 korábban kiállítást javasolt | `ITEMS_ECONOMY.md` 3.3.5 | **Kész (2026-11-30):** a T2 szövege [NY]-ként, a 10/11. pontra hivatkozva |
+| 1 | A Unique házban való kiállítása **[NY]** (CD 7.). A T2 3.3.5 eddig „nem tehető házba”-ként írta, a T7 korábban kiállítást javasolt | `ITEMS_ECONOMY.md` 3.3.5 | **Kész (2026-11-30):** a T2 szövege [NY]-ként, a 10/11. pontra hivatkozva. **Eldöntve: D-045** – a T2 3.3.5 a szellemváltozatra hivatkozik (D-045 szerint frissítve, 2026-11-30) |
 | 2 | A szerszámzat-bónusz (0/5/10) a T2-ben házhoz/céhházhoz kötött; itt hordozható, városi padbérrel (4.2). A D-044 („a városi műhely ugyanazokat az alapfunkciókat”) a hordozhatóság irányába mutat, de a bónusz sorsa nyitott | `ITEMS_ECONOMY.md` 4.5, 4.7.3, 10. | **Kész:** a T2-ben [J]-ként jelölve; CD-döntés: 10/6. |
 | 3 | Kunyhó-fenntartás 120 helyett 60 (3.5) | `ITEMS_ECONOMY.md` 5.3, 8. | **Kész:** a T2-ben [J]-ként jelölve; CD-döntés: 10/5., QA-szimuláció |
 | 4 | A T2 „kis ház / közepes / nagy” elnevezése a D-044 fokozataira cserélve; a Vándorkamra ingyenes | `ITEMS_ECONOMY.md` 5.3 | **Kész** |
 | 5 | A T5 még céhháborút és ostromot említ; a D-035 ezt elvetette | `COMBAT_PVP.md` 5.1–5.3, 9. | TW/LP: „felváltva: D-035” jelölés (PROJECT_STATUS A-9) |
-| 6 | A T4 7.2 „Ház: a T7 dönti el” | `CHARACTER.md` 7.2 | **Kész:** „fiók (D-044), realmenként [J]” |
+| 6 | A T4 7.2 „Ház: a T7 dönti el” | `CHARACTER.md` 7.2 | **Kész:** „fiók, realmenként 1 (D-044, D-045)” (D-045 szerint frissítve, 2026-11-30) |
 | 7 | A T3 4.2 `house` táblájában `owner_kind` (karakter/céh) állt; a D-044 szerint a ház a fióké, a céhház külön | `TECH_ARCHITECTURE.md` 3.5, 4.2 | **Kész (LP, 50e9869):** javítva, a részletek a TECH 9.-ben |
 | 8 | A „forgatás” (D-044, 4. pont) itt 90°-os, előre rajzolt irányokként értelmezve, mert a szabad szögű forgatás a D-009 (pixel-perfect) ellen menne | 5.1 | CD-megerősítés: 10/9. |
 | 9 | A fejlécben korábban CD-pontosításként szereplő „több karakter nem jelent több házat” a D-044 első szövegével (karakterenkénti főotthon) ütközött; a CD módosítása (fiókonként 1 ház) ezt feloldotta | 2.5 | nincs teendő |
@@ -854,8 +862,8 @@ jár: céh alapításáért, Céhudvar elkészültéért, céh-mesterremekért, 
 | # | Kérdés | Lehetőségek | Javaslat [J] |
 |---|---|---|---|
 | 1 | ~~A D-040 ütközésének ellensúlya (karakterenkénti ház, több karakter = több termelőhely)~~ | – | **Tárgytalan:** a CD módosítása szerint fiókonként 1 ház; a hozam a fiók egy házához tartozik (4.6) |
-| 2 | **Az 1 ház realmenként vagy fiókonként összesen értendő?** (2.5) | **realmenként 1** / fiókonként összesen 1, a többi realmon csak Vándorkamra | **Realmenként 1:** a realm saját gazdaságú közösség (TECH 3.1), a Mesterpecsét és a Unique is realmenként számít (D-040); más realm karaktere úgysem lép be a házba. Technikailag `UNIQUE (realm_id, account_id)`; az LP ugyanezt javasolja (TECH 9.9/1.) |
-| 3 | Lakótárs: összeköltözhet-e két fiók egy házba? (2.5) | nem / **igen, a termelőhely és a fejlett műhely összevonásával** | **igen**, a lakótárs saját háza alvó; legfeljebb 3 fejlett műhely a házban |
+| 2 | ~~**Az 1 ház realmenként vagy fiókonként összesen értendő?** (2.5)~~ | realmenként 1 / fiókonként összesen 1, a többi realmon csak Vándorkamra | **Eldöntve: D-045** – realmenként (szerverenként) 1, `UNIQUE (realm_id, account_id)` (TECH 9.9/1.) (D-045 szerint frissítve, 2026-11-30) |
+| 3 | ~~Lakótárs: összeköltözhet-e két fiók egy házba? (2.5)~~ | nem / igen, a termelőhely és a fejlett műhely összevonásával | **Eldöntve: D-045** – nincs lakótárs; a javaslat („igen”) elvetve (D-045 szerint frissítve, 2026-11-30) |
 | 4 | **A fejlett műhely tartalma** (4.4) | csak látvány / **látvány + szociális funkciók** / gazdasági bónusz | **látvány + szociális funkciók:** többelemes, szabadon elrendezhető műhely, 3 variáns, díszítés, mesterjel, Mester → Ágcsúcs → Hírnév szintek, munkadarab-állvány; „Rendelj tőlem”, javítópad, házi inas. **Gazdasági bónusz nincs** (D-023) |
 | 5 | **A fenntartás összegei** (3.5) | T2: 120/300/600 / **60/300/600** | **Vándorkamra 0, Kunyhó 60, Ház 300, Udvarház 600**; QA-szabály: a kunyhó a II. sávú alkalmi játékos heti bevételének ≤ 25%-a; elhanyagolt 2 hét, alvó 8 hét után |
 | 6 | **Hordozható szerszámzat és padbér** (4.2) | a szerszámzat-bónusz csak házban (T2 mostani szövege) / **hordozható szerszámzat, városi padbérrel** / a műhely-tag megszűnik | **hordozható, padbérrel:** a ház kényelem és látvány, nem gazdasági kényszer (D-023), és így teljesül a D-044 „azonos alapfunkció” szabálya |
@@ -863,7 +871,7 @@ jár: céh alapításáért, Céhudvar elkészültéért, céh-mesterremekért, 
 | 8 | **Bolti díszítő témák** (5.7) | **csak dísz-témák, a díszkatalógus legfeljebb 20–40%-a** / semmi házas a boltban | **csak dísz-témák**, legalább 60% csak játékból (T2 6.5), minden bolti kollekcióhoz játékból szerezhető darab; munkaállomás, fejlett műhely, trófea, tároló, modul, fokozat soha (D-033) |
 | 9 | A „forgatás” értelmezése (5.1) | **90°-os, előre rajzolt irányok + tükrözés** / szabad szögű forgatás | **90°-os irányok**: a szabad szög a pixel-perfect renderelést (D-009) sértené |
 | 10 | **Céhméret és versengés** (7., 8.2, 8.6) | **3 fős alapítás, 100 fő (mérés után 200), nem harci versengés-csomag** / nagyobb küszöb, kisebb méret | **a javaslat:** 3 fő, Céhterem ingyen, versengés raid-elsőséggel, Mélyülővel, építéssel, adománnyal, mesterséggel (D-035) |
-| 11 | **A Unique tárgy kiállítása a házban és a céhházban** (6., CD 7.) | (a) nem tehető házba (T2 3.3.5) / (b) csak a hordozó, csak kiállításként, kölcsönzés nélkül | **(b)**, mert a pillér 7 és 8 látványa a házban élne, és a D-040 (nem adható át) érintetlen marad. **Nyitott: amíg a CD nem dönt, egyik sem érvényes, és a tervek nem számolnak vele** |
+| 11 | ~~**A Unique tárgy kiállítása a házban és a céhházban** (6., CD 7.)~~ | (a) nem tehető házba (T2 3.3.5) / (b) csak a hordozó, csak kiállításként, kölcsönzés nélkül | **Eldöntve: D-045** – a házban a Unique **szellemváltozata** állítható ki, a valódi tárgy közben a hordozónál marad, ugyanúgy használható (6.). A céhház trófeaterme: [J] ugyanez [ellenőrizendő] (7.) (D-045 szerint frissítve, 2026-11-30) |
 
 ## 11. Átadások
 
@@ -909,6 +917,7 @@ A D-044 által elfogadott nevek bekerültek a `WORLD.md` szójegyzékébe; a tö
 | Dérkő-telér, gombapince, szénboksa | Rimestone vein, mushroom cellar, charcoal clamp | Házi gyűjtőmodulok (4.6) | [J] |
 | Mintadarab | Display replica | Stat nélküli kiállítási másolat (4.7) | [J] |
 | Krónikalap, Krónikafal, karakterfal | Chronicle page, Chronicle wall, character wall | Trófeák és kiállítóhelyek (6.) | [J] |
+| Szellemváltozat | Ghost replica [J] | A Unique statok nélküli, nem használható, nem átadható kiállítási másolata a házban; a valódi tárgy a hordozónál marad (6.). **[J] Egységes elnevezés:** a T2 3.3.7 „árnyékmásolata” (az egykori hordozó stat nélküli másolata) ugyanennek a másolatnak az „egykori hordozó” állapota; javaslat, hogy minden dokumentum a CD szavát, a **szellemváltozatot** használja, az „árnyékmásolat” pedig ennek a régi neve legyen (a T2 gazdája nevezze át) (D-045 szerint frissítve, 2026-11-30) | **[D] D-045** (a fogalom); az elnevezés egységesítése [J] |
 | Céh-mesterremek | Guild masterwork | Közös, hetekig épülő kozmetikai projekt (7.) | [J] |
 | Házak tablója, Vendégszeretet | House Board, Hospitality | Látogatói lámpások alapján heti lista és hírnév (8.5) | [J] |
 | Vándortűz, Vándorkísérő | Wayfire, Wayguide | Kezdő chatcsatorna és mentorcím (8.4–8.5) | [J] |
