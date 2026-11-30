@@ -65,7 +65,7 @@ Q-014 (D-037). A Q-015 nem CD-döntésre, hanem tesztre vár (lásd lent).
 ### T7 – házak és közösség (SH 10.)
 | # | Kérdés | Javaslat | Forrás |
 |---|---|---|---|
-| ~~Q-017~~ | ~~A Unique kiállítása a házban~~ | **Eldöntve: D-045** – a Unique **szellemváltozata** kiállítható (statok nélkül, nem használható, nem átadható), a valódi tárgy a hordozónál marad. Maradék [J]: a szellemváltozat sorsa a Unique visszatérésekor; a céhház trófeatermére a CD szövege nem tér ki, a javaslat ugyanez a szabály [ellenőrizendő] | SH 6., 7., 10/11.; TECH 9.2.6; `ITEMS_ECONOMY.md` 3.3.5, 3.3.7 |
+| ~~Q-017~~ | ~~A Unique kiállítása a házban~~ | **Eldöntve: D-045** – a Unique **szellemváltozata** kiállítható (statok nélkül, nem használható, nem átadható), a valódi tárgy a hordozónál marad. A maradék két javaslat **elfogadva: D-046** (a céhház trófeatermében is csak szellemváltozat; visszatéréskor az egykori hordozó emlékeként marad) | SH 6., 7., 10/11.; TECH 9.2.6; `ITEMS_ECONOMY.md` 3.3.5, 3.3.7 |
 | ~~Q-018~~ | ~~Az 1 ház realmenként vagy fiókonként összesen értendő?~~ | **Eldöntve: D-045** – realmenként (szerverenként) 1, `UNIQUE (realm_id, account_id)` | SH 2.5, 10/2.; TECH 9.9/1. |
 | ~~T7/3~~ | ~~Lakótárs: összeköltözhet-e két fiók egy házba?~~ | **Eldöntve: D-045** – nincs lakótárs; a „fiókonként egy aktív lakhely” (`parked`) javaslat tárgytalan | SH 2.5, 10/3.; TECH 9.8/23. |
 | T7/4 | A fejlett műhely tartalma | **látvány + szociális funkciók** (többelemes műhely, 3 variáns, díszítés, mesterjel, Mester → Ágcsúcs → Hírnév; „Rendelj tőlem”, javítópad, házi inas); gazdasági bónusz nincs (D-023) | SH 4.4, 10/4. |
