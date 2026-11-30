@@ -407,7 +407,300 @@ fej/haj/sisak 32 darab × 30 = 960 · fegyver és kiegészítő 45 × 20 + íj-�
 | 7 | Hang és zene | csak AI / **hibrid** / csak ember | **hibrid:** ember a főtémára és a régiótémákra, PixelLab/AI a tömeg-SFX-re, saját szintézis a telegraph- és UI-hangokra |
 | 8 | Előfizetés és kézi kapacitás | Artisan most / Artisan a T-dokumentumok után + szabadúszó | **Artisan a tervezés lezárása után**, 8–9 hónapnyi kerettel számolva; a béta előtt részidős takarító-pixelartist |
 
-## 10. Átadások és ütközések
+## 10. Képességrendszer 2.0: fegyverek, kiegészítők, elemek
+
+> **Állapot:** tervezési javaslat (2026-11-30) a CD kérésére (8 elem × 8 fegyver × 8 kiegészítő). **Semmit nem rögzít, assetet nem
+> gyárt.** A tartalmi terv a World Designeré (`docs/design/ABILITIES.md`, még nem volt elérhető), a technikai terv a Lead Programmeré
+> (`docs/design/ABILITIES_TECH.md`, `d29e84d`, a továbbiakban: TECH). A TECH grafikát érintő pontjait átvettem: a telegraph kitöltése
+> mindig a veszélyt jelzi, az elemet a VFX és egy 8×8-as glifa mutatja (3.4); célpontonként legfeljebb 1 elemjel van (2.1); a felépítés
+> alap-VFX + elemátfedés (1.3–1.4); a Csáklya viselt kiegészítő; az Árnylépés és az Ezer árny dash, legfeljebb 0,5 s sebezhetetlenséggel
+> (3.2); az M3-szelet Kard, Íj, Pajzs, Talizmán, illetve Tűz, Jég, Villám (8.1). A többi szám a CD vázlatából jön (fegyverenként 5–6,
+> kiegészítőnként ~5 képesség, ~110 alapképesség, elemenként 2–3 végső, 10–12 reakció). A korábbi 10. szakasz száma 11-re változott.
+
+### 10.0 Röviden
+
+| Téma | Javaslat |
+|---|---|
+| Alapelv | **Az art-költség összeadódik, nem szorzódik:** 8 + 8 + 8 egység, nem 8 × 8 × 8. Három szabály kell hozzá: (1) a fegyverek közös **mozdulatcsaládokat** használnak; (2) az elem **csak bőr** (paletta, élforma, részecske); (3) az egyedi VFX-ek száma korlátos. Ha bármelyik kiesik, a költség a többszörösére nő (10.6). |
+| Testanimáció | 25 animáció, **105 kocka irányonként** (8.2: 16 animáció, 77 kocka): 7 általános és 18 harci mozdulat, ezeken mind a 16 fegyver és kiegészítő osztozik. Fegyverenként 0–2 saját mozdulat. |
+| Effektek | **12 alapforma × 8 elembőr** (a TECH szavával: alap-VFX + elemátfedés), szkriptből és `vfx_workbench`-ből, 0 gen. Elemenként 5 kis kézi elem. |
+| Telegraph | **A kitöltés a veszély**, a perem az Erőé (4.3), az elemet a középső 8×8-as glifa mutatja. A Fény, a Villám és az Árnyék színe eltolódik (10.3). |
+| Költség | 8+8: **≈ 45 600 gen (≈ 9,1 Artisan-hónap) hang nélkül, ≈ 1 850 kézi óra** (8.3: 40 100 gen, 1 500 óra). A 6+6 (≈ 45 000 gen, 1 815 óra) **csak 1–2%-kal olcsóbb**. |
+| Javaslat | A 8+8 maradhat; szűkíteni testalkatból vagy öltözetből érdemes, nem fegyverből. Induláskor elemenként 1 végső képesség. A P1-próba az M3-szeletre épülő képesség-szelettel bővül (P1-E, +~200 gen). |
+
+### 10.1 Karakteranimációk: mozdulatcsaládok 8 irányban
+
+**A probléma:** ha minden fegyver minden képessége saját mozdulatot kapna, irányonként ~335 kocka kellene. Minden animált réteg (alap-test,
+36 öltözet, 8 köpeny) minden kockát megkap, így ez csak az öltözeteken ≈ 52 000 gen lenne. **A megoldás:** a test csak a *mozdulatot*
+hordozza, a fegyver külön sprite a kéz-horgonyon (B, 3.4). A fegyvereket a sprite, a szögsáv, a suhintás-ív, az időzítés és a hang különbözteti meg.
+
+**Mozdulatkönyvtár** (testréteg; 5 egyedi + 3 tükrözött irány; M3-ban csak `down, right, up`, a költség 60%-a):
+
+| Család | Animációk (kocka) | Ki használja |
+|---|---|---|
+| Egykezes közelharc | `swing_1h` (5), `chop_1h` (5), `thrust_1h` (4) | kard, buzogány, tőr |
+| Kétkezes közelharc | `swing_2h` (6), `chop_2h` (6), `thrust_2h` (5) | nagykard, lándzsa, bot |
+| Íj | `bow_draw` (4, az utolsó kocka tartható), `bow_release` (2) | íj; a tegezből a nyílvétel ennek része |
+| Varázslás | `cast_forward` (4), `cast_overhead` (5), `channel` (4, loop) | pálca, bot, könyv; talizmán és totem kétkezes fegyverrel; kard (elemhullám); végső képesség |
+| Mozgás és dobás | `lunge` (4), `throw` (4), `pull` (3) | minden közelharci fegyver; dobótőrök, lándzsa (gerely), csáklya (kétkezes fegyver mellett is) |
+| Kiegészítő | `block` (3), `raise_offhand` (4), `place` (4) | pajzs, kard (hárítás); lámpás, talizmán, könyv, totem; totem, íj (csapda) |
+| Állapot | `stunned` (2, loop) | kábítás (COMBAT 4.1) |
+| **Összesen** | **18 harci animáció, 74 kocka** + általános: `idle` 4, `walk` 6, `dodge` 4, `hurt` 2, `death` 5, `gather` 6, `interact` 4 = 31 | **105 kocka, 25 animáció.** Opcionális `ult_invoke` (+6 kocka, ~+5% öltözet-költség); induláskor a `cast_overhead` tartott kockája elég |
+
+**Új kocka nélküli megoldások [J]:** *pörgés* = a `swing` utolsó kockája végigléptetve a 8 irányon; *ugrócsapás* = `lunge` + `chop_2h`, az ívet a
+motor y-eltolása adja, az árnyék a talajon marad; *a kombó 2. ütése* = tükrözött szögsáv és ív; *nehéz változat* = 0,8×-os fps, nagyobb ív;
+**D-038 (≥ 0,45 s PvP-windup)** = a felkészülő kocka tartva, fegyver-perem (10.2) és 1 px-es motoros remegés; **Árnylépés, Ezer árny**
+(dash, TECH 3.2) = `lunge`/`dodge` + F2 dash-csík Árnyék-bőrrel, eltűnő-felbukkanó effekt nélkül; a ≤ 0,5 s-os sebezhetetlenséget a COMBAT
+4.2 fehér körvonala jelzi (ugyanaz, mint az immunitásé), így PvP-ben is látszik.
+
+| Fegyver | Fogás | Alaptámadás | A képességek mozdulatai | Csak ez használja |
+|---|---|---|---|---|
+| Kard | 1K | `swing_1h` → `chop_1h` | `thrust_1h`, `lunge`, `block`, `cast_forward`, pörgés | – |
+| Buzogány | 1K | `chop_1h` → `swing_1h`, 0,8× fps | `chop_1h` (rengés), `lunge`, pörgés, `block` (pajzzsal) | – |
+| Tőr | 1K | `thrust_1h` ×2, 1,3× fps | `swing_1h`, `lunge` (árnylépés), `throw` | – |
+| Nagykard | 2K | `swing_2h` → `chop_2h` | `thrust_2h`, `lunge`, pörgés, ugrócsapás | – |
+| Lándzsa | 2K | `thrust_2h` ×2 | `swing_2h`, `lunge` (roham), `throw` (gerely), ugrócsapás | – |
+| Íj | íj | `bow_draw` → `bow_release` | tartott lövés, legyező és nyílzápor (csak effekt), `place` (csapda), hátraugrás (`dodge`) | `bow_draw`, `bow_release` |
+| Bot | 2K | `swing_2h` vagy `cast_forward` | `cast_overhead`, `channel`, `chop_2h` (földcsapás), `place` | – |
+| Pálca | 1K | `cast_forward`, 1,3× fps | `cast_overhead`, `channel`, `raise_offhand` | – |
+
+| Kiegészítő | Hely (horgony) | Mozdulat | Sprite / modell | Megjegyzés |
+|---|---|---|---|---|
+| Pajzs | `hand_off` | `block`; pajzsütés = `lunge` | 5 irány × 3 póz = 15 | **irány-sprite**, nem 16 szögű; a címer tükrözésbiztos |
+| Dobótőrök | öv (`hip_off`) + lövedék | `throw` | övtartó 5 + forgó tőr 4 kocka | a pörgő lövedék forgásfüggetlen, nem kell 16 szög |
+| Tegez (íj) | `back` | a `bow_draw` része | 5 | nincs új mozdulat |
+| Varázskönyv | nyitva **a `hand_off` fölött lebeg**, zárva az övön | `raise_offhand`, `cast_forward`, `channel` | 5 × 2 + 3 lapozó kocka | a lebegés olcsóbb, mint egy könyvtartó kézpóz [J] |
+| Csáklya (viselt) | `hip_off` + kampó + kötél | `throw`, `pull` | övtartó 5 + kampó 16 szög + kötél (F11) | **a legdrágább kiegészítő**, de a kétkezes fegyverek egyetlen harci kiegészítője (TECH 5/2.). Kétkezes fegyvernél a dobás alatt a fegyver a `hand_off`-ra kerül, nyugvó szögben (0 új kocka [E: P1-E]). PvP-ben csak önmagát húzza (R5) |
+| Talizmán | `chest` | 1K: `raise_offhand`, 2K: `cast_overhead` | 5 (6–8 px) | a hatást az effekt mutatja; `up` irányban nem látszik |
+| Lámpás (1K) | `hand_off`, mindig függőleges | `raise_offhand` | 2 + 4 kockás láng | **a legolcsóbb és legjobban olvasható elemjel:** a láng az elem színében ég |
+| Totem | `back`; lerakva prop | `place` | viselve 5 + lerakva 4 kockás loop | a lerakott totem a talajzóna (F7) közepe |
+
+**Illeszkedés a B-be [J]:** új, kockánkénti horgonyok: `hand_main` és `hand_off` (szögindexszel), `back`, `chest`, `hip_main`, `hip_off`; az
+alap-testen mérjük, az öltözetek öröklik, a szögsávok adatok. **Az egykezes mozdulatokban a másik kar „őrállásban” marad**, így a pajzs, a
+lámpás és a könyv minden egykezes mozdulathoz illeszkedik. **A kétkezes fegyver** járás és `idle` közben egy kézben, nyugvó szögben van, a
+`throw`/`pull` alatt a másik kézben, a `place` alatt a háton (kockánkénti jelző); fogásonkénti járásanimáció nem kell. A `back` tárgyak
+`down` irányban a test mögött, `up` irányban előtte; a `hand_off` tárgy a tükrözött irányokban kezet cserél. A hosszú fegyverek (lándzsa
+~30 px) 64×64-es szögvásznat kapnak, a test vászna nem nő (Art Bible 6.3 (b)). **Darabszám [feltevés]:** 40 fegyvermodell (8 × 5) 16
+szögben + 5 íj × 2 feszítési állapot, 24 kiegészítő-modell; mindegyiken **elemkő-foglalat** (10.2).
+
+### 10.2 Elem-effektek
+
+**12 alapforma** (a „bőr” alatti, elemfüggetlen alak). **16 szögben, saját generátorral** (a `build_effects.py` utódja): F1 suhintás-ív
+(4 altípus), F2 döfés- és dash-csík, F3 lövedék (16 szögű farok, forgásfüggetlen mag), F4 sugár (eleje, ismételhető közép, vége), F5 kúp és
+hullám, F11 lánc és kötél (szegmensekből). **Forgásfüggetlenül, `vfx_workbench`-ből:** F6 becsapódás (S 32, M 64, L 128), F8 test-aura (elülső
+és hátsó réteg), F9 gyógyítás és burok, F12 égi csapás. **Generátorral:** F7 talajzóna (sugárparaméteres loop), F10 idézett akadály (fal 4 irányban).
+
+**Az elembőr** elemenként egyszer készül, minden formára ráhúzható: (1) **6 színű rámpa** a formák index-csatornáira (palettacsere, 0 gen);
+(2) **élmódosító** a generátorban (Tűz: felfelé tolt zaj, Víz: lekerekítés, Föld: négyzetes kvantálás, Levegő: vonalakra bontás, Villám:
+cikcakk, Jég: hatszög, Fény: sugárcsíkok, Árnyék: füstszerű foszlás); (3) 4 részecske (2–8 px); (4) 1 becsapódás-nyom (talajmatrica);
+(5) **1 elemglifa** 8×8-ban és 5×5-ben. Így 96 lap készül generálva, **kézzel elemenként 5, összesen 40 kis elem.**
+
+**Kulcsképesség-felülírások** (TECH 1.3: induláskor ~64, fegyverenként 1 × 8 elem): a VFX **elemmodulokból** áll össze (elemenként *nyom*,
+pl. `fire_trail`; *ív/lánc*, pl. `chain_arc`; *folt*, F7), ~0,5 kézi óra darabonként. **Valóban egyedi VFX** (pl. `shadow_rush`) induláskor
+legfeljebb **16** lehet; minden további ~3 óra, és megtöri az összeadódó költséget.
+
+**A fegyver elem-izzása [J]: palettacsatorna és állapotfüggő perem, nem állandó overlay.**
+
+| Állapot | Mit látni | Technika, költség |
+|---|---|---|
+| nyugalmi, harci | az elemkő (2–4 px) és a vésett rúna 1 px-es vonala elemszínű; harcban 2 kockás lüktetés | 3 fenntartott index, index-paletta shader (3.4); 0 gen, 0 új sprite |
+| windup, aktív | + **1 px-es külső perem** (a sziluett kiterjesztése, 2×2 dither, 2 kockás villódzás) + legfeljebb 4 részecske/s | szkript a 16 szögből; 0 gen, ~4 óra |
+| suhintás | az ív (F1) az elem rámpájával | palettacsere, 0 |
+
+Az állandó perem 64×64-en megduplázná egy 1–2 px-es penge vastagságát (rossz fegyvertípus-olvasás, ITEMS G8), zajos, és összemosódik a
+ritkasággal. Így a perem **akkor látszik, amikor számít:** az ellenfél windupja alatt. A ritkaság az anyag és a díszítés, sosem az izzás.
+
+**Állapotjelzések** (lényen és játékoson ugyanaz; M ≤ 64 px, L = 128 px-es boss). A TECH 2.1 szerint két réteg van: **elemjel**
+(célpontonként legfeljebb 1, mindig puha) és **hatás** (COMBAT 4.1). A vázlat „fagyott” állapota hatás (Víz + Jég reakció), nem a Jég jele.
+
+| Elemjel | A testen (4 kockás loop) | Körvonal (shader) | Glifa 8×8 |
+|---|---|---|---|
+| Tűzjel (égő) | 2–3 lángnyelv a vállon és a lábnál, parázs | tickenként vörös villanás | láng |
+| Vízjel (nedves) | 2–3 csepp, a rámpa 1 fokkal sötétebb | – | csepp |
+| Jégjel (hűtött) | dérpöttyök a vállon, felszálló pára | jégkék | hatszög |
+| Villámjel (töltött) | 2 kis szikraív körbe | 0,5 s-onként kékesfehér villanás | villám |
+| Földjel (megingott) | porpamacs és kőszilánkok a lábnál, 1 px-es motoros billegés | – | repedt kő |
+| Árnyékjel (átkozott) | tintakék rúna a fej fölött, füst a lábnál | 1 fokkal sötétebb | félhold-szem |
+| Levegő-, Fényjel (TECH-javaslat: „sodort”, „megvilágított”) | szélkör a lábnál · hajnalfény-pöttyök | – | spirál · csillag |
+
+Hatás-overlayt csak az erős hatások kapnak: fagyasztás (jégtömb a test előtt, ditherrel; bossnál nincs), kábítás (`stunned` + 3 **ezüst**
+csillag, mert az arany a telegraph sárgája), gyökerezés, vakítás, méreg; a lassítás és a sebezhetőség csak ikon. **Szabály:** egyszerre
+legfeljebb **1 elemjel- és 1 hatás-overlay**, a többi ikon a HP-sáv fölött (TECH 2.2 prioritás). Az „1 jel/célpont” szabály grafikailag
+is nagy könnyítés: 8 + 5 = 13 overlay, két méretben, szkriptből és `vfx_workbench`-ből.
+
+**Reakciók (10–12)** – egy pillanat, nem új effektcsalád: a célpont körvonala 2 kockára kifehéredik (shader); **reakció-kitörés** az F6-ból
+**két bőrrel** (belül az egyik, kívül a másik elem); 1 saját részecske; **8×8-as reakció-glifa** 0,6 s-ig a célpont fölött (szöveg nélkül,
+színvak módban is olvasható); tartós reakciónál F7 kettős bőrrel. ~12 kitörés + ~5 zóna, ~28 óra. **A gőz- és füstfelhő a telegraph-réteg
+alatt** rajzolódik (UI 2.7), legfeljebb 50%-os ditherrel; ez az M3 gőz-reakciójánál (vakító felhő, TECH 8.1) már számít.
+
+**Végső képességek** – 4 archetípus, elemenként saját nagy sprite-tal: **U1 égi csapás** (Meteor, Villámvihar, Fényoszlop: F12 + L-es
+becsapódás + talajnyom); **U2 mezőátalakítás** (Jégkorszak, Földrengés, Árhullám: terjedő F7 + L-es talajmatrica + 1–2 px-es képrázás);
+**U3 hangulatváltás** (Napfogyatkozás, Árnyékfátyol: **paletta-LUT a képre**, legfeljebb 1 rámpafok sötétítés, ≤ 1,5 s); **U4 idézett
+örvény** (Tornádó, Tűzmadár, Vízörvény: 96–128 px-es mozgó loop-sprite).
+
+**Olvashatóság [J]:** a telegraph-réteg, a karakterek körvonala és a HUD kimarad a képhatásból; a teljes képernyős csúcs ≤ 0,5 s; arénában
+az U3 csak a hatósugáron belül hat; „mások effektjei csökkentve” (UI 2.8) mellett csak a talajnyom és a becsapódás látszik; PvP-ben a végső
+is ≥ 0,45 s-os telegraphot kap (D-038). **Költség:** darabonként ~8 óra és ~40 gen; **8 végső ≈ 64 óra, 24 ≈ 190 óra.**
+
+### 10.3 Telegraph és 8 elemszín: az ütközés és a megoldás
+
+**Az ütközés:** a telegraph színe a veszély (4.3: sárga, narancs, lila, fehér). A kézenfekvő elemszínek közül a **Tűz narancs, a Fény sárga
+és fehér, a Villám sárga vagy lila, az Árnyék lila**, a Levegő fehér. Ha az elem a telegraph színét kapná, egy lassító tűz-telegraph is „nagy
+sebzést” jelezne, és megtörne a harc olvashatósága (COMBAT E2). **Megoldás: három réteg, egy-egy szabállyal [J]** (egyezik a TECH 3.4-gyel):
+
+| Réteg | Feladat | Szabály |
+|---|---|---|
+| **Telegraph** (csak arra, ami *téged* fenyeget) | veszély | kitöltés = veszélyszín (2×2 dither); a perem formája az **Erőé** (4.3), a színe a veszélyszín sötét árnyalata; középen **8×8-as elemglifa** (elemszínű, 1 px sötét körvonal, telegraph-szín nélkül) és legfeljebb 6 részecske |
+| **Effekt** (a varázslat maga) | elem | elemrámpa a levegőben és a testeken; **soha nem** zárt gyűrű és nem ditheres talajkitöltés |
+| **Tartós talajfolt** | terep | az elem textúrája közép–sötét értékekben (Art Bible 7.2); ha téged sebez, vékony, szaggatott veszélyperemet kap, különben semmilyet |
+
+A játékos szabálya: **„Ami kitöltött és meleg színű vagy lila, az téged talál el. Minden más csak látvány.”** A saját előnézet cián, pontozott
+körvonal marad (UI 2.4). **Színeltolások:** Fény = „hajnalfény” (barack, krém, rózsaarany; fehér csak 1 px-es csillanás, így a gyógyító kör nem
+téveszthető össze a sárga fallal vagy a fehér biztonságos zónával); Villám = kékesfehér mag, indigó, rózsaszín szikra, közepes lila nélkül;
+Árnyék = tintakék és pala, holdezüst peremmel, nem lila-fekete (CC-lila, WORLD_LORE 4.5); Tűz = a vörös felé tolva, lapos narancs nélkül;
+a Jég nem használja a `3fd1c4` ciánt (saját előnézet).
+
+**Miért nem 8 elemperem:** első vázlatomban a perem formája mutatta volna az elemet. A TECH 3.4-nek igaza van: 8 változat egy 2 px-es peremen
+640×360-on nem különböztethető meg biztosan. A perem 3 Erő + halandó marad (a WD elem–Erő táblája szerint), az elem formanyelve az effektek
+élmódosítójába kerül, a telegraphon a glifa viszi.
+
+**Színvak mód [J]:** a veszély színtől függetlenül is olvasható (sárga = egyszeres tömör perem, narancs = dupla perem, lila = befelé mutató
+chevronok, fehér = pontozott perem; a 4.3 kiegészítése); az elem az élmódosítóból és a glifából olvasható (8×8 a telegraphon és a jelikonon,
+5×5 a képességikon sarkában, a tooltipben és opcionálisan az ellenfél cast-sávján). 3 előbeállítás (deuter/protan, tritan, nagy kontraszt)
+a shader palettacseréjével, új sprite nélkül. Ellenőrzés: `tools/art/cvd_check.py` [J] 3 CVD-szimulációval (Machado 2009) ΔE-küszöböt mér
+a telegraph-osztályok és az elemrámpák között a review-lapokon.
+
+### 10.4 Elempaletták (D-016)
+
+Egy közös kiegészítő paletta: **`ext_fx_elements.hex` (≤ 24 szín)** a `game/assets/effects/**`, az ikonok és a fegyver-izzás csatornája
+számára. A rámpák zöme az alappalettából jön, új szín ≈ 12 [J].
+
+| Elem | Rámpa (sötét → mag) | Új szín [J] | Forma, mozgás | Ütközés → megoldás |
+|---|---|---|---|---|
+| Tűz | `3a0f1d` `70182b` `b0283a` `e0513e` · `fff0a8` | `f0662a`, `ffb04a` (csak a mag körül) | cakkos nyelv, parázs; 8–10 fps | telegraph-narancs → vörösebb · Hamuhegység: a láva csak közép–sötét izzás |
+| Víz | `0c1c3a` `14386b` `1f61a3` `3a93d1` `78c6ee` · `c4ecfa` | – | csepp, hullámív, buborék | Révpart tengerén habfehér perem |
+| Föld | `2b1d17` `4d3324` `75523a` `a07a55` `c9a77c` + `848d93` | okker `d8b45e` | tömb, repedés, porfelhő | **földúton és Kalászföldön alig látszik** → világos okkerperem és porfelhő kötelező |
+| Levegő | `6e6a85` `9d99b0` `cfcbdc` · `f4f1f8` | `cfeee0`, `9fd6c4` | ív, spirál, levél; 12–16 fps | **vizuálisan a leggyengébb** → csak vonalrajz, sosem kitöltés |
+| Villám | `1f1d45` `35408a` `4f74c4` `b9dcf7` · `ffffff` + `ff9ec7` | `a6b8ff` | cikcakk, elágazás; 1–2 kockás villanás | kékesfehér (a TECH „ciánfehér” helyett, mert a `3fd1c4` a saját előnézeté); a Jégtől a kontraszt és a villódzás választja el |
+| Jég | `3e4458` `66708a` `9aa6bd` `d3dbe8` `c4ecfa` · `ffffff` | `e6f6ff` | hatszög, szilánk; mozdulatlan csillanás | a Víznél világosabb és szögletes; Dérbérc havában (nem induló régió) sötét acélperem |
+| Fény | `d68f72` `f0b896` `fde0c8` + `ff9ec7` · `ffffff` | `ffd9b8`, `e8a0a0` | sugár, glóriaív, lebegő pöttyök | hajnalfény |
+| Árnyék | `0d0b14` `1c1826` `2e2a3d` + `cfcbdc` | `1a2a3a`, `2f4a5c`, `8fb3c8` | füstinda, félhold; gomolygás | tintakék; a kripta sötétjében kötelező 1 px-es holdezüst perem |
+
+**Régiók (5.1):** a régiópaletták nem használhatják az elemrámpák mag- és akcentus-fokait (a 7.2 kontrasztszabály kiterjesztése). A 4.3 nem
+adott hexet a telegraph-színeknek: javaslat a fenntartott `ext_telegraph.hex`, amelyet a validátor máshol tilt (AD saját eszköze).
+
+### 10.5 Ikonok (a UI_UX 7.2 frissítése)
+
+**Változatok:** I-1 egyedi ikon minden képesség × elem párra (≈ 880 db, ~2 640 gen; 24×24-en nem 8 rajz lesz, csak drága átszínezés) ·
+**I-2 hibrid, javasolt** (≈ 125 motívum, ~375 gen + 30 tárgyikon; a motívum a képességet, a szín és a glifa az elemet mutatja) · I-3 csak
+keret és elemszín (≈ 60 db, ~180 gen; a képességek összemosódnak).
+
+**I-2:** semleges anyagú motívum (acél, tinta, pergamen) + **elemcsatorna** (3 index, mint a fegyveren) + 5×5-ös glifa a sarokban. Egyedi
+ikont kap a végső képesség (8), az egyedi VFX (≤ 16) és az elemkő (8). Induláskor (8+8): 44 fegyver- + 40 kiegészítő-képesség + 8
+alaptámadás + 8 végső + 16 egyedi + 8 elemkő ≈ **125** (a UI 7.2-ben 60): +~200 gen, +~12 óra; a tárgyikonok +19-cel nőnek (64 modell a 45 helyett).
+8×8-as glifák (8 elem, 8 jel, ~12 reakció): szkript + kézi munka. **A UI_UX 2.3 elavul:** a sáv 2 fegyver + 2 kiegészítő + 1 végső +
+alaptámadás + kitérés (± stílus); a következő UI_UX-frissítés igazítja (AD). A végső képesség töltöttsége csak a HUD-on látszik.
+
+### 10.6 A költség újraszámolása (a 8.2 B változatára építve)
+
+**Képlet:** egy animált lap 105 kocka × 5 irány = **525 kocka** (8.2: 385). Öltözet-lap `transfer_outfit`-tal (10 gen / 15 kocka, +30%)
+≈ **460 gen** (8.2: 340). Alap-test 25 × 5 × ~1 gen × 3 iteráció ≈ 385 gen. **Köpeny K-2 [J]:** az általános animációk + 6 köpenypóz
+(előre-, hátradőlés, karemelés, guggolás, csavarás két irányba), a harci kockák ezekre képeződnek le: 185 kocka, ≈ 170 gen (teljes lap: 460) [E].
+
+| Játékos-vizuál (B, 2 testalkat, 8 irány) | 8.2 | **8+8** | 6+6 |
+|---|---|---|---|
+| Alap-test (2) · öltözet (36) · köpeny (8) | 500 · 12 240 · 2 720 | 770 · 16 560 · 1 360 | 770 · 16 560 · 1 360 |
+| Fej, haj, sisak | 960 | 960 | 960 |
+| Fegyver (16 szög) + íj-állapotok · kiegészítő | ~1 000 együtt | 1 080 (40) · 530 (24) | 860 (30) · 410 (18) |
+| **Összesen (gen)** | **17 400** | **21 260** | **20 920** |
+| Kézi ellenőrzés | 17 700 kocka + 1 600 sprite, ~580 óra | 21 400 + 1 800, **~715 óra** | 21 400 + 1 600, ~705 óra |
+
+**A 6+6 feltevése:** buzogány, pálca, dobótőrök és varázskönyv nélkül; a Csáklya marad (a kétkezes fegyverek egyetlen harci kiegészítője).
+**A mozdulatkönyvtárból így semmi nem esik ki**, a 6+6 csak modelleken, ikonokon és felülírásokon spórol.
+
+| Teljes kiadás (8.3 frissítése) | 8.3: gen / óra | **8+8: gen / óra** | 6+6: gen / óra |
+|---|---|---|---|
+| Játékos-vizuál | 17 400 / 580 | 21 260 / 715 | 20 920 / 705 |
+| Lények · környezet (változatlan) | 14 600 / 635 | 14 600 / 635 | 14 600 / 635 |
+| UI és ikonok | 1 400 / 100 | 1 650 / 112 | 1 520 / 108 |
+| Effektek (formák, bőrök, 13 overlay, reakciók, 64 (48) felülírás, ≤ 16 egyedi, 8 végső) | 0 / 120 | 400 / 310 | 380 / 295 |
+| Stílushorgony, próbák (+ P1-E) | 1 500 / 60 | 1 700 / 75 | 1 700 / 75 |
+| **Részösszeg** | 34 900 / ~1 500 | **39 610 / ~1 850** | **39 120 / ~1 815** |
+| **+15% → Artisan-hónap** | 40 100 → 8,0 | **45 550 → 9,1** | **44 990 → 9,0** |
+| Hanggal (+500 gen elemrétegekre: 8 × 6 SFX, 12 reakció, 16 végső; +15%) | 44 100 → 8,8 | 50 150 → 10,0 | 49 590 → 9,9 |
+
+**A legnagyobb költségtényezők:** (1) **az öltözet-lapok: 16 560 gen (a részösszeg 42%-a), ~470 óra** – minden új testkocka 36-szor
+fizetendő, ezért a mozdulatkönyvtár bővítése a legdrágább döntés; (2) **a kézi munka, ~1 850 óra** (≈ 11–12 emberhónap) – a szűk
+keresztmetszet továbbra is az ember, nem a generálás; (3) **effekt-kézimunka ~310 óra**, ebből a végső képességek 64 (24-gyel ~190), a
+felülírások ~32; (4) **a naiv változat** (fegyverenként egyedi mozdulatok, ~335 kocka/irány, ~1 450 gen/öltözet-lap) **+35 000 gen és
++1 000 óra fölött** lenne: a mozdulatcsalád-elv nem lehetőség, hanem feltétel.
+
+| # | Csökkentés | Megtakarítás | Ára |
+|---|---|---|---|
+| L1 | Induláskor 1 testalkat | ≈ −10 700 gen, −305 óra | kisebb választék |
+| L2 | Testalkatonként 12 öltözet 18 helyett | ≈ −6 350 gen, −160 óra | kevesebb látható fejlődés |
+| L3 | Köpeny K-2 (már benne) | −2 300 gen, −70 óra | erős mozdulatnál elcsúszhat [E] |
+| L4 | Harci mozdulatok 4 kockán, tartott kockákkal | ≈ −1 250 gen, −40 óra | kevésbé gördülékeny |
+| L5 | 8 végső induláskor 16–24 helyett (már benne) | −130 – −190 óra | – |
+| L6 | ≤ 16 egyedi VFX, felülírás elemmodulokból | minden további egyedi +3 óra | – |
+| L7 | 6+6 | −560 gen, −35 óra (1–2%) | a költség **a mozdulatoktól és a rétegektől** függ, nem a fegyverek számától |
+
+### 10.7 Javaslat
+
+1. **A 8+8 indulhat**, ha a három szabály teljesül: mozdulatcsaládok (25 animáció, 105 kocka), az elem csak bőr (12 × 8), ≤ 16 egyedi VFX.
+   A 8.3-hoz képest ez +14% generálás és +23% kézi idő.
+2. **Ha a keret szűk, ne fegyverből vágj:** az L1 vagy az L2 10–20-szor annyit spórol, mint a 6+6.
+3. **Induláskor elemenként 1 végső képesség** (8, a 4 archetípusból); a 2. és a 3. évadtartalom.
+4. **Telegraph a 10.3 szerint** (kitöltés = veszély, perem = Erő, elem = glifa; Fény, Villám, Árnyék eltolva); **fegyver-izzás:**
+   palettacsatorna + windup-perem.
+5. Ha mégis 6+6: a buzogány és a pálca a legkevésbé egyedi (a kard, illetve a bot mozdulatait használja), a dobótőrök és a könyv mozdulatai
+   közösek – ezek kihagyása a legkisebb vizuális veszteség. A Csáklya maradjon (TECH 5/2.). A döntés a WD tartalmi tervétől is függ.
+6. **Az M3-szelet** (TECH 8.1) 9 animációt kér a könyvtárból (`swing_1h`, `chop_1h`, `thrust_1h`, `lunge`, `bow_draw`, `bow_release`,
+   `block`, `raise_offhand`, `cast_overhead`) 3 irányban, 3 elembőrt, 3 reakciót és 2 végső képességet; ezt a P1-E készíti elő.
+
+### 10.8 PixelLab-próba: a P1-E képesség-szelet (az F-002 bővítése)
+
+A kockázatokat az első hónapban mérjük, nem a gyártásban. A tartalom az M3-szeletre épül (az anyag az M3-ban tovább használható), plusz
+a kétkezes közelharc és a kétkezes csáklyadobás, mert ezt az M3 nem fedi le.
+
+| Tartalom | Mit validál | Siker |
+|---|---|---|
+| A P1 alap-testén 5 irányban: `swing_1h`, `thrust_1h`, `lunge` (kard), `bow_draw`/`bow_release`, `block` (pajzs), `raise_offhand` és `cast_overhead` (talizmán 1K/2K), `thrust_2h` (lándzsa), `throw` lándzsával a kézben (csáklya); mindegyikre `transfer_outfit` 1 öltözettel; köpeny K-2 | fogások, `hand_off`-horgony, íj-állapotok, hosszú fegyver, kézváltás; perc/kocka; a 6 köpenypóz | horgony ±1 px a kockák ≥ 95%-ában (a `hand_off` is); ≤ 1,5 perc/kocka; nincs látható köpenyhiba |
+| Kard 16 szögben elemkő- és rúna-indexekkel, 8 bőrrel és windup-peremmel | izzás-csatorna, fegyvertípus-olvasás | 1×-en mind a 8 elem és a fegyvertípus felismerhető |
+| F2, F3, F7 × 8 bőr (a mockon mind a 8, mert a bőr 0 gen); 3 veszélyosztály × 3 Erő-perem × 8 glifa 640×360-on, 3 CVD-szimulációval; Pengeroham × Tűz, Villám, Árnyék elemmodulokból (TECH 1.4) | a telegraph-ütközés megoldása, a glifa, a felülírás-modell | 1 s-os pillantásteszt (CD, QA): veszélyosztály ≥ 95%, elem a glifáról ≥ 90%; a ΔE-küszöb CVD-ben is teljesül |
+| Tűz-, Jég-, Villámjel, gőz és túlterhelés reakció a Spóráson és a játékoson | overlay-korlát, reakció-glifa, gőzfelhő a telegraph alatt | a jel és a telegraph a felhőben is olvasható |
+| 1 végső képesség (Meteor, U1) · 6 ikon × 8 elemcsatorna | a nagy effekt kézi ideje · az I-2 ikonmodell | ≤ 10 óra, a telegraph a csúcson is látszik · a 6 motívum 24×24-en elkülönül |
+
+**Keret:** +~200 gen (a P1 400–600 gen-je fölött), +1 hét. Ha elbukik: kevesebb mozdulat (pl. az 1K/2K szúrás összevonása) vagy teljes köpeny-lap.
+
+### 10.9 Elavult pontok és átadások
+
+**Elavult** (a szövegük nem változott, ez a pont javaslatként felülírja őket): **3.2, 8.2–8.3** (16 animáció / 77 kocka és a költségszámok →
+10.1, 10.6); **3.5** (35 fegyver + 10 kiegészítő → 40 + 24, új horgonyok); **4.3** (a perem marad, középre elemglifa; a kábítás csillagai
+ezüstök); **4.4** (`ext_fx_flame`, `ext_fx_rime` → `ext_fx_elements.hex`; az `ext_mycelium` marad); **6.** (képességikon → elemcsatorna +
+glifa); **9/6** (→ 10.10/2); a **UI_UX 2.3 és 7.2** (képességsáv, ikondarab) a következő UI_UX-frissítésben (AD).
+
+**Átadások:**
+- **Lead Programmer:** index-paletta shader 3 elemcsatornával (fegyver, ikon, effekt) és színvak-előbeállításokkal; horgonyok (`hand_off`,
+  `back`, `chest`, `hip_*`), kockánkénti szögsáv és a kétkezes fegyver átkapcsolása (`hand_off`, `back`); elemglifa a telegraph közepén,
+  reakció-glifa, overlay-prioritás (1 jel + 1 hatás); paletta-LUT az U3-hoz a telegraph és a HUD kivételével; effekt-LOD mások effektjeire;
+  az `elements.json` palettája és glifája a 10.4 szerint (TECH 1.2 „+AD: szín”).
+- **World Designer:** elem–Erő hozzárendelés (WORLD_LORE 2–3: a 3 Erő és a „halandó” fegyvernemek viszonya a 8 elemhez és az izzó
+  fegyverhez); az Árnyék lore-ja a 4.5 szerint (nem „fertőzés”); a Levegő- és a Fényjel (TECH 2.1); ≤ 16 egyedi VFX, a többi felülírás
+  elemmodulokból; végső képességek archetípus szerint.
+- **QA:** pillantásteszt-protokoll és CVD-ΔE mérés a P1-E-ben; a `sprite_metrics` mérje a `hand_off` horgonyt is.
+
+### 10.10 Döntésre vár (CD)
+
+| # | Kérdés | Lehetőségek | Javaslat |
+|---|---|---|---|
+| 1 | Mozdulatcsalád-elv | **közös könyvtár (25 animáció)** / fegyverenként egyedi alaptámadás (+~30% öltözet-költség) / minden mozdulat egyedi (kivitelezhetetlen) | **közös könyvtár**; a fegyver identitását a sprite, az ív, az időzítés és a hang adja |
+| 2 | Telegraph és elemszín | **kitöltés = veszély, perem = Erő, elem = középső glifa** / a szín az elem | **a szín a veszély** (egyezik a TECH 3.4-gyel); Fény = hajnalfény, Villám = kékesfehér, Árnyék = tintakék és holdezüst |
+| 3 | Végső képességek induláskor | **8 (elemenként 1)** / 16 / 24 | **8**, 4 archetípusból; a többi évadtartalom (−130 – −190 kézi óra) |
+| 4 | Indulási terjedelem | **8+8** / 6+6 | **8+8**, ha az 1–3. teljesül (a 6+6 csak 1–2%); szűkíteni előbb L1-gyel vagy L2-vel |
+| 5 | P1-E próba | **a P1 bővítése az M3-ra épülő képesség-szelettel** / külön próba később | **bővítés:** +~200 gen, +1 hét; a gyártás előtt méri a telegraph és a glifa olvashatóságát és a horgonyokat |
+
+## 11. Átadások és ütközések
 
 **Átadások:**
 - Lead Programmer – 8 irányú sheet-sorrend és `directions` (1.2), index-paletta shader és rétegsorrend (3.5), `anchors.json` betöltése, Godot terrain „Match Corners” a PixelLab-tilesetekhez (1.2), telegraph-dither és fénymaszk (4.3, 4.4).
