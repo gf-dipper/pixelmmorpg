@@ -5,7 +5,7 @@
 
 ## Hogyan működik (játékos szemmel)
 
-- **Négy irány, átló nélkül** (D-008). Ha két irány egyszerre van lenyomva, a **legutóbb lenyomott** nyer; elengedésekor a korábbi, még
+- **Négy irány, átló nélkül** (D-008; ez az M1-kód állapota – a végleges cél a 8 irányú mozgás és karakter, D-036). Ha két irány egyszerre van lenyomva, a **legutóbb lenyomott** nyer; elengedésekor a korábbi, még
   lenyomott irány veszi át.
 - **Sebesség: 120 px/s** (3,75 tile/s). 60 Hz-es fizikánál ez pontosan 2 px/tick, így a karakter egyenletes, egész pixeles lépésekkel
   halad. A QA javasolt tartománya 80–100 px/s; a 120 px/s megerősítése CD-döntés (GDD Q-007).

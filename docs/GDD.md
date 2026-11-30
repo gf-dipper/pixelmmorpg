@@ -2,7 +2,7 @@
 
 > **Tulajdonos:** Creative Director. A Technical Writer csak a CD kimondott döntéseit rögzíti. Az agentek javaslatot tehetnek.
 > **Munkacím:** *PixelMMORPG* (a végleges cím még nincs eldöntve)
-> **Utolsó frissítés:** 2026-11-29
+> **Utolsó frissítés:** 2026-11-30
 
 ## 1. Összefoglaló
 
@@ -21,7 +21,7 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-005 | Környezet | Részletgazdag, moduláris pixel art | 2026-11-29 |
 | D-006 | Alap tile méret | 32×32 px | 2026-11-29 |
 | D-007 | Karaktervászon | 64×64 px (kiinduló érték, prototípussal validálandó) | 2026-11-29 |
-| D-008 | Animációs irányok | Kezdetben 4 irány (le, fel, balra, jobbra) | 2026-11-29 |
+| D-008 | Animációs irányok | Kezdetben 4 irány (le, fel, balra, jobbra). **Módosítva: D-036 (2026-11-30):** a végleges cél a 8 irányú mozgás és a 8 irányú játékoskarakter; az M3-ban a 4 irányú sprite átmeneti megoldás. | 2026-11-29 |
 | D-009 | Renderelés | Pixel-perfect, nearest-neighbor | 2026-11-29 |
 | D-010 | Motor és nyelv | Godot 4.7.2 Stable, csak GDScript (C# nem) | 2026-11-29 |
 | D-011 | Üzleti modell | Buy to Play, pay-to-win nélkül | 2026-11-29 |
@@ -49,6 +49,14 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | D-033 | Fizetős bolt | **Kizárólag kozmetikai tárgyak és karakterhelyek.** Nincs fizetős erő, nincs játékbeli előny (kényelmi előny sem), prémium valuta soha. (A kiegészítők mint önálló Buy-to-Play megvásárlások a T10 kérdése.) | 2026-11-30 |
 | D-034 | MMO technikai architektúra | A T3 javaslatai elfogadva (`docs/design/TECH_ARCHITECTURE.md`): Godot headless zónaszerverek + Nakama OSS + PostgreSQL, a Nakama-modul TypeScript (szűk kivétel az A-002 alól), Hetzner EU, asztali elsődleges platform, CCU-célok és hálózati telegraph-szabály. Rögzítve: ARCHITECTURE A-010 – A-015. | 2026-11-30 |
 | D-035 | PvP formája | **Csak párbaj és aréna** (mindkettő önkéntes). **Nincs PvP-zóna, nincs nyílt világú PvP és nincs céhháború.** Következmény: PvP-ben sehol nincs tárgy- vagy alapanyag-vesztés (a T4/T5 PvP-zónás veszteség-javaslata elvetve). A céhek közötti versengés nem harci formái (rangsor, közös projektek, raid-elsőség) a T7-ben. | 2026-11-30 |
+| D-036 | Nyolcirányú rendszer (Q-013) | A **8 irányú mozgás és a 8 irányú játékoskarakter** a végleges cél (`CHARACTER.md` 6.1: M-8/8; `COMBAT_PVP.md` 2.1: I-C). **Módosítja a D-008-at.** Az M3-ban a 4 irányú sprite átmeneti megoldásként elfogadható (a javaslat: 8 irányú mozgás + 4 irányú sprite, `CHARACTER.md` 6.1 M-8/4). A PixelLab-pipeline-t (T9) már a 8 irányú végleges rendszerre kell tervezni. | 2026-11-30 |
+| D-037 | Vándorrang (Q-014) | Elfogadva a **0–70-es Vándorrang** (`CHARACTER.md` 2., K-B: a mesteri szintek összege, 7 iskola × 10 szint). **Nem ad közvetlen statbónuszt**, így PvP-előnyt sem okozhat (a K-B+ „szerény erő” változat ezzel kizárva). **A történetet, a régiókat és az alapvető tartalmakat nem zárja el:** a régiók nehézségi fokozatot (I–V) kapnak, a régiók ajánlott rangja csak tájékoztat (`CHARACTER.md` 2.2). | 2026-11-30 |
+| D-038 | PvP-szabályok | (1) **Fokozatos bevezetés** (`COMBAT_PVP.md` 5.1): az első PvP-mérföldkő a párbaj és az 1v1/3v3 aréna (ezen mérhető a balansz); a további formák később, a D-035 keretén belül. (2) **Aréna-statkiegyenlítés** (`COMBAT_PVP.md` 5.4): a viselt tárgyak azonos minőségi szinten számítanak, a Nevezetes/Unique képességmódosítók kikapcsolva; a tudás és a build dönt. (3) A **nagy sebzésű PvP-képességek** legalább **0,45 s-os előrejelzést** (windupot) kapnak (`COMBAT_PVP.md` 6.1, 6.3 R1; a „nagy sebzés” küszöbének javaslata ≥ 15% max. HP, nem végleges szám). A 0,35 s-os PvE-padló (A-015) változatlan. | 2026-11-30 |
+| D-039 | PvE támadási szabály | Egy játékos ellen egyszerre **legfeljebb 2 ellenfél** készülhet támadásra (windup, „támadási jegy”), a **rajzó lények** kivételével (`COMBAT_PVP.md` 1. „Támadási jegyek”; a rajzó a kis sebzésű, rövid windupú, sok egyedből álló ellenfélszerep, 3.1). A többi lény körbeveszi a játékost, pozicionál és vár. | 2026-11-30 |
+| D-040 | Gazdasági korlátok | (1) **Mesterfok-korlát:** karakterenként 2, fiókonként 3 mesterfok (`ITEMS_ECONOMY.md` 4.3.2 V3, Mesterpecsét; a javaslat szerint a fiókkeret realmenként értendő). (2) **A Unique tárgy nem adható át** (nincs örökségátadás, `ITEMS_ECONOMY.md` 9. pont 3.; a Unique nem kereskedhető, 3.1). (3) **A fizetős karakterhely semmilyen gazdasági vagy fejlődési előnyt nem biztosíthat** (`ITEMS_ECONOMY.md` 6.6, `CHARACTER.md` 7.). | 2026-11-30 |
+| D-041 | Tartalom | (1) **Ötrégiós indulás:** a kiadás 5 régióval, a Dérbérc és a teljes Elnyelt Mélység évadtartalomként (`CONTENT.md` 8.2, 9. pont 8.; a pontos régiólistát a T11 pontosítja). (2) **Raid:** rugalmas **6–10 fős** rendszer (Normál, legfeljebb 2 NPC-társsal) és **fix 8 fős Krónika-fokozat** NPC-társ nélkül, a szerverelsőség ezen mérhető (`CONTENT.md` 4.1–4.2). (3) **Dungeon-fokozatok:** Normál / Hősi / **Mélyülő 1–10** (angolul *Deepening*); ez a hivatalos elnevezés minden dokumentumban, a „Mítikus” név kivezetve. | 2026-11-30 |
+| D-042 | Tesztelési elvek | (1) A mana / Fókusz / csak cooldown kérdése (Q-015) **M3 előtt nem véglegesíthető**, az M3-teszt dönt (6.1, TV-001). (2) A **8 irányú mozgást, a célzást és a harcérzetet külön-külön** kell tesztelni (6.1, TV-002 – TV-004). (3) A **grafikai költségbecslést** a teljes rétegezett felszerelési rendszerrel együtt újra kell számolni (6.1, F-001). | 2026-11-30 |
+| D-043 | A T1, T2, T4, T5, T6 többi javaslata | A CD: „az irány alapvetően elfogadott”. A `WORLD_LORE.md`, `ITEMS_ECONOMY.md`, `CHARACTER.md`, `COMBAT_PVP.md` és `CONTENT.md` javaslatai, amelyekről a D-030 – D-042 nem szól, **irányként elfogadva** (a D-032 mintájára). **Ezek irányok, nem végleges számok:** a számokat a QA mérése és a playtest után rögzítjük. Kivétel: ami a D-035-tel ütközik (PvP-zóna, céhháború, PvP-zónás veszteség), a 6.1 tesztelésre váró kérdései, és ami az `AGENT_RULES.md` 3. pontja szerint külön CD-jóváhagyást igényel (új külső szolgáltatás: `ITEMS_ECONOMY.md` 9. pont 4., opt-in e-mail) [ellenőrizendő]. | 2026-11-30 |
 
 ## 3. Játéktervezési pillérek
 
@@ -69,7 +77,7 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 
 | Rendszer | Állapot | Megjegyzés |
 |---|---|---|
-| Mozgás (4 irány) | Vertical slice (M1) | |
+| Mozgás (4 irány) | Vertical slice (M1) | Végleges cél: 8 irány (D-036) |
 | Harc (alap) | Vertical slice (M1) | Valós idejű akcióharc (D-013), lásd 5.1 |
 | Statisztikák és szabad fejlődés | Koncepció | Pillér 1–3 |
 | Crafting és mesterségek | Koncepció | Pillér 4 |
@@ -77,7 +85,7 @@ közös történelmére épül. A gazdasági modell **Buy to Play**, fizetős j�
 | Kereskedelem | Koncepció | Pillér 6 |
 | Unique tárgyak | Koncepció | Pillér 7 |
 | Hírnév, címek, szervertörténelem | Koncepció | Pillér 8 |
-| PvP | Koncepció | Pillér 9 |
+| PvP | Koncepció | Pillér 9; csak párbaj és aréna (D-035), fokozatos bevezetés (D-038) |
 | Dungeon, raid, világfőnök | Egy dungeon és egy boss: M1 | Pillér 10 |
 | Multiplayer és szerver | Koncepció | Architektúra: `ARCHITECTURE.md` |
 
@@ -117,10 +125,34 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | Q-010 | Boss-harc hossza és a spórás sebzése (BAL-002/003: ~22,7–37,9 s vs. 60–120 s; 13 vs. 6–10 találat) | Spóraanya HP 1000–1100 (vagy 800 + 1,4 s cooldown), spórás sebzés 11–12; vagy az eltérés elfogadása (QA, `docs/qa/reports/2026-11-29-m1-e2e.md` 6.) | **Eldöntve:** D-020 és D-022 |
 | Q-011 | Gyógyulás az M1-ben (most csak a halál tölti vissza a HP-t) | Az Örökmécses gyógyítson, vagy harcon kívüli regeneráció (QA) | **Eldöntve:** D-021 |
 | Q-012 | Manuális P1-ellenőrzések az M1-ben (emberi végigjátszás, GFX-011, ANI-007) | Elvégzés vagy CD által elfogadott elhagyás (QA) | **Részben:** a CD kézi végigjátszása megtörtént (többször, 0 halál; a támadások könnyen kiismerhetők); a GFX-011/ANI-007 ellenőrzőlista a QA-ra vár |
-| Q-013 | Mozgás és sprite-irányok az egeres célzás mellett (D-029): marad-e a 4 irányú mozgás, és 4 vagy 8 irányú karakter-sprite kell-e | Lead Programmer + Art Director javaslatot ad | Nyitott |
-| Q-014 | Globális karakterszint | A CD át szeretné gondolni („látsszon a beletett munka”); javaslat készül | Nyitott |
-| Q-015 | Képesség-erőforrás: mana vagy csak cooldown | M3-ban mindkettő kipróbálható (adatvezérelten kapcsolható) | Nyitott |
+| Q-013 | Mozgás és sprite-irányok az egeres célzás mellett (D-029): marad-e a 4 irányú mozgás, és 4 vagy 8 irányú karakter-sprite kell-e | Lead Programmer + Art Director javaslatot ad | **Eldöntve:** D-036 |
+| Q-014 | Globális karakterszint | A CD át szeretné gondolni („látsszon a beletett munka”); javaslat készül | **Eldöntve:** D-037 |
+| Q-015 | Képesség-erőforrás: mana vagy csak cooldown | M3-ban mindkettő kipróbálható (adatvezérelten kapcsolható) | **Tesztelésre vár (M3) – nem véglegesíthető M3 előtt** (D-042, 6.1 TV-001) |
 | Q-016 | Spóraszavú-stílus: lehet-e a micélium játszható oldal (W-003 értelmezése) | – | **Eldöntve:** D-030 (csak stílus, frakció nélkül) |
+
+### 6.1 Tesztelésre váró kérdések
+
+> A CD 2026-11-30-i döntése (D-042) szerint ezek a kérdések **nem véglegesíthetők papíron**: mérés vagy playtest dönt. A döntést a
+> teszt után is a CD hozza; a döntési szabály a tervdokumentum javaslata (irány, D-043), nem végleges szám.
+
+| # | Kérdés | Mit mérünk | Mikor | Ki teszteli | Döntési szabály | Forrás |
+|---|---|---|---|---|---|---|
+| TV-001 | Képesség-erőforrás (Q-015): **E-A csak cooldown** vs. **E-C Fókusz csak a varázslatokra** (E-B csak kapcsolóként) | képességhasználat/perc és a használt helyek száma, az alaptámadás aránya, erőforráshiányos idő % (cél < 15%), gyógyítás harc közben/perc, boss-idő (D-020), főzethasználat/óra; kérdőív (1–5 skála). Azonos 3 build, Spóraanya-harc + 15 perces erdei szakasz, módonként 2 ülés, felcserélt sorrend | M3 | QA (mérés), Lead Programmer (`resource_rules.json` kapcsoló), CD (döntés) | Ha az E-C nem hoz mérhetően több döntést (használt helyek, alaptámadás-arány), és a kérdőív sem jobb, marad az **E-A**; az E-B csak akkor, ha a játékosok kifejezetten a gazdálkodást kérik | `CHARACTER.md` 4.3, D-042 |
+| TV-002 | **8 irányú mozgás** (külön teszt) | átlós mozgás egész pixeles lépésmintával (átlagosan 120 px/s, egész pozíció, nincs remegés; D-018), átlós kitérés, a talajjelekből való kilépés; játékérzet a 4 irányú átmeneti sprite-tal („holdjárás”-érzet) | M3 | Lead Programmer (`MovementModel` unit teszt), QA (playtest, E2E) | nincs rögzítve | `CHARACTER.md` 6.1, `COMBAT_PVP.md` 2.1, D-036, D-042 |
+| TV-003 | **Egeres célzás** (külön teszt) | szögindex (0–255), az irány rögzítése a cast kezdő tickjén, szabad szögű hitbox, a sprite-nézés kvantálása (8 irány: legfeljebb 22,5° eltérés), effekt-sprite 8 előre rajzolt szögben; a billentyűs (J) alaptámadás nem romlik | M3 [ellenőrizendő: a `PROGRESSION_TECH.md` 1.2 szerint az egeres célzás nem része az M3-nak] | Lead Programmer, QA | nincs rögzítve | `COMBAT_PVP.md` 2.3, D-029, D-042 |
+| TV-004 | **Harcérzet** (külön teszt) | telegraph-találati arány (250 ms-os reakcióidejű bot Normálon), egyszerre legfeljebb 2 windup egy játékosra (D-039), egyedüli boss-harc buildenként, kemény CC egy célponton 10 s alatt; a CD és a playtesterek érzete | M3 | QA (`balance_sim`, E2E-bot, playtest), CD | a `COMBAT_PVP.md` 7. elfogadási céljai (javaslat): bot ≥ 90%-ban kitér; boss 60–120 s, egyik build sem > 30%-kal gyorsabb a mediánnál; ≤ 3 s kemény CC / 10 s | `COMBAT_PVP.md` 1., 7., D-042 |
+| TV-005 | **0,45 s-os PvP-előrejelzés** (D-038) | hatásos reakcióablak 50/100/150 ms RTT-n; „bot vs. bot” párbaj helyi szerver módban mesterséges késleltetéssel | az első PvP-mérföldkő (párbaj + aréna); hálózat kell hozzá [ellenőrizendő: mérföldkő a T11-ben] | QA, Lead Programmer | cél: 150 ms RTT-n türelem nélkül is ≥ 200 ms; ha nem teljesül, CD-döntés | `COMBAT_PVP.md` 6.1, 6.3 R1, 7. |
+| TV-006 | PvP-balansz (build × build) | párbaj-mátrix analitikusan, 200/300/400 ms-os reakcióidő-paraméterrel; CC-lefedettség PvP-ben | az első PvP-mérföldkő (párbaj + aréna), a D-038 szerint ezen mérhető a balansz | QA (`balance_sim`) | cél: egyik build nyerési aránya sem > 60% a mezőny ellen | `COMBAT_PVP.md` 5.1, 7. |
+| TV-007 | Iskolák egyensúlya régiós szinten („egyik iskola sem kötelező”) | egy régió tipikus tartalmán az iskolapárosítások ideje | M3 (az M3 3 iskolájával), később régiónként | QA (szimuláció) | egyik iskolapárosítás sem > 30%-kal gyorsabb a mediánnál | `WORLD_LORE.md` 3.9 4. pont |
+| TV-008 | Státuszhatás-ikonok olvashatósága | 8×8 px-es ikonok (legfeljebb 3) és sprite-árnyalatok 640×360-on | a T8 (UI/UX) prototípusa [ellenőrizendő: mérföldkő] | Art Director, QA | nincs rögzítve | `COMBAT_PVP.md` 4.2 |
+| TV-009 | Gazdaság: infláció és mesterségek egészsége | I1–I6 indikátorok, szimuláció kohorszokkal; mesterségenkénti mutatók; a mesterút hossza | M4 (crafting és kereskedelem prototípus) [ellenőrizendő] | QA (`balance_sim`) | az `ITEMS_ECONOMY.md` 5.4 küszöbei és a 4.7 (d) „gyenge jel” szabálya | `ITEMS_ECONOMY.md` 4.3.3, 4.7, 5.4–5.6 |
+
+**Függő munka (nem teszt):**
+
+| # | Feladat | Ki | Hol | Forrás |
+|---|---|---|---|---|
+| F-001 | A grafikai költségbecslés **újraszámolása a teljes rétegezett felszerelési rendszerrel** (8 irány × rétegek × animációk; a tükrözés kérdése) | Art Director | T9, `docs/design/ART_AUDIO.md` (készül) | D-042, `CHARACTER.md` 1.2, `COMBAT_PVP.md` 2.2 |
+| F-002 | PixelLab-próbák: rétegezett paper doll (1 test, 2 haj, 1 ruha, 1 fegyver, `idle` + `walk`) és szobagenerálás; a karakterlétrehozás pipeline-ja csak ezután véglegesíthető | Art Director | T9 | `CHARACTER.md` 1.2, 8. pont 6.; `CONTENT.md` 8.2 |
 
 ## 7. Változásnapló
 
@@ -136,3 +168,4 @@ Részletes elfogadási kritériumok: `ROADMAP.md` → M1.
 | 2026-11-30 | D-030 – D-033: Három Erő kozmológia és világpillérek, a szerverdöntések nem zárnak ki tartalmat, a T2 gazdasági irány pontosításokkal, a bolt csak kozmetika + karakterhely | CD |
 | 2026-11-30 | D-034: a T3 technikai architektúra elfogadva (ARCHITECTURE A-010 – A-015) | CD |
 | 2026-11-30 | D-035: PvP csak párbaj és aréna; nincs PvP-zóna és céhháború | CD |
+| 2026-11-30 | D-036 – D-043: 8 irányú rendszer (a D-008 módosítva), 0–70-es Vándorrang statbónusz nélkül, PvP-szabályok, PvE támadási szabály, gazdasági korlátok, 5 régiós indulás és raid-fokozatok, „Mélyülő 1–10”, tesztelési elvek; a T1, T2, T4, T5, T6 többi javaslata irányként. Q-013, Q-014 eldöntve; Q-015 tesztelésre vár; új 6.1 (TV-001 – TV-009, F-001 – F-002) | CD |

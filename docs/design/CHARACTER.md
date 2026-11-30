@@ -2,13 +2,15 @@
 
 > **Tulajdonos:** World Designer (a technikai oldalt a Lead Programmer pontosítja). **Állapot:** tervezési javaslat a CD-nek.
 > **Semmit nem rögzít.** A CD a változatok közül választ, a döntést a Technical Writer veszi fel a GDD-be (D-xxx).
-> **Keretek:** pillér 1–3, 11, 12; D-004 (anime, nem chibi), D-007/D-017 (64×64-es vászon, ~49 px-es alak), D-008 (4 irány),
+> **Keretek:** pillér 1–3, 11, 12; D-004 (anime, nem chibi), D-007/D-017 (64×64-es vászon, ~49 px-es alak), D-008 (4 irány; módosítva: D-036),
 > D-013 (valós idejű harc), D-014 (prototípus-halál), D-016 (paletta), D-018 (120 px/s), D-021 (regeneráció), D-023 (egyedül is
 > játszható), D-024 – D-029 (B fejlődési változat, 5 hely, gyógyítás képességből, stílus az Örökmécsesnél, egeres célzás),
 > D-030 (kötött vándorok, csak ember 5 kultúrával), D-032 (tárgyirány), D-033 (bolt: csak kozmetika + karakterhely), D-034.
 > **Kapcsolódó:** `PROGRESSION.md`, `PROGRESSION_TECH.md`, `WORLD_LORE.md` (T1), `ITEMS_ECONOMY.md` (T2), `TECH_ARCHITECTURE.md` (T3).
 > A T1 és a T2 pontosítása párhuzamosan folyik: az eltéréseket a 9. pont gyűjti.
 > **Utolsó frissítés:** 2026-11-30
+> **CD-döntések (2026-11-30):** D-036 (8 irány), D-037 (Vándorrang), D-040 (karakterhely), a többi javaslat irányként (D-043);
+> a Q-015 tesztelésre vár (GDD 6.1, TV-001). A döntési tábla: 8. pont.
 >
 > Minden szám **javaslat**; a végleges értékeket a QA balansztesztje után rögzítjük. Jelölés: **[J]** = új név vagy kánonelem
 > (CD-jóváhagyásra vár) · **[K]** = elfogadott kánon.
@@ -25,7 +27,7 @@ A javaslat röviden:
 | Karakterszint (Q-014) | **Vándorrang [J]** = a mesteri szintek összege; nyers erőt nem ad; mestereket, stílus-előfeltételt, kozmetikát, címet nyit |
 | Statok | 3 fő stat a felszerelésből, a másodlagosak jegyekből; nincs pontelosztás, nincs ügyesség/intelligencia |
 | Erőforrás (Q-015) | M3-ban **csak cooldown** és **„Fókusz” csak a varázslatokra** (hibrid) összevetése, adatkapcsolóval |
-| Halál | Kopás (−10% tartósság) + újraéledés a **kötött mécsesnél**; részleges veszteség csak önkéntes PvP-zónában (T5) |
+| Halál | Kopás (−10% tartósság) + újraéledés a **kötött mécsesnél**; részleges veszteség csak önkéntes PvP-zónában (T5) – a D-035 szerint PvP-zóna nincs |
 | Mozgás (Q-013) | Cél: **8 irányú mozgás és sprite**, a test a célzás felé néz; M3-ban 8 irányú mozgás 4 irányú sprite-tal |
 | Alt-karakterek | 4 hely realmenként (bolt: +8); fiókszintű a kozmetika, a bank és a Vándornapló tudása, karakterszintű minden erő |
 
@@ -145,7 +147,8 @@ a dungeonök a felszerelés-sávhoz igazodnak (T2 2.2). A régiók *ajánlott ra
 | 25, 35, 50, 70 | címek („Kötött vándor” → „Lángjáró” → „Korszakhordozó” [J]), a névcímke kerete, a mécsesláng színe újraéledéskor | kozmetika, cím (pillér 8) |
 
 **Ajánlott rang a T1 fokozataihoz:** I: 0–10 · II: 10–20 · III: 20–30 · IV: 30–40 · V: 40+. (A T1 3.3 a K-C-hez 1–50-es szintsávot
-javasolt; K-B esetén ez a táblázat váltja fel – jelezve a 9. pontban.)
+javasolt; K-B esetén ez a táblázat váltja fel – jelezve a 9. pontban.) (D-037 szerint frissítve, 2026-11-30: a
+`WORLD_LORE.md` 5.3 átvette.)
 
 **Javaslat: K-B, F1-képlettel, nyers erő nélkül.** Teljesíti a CD kérését (a munka látszik), és nem töri a „nyers erő a felszerelésből”
 elvet. A rang a karakter *tudását* mutatja, a felszerelés-sáv az *erejét*; a UI mindkettőt jelzi (inspect: rang, sáv, a 7 fa).
@@ -160,7 +163,7 @@ elvet. A rang a karakter *tudását* mutatja, a felszerelés-sáv az *erejét*; 
 | **Felszerelés** (sáv × minőség) | fő fegyver (+ kicsi a kiegészítőből) | páncél, pajzs | páncél | jegyekből (T2 2.3) | páncélsúly → kitérés-cd |
 | Mesteri szint | – | – | – | – | új képesség, ágválasztás, kis passzív **használat közben** (PROGRESSION 3.1) |
 | Stílus | – | – | lehet *ár* (pl. Parázstáncos −15%) | – | szabály + képesség-átalakítás |
-| Vándorrang | – | – | – (K-B+ esetén legfeljebb +10%) | – | hozzáférés, kozmetika |
+| Vándorrang | – | – | – (D-037: statbónusz nincs, a K-B+ kizárva) | – | hozzáférés, kozmetika |
 | Étel, főzet, olaj (T2 4.1) | ideiglenes | ideiglenes | ideiglenes | ideiglenes | harcon kívüli regeneráció gyorsítása (étel) |
 
 - **Nincs karakterstat-pontelosztás** (erő/ügyesség/intelligencia nincs, T2 2.2 kérdésének lezárása): a „buildet” a felszerelés és a
@@ -277,7 +280,8 @@ felszerelésed megviseli az út”) – ez a World Designer feladata a CD dönt�
 
 ## 6. Mozgás és irányok (Q-013)
 
-**A gond:** a célzás egeres, szabad irányú (D-029), a mozgás és a sprite viszont 4 irányú (D-008, `FourDirInput`, nincs átló).
+**A gond:** a célzás egeres, szabad irányú (D-029), a mozgás és a sprite viszont 4 irányú (D-008, `FourDirInput`, nincs átló). (D-036 szerint frissítve, 2026-11-30:
+ez a mai kód állapota; a D-008-at a D-036 módosította.)
 Ha a játékos átlósan céloz, a karakter oldalra néz, a lövés pedig átlósan megy.
 
 ### 6.1 Változatok (a játékos szemszögéből)
@@ -296,6 +300,8 @@ alapja.
 
 **Javaslat: cél az M-8/8.** M3-ban **M-8/4** átmenetként (a mozgás és a kitérés javul, a sprite marad), a 8 irányú sprite a PixelLab-
 pipeline (T9) után jön. Ez a **D-008 módosítása** („kezdetben 4 irány”), ezért CD-döntés. A technikai és art-költséget a T5/T9 pontosítja.
+**Eldöntve: D-036 (2026-11-30):** a végleges cél az M-8/8, az M3-ban a 4 irányú sprite átmeneti; a PixelLab-pipeline a 8 irányra
+készül. A 8 irányú mozgás, a célzás és a harcérzet külön tesztje: GDD 6.1, TV-002 – TV-004.
 
 ## 7. Több karakter (alt-karakterek)
 
@@ -306,6 +312,10 @@ pipeline (T9) után jön. Ez a **D-008 módosítása** („kezdetben 4 irány”
 | 2 hely / realm | kevés | +10 | a bolt „nyomást” érez – rossz érzet |
 | **4 hely / realm** (javasolt) | elég a kísérletezéshez (a build-váltás amúgy is ingyenes, C3) | +8 (max 12 / realm) | a karakterhely nem ad erőt: minden alt nulláról épít |
 | 8 hely / realm | bőkezű | +4 | a mesterség-korlát (T2 4.2: 2 mesterfok) könnyebben megkerülhető |
+
+(D-040 szerint frissítve, 2026-11-30) A fizetős karakterhely **semmilyen gazdasági vagy fejlődési előnyt** nem biztosíthat.
+Nyitott: az ingyenes helyek száma (itt 4, az `ITEMS_ECONOMY.md` 6.6-ban 6; T10), és hogy a 7.2 fiókszintű alt-segítsége
+(+50% mesteri XP, közös Vándornapló-tudás) összefér-e a D-040-nel (World Designer).
 
 Az alt kevésbé fontos, mint más MMO-kban, mert **egy karakter mindent megtanulhat** (nincs kaszt). Az alt főleg: más kultúra/megjelenés,
 más realm, más mesterségpáros, „friss kezdés” élménye.
@@ -328,16 +338,16 @@ más realm, más mesterségpáros, „friss kezdés” élménye.
 
 ## 8. Döntésre vár (CD)
 
-| # | Kérdés | Lehetőségek | Javaslat |
-|---|---|---|---|
-| 1 | **Q-014:** globális karakterszint | K-A nincs / **K-B Vándorrang** (mesteri szintek összege) / K-C klasszikus 1–50 | **K-B**, F1-képlet, nyers erő nélkül, a mesterségek külön |
-| 2 | Mit nyithat a Vándorrang? | csak kozmetika, cím / + mesterek, stílus-előfeltétel, opcionális helyszínek / + régiókapuk | **a középső**; régiót és fő történetet nem zár |
-| 3 | **Q-015:** M3-teszt | E-A vs. E-C (+ E-B kapcsolóként) / csak E-A | **E-A vs. E-C**, a 4.3 döntési szabállyal |
-| 4 | Halálbüntetés a teljes játékban | H-A kopás / H-B + ideiglenes gyengülés / H-C + részleges veszteség PvP-zónában | **H-A**, és H-C csak önkéntes PvP-zónában (T5) |
-| 5 | **Q-013:** mozgás és sprite | 4/4 / **8/4** / **8/8** | cél **8/8**, M3-ban **8/4**; a D-008 módosítása |
-| 6 | Karakterlétrehozás mélysége és pipeline | sült sprite, kevés választék / **rétegezett paper doll + palettacsere** | rétegezett, 2 testalkat, a T9 PixelLab-próbája után véglegesítve |
-| 7 | Kezdő fegyver | mindenki karddal kezd / **3 közül választ** (a többi ingyen elvihető) | **választ** |
-| 8 | Karakterhelyek és fiókszint | 2 / **4** / 8 hely realmenként; fiókszintű tudás a Vándornaplóban | **4** (+8 a boltban), fiókszintű kozmetika, bank és napló-tudás |
+| # | Kérdés | Lehetőségek | Javaslat | Állapot (2026-11-30) |
+|---|---|---|---|---|
+| 1 | **Q-014:** globális karakterszint | K-A nincs / **K-B Vándorrang** (mesteri szintek összege) / K-C klasszikus 1–50 | **K-B**, F1-képlet, nyers erő nélkül, a mesterségek külön | **Eldöntve: D-037** (0–70-es Vándorrang, statbónusz nélkül) |
+| 2 | Mit nyithat a Vándorrang? | csak kozmetika, cím / + mesterek, stílus-előfeltétel, opcionális helyszínek / + régiókapuk | **a középső**; régiót és fő történetet nem zár | **Eldöntve: D-037** (régiót, történetet és alapvető tartalmat nem zár); a középső lehetőség irányként (D-043) |
+| 3 | **Q-015:** M3-teszt | E-A vs. E-C (+ E-B kapcsolóként) / csak E-A | **E-A vs. E-C**, a 4.3 döntési szabállyal | **Tesztelésre vár (M3):** GDD 6.1 TV-001, D-042 |
+| 4 | Halálbüntetés a teljes játékban | H-A kopás / H-B + ideiglenes gyengülés / H-C + részleges veszteség PvP-zónában | **H-A**, és H-C csak önkéntes PvP-zónában (T5) | H-A irányként (D-043); a H-C (PvP-zóna) tárgytalan (D-035) |
+| 5 | **Q-013:** mozgás és sprite | 4/4 / **8/4** / **8/8** | cél **8/8**, M3-ban **8/4**; a D-008 módosítása | **Eldöntve: D-036** (cél 8/8; M3-ban a 4 irányú sprite átmeneti) |
+| 6 | Karakterlétrehozás mélysége és pipeline | sült sprite, kevés választék / **rétegezett paper doll + palettacsere** | rétegezett, 2 testalkat, a T9 PixelLab-próbája után véglegesítve | Irányként (D-043); véglegesítés a T9 próbája után (F-002); a költségbecslés újraszámolása függő (F-001, D-042) |
+| 7 | Kezdő fegyver | mindenki karddal kezd / **3 közül választ** (a többi ingyen elvihető) | **választ** | Irányként elfogadva: D-043 |
+| 8 | Karakterhelyek és fiókszint | 2 / **4** / 8 hely realmenként; fiókszintű tudás a Vándornaplóban | **4** (+8 a boltban), fiókszintű kozmetika, bank és napló-tudás | Irányként (D-043); **a fizetős hely semleges: D-040**; az ingyenes helyek száma nyitott (4 itt, 6 az `ITEMS_ECONOMY.md` 6.6-ban) |
 
 ## 9. Eltérések és jelzések (nem írtam felül semmit)
 
@@ -345,8 +355,8 @@ más realm, más mesterségpáros, „friss kezdés” élménye.
 |---|---|---|---|
 | 1 | A PROGRESSION 6. pont 6. kérdése még „nincs globális szint”-et javasol | `PROGRESSION.md` | a CD döntése után a TW jelöli „felváltva: CHARACTER.md 2.” |
 | 2 | `mastery_scaling.damage_pct_per_level: 2.0` a képességpéldában – ütközik a „mesteri szint nem ad nyers sebzést” elvvel (PROGRESSION 3.1) | `PROGRESSION_TECH.md` 1.2 | LP: a példát cd-/sugár-változatra vagy 0-ra cserélni |
-| 3 | A T1 3.3 1–50-es szintsávot javasol a fokozatokhoz; K-B esetén rang 0–70 | `WORLD_LORE.md` 3.3 | a T1 pontosításakor összehangolni (2.2 táblázat) |
-| 4 | A D-008 (4 irány) és a `FourDirInput` (nincs átló) a 6. javaslattal ütközik; a 8 irányú mozgás a D-018 egyenletes 2 px/tick lépését is érinti | GDD, `ARCHITECTURE.md` 7., 9.1 | CD-döntés, utána LP |
+| 3 | A T1 3.3 1–50-es szintsávot javasol a fokozatokhoz; K-B esetén rang 0–70 | `WORLD_LORE.md` 3.3 | a T1 pontosításakor összehangolni (2.2 táblázat) – a D-037 szerint megtörtént (`WORLD_LORE.md` 5.3, 2026-11-30) |
+| 4 | A D-008 (4 irány) és a `FourDirInput` (nincs átló) a 6. javaslattal ütközik; a 8 irányú mozgás a D-018 egyenletes 2 px/tick lépését is érinti | GDD, `ARCHITECTURE.md` 7., 9.1 | CD-döntés, utána LP – **Eldöntve: D-036**; az LP-teendő marad |
 | 5 | Edra sora „büntetés nélküli újraéledést” ígér | `WORLD.md` 5. | a halálbüntetés döntése után a WD frissíti |
 | 6 | A `character` tábla nem tartalmazza: megjelenés (`appearance` JSONB: kultúra, test, bőr, haj, szín, arc, szem, hang), kötött mécses, Hamvadtság/erőforrás-állapot, Vándornapló (fiókszintű) | `TECH_ARCHITECTURE.md` 4.2 | LP (a rang származtatott, nem tárolandó) |
 | 7 | A T2 2.2 a karakterstatokat a T4-re hagyta: itt lezárva – nincs pontelosztás | `ITEMS_ECONOMY.md` 2.2 | a T2 pontosításakor hivatkozni |

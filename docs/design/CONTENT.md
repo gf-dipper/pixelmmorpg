@@ -9,6 +9,8 @@
 > **Párhuzamosan készül:** T4 (karakter, globális szint – Q-014), T5 (harc, PvP). Ezért a nehézséget itt **fokozatban (I–V)** adom meg,
 > szintszám nélkül. Minden szám (perc, fő, óra, darab) **javaslat**; a QA mérése és a playtest után hangoljuk.
 > **Utolsó frissítés:** 2026-11-30
+> **CD-döntések (2026-11-30):** D-041 (5 régiós indulás, 6–10 fős rugalmas raid + fix 8 fős Krónika-fokozat, „Mélyülő 1–10”
+> hivatalos név), a többi javaslat irányként (D-043). A fokozatok mellé a Vándorrang ajánlásként társul (D-037). A döntési tábla: 9. pont.
 
 ## 1. Tartalmi pillérek és a játékos ideje
 
@@ -113,7 +115,7 @@ nyelv, Art Director), és a **hallott hírek** a Vándornaplóba kerülnek („M
 |---|---|---|---|
 | **Normál** | első végigjárás, történet | alap mechanikák, bőkezű ablakok | Rendes–Finom drop, recepttekercs-esély |
 | **Hősi** | a régió kijárása után | +1 mechanika bossonként, gyorsabb lények, elitek | Finom–Mesteri, Nevezetes-esély (köt, K-C), heti első teljesítés: jelvény |
-| **Mélyülő 1–10** [J] (endgame, csak V. sávú tartalom) | horizontális endgame (6.) | fokozatonként 1–3 **fonatjegy** (módosító: „a halott spórák felrobbannak”, „sötét: csak a lámpás fénykörében látsz”), +HP/sebzés lépcsőnként; **időkorlát nincs** | ugyanaz a felszerelés-plafon, de kozmetika, cím, krónika-rangsor és több jelvény; nem nagyobb szám |
+| **Mélyülő 1–10** (D-041: hivatalos név, angolul *Deepening*) (endgame, csak V. sávú tartalom) | horizontális endgame (6.) | fokozatonként 1–3 **fonatjegy** (módosító: „a halott spórák felrobbannak”, „sötét: csak a lámpás fénykörében látsz”), +HP/sebzés lépcsőnként; **időkorlát nincs** | ugyanaz a felszerelés-plafon, de kozmetika, cím, krónika-rangsor és több jelvény; nem nagyobb szám |
 
 Az időkorlátot szándékosan kihagyom: rontaná az egyedüli és az NPC-társas játékot (D-023). A rangsor a teljesített fokozatot és a
 halál nélküli teljesítést rögzíti, nem az időt.
@@ -148,6 +150,8 @@ halál nélküli teljesítést rögzíti, nem az időt.
 ## 4. Raidek és világfőnökök
 
 ### 4.1 Raid-méret – változatok
+
+(D-041 szerint frissítve, 2026-11-30: elfogadva az R-B, rugalmas 6–10 fő, és a fix 8 fős Krónika-fokozat, 4.2.)
 
 | | R-A: Fix 10 fő | **R-B: Flex 6–10 fő** (javasolt) | R-C: Fix 8 fő |
 |---|---|---|---|
@@ -328,20 +332,22 @@ Lore [J]: a társ is a lánghoz kötött, de nem vándor: ha elesik, a mécsesn�
    adatból paraméterezhetők (dungeonok, események, Mélyülő-jegyek egyaránt használják).
 4. **Reális becslés:** a kiadási mennyiség (7 régió, 11 dungeon, 2 raid) a jelenlegi stúdióval csak **több év** (≈ 2–3 év) alatt
    készül el, főleg az art miatt. Javaslat: a kiadás minimuma **5 régió** (I–IV + a Mélység első rétege) legyen, a Dérbérc és a
-   teljes Mélység évadtartalomként jöjjön. Ezt a T11 (ütemterv) pontosítja.
+   teljes Mélység évadtartalomként jöjjön. Ezt a T11 (ütemterv) pontosítja. (D-041 szerint frissítve, 2026-11-30: az 5 régiós
+   indulás elfogadva; a pontos régiólista nyitott, mert az „I–IV + a Mélység első rétege” és a 7 régió fokozatai nem adnak
+   egyértelműen 5 régiót – T11.)
 
 ## 9. Döntésre vár (CD)
 
-| # | Kérdés | Lehetőségek | Javaslat |
-|---|---|---|---|
-| 1 | Küldetésjelölés | J-A klasszikus / **J-B hibrid** / J-C jelölő nélkül | **J-B:** területkör a történetnek, szöveg a munkának, semmi a felfedezésnek; „pontos jelölő” beállítás csak a fő történetre |
-| 2 | Raid-méret | fix 10 / **flex 6–10** / fix 8 | **Flex 6–10** (Normál, max. 2 társ) + **Krónika-fokozat fix 8**, társ nélkül |
-| 3 | Dungeon-fokozatok | Normál + Hősi / **+ Mélyülő 1–10** endgame-létra | **Normál, Hősi, Mélyülő 1–10**, időkorlát nélkül |
-| 4 | Világfőnök időzítése | véletlen / **meghirdetett ablakok** / folyamatos | **Meghirdetett ablakok** (napi 2–3, egy esti garantált), napi 1 teljes jutalom |
-| 5 | A D-031 formája | **visszhang-instance + krónikatárlat + emlékszilánk** / csak krónika | **Mindhárom** („a Fonat emlékszik”) |
-| 6 | Ünnepi jutalmak | csak kozmetika / **kozmetika + cím + dekoráció + kozmetikai recept** / erő is | a középső; évente visszatér, a régi jutalom újra megszerezhető |
-| 7 | NPC-társak | a PROGRESSION 3 szerepe / **6 szerep, régiónként nyíló** | **6 szerep**, hűség (kozmetika), szervertörténelemben külön kategória |
-| 8 | Kiadási terjedelem | 7 régió / **5 régió + évadok** | **5 régió** a kiadásra (≈ 60–70 óra), a Dérbérc és a teljes Mélység évadokban – a T11 pontosítja |
+| # | Kérdés | Lehetőségek | Javaslat | Állapot (2026-11-30) |
+|---|---|---|---|---|
+| 1 | Küldetésjelölés | J-A klasszikus / **J-B hibrid** / J-C jelölő nélkül | **J-B:** területkör a történetnek, szöveg a munkának, semmi a felfedezésnek; „pontos jelölő” beállítás csak a fő történetre | Irányként elfogadva: D-043 |
+| 2 | Raid-méret | fix 10 / **flex 6–10** / fix 8 | **Flex 6–10** (Normál, max. 2 társ) + **Krónika-fokozat fix 8**, társ nélkül | **Eldöntve: D-041** |
+| 3 | Dungeon-fokozatok | Normál + Hősi / **+ Mélyülő 1–10** endgame-létra | **Normál, Hősi, Mélyülő 1–10**, időkorlát nélkül | **Eldöntve: D-041** (a hivatalos név: Mélyülő 1–10) |
+| 4 | Világfőnök időzítése | véletlen / **meghirdetett ablakok** / folyamatos | **Meghirdetett ablakok** (napi 2–3, egy esti garantált), napi 1 teljes jutalom | Irányként elfogadva: D-043 |
+| 5 | A D-031 formája | **visszhang-instance + krónikatárlat + emlékszilánk** / csak krónika | **Mindhárom** („a Fonat emlékszik”) | Irányként (D-043); a `WORLD_LORE.md` 12. pont 3. formáival össze kell hangolni (nyitott) |
+| 6 | Ünnepi jutalmak | csak kozmetika / **kozmetika + cím + dekoráció + kozmetikai recept** / erő is | a középső; évente visszatér, a régi jutalom újra megszerezhető | Irányként elfogadva: D-043 |
+| 7 | NPC-társak | a PROGRESSION 3 szerepe / **6 szerep, régiónként nyíló** | **6 szerep**, hűség (kozmetika), szervertörténelemben külön kategória | Irányként elfogadva: D-043 |
+| 8 | Kiadási terjedelem | 7 régió / **5 régió + évadok** | **5 régió** a kiadásra (≈ 60–70 óra), a Dérbérc és a teljes Mélység évadokban – a T11 pontosítja | **Eldöntve: D-041** (5 régiós indulás; a pontos lista a T11-ben) |
 
 ## 10. Új fogalmak (javaslat – a CD döntése után kerülnek a `WORLD.md` szójegyzékébe)
 

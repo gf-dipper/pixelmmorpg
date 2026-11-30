@@ -8,6 +8,8 @@
 > (1.6 módosító-lánc), `TECH_ARCHITECTURE.md` (4.2 adatmodell: `unique_item`, `ledger`, `tx_id`; 6.3 csalás; 6.4 GDPR),
 > `WORLD_LORE.md` (6.4 az Elnyelt Korok ereklyéi).
 > **Utolsó frissítés:** 2026-11-30
+> **CD-döntések (2026-11-30):** D-040 (karakterenként 2, fiókonként 3 mesterfok; a Unique nem adható át; a fizetős karakterhely
+> semleges), a többi javaslat irányként (D-043). A döntési tábla: 9. pont.
 >
 > Minden szám **javaslat**; a végleges értékeket a QA balansztesztje után rögzítjük.
 
@@ -257,7 +259,7 @@ napon az ereklye visszakerül hozzá „hordozott” állapotba, a számláló 0
 |---|---|
 | Nem mozdítható | A Unique **nem** cserélhető, nem postázható, nem tehető piacra, céhbankba vagy házba, nem dobható el, nem szedhető szét, nem semmisíthető meg. A karakter saját bankjába tehető |
 | Egyetlen önkéntes kiút | **Lemondás** az Örökmécsesnél: kétlépcsős megerősítés (beírandó ereklyenév), majd **24 óra visszagondolási idő**, ami alatt a hordozó visszavonhatja. A krónikába „átadta a lángot” bejegyzés kerül |
-| Biztonsági zár | Ha a fiókon **72 órán belül** biztonsági esemény volt (új eszközről belépés, jelszó- vagy e-mail-csere, 2FA kikapcsolása), a lemondás, a pihentetés indítása és az örökségátadás (ha a CD engedi, 9. pont, 3.) **le van zárva**. Bekapcsolt 2FA esetén a lemondás 2FA-kódot kér |
+| Biztonsági zár | Ha a fiókon **72 órán belül** biztonsági esemény volt (új eszközről belépés, jelszó- vagy e-mail-csere, 2FA kikapcsolása), a lemondás, a pihentetés indítása és az örökségátadás (D-040 szerint frissítve, 2026-11-30: örökségátadás nincs, a Unique nem adható át) **le van zárva**. Bekapcsolt 2FA esetén a lemondás 2FA-kódot kér |
 | Helyreállítás (rollback-szabály) | Ha egy feltörés vagy támogatási hiba miatt került ki az ereklye, a támogatás **30 napon belül** visszaállíthatja. A visszaállítás **nem** adatbázis-visszagörgetés, hanem egy új, ellentételező átmenet saját `tx_id`-vel (`unique_custody`, 3.3.9). A krónika csak hozzáfűzhető: az eredeti bejegyzés mellé „visszavonva: fiókvédelmi helyreállítás” bejegyzés kerül, és a nyilvános nézet elrejti a visszavont sort |
 | Ütközés új hordozóval | Ha a helyreállításkor az ereklye már Dér-csendben van, egyszerűen visszakerül. Ha már új hordozónál van, **nem** vesszük el tőle (ő jóhiszeműen szerezte meg): a károsult a címet, az árnyékmásolatot és egy krónika-bejegyzést kap („elveszítette a sötétben”), és a következő 90 napban egy rá vonatkozó csendes visszatérés esetén elsőbbséget kap. A 72 órás Dér-csend és a 24 órás visszagondolás együtt kb. 4 napot ad arra, hogy ez ritkán forduljon elő |
 | Naplózás | Minden állapotváltás `tx_id`-vel, okkóddal (`acquire`, `rest_start`, `rest_end`, `return_inactive`, `renounce`, `recall`, `restore`, `ban_return`), az admin-műveletek külön szerepkörrel és auditnaplóval (`TECH_ARCHITECTURE` 6.1) |
@@ -347,7 +349,8 @@ A lényekből eső bőr, csont és lény-alapanyag mindenkié (nem kell hozzá m
 ### 4.2 Mesterfok [E]
 
 Minden mesterség 1–5. szintig szabad; a 6–10. szint (**mesterfok**) karakterenként egyszerre csak **2** készítő mesterségben érhető
-el. A gyűjtés korlátlan. Átképzés: a szint megmarad, csak „szunnyad”; 14 nap cooldown (díj: 5.3). Mesterségszint gyártásból és
+el. A gyűjtés korlátlan. Átképzés: a szint megmarad, csak „szunnyad”; 14 nap cooldown (díj: 5.3). (D-040 szerint frissítve,
+2026-11-30: karakterenként 2, fiókonként 3 mesterfok – a Mesterpecsét, 4.3.) Mesterségszint gyártásból és
 gyűjtésből nő, ismétlődő, alacsony szintű recepten csökkenő hozammal.
 
 ### 4.3 Valódi gazdasági specializáció [J]
@@ -775,7 +778,7 @@ kereskedési plafonja; a Unique nem kereskedhető.
 | Megjelenés (páncél, fegyver, köpeny) | fiókhoz kötött, nem kereskedhető; a fegyver-megjelenés csak azonos fegyvertípusra (2.7) |
 | Effekt (lépésnyom, aura, emote) | nem utánozhat támadásjelzést, talajjelet vagy lény-effektet (PvP-olvashatóság) |
 | Házdísz | csak díszítés: **műhelybónuszt, tárolóhelyet, funkciót nem ad** |
-| Karakterhely | csak hely; a gazdasági mellékhatásait a 6.6 kezeli |
+| Karakterhely | csak hely, gazdasági vagy fejlődési előny nélkül (D-040); a mellékhatásait a 6.6 kezeli |
 
 ### 6.3 Ami NEM lehet a boltban [E + J]
 
@@ -815,6 +818,10 @@ kereskedési plafonja; a Unique nem kereskedhető.
 
 ### 6.6 A karakterhelyek mellékhatásai (javaslat)
 
+(D-040 szerint frissítve, 2026-11-30) A CD döntése: a fizetős karakterhely **semmilyen gazdasági vagy fejlődési előnyt** nem
+biztosíthat. Az alábbi ellenszerek ezt valósítják meg (irány, D-043; a számok javaslatok). Az ingyenes helyek száma (itt 6, a
+`CHARACTER.md` 7.1-ben 4) nyitott, a T10 dönti el.
+
 A karakterhely önmagában nem erő, de egy MMO-ban rejtett előnyt adhat. Ezeket a szabályok semlegesítik:
 
 | Rejtett előny | Ellenszer |
@@ -840,7 +847,7 @@ A listát a World Designer és a QA ellenőrzi; ha bármelyik pont „nem”, a 
 
 A D-014 (prototípus: nincs veszteség) érvényes, amíg a T4/T5 nem dönt. Gazdasági javaslat: **H-A alapnak** (PvE-halál: −10%
 tartósság a viselt tárgyakon), a H-B (a táskában lévő alapanyag 30–50%-a kiesik) csak kijelölt, önkéntes PvP-zónákban, ha a T5 akar
-nyílt PvP-t. Teljes loot (H-C) nem javasolt (D-023). A Unique **soha** nem esik ki.
+nyílt PvP-t. (A D-035 szerint PvP-zóna nincs, ezért a H-B tárgytalan.) Teljes loot (H-C) nem javasolt (D-023). A Unique **soha** nem esik ki.
 
 ## 8. Adat (vázlat – a Lead Programmer pontosítja)
 
@@ -887,13 +894,13 @@ módosító (`condition`) és a stat-réteg (az 1. változatból, változatlanul
 
 Csak az új, valóban nyitott kérdések; minden más javaslat a CD vétójáig munkairányként használható.
 
-| # | Kérdés | Lehetőségek | Javaslat |
-|---|---|---|---|
-| 1 | Gazdasági specializáció modellje (4.3.2) | V1 fiókszintű mesterség / V2 karakterhez kötött hosszú út / **V3 Mesterpecsét + mesterágak** | **V3:** karakterenként 2, fiókonként 3 mesterfok, mesterségenként egy ág csúcsa, karakterhez kötött mesterhírnév. Vele együtt a „Minden mesterség megéri” csomag (4.7): új kopó termékek (gyűjtőszerszám, műhely-szerszámzat) és a **céhszövetségi megbízások** mint új, kicsi, plafonos jutalomforrás (főleg jelvény) |
-| 2 | Unique-aktivitás: mi állítja meg a számlálót (3.3.2) | **csak a hordozó karakter** aktív napja / a fiók bármely karakterének aktív napja | **Csak a hordozó karakter** (alt-parkolás ellen); a figyelmeztetés minden karakteren megjelenik |
-| 3 | Örökségátadás: átadhatja-e a hordozó az ereklyét egy céhtársának? | nem / igen, szigorúan | **Igen, de csak** évente 1×, legalább 30 napja hordozott ereklyével, céhtársnak, akinek fiókja ≥ 30 napos és nincs Unique-ja; 72 órás várakozás, biztonsági zár, nyilvános krónika-bejegyzés. (Ha a CD nem kéri, az indulásnál kimaradhat.) |
-| 4 | E-mail értesítés az ereklye halványulásáról (3.3.3) | csak játékon belül / **opt-in e-mail EU-s levelezőszolgáltatóval** | **Opt-in e-mail**; ez új külső szolgáltatás (adatfeldolgozási szerződéssel), ezért CD-jóváhagyás kell |
-| 5 | Dinamikus eladási adó (5.5) | **automatikus heti lépés 4–8% között, előre bejelentve** / csak kézi hangolás | **Automatikus**, szűk sávban, kikapcsolható adatkapcsolóval |
+| # | Kérdés | Lehetőségek | Javaslat | Állapot (2026-11-30) |
+|---|---|---|---|---|
+| 1 | Gazdasági specializáció modellje (4.3.2) | V1 fiókszintű mesterség / V2 karakterhez kötött hosszú út / **V3 Mesterpecsét + mesterágak** | **V3:** karakterenként 2, fiókonként 3 mesterfok, mesterségenként egy ág csúcsa, karakterhez kötött mesterhírnév. Vele együtt a „Minden mesterség megéri” csomag (4.7): új kopó termékek (gyűjtőszerszám, műhely-szerszámzat) és a **céhszövetségi megbízások** mint új, kicsi, plafonos jutalomforrás (főleg jelvény) | **Eldöntve: D-040** (karakterenként 2, fiókonként 3 mesterfok); a „Minden mesterség megéri” csomag irányként (D-043) |
+| 2 | Unique-aktivitás: mi állítja meg a számlálót (3.3.2) | **csak a hordozó karakter** aktív napja / a fiók bármely karakterének aktív napja | **Csak a hordozó karakter** (alt-parkolás ellen); a figyelmeztetés minden karakteren megjelenik | Irányként elfogadva: D-043 |
+| 3 | Örökségátadás: átadhatja-e a hordozó az ereklyét egy céhtársának? | nem / igen, szigorúan | **Igen, de csak** évente 1×, legalább 30 napja hordozott ereklyével, céhtársnak, akinek fiókja ≥ 30 napos és nincs Unique-ja; 72 órás várakozás, biztonsági zár, nyilvános krónika-bejegyzés. (Ha a CD nem kéri, az indulásnál kimaradhat.) | **Eldöntve: D-040 – nem:** a Unique nem adható át |
+| 4 | E-mail értesítés az ereklye halványulásáról (3.3.3) | csak játékon belül / **opt-in e-mail EU-s levelezőszolgáltatóval** | **Opt-in e-mail**; ez új külső szolgáltatás (adatfeldolgozási szerződéssel), ezért CD-jóváhagyás kell | Nyitott: új külső szolgáltatás, külön CD-jóváhagyás kell (AGENT_RULES 3.) [ellenőrizendő] |
+| 5 | Dinamikus eladási adó (5.5) | **automatikus heti lépés 4–8% között, előre bejelentve** / csak kézi hangolás | **Automatikus**, szűk sávban, kikapcsolható adatkapcsolóval | Irányként elfogadva: D-043 |
 
 ## 10. Új fogalmak (javaslat – a CD döntése után kerülnek a `WORLD.md` szójegyzékébe)
 

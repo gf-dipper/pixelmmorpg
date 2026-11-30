@@ -3,6 +3,23 @@
 > **Tulajdonos:** Technical Writer. A legújabb bejegyzés kerül felülre.
 > Formátum: `## YYYY-MM-DD – <cím>`, utána: ki, mit, melyik commitban, milyen ellenőrzéssel.
 
+## 2026-11-30 – Tervezés: a T4, T5, T6 elfogadása, D-036 – D-043, tesztelésre váró kérdések
+
+**Végezte:** Technical Writer (a koordinátor felhatalmazásával, a CD 2026-11-30-i szövege alapján). Forrás-commitok: `9826e31` (T1),
+`96e64ca` (T2), `2dfb252` (T4), `db846bc` (T5), `e99d0f8` (T6). A tervezési fázis korábbi lépései (D-023 – D-035) a `GDD.md`
+7. változásnaplójában és a git historyban követhetők.
+
+- A CD átnézte az öt tervdokumentumot és a 34 döntési kérdést; az irány elfogadva. Új döntések: D-036 (8 irányú mozgás és
+  karakter végleges célként, a D-008 módosítva, az M3-ban a 4 irányú sprite átmeneti), D-037 (0–70-es Vándorrang statbónusz és
+  tartalomzár nélkül), D-038 (fokozatos PvP-bevezetés, aréna-statkiegyenlítés, ≥ 0,45 s PvP-előrejelzés), D-039 (legfeljebb 2
+  egyszerre támadó ellenfél, a rajzók kivételével), D-040 (2/3-as mesterfok-korlát, a Unique nem adható át, semleges fizetős
+  karakterhely), D-041 (5 régiós indulás, 6–10 fős rugalmas raid + fix 8 fős Krónika-fokozat, „Mélyülő 1–10”), D-042 (tesztelési
+  elvek), D-043 (a többi javaslat irányként, nem végleges számként).
+- `GDD.md` 6.1: új „Tesztelésre váró kérdések” tábla (TV-001 – TV-009) és függő munkák (F-001 – F-002). A Q-015 tesztelésre vár.
+- A tervdokumentumok döntési tábláiba állapotoszlop került; a „Mítikus” név kivezetve; az ismert ellentmondások helyén
+  „(D-0xx szerint frissítve, 2026-11-30)” jelölés. A fel nem oldott ellentmondások: `PROJECT_STATUS.md` → „Nyitott
+  összehangolási feladatok” (A-1 – A-10).
+- Ellenőrzés: `python3 tools/ci/check_studio.py`.
 
 
 ## 2026-11-29 – M1 lezárása: boss-hangolás, gyógyulás, erősebb spórás, BUG-0007

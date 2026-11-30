@@ -2,12 +2,15 @@
 
 > **Tulajdonos:** Lead Programmer (játéktervezői rész a World Designer szempontjaival). **Állapot:** tervezési javaslat a CD-nek.
 > **Semmit nem rögzít.** A CD a változatok közül választ, a döntést a Technical Writer veszi fel a GDD-be (D-xxx).
-> **Keretek:** pillér 8, 9, 12; D-008 (4 irány), D-013 (valós idejű akcióharc, kitérhető telegraph, nincs tab-target), D-018
+> **Keretek:** pillér 8, 9, 12; D-008 (4 irány; módosítva: D-036), D-013 (valós idejű akcióharc, kitérhető telegraph, nincs tab-target), D-018
 > (120 px/s), D-020 (boss 60–120 s), D-021/D-027 (gyógyulás), D-023 (segítség előny, nem feltétel), D-025 – D-029, D-030 (Három
 > Erő), D-032/D-033 (gazdaság, csak kozmetikai bolt), D-034 / ARCHITECTURE A-010 – A-015 (hálózat, telegraph-szabály).
 > **Párdokumentumok:** `PROGRESSION.md` (képességek, buildek), `PROGRESSION_TECH.md` (2.3 `StatusEffects`, 3.2 üzenetek, 4. balansz),
 > `TECH_ARCHITECTURE.md` (2.4), `WORLD_LORE.md` (régiók, frakciók), `ITEMS_ECONOMY.md` (3.3, 6. halál és tárgyak).
 > **Utolsó frissítés:** 2026-11-30
+> **CD-döntések (2026-11-30):** D-036 (8 irány), D-038 (PvP-szabályok), D-039 (támadási jegyek), D-041 (Mélyülő 1–10), a többi
+> javaslat irányként (D-043). A D-035 szerint PvP csak párbaj és aréna: az 5. pont PvP-zónás és céhháborús részei elvetve. A
+> döntési tábla: 8. pont.
 >
 > Minden szám **javaslat**, a QA mérése után hangoljuk. Jelölés: **[J]** = új név vagy kánonelem (CD-jóváhagyásra vár).
 
@@ -16,10 +19,10 @@
 | Téma | Javaslat |
 |---|---|
 | Mélység | A nehézség **sűrűségből és kombinációból** nő, nem rövidebb windupból. A telegraph mindig igaz, és egy közös vizuális nyelvet használ. |
-| Irányok (Q-013) | **8 irányú mozgás és 8 irányú játékos-sprite** (5 egyedi irány tükrözéssel), a lények 4 irányban. A D-008 módosítása → CD. |
-| PvE | 5 ellenfélszerep + elit-módosítók (max. 2) + boss-eszköztár; egyszemélyes változat minden mechanikára; Normál/Hősi/Mítikus. |
+| Irányok (Q-013) | **8 irányú mozgás és 8 irányú játékos-sprite** (5 egyedi irány tükrözéssel), a lények 4 irányban. Eldöntve: D-036 (a D-008 módosítva). |
+| PvE | 5 ellenfélszerep + elit-módosítók (max. 2) + boss-eszköztár; egyszemélyes változat minden mechanikára; Normál / Hősi / Mélyülő 1–10 (D-041 szerint frissítve, 2026-11-30). |
 | Státusz | 8 hatás 4 kategóriában, kemény CC közös csökkenő hatással (DR), PvP-ben ≤ 1,5 s, bossokon „törésmérő”. |
-| PvP | **B változat:** párbaj + arénák + önkéntes PvP-zónák + beleegyezéses céhháború. Halál: kopás, PvP-zónában a táska alapanyagának egy része. |
+| PvP | **B változat:** párbaj + arénák + önkéntes PvP-zónák + beleegyezéses céhháború. Halál: kopás, PvP-zónában a táska alapanyagának egy része. **D-035: csak párbaj és aréna; D-038: fokozatos bevezetés, aréna-statkiegyenlítés, ≥ 0,45 s PvP-előrejelzés.** |
 | Hálózat | Visszatekerés ≤ 150 ms, a kitérés nyer; 8 tervezési szabály a képességekre (6.3). |
 
 ## 1. Harci alapelvek
@@ -51,11 +54,15 @@ hiányzik: egy lény egy mintát, egyesével mutat. A cél nem a nehezebben olva
 **Támadási jegyek (PvE-olvashatósági szabály):** egy játékosra egyszerre legfeljebb **2 lény** lehet windupban (a rajzók
 kivételek, de ők kis sebzésűek). A többi lény körbeveszi, pozicionál, vár. Így a csoport veszélyes, de olvasható marad.
 A szabály adatból hangolható (`attack_tokens_per_target`), a nehézségi fokozat emelheti 3-ra.
+(D-039 szerint frissítve, 2026-11-30: a CD a legfeljebb 2 lényes szabályt fogadta el, a rajzók kivételével. A nehézségi
+fokozatonkénti 3-ra emelés ezzel ütközik: nyitott, lásd `PROJECT_STATUS.md`.)
 
 ## 2. Egeres célzás (D-029) és irányok (Q-013)
 
 **Ütközés-jelzés:** a D-008 („kezdetben 4 irány”) és a mai Input Map (`ARCHITECTURE.md` 7.: „nincs átló”) a 4 irányra épül. Bármely
 8 irányú változat a D-008 módosítását igényli (CD).
+(D-036 szerint frissítve, 2026-11-30: a CD a D-008-at módosította. Végleges cél az I-C, 8 irányú mozgás és 8 irányú játékoskarakter;
+az M3-ban a 4 irányú sprite átmeneti. Az Input Map és a `FourDirInput` a mai kód állapotát írja le.)
 
 ### 2.1 Változatok
 
@@ -167,8 +174,8 @@ Alapszabály: **minden mechanika egyszemélyes változata ugyanazt a készséget
 | Fokozat | Mi változik | Mi nem változik | Jutalom |
 |---|---|---|---|
 | **Normál** | alap | windup-padló, telegraph-nyelv | alap-loot, mesteri XP |
-| **Hősi** | +1 elit-módosító a bossokon, sűrűbb csoportok, 3 támadási jegy | a windup nem rövidül | jobb minőségsáv, hírnév-jelvény |
-| **Mítikus** (heti forgó módosítókkal) | 2–3 heti módosító, kombinált telegraph korábban, puha időkorlát szigorúbb | egyedül is teljesíthető (nehéz) | kozmetika, cím, krónika-bejegyzés (pillér 8) |
+| **Hősi** | +1 elit-módosító a bossokon, sűrűbb csoportok, 3 támadási jegy (a D-039-cel ütközik, nyitott) | a windup nem rövidül | jobb minőségsáv, hírnév-jelvény |
+| **Mélyülő 1–10** (heti forgó módosítókkal; D-041 szerint átnevezve, 2026-11-30 – a tartalmát a `CONTENT.md` 3.3-mal össze kell hangolni, nyitott) | 2–3 heti módosító, kombinált telegraph korábban, puha időkorlát szigorúbb | egyedül is teljesíthető (nehéz) | kozmetika, cím, krónika-bejegyzés (pillér 8) |
 
 A nyílt világ fokozatai (I–V) a `WORLD_LORE.md` 3.3 szerint; a fenti hármas az instance-okra vonatkozik.
 
@@ -222,6 +229,8 @@ buildek a bossharcban is értékesek, de a bosst nem lehet „lezárni”.
 
 **Javaslat: P-B, ütemezve.** Az első PvP-mérföldkő a párbaj és az 1v1/3v3 aréna (ezen mérhető a balansz), utána a PvP-zóna, végül
 a céhháború (a T7 céhrendszere után). **Ostrom** (céhház vagy erőd elfoglalása) csak a T7 után, külön CD-döntéssel.
+(D-035 és D-038 szerint frissítve, 2026-11-30: a fokozatos bevezetés elfogadva, de csak a D-035 keretén belül – párbaj és aréna. A
+PvP-zóna és a céhháború elvetve, ezért az 5.2–5.3 és az 5.5 zónás és céhháborús sorai tárgytalanok.)
 
 ### 5.2 Tét és jutalom
 
@@ -255,7 +264,7 @@ a céhháború (a T7 céhrendszere után). **Ostrom** (céhház vagy erőd elfog
 | Előny | egyszerű, egy élmény | a PvE-hangolás nem töri a PvP-t; kevés kivétel | pontos |
 | Hátrány | egyik mód mindig sérül | a játékosnak tudnia kell, hogy a PvP más (UI-jelzés) | kétszeres balansz-munka, zavaros |
 
-- **Rangsorolt arénában stat-normalizálás:** minden viselt tárgy azonos minőségi szinten számít, a Nevezetes/Unique képességmódosítók
+- **Rangsorolt arénában stat-normalizálás** (elfogadva: D-038; hogy a szabad arénára is vonatkozik-e, nyitott)**:** minden viselt tárgy azonos minőségi szinten számít, a Nevezetes/Unique képességmódosítók
   kikapcsolva (ITEMS_ECONOMY 3.3). A tudás és a build dönt, nem a felszerelés. A szabad arénában és a zónákban nincs normalizálás.
 
 ### 5.5 PvP és szervertörténelem (pillér 8)
@@ -278,7 +287,7 @@ Alapadatok: sim 60 Hz, snapshot 20 Hz (átlagos snapshot-köz fele: 25 ms), PvP-
 | > 150 ms | nem támogatott versenyszinten; a rangsorolt aréna EU-szerveren, ping kijelzéssel | – | PvE játszható, PvP hátrányos |
 
 **Javaslat:** a 0,35 s-os PvE-padló marad (a türelemmel 150 ms-nél is ≥ 200 ms), de a **PvP-ben kitérésre szánt nagy sebzésű
-képesség windupja ≥ 0,45 s** legyen (türelem nélkül is ≥ 200 ms 150 ms-nél).
+képesség windupja ≥ 0,45 s** legyen (türelem nélkül is ≥ 200 ms 150 ms-nél). **Elfogadva: D-038**; a mérés: GDD 6.1 TV-005.
 
 ### 6.2 Kockázatos képességtípusok
 
@@ -328,13 +337,13 @@ képesség windupja ≥ 0,45 s** legyen (türelem nélkül is ≥ 200 ms 150 ms-
 
 ## 8. Döntésre vár (CD)
 
-| # | Kérdés | Javaslat |
-|---|---|---|
-| 1 | **Q-013:** mozgás és sprite-irányok (a D-008 módosítása) | **8 irányú mozgás + 8 irányú játékos-sprite** tükrözéssel (5 egyedi irány, ~1,67× animációs költség); lények 4 irányban |
-| 2 | PvP-forma | **P-B**: párbaj + aréna először, utána önkéntes PvP-zóna, végül beleegyezéses céhháború; ostrom csak a T7 után |
-| 3 | Halál és tárgyvesztés | PvE és aréna: csak kopás (H-A); PvP-zónában a táska alapanyagainak 30%-a; **felszerelés és Unique soha** |
-| 4 | PvP-balansz | közös számok + globális PvP-réteg + kevés `pvp_overrides`; rangsorolt arénában stat-normalizálás |
-| 5 | Státusz-szabályok | kemény CC közös DR (100/50/25/immun), PvP-plafon 1,5 s, bossokon törésmérő |
-| 6 | Nehézség | Normál / Hősi / Mítikus; a nehézség sűrűség és kombináció, a windup-padló (0,35 s) sosem csökken |
-| 7 | Hálózati képességszabályok | R1–R8 elfogadása (nincs blink, nincs PvP-behúzás, sebzés–windup költségvetés, PvP-windup ≥ 0,45 s nagy sebzésnél) |
-| 8 | PvP a szervertörténelemben | külön PvP-fejezet a Szerverkrónikában (arénabajnokok, céhháborúk); a Salakmezők és a Vérjel nevek [J] |
+| # | Kérdés | Javaslat | Állapot (2026-11-30) |
+|---|---|---|---|
+| 1 | **Q-013:** mozgás és sprite-irányok (a D-008 módosítása) | **8 irányú mozgás + 8 irányú játékos-sprite** tükrözéssel (5 egyedi irány, ~1,67× animációs költség); lények 4 irányban | **Eldöntve: D-036** (a D-008 módosítva; M3-ban a 4 irányú sprite átmeneti); tesztelésre: TV-002, TV-003 |
+| 2 | PvP-forma | **P-B**: párbaj + aréna először, utána önkéntes PvP-zóna, végül beleegyezéses céhháború; ostrom csak a T7 után | **Eldöntve: D-038** (fokozatos bevezetés) a **D-035** keretén belül: csak párbaj és aréna; zóna és céhháború elvetve |
+| 3 | Halál és tárgyvesztés | PvE és aréna: csak kopás (H-A); PvP-zónában a táska alapanyagainak 30%-a; **felszerelés és Unique soha** | PvE és aréna: H-A irányként (D-043); a PvP-zónás veszteség tárgytalan (D-035); a Unique nem esik ki és nem adható át (D-040) |
+| 4 | PvP-balansz | közös számok + globális PvP-réteg + kevés `pvp_overrides`; rangsorolt arénában stat-normalizálás | **Eldöntve: D-038** (aréna-statkiegyenlítés); a közös számok + PvP-réteg irányként (D-043) |
+| 5 | Státusz-szabályok | kemény CC közös DR (100/50/25/immun), PvP-plafon 1,5 s, bossokon törésmérő | Irányként elfogadva: D-043 |
+| 6 | Nehézség | Normál / Hősi / Mélyülő 1–10; a nehézség sűrűség és kombináció, a windup-padló (0,35 s) sosem csökken | **Eldöntve: D-041** (Normál / Hősi / Mélyülő 1–10); a windup-padló irányként (D-043); tesztelésre: TV-004 |
+| 7 | Hálózati képességszabályok | R1–R8 elfogadása (nincs blink, nincs PvP-behúzás, sebzés–windup költségvetés, PvP-windup ≥ 0,45 s nagy sebzésnél) | **Eldöntve: D-038** (PvP ≥ 0,45 s nagy sebzésnél); R1–R8 irányként (D-043); tesztelésre: TV-005 |
+| 8 | PvP a szervertörténelemben | külön PvP-fejezet a Szerverkrónikában (arénabajnokok, céhháborúk); a Salakmezők és a Vérjel nevek [J] | Irányként elfogadva: D-043; a Salakmezők és a Vérjel a PvP-zónához kötődött, a D-035 után tárgytalan [ellenőrizendő] |

@@ -33,7 +33,7 @@ változatot javaslom, a mesteri szinteket iskolánkénti kis fákként megjelen�
 ## 2. A változatok
 
 Közös alap minden változatban: **alaptámadás** (a mostani irányított támadás, J / bal egérgomb) + **kitérés** (K / Shift, i-frame) +
-néhány aktív képesség + 1 **stílushely**. A képességek a nézési irányba hatnak (4 irány, D-008), vagy a karakter körül. Célpont-rögzítés
+néhány aktív képesség + 1 **stílushely**. A képességek a nézési irányba hatnak (4 irány, D-008; módosítva: D-036), vagy a karakter körül. Célpont-rögzítés
 nincs (D-013). A billentyűkiosztást a Lead Programmer javasolja.
 
 ### A változat – „A fegyver a kaszt” (rögzített fegyverkészletek)
@@ -180,7 +180,7 @@ legnagyobb tartalomköltség.
   gyorsabban felhúzható.
 - Javasolt tempó: a 1–5. szint iskolánként együttvéve ≈ 2–3 óra, a 6–10. szint lassú, hosszú távú cél.
 - A nyers erő a felszerelésből jön (a fegyver minősége, crafting, Unique tárgyak). Kérdés a CD-nek, legyen-e globális karakterszint
-  (6. pont).
+  (6. pont). Eldöntve: D-037 (Vándorrang, nyers erő nélkül, `CHARACTER.md` 2.).
 
 ### 3.2 Fegyvernemek és iskolák (7: 3 fegyvernem + 4 mágiaiskola)
 
@@ -353,7 +353,7 @@ A stílus felvétele egy szertartás, a levétele bármikor (a helye: 6. pont). 
 | 3 | Gyógyíthat-e a képesség harc közben? (a D-021 kiegészítése) | igen, csak képességből / nem | **igen**; a passzív regeneráció marad harcon kívüli |
 | 4 | Hol cserélhető a *stílus*? (fegyver és képesség: bárhol harcon kívül, D-024) | bárhol harcon kívül / **csak mécsesnél** | mécsesnél (lore-szertartás, kevesebb „minden harc előtt stílust cserélek”) |
 | 5 | Hány stílus lehet aktív egyszerre? | **1** / 2 | 1 |
-| 6 | Legyen-e globális karakterszint? | nincs, csak mesteri szint + felszerelés / alacsony plafonú szint (például 20) | **nincs** (a pillér 11 és a könnyű váltás miatt); a régiók nehézségét a felszerelés minősége jelzi |
+| 6 | Legyen-e globális karakterszint? | nincs, csak mesteri szint + felszerelés / alacsony plafonú szint (például 20) | **nincs** (a pillér 11 és a könnyű váltás miatt); a régiók nehézségét a felszerelés minősége jelzi. **Felváltva: D-037** (Vándorrang, `CHARACTER.md` 2.) |
 | 7 | Képesség-erőforrás | **csak cooldown** / mana vagy energia | M3-ban csak cooldown, az erőforrást később döntjük el |
 | 8 | Célzás | **nézési irány, 4 irány** (mint ma) / egérrel szabad irány | M3-ban 4 irány; az egeres célzást a PvP-prototípus előtt újra kell tárgyalni (Lead Programmer) |
 | 9 | Spóraszavú-stílus: lehet-e a micélium „játszható oldal”? | igen / nem | igen, de a CD kánon-döntése kell (W-003 értelmezése) |

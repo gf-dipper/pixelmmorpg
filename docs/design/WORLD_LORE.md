@@ -8,6 +8,8 @@
 > **Kapcsolódó:** `docs/design/PROGRESSION.md` (iskolák, stílusok), `docs/design/ITEMS_ECONOMY.md` (Unique), `docs/world/*.md` (az M1
 > helyszínei).
 > **Utolsó frissítés:** 2026-11-30
+> **CD-döntések (2026-11-30):** D-037 (Vándorrang: régiót nem zár, a régiók fokozatot kapnak, 5.3), a 12. pont javaslatai
+> irányként (D-043).
 
 Jelölés: **[K]** = elfogadott kánon (W-001 – W-008, D-019, D-030, D-031) · **[I]** = irányként elfogadva, munkaverzió (D-030) ·
 **[J]** = új javaslat (CD-jóváhagyásra vagy későbbi pontosításra vár) · Fokozat: **I–V** (nehézség; lásd 5.3).
@@ -402,15 +404,17 @@ az emberlakta nyugati partvidéket. A kánon (WORLD 2.1) szerint Mohaszél a kon
 
 ### 5.3 Nehézségi fokozatok
 
-A globális karakterszint (Q-014) nyitott, ezért a régiók **fokozatot** kapnak. Ha a CD szintet választ, ez a javasolt sáv (max. 50).
+(D-037 szerint frissítve, 2026-11-30) A Q-014 eldőlt: klasszikus karakterszint nincs, a 0–70-es **Vándorrang** a mesteri szintek
+összege, statbónuszt nem ad, és **régiót nem zár el**. A régiók ezért **fokozatot** kapnak; a táblázat rangja csak tájékoztató
+ajánlás (`CHARACTER.md` 2.2), nem belépési feltétel. (A korábbi, 1–50-es szintsáv érvényét vesztette.)
 
-| Fokozat | Jelentés | Szintsáv, ha lesz szint [J] | Tipikus tartalom |
+| Fokozat | Jelentés | Ajánlott Vándorrang (csak tájékoztat) | Tipikus tartalom |
 |---|---|---|---|
-| I | Bevezető, egyedül könnyű; **erőfüggő sebzésmódosító nélkül** (3.9) | 1–10 | 1–2 dungeon, telegraph-iskola |
+| I | Bevezető, egyedül könnyű; **erőfüggő sebzésmódosító nélkül** (3.9) | 0–10 | 1–2 dungeon, telegraph-iskola |
 | II | Nyílt világ, csoport jól jön | 10–20 | elit csoportok, első világfőnök |
-| III | Komoly kihívás, összetett mechanikák | 20–35 | 3–4 dungeon, első raid |
-| IV | Kemény, környezeti veszélyek (hideg, hőség) | 35–50 | nehéz dungeonök, világfőnök |
-| V | Endgame, horizontális fejlődés (pillér 11) | 50 + mesteri szintek | raidek, ereklyék, évadesemények |
+| III | Komoly kihívás, összetett mechanikák | 20–30 | 3–4 dungeon, első raid |
+| IV | Kemény, környezeti veszélyek (hideg, hőség) | 30–40 | nehéz dungeonök, világfőnök |
+| V | Endgame, horizontális fejlődés (pillér 11) | 40+ | raidek, ereklyék, évadesemények |
 
 Az alacsonyabb fokozatú régiók sem válnak haszontalanná: rejtett titkaik, gyűjtőanyagaik, stílusláncaik és emlékeik (8. pont) mindvégig
 értékesek.
@@ -675,13 +679,13 @@ szabadon felveheti és leteheti a stílust (D-024, D-028).
 
 ## 12. Döntésre vár (CD) – csak az új, nyitott kérdések
 
-| # | Kérdés | Lehetőségek | Javaslat |
-|---|---|---|---|
-| 1 | Az iskolák és az erők kapcsolata (3.2–3.3): tűz = Láng, fény = Láng + Dér-árnyalat, jég = Dér, természet = Fonat + Láng-árnyalat; penge, tőr, íj = erő nélküli halandó mesterség; a háromszög két üres helye bővítési tartalék | elfogad / módosít | **Elfogadás** |
-| 2 | Ellenfél-ellenállási szabály (3.8–3.9): az I. fokozatban nincs erőfüggő sebzésmódosító; a II. fokozattól legfeljebb ±15%, csak a saját erő ellenállása, sebezhetőségi szorzó és immunitás nincs, a többi hatás cserealkus reakció | elfogad / szigorúbb (soha nincs módosító) / lazább (gyengeségek is) | **Elfogadás** (a számok a QA mérése után) |
-| 3 | A D-031 megoldása (8.): **A** – Fonatemlék + Parázsálom + Krónikacsarnok, évadfejezet story-instance-ként, Visszhanghét / B – csak krónika + visszhang / C – forgó állapotok | A / B / C | **A** |
-| 4 | Jutalom a nem választott kimenetekből (8.2): a Parázsálom teljes fejlődési jutalmat ad, az állapotfüggő kozmetikumot csak „álom” változatban; szervertörténelmi cím csak a valódi eseményből | elfogad / az álom-változat se / teljes egyenlőség | **Elfogadás** (gazdasági szabály, a T2-vel összehangolva) |
-| 5 | A C-réteg (2.5): maradjon-e rejtett endgame-felfedezés, hogy „a szent lángok emlékkel is táplálhatók” | igen, töredékesen, csak V. fokozatban / elvetés | **Igen, töredékesen**; a semleges micéliummal ez alku, nem bűn |
+| # | Kérdés | Lehetőségek | Javaslat | Állapot (2026-11-30) |
+|---|---|---|---|---|
+| 1 | Az iskolák és az erők kapcsolata (3.2–3.3): tűz = Láng, fény = Láng + Dér-árnyalat, jég = Dér, természet = Fonat + Láng-árnyalat; penge, tőr, íj = erő nélküli halandó mesterség; a háromszög két üres helye bővítési tartalék | elfogad / módosít | **Elfogadás** | Irányként elfogadva: D-043 |
+| 2 | Ellenfél-ellenállási szabály (3.8–3.9): az I. fokozatban nincs erőfüggő sebzésmódosító; a II. fokozattól legfeljebb ±15%, csak a saját erő ellenállása, sebezhetőségi szorzó és immunitás nincs, a többi hatás cserealkus reakció | elfogad / szigorúbb (soha nincs módosító) / lazább (gyengeségek is) | **Elfogadás** (a számok a QA mérése után) | Irányként (D-043); a mérés: GDD 6.1 TV-007 |
+| 3 | A D-031 megoldása (8.): **A** – Fonatemlék + Parázsálom + Krónikacsarnok, évadfejezet story-instance-ként, Visszhanghét / B – csak krónika + visszhang / C – forgó állapotok | A / B / C | **A** | Irányként (D-043); a `CONTENT.md` 5.2 formáival össze kell hangolni (nyitott) |
+| 4 | Jutalom a nem választott kimenetekből (8.2): a Parázsálom teljes fejlődési jutalmat ad, az állapotfüggő kozmetikumot csak „álom” változatban; szervertörténelmi cím csak a valódi eseményből | elfogad / az álom-változat se / teljes egyenlőség | **Elfogadás** (gazdasági szabály, a T2-vel összehangolva) | Irányként elfogadva: D-043 |
+| 5 | A C-réteg (2.5): maradjon-e rejtett endgame-felfedezés, hogy „a szent lángok emlékkel is táplálhatók” | igen, töredékesen, csak V. fokozatban / elvetés | **Igen, töredékesen**; a semleges micéliummal ez alku, nem bűn | Irányként elfogadva: D-043 |
 
 ## 13. Fogalmak
 

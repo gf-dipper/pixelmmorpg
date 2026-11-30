@@ -12,19 +12,19 @@
 
 | # | Téma | Dokumentum | Írja | Függ ettől | Állapot |
 |---|---|---|---|---|---|
-| T0 | Karakterfejlődés (képességek, iskolák, stílusok) | `PROGRESSION.md`, `PROGRESSION_TECH.md` | WD + LP | – | ✅ D-025 – D-029; nyitott: Q-013 – Q-016 |
+| T0 | Karakterfejlődés (képességek, iskolák, stílusok) | `PROGRESSION.md`, `PROGRESSION_TECH.md` | WD + LP | – | ✅ D-025 – D-029; Q-013: D-036, Q-014: D-037, Q-016: D-030; Q-015 tesztelésre vár (GDD 6.1, TV-001) |
 | **1. csomag – alapok** | | | | | |
-| T1 | **Világ és lore** – kozmológia, kontinensek, régiók, frakciók, népek/fajok, történelem, a fő konfliktus, régiók szintsávjai | `WORLD_LORE.md` | WD | – | ✅ irány elfogadva (D-030, D-031); pontosítás folyamatban |
-| T2 | **Felszerelés, crafting és gazdaság** – tárgytípusok, ritkaság, statok, tartósság, Unique tárgyak (pillér 7), gyűjtés és mesterségek, pénznem, NPC-árusok, játékospiac, árukivonás (gold sink), Buy-to-Play elvek | `ITEMS_ECONOMY.md` | WD | T0 | ✅ irány elfogadva (D-032, D-033); pontosítás folyamatban |
+| T1 | **Világ és lore** – kozmológia, kontinensek, régiók, frakciók, népek/fajok, történelem, a fő konfliktus, régiók szintsávjai | `WORLD_LORE.md` | WD | – | ✅ D-030, D-031; a többi javaslat irányként (D-043) |
+| T2 | **Felszerelés, crafting és gazdaság** – tárgytípusok, ritkaság, statok, tartósság, Unique tárgyak (pillér 7), gyűjtés és mesterségek, pénznem, NPC-árusok, játékospiac, árukivonás (gold sink), Buy-to-Play elvek | `ITEMS_ECONOMY.md` | WD | T0 | ✅ D-032, D-033, D-040; a többi javaslat irányként (D-043) |
 | T3 | **MMO technikai architektúra** – hálózati modell (P-003), szerver és backend, adatbázis (P-004), régiók/zónák/instance-ok, skálázás, mentés, csalás elleni védelem, interest management, telegraph és késleltetés (D-013) | `TECH_ARCHITECTURE.md` | LP | T0 | ✅ elfogadva (D-034, ARCHITECTURE A-010 – A-015) |
 | **2. csomag – karakter és játékmenet** | | | | | |
-| T4 | **Karakter** – létrehozás és megjelenés, népek, globális szint (Q-014), statok, erőforrás (Q-015), halál és büntetés a teljes játékban (D-014 csak a prototípusé) | `CHARACTER.md` | WD + LP | T0, T1 | ⏳ |
-| T5 | **Harc és PvP** – PvE-mélység (elit, boss-mechanikák), PvP-formák (aréna, nyílt világ, zónák, beleegyezés), egeres célzás és sprite-irányok (Q-013), státuszhatások | `COMBAT_PVP.md` | LP + WD | T0, T3 | ⏳ |
-| T6 | **Tartalom** – küldetések, dungeonök, raidek, világfőnökök, események, felfedezés, régiók tartalomsűrűsége, NPC-társak (D-023), endgame és horizontális fejlődés (pillér 11) | `CONTENT.md` | WD | T1, T4 | ⏳ |
+| T4 | **Karakter** – létrehozás és megjelenés, népek, globális szint (Q-014), statok, erőforrás (Q-015), halál és büntetés a teljes játékban (D-014 csak a prototípusé) | `CHARACTER.md` | WD + LP | T0, T1 | ✅ (D-036 – D-042) |
+| T5 | **Harc és PvP** – PvE-mélység (elit, boss-mechanikák), PvP-formák (aréna, nyílt világ, zónák, beleegyezés), egeres célzás és sprite-irányok (Q-013), státuszhatások | `COMBAT_PVP.md` | LP + WD | T0, T3 | ✅ (D-035, D-036 – D-042) |
+| T6 | **Tartalom** – küldetések, dungeonök, raidek, világfőnökök, események, felfedezés, régiók tartalomsűrűsége, NPC-társak (D-023), endgame és horizontális fejlődés (pillér 11) | `CONTENT.md` | WD | T1, T4 | ✅ (D-036 – D-042) |
 | **3. csomag – közösség és élmény** | | | | | |
-| T7 | **Közösség** – csapat, céh, céhház, saját ház (pillér 5), hírnév, címek, szervertörténelem (pillér 8), chat, barátok | `SOCIAL_HOUSING.md` | WD + LP | T2, T3 | ⏳ |
+| T7 | **Közösség** – csapat, céh, céhház, saját ház (pillér 5), hírnév, címek, szervertörténelem (pillér 8), chat, barátok | `SOCIAL_HOUSING.md` | WD + LP | T2, T3 | 🔄 folyamatban |
 | T8 | **UI/UX** – HUD, hotbar (5 hely), inventory, képességfák, térkép, párbeszéd, menük, 640×360-as olvashatóság, billentyű- és kontrollerkiosztás (Q-006) | `UI_UX.md` | AD + LP | T0, T4–T7 | ⏳ |
-| T9 | **Művészeti irány 2.0 és hang** – PixelLab-pipeline, stílushorgony, 8 irány, effektek (vfx_workbench), régiónkénti vizuális nyelv, zene és hangeffektek | `ART_AUDIO.md` | AD | T1, T5 | ⏳ |
+| T9 | **Művészeti irány 2.0 és hang** – PixelLab-pipeline, stílushorgony, 8 irány, effektek (vfx_workbench), régiónkénti vizuális nyelv, zene és hangeffektek | `ART_AUDIO.md` | AD | T1, T5 | 🔄 folyamatban (D-036: 8 irányú pipeline; D-042: költségbecslés a rétegezett felszereléssel, GDD 6.1 F-001) |
 | **4. csomag – kiadás** | | | | | |
 | T10 | **Üzlet és kiadás** – Buy-to-Play ár, kiegészítők és DLC, platformok (Steam, web), alfa/béta menet, szerverüzemeltetés költsége, közösségépítés | `BUSINESS.md` | TW + LP | T3, T7 | ⏳ |
 | T11 | **Fejlesztési ütemterv** – mérföldkövek M2-től a kiadásig a fenti döntések alapján | `ROADMAP.md` (frissítés) | koordinátor + TW | minden | ⏳ |
@@ -34,3 +34,5 @@
 - Új név vagy kánonelem csak „Javaslat – CD-jóváhagyásra vár” jelöléssel kerülhet be.
 - Ha egy javaslat egy meglévő döntéssel (D-xxx) ütközik, a dokumentum ezt jelzi; csendben nem írja felül.
 - A tervezés alatt nem írunk játékkódot.
+- A CD 2026-11-30-i döntése után (D-042) a mérést vagy playtestet igénylő kérdések a `GDD.md` 6.1 „Tesztelésre váró kérdések”
+  táblájába kerülnek; ezeket papíron nem véglegesítjük.

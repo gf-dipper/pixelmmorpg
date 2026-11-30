@@ -128,8 +128,9 @@ Szabályok (javaslat, QA-val hangolandó):
 2. **Védekező javára döntés, korláttal:** a játékost érő lény-találat **legfeljebb 6 tickig (100 ms) függőben** marad. Ha ezalatt
    megérkezik egy kitérés, amelynek kliens-időbélyege a hitbox aktiválása előtti (a kliens által látott időben), a találat
    elmarad. 100 ms fölötti késést nem kompenzálunk (lag switch ellen).
-3. **Windup-minimum:** ellenséges, kitérésre szánt képesség windupja **≥ 0,35 s** (PvE). Így 150 ms RTT-nél is ≥ ~200 ms marad a
-   reakcióra. A mostani `creatures.json` windupjait a QA ezzel a szabállyal ellenőrizze (adatellenőrzés a CI-ben).
+3. **Windup-minimum:** ellenséges, kitérésre szánt képesség windupja **≥ 0,35 s** (PvE). (D-038 szerint frissítve, 2026-11-30:
+   150 ms RTT-nél ez a 100 ms-os védekezői türelemmel ad ≥ 200 ms-os reakcióablakot, türelem nélkül ~175 ms-ot, `COMBAT_PVP.md`
+   6.1. PvP-ben a kitérésre szánt nagy sebzésű képesség windupja **≥ 0,45 s**, így ott türelem nélkül is ≥ 200 ms marad.) A mostani `creatures.json` windupjait a QA ezzel a szabállyal ellenőrizze (adatellenőrzés a CI-ben).
 4. **PvP:** a támadó a célt a múltban látja; a hitbox-átfedést a célpont **visszatekert** (≤ 150 ms) pozícióján értékeljük, de ha a
    cél a szerver idejében már kitérésben volt, a kitérés nyer. A részletek a T5 (`COMBAT_PVP.md`) dolga.
 5. Mérőszám: „hatásos reakcióablak” = windup − (RTT + snapshot-köz/2) − 100 ms-os türelem nélkül; QA-célérték ≥ 200 ms.
@@ -360,7 +361,7 @@ A meglévő tickpontos unit tesztek és az E2E-bot „helyi szerver” módban r
 
 **Gyakorlatilag az egész M2.** A hálózati réteg, a szimuláció szétválasztása, a Nakama-integráció, a terheléses mérés és az
 üzemeltetési alapok (Docker, CI-image, mentés) placeholder-grafikával is elkészülnek; a játékosok közötti megkülönböztetéshez
-elég a mostani sprite színezése vagy egy névcímke. Ami vár: a 8 irányú sprite-ok (Q-013) hálózati kódolása csak 1 bájt, ezért ez
+elég a mostani sprite színezése vagy egy névcímke. Ami vár: a 8 irányú sprite-ok (Q-013, eldöntve: D-036) hálózati kódolása csak 1 bájt, ezért ez
 sem blokkol.
 
 ## 8. Döntésre vár (CD)

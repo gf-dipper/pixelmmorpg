@@ -58,12 +58,12 @@ igényel (AGENT_RULES 3), a tartalom a World Designeré.
 | `cooldown` | **képességenként**, start-to-start | `AttackTimeline.cooldown` |
 | `move_during` | `none` / `slow` (szorzó) / `free` | `MovementModel.locked`, `speed_multiplier` |
 | `cancel_by_dodge` | a kitérés melyik fázisban szakíthatja meg | `AttackTimeline.cancel()` |
-| `targeting.mode` | `facing` (4 irány, D-008) / `self` / `ground_offset` (N px előre) – egérrel célzás **nem** része az M3-nak | `CombatGeometry` |
+| `targeting.mode` | `facing` (4 irány, D-008; módosítva: D-036) / `self` / `ground_offset` (N px előre) – egérrel célzás **nem** része az M3-nak | `CombatGeometry` |
 | `delivery.kind` | `melee` (`hitbox: {shape,size,origin}` mint a `creatures.json`-ban) / `projectile` / `area` (`radius`, `delay`, `duration`, `tick_interval`) / `self` / `dash` | `Hitbox`, `Projectile`, boss `slam_aoe`, `DodgeModel` |
 | `effects[]` | `damage`, `heal`, `status`, `knockback`, `stealth_enter`, `cleanse` | `DamageInfo` |
 | `telegraph` | kitérhető jelzés: `ring`/`line`/`cone`; `show`: `always`/`pvp`/`never` | `SlamTelegraph`, `VolleyTelegraph`, `ChargeTelegraph` |
 | `vfx` | effekt-azonosítók (5. pont) | `assets/effects/<id>/` |
-| `mastery_scaling` | szintenkénti százalékos módosítók (a módosító-lánc egy forrása, 1.6) | új |
+| `mastery_scaling` | szintenkénti százalékos módosítók (a módosító-lánc egy forrása, 1.6). (D-025 és D-037 szerint frissítve, 2026-11-30: sem a mesteri szint, sem a Vándorrang nem adhat nyers erőt, ezért a példa `damage_pct_per_level: 2.0` értéke nem használható; az LP cseréli, `CHARACTER.md` 9. pont 2.) | új |
 
 **Erőforrás:** a D-024 nem dönt róla (mana/fókusz/semmi). Technikailag a `cost` opcionális; ha nincs erőforrás, csak cooldown van.
 Ez **játéktervezői kérdés** (PROGRESSION.md).
