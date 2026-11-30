@@ -394,8 +394,8 @@ mappaszerkezet módosítása. Egyik javaslat sem írja felül csendben a D- vagy
 >
 > **Jelölés:** **[D]** = a CD döntése (D-044, a GDD-be még a Technical Writer veszi fel) · **[J]** = Lead Programmer-javaslat ·
 > **[NY]** = nyitott kérdés. A számok becslések, a 9.7 mérése és az M2 pontosítja őket.
-> **Gazda-dokumentumok:** a játéktervezés a `SOCIAL_HOUSING.md`-ben van (World Designer, átdolgozás alatt). Ez a szakasz csak a
-> technikát írja le, és ahol a kettő eltér, a 9.8 jelzi.
+> **Gazda-dokumentumok:** a játéktervezés a `SOCIAL_HOUSING.md` **3. változatában** van (World Designer, `70cb422`; röviden: T7).
+> Ez a szakasz csak a technikát írja le; a T7 5.9 erre hivatkozik. Ahol a kettő eltér, a 9.8 jelzi.
 
 ### 9.0 A CD döntései, amelyekre a terv épül
 
@@ -415,11 +415,14 @@ mappaszerkezet módosítása. Egyik javaslat sem írja felül csendben a D- vagy
 
 #### 9.1.1 A házinstance életciklusa
 
+Az instance két részből áll (T7 2.1): **udvar** (előkert, kert, a ház külseje a homlokzattal) és **belső tér** (szintek). A
+világban látható homlokzat ugyanaz az asset, amely az udvarban áll (9.1.5).
+
 | Fázis | Mi történik | Jelölés |
 |---|---|---|
 | Indítás | Az első belépő kérésére (9.1.4) a Nakama-modul kiválasztja a legkevésbé terhelt instance-hostot, és lefoglalja a házat egy **bérlettel**: `container_session(container_kind, container_id, host_id, epoch, heartbeat)`, a 3.2 karakterbérletének mintájára. Egy házat egyszerre **csak egy** instance tarthat betöltve, így két példány nem írhatja felül egymás elrendezését | [J] |
 | Betöltés | A host egyetlen körben beolvassa a `house` sort, a szinteket, az elhelyezéseket, a kertet és a nyitott gyártási munkákat (9.2), és felépíti a `LayoutModel`-t (tiszta adat). Ütköző csak a nem járható cellákra kerül, összevont téglalapokként, mint a mai `Location` trigger-zónáinál | [J] |
-| Futás | Ugyanaz a 60 Hz-es szimuláció, mint a zónában (A-010), de **harc nélkül**: a házban nincs sebzés, párbaj és lény-AI. Ettől olcsó. A 20 Hz-es snapshot csak a mozgó entitásokat viszi; az elrendezés nem része a snapshotnak (9.2.5) | [J] (a harc tiltása tervezési kérdés is, a WD erősítse meg) |
+| Futás | Ugyanaz a 60 Hz-es szimuláció, mint a zónában (A-010), de **harc nélkül**: a házban és a céhházban nincs sebzés, párbaj és lény-AI (a T7 2.1 megerősítette). Ettől olcsó. A 20 Hz-es snapshot csak a mozgó entitásokat viszi; az elrendezés nem része a snapshotnak (9.2.5) | [J] |
 | Időfüggő állapot | Nincs szerveroldali időzítő a ház távollétében: a kert növekedése, a munkaállomás „kész” állapota és a fenntartási állapot **időbélyegekből származtatott érték** (9.4.1). Ezért a ház offline is „halad”, futó instance nélkül | [J] |
 | Leállítás | Ha az instance üres, **5 perc** után leáll (a dungeon szabálya, 3.5). Nincs mit kiírni: a szerkesztés és a gyártás azonnal tranzakcióban ment (9.3.2, 9.4.1). A leállítás csak a bérletet engedi el | [J], a 9.7 mérése után rövidíthető |
 | Összeomlás | A bérlet lejár (heartbeat), a következő belépés új hoston tölti be. Legfeljebb a nem mentett szerkesztési vázlat vész el, tárgy soha | [J] |
@@ -438,28 +441,40 @@ mappaszerkezet módosítása. Egyik javaslat sem írja felül csendben a D- vagy
 | Elem | Szabály | Jelölés |
 |---|---|---|
 | Ki a tulajdonos? | A **fiók**. Bármelyik karaktere ugyanazokkal a jogokkal lép be és szerkeszt | [D] |
-| Jogosultsági szint | házanként: **zárt / barátok / céh / nyitott**; a belső tér, a műhely és a tároló külön állítható (a `SOCIAL_HOUSING.md` 2.3 szerint) | [J] |
-| Ellenőrzés | a Nakama-modul a belépőjegy kiadásakor (barát: `user_edge`, céh: `groups`, kitiltási lista); a host a jegyet DB-kérés nélkül fogadja el (6.1) | [J] |
-| Vendég a tárolóban | soha; a vendég csak a saját táskájához fér hozzá | [J] |
+| Jogosultsági szint | házanként: **zárt / barátok / céh / nyitott**; a belső tér, a műhely és a kert külön állítható (T7 2.4) | [J] |
+| Céh-jogosultság | a ház a fióké, a céhtagság a karakteré: a `permissions.guild_scope` megadja, **melyik saját karakterek céhére** vonatkozik a „céh” szint (alapértelmezés: mindegyikére, T7 2.4). A Nakama-modul a vendég céhét ezekkel a céhekkel veti össze | [J] |
+| Ellenőrzés | a Nakama-modul a belépőjegy kiadásakor (barát: `user_edge`, céh: `groups` + `guild_scope`, kitiltási lista, fenntartási állapot); a host a jegyet DB-kérés nélkül fogadja el (6.1) | [J] |
+| Vendég a tárolóban | soha; a vendég csak a saját táskájához fér hozzá (T7 2.4) | [J] |
 | Vendég a munkaállomáson | csak „műhely: …” jogosultsággal, a **saját** alapanyagával és tudásával. Időzített gyártás esetén a vendég munkája a vendég fiókjához kötődik (9.4.4) | [J] |
-| Létszám | ház: 40, céhház: 80 egyidejű látogató (`SOCIAL_HOUSING.md` 2.3), mérés után | [J] |
+| Létszám | ház: 40, céhház: 80 egyidejű látogató (T7 2.4), mérés után | [J] |
 | Kiküldés, kitiltás | a tulajdonos fiók bármelyik karaktere; a kitiltás a fiókra szól, nem a karakterre | [J] |
 | Offline látogatás | a ház a tulajdonos távollétében is betöltődik, ha a jogosultság engedi | [J] |
+| Alvó ház | **vendég nem léphet be**, és a ház kikerül a látogatói listákról és a homlokzat-helyekről (T7 3.4). A fiók karakterei beléphetnek, és a ház legalább Vándorkamra-szinten működik (mind a 8 alapállomás, a tároló, a bútor) | [J] |
+| Karakterfalak, trófeák | a vendég csak a **kijelölt karakterek** (`showcase_character_ids`, 9.2.1) falait és trófeáit kapja meg; a többi karakteré csak a fiók saját karaktereinek megy ki (9.2.5, szűrés a szerveren) | [J] |
 
 #### 9.1.4 Kapu és bejárat a világzónában
 
 ```
 játékos ─ interact(entity_id) ─► zónaszerver: távolság, jogosultság a kapuhoz
-                                   └─► kapu-UI: saját ház · barátok · céh · keresés (házra, képviselő karakterre)
+                                   └─► kapu-UI: saját ház · barátok · céh · Házak tablója · keresés (házra, képviselő karakterre)
 kliens ─ house_enter(house_id, gate_id) ─► Nakama-modul: vendégjog → instance kiválasztása/indítása (9.1.1) → belépőjegy
 zónaszerver: menti és elengedi a karaktert (3.2) ─► kliens: töltőképernyő, csatlakozás az instance-hoz
-kilépés a házból ─► vissza a kapu zónájába, a kapu visszatérési pontjára (a jegyben van)
+kilépés a házból ─► mindig oda, ahol beléptél: a kapu zónájába, a kapu visszatérési pontjára (a jegyben van; T7 2.1)
 ```
 
 - A kapu **zónatartalom** (A-005): a `locations.json`-ban `gates` bejegyzés (`id`, `kind`, `cell`, `return_point`, `facade_slots`),
-  az interakciós rétegen (6. réteg, ARCHITECTURE 8.). Fajták [J]: fogadói szobaajtó (csak a saját Vándorkamra, gyorsgomb),
-  lakónegyed-kapu (listás), Céhsor-kapu (a céhházhoz, 9.5).
-- Az átirányítás ugyanaz a mechanizmus, mint a zónaváltás (3.2: bérlet, belépőjegy). Új hálózati elem nem kell hozzá.
+  az interakciós rétegen (6. réteg, ARCHITECTURE 8.). Fajták (T7 2.2) [J]:
+
+| `kind` | Hol | Hová visz |
+|---|---|---|
+| `chamber_door` (kamraajtó) | minden város és nagyobb falu fogadójában | a belépő **saját** házába, bármely fokozatban; lista nélkül |
+| `quarter_gate` (negyedkapu) | a lakónegyed bejáratánál | kapu-UI: kereső, barát- és céhlista |
+| `facade_slot` (homlokzat-hely ajtaja) | a lakónegyed utcáján | az éppen látott homlokzat házába, jogosultság szerint (9.1.5) |
+| `crest_wall` (címerfal) | a negyedkapu mellett | a Házak tablója és a „Nyitott kapuk” napi listája |
+| `guild_row_gate` (Céhsor-kapu) | Mécsvár, Révhaza | céhházak (9.5) |
+
+- Az átirányítás ugyanaz a mechanizmus, mint a zónaváltás (3.2: bérlet, belépőjegy). Új hálózati elem nem kell hozzá. Mivel a
+  kilépés a belépés helyére visz, a ház nem teleport, és nem kerüli meg az utazás díját (T7 2.1).
 
 #### 9.1.5 Homlokzat, név és címer a külvilágban
 
@@ -469,19 +484,24 @@ A ház nem fizikai épület a zónában, ezért a homlokzat **nézőfüggő megj
 
 | Elem | Javaslat [J] |
 |---|---|
-| Mi kerül egy helyre? | A zónaszerver a nézőnek küld egy `slot → house_id` listát, ha a kapu rácscellája a feliratkozási körzetébe (3×3, 2.1) ér: a saját ház, barátok, céhtársak, „Nyitott kapuk”, majd véletlen aktív házak. A kiválasztási szabály tervezési kérdés: **[NY] → World Designer** |
-| Homlokzat-kártya | Kis, verziózott adatlap házanként (`house_card`): `house_id`, `card_version`, `tier_id`, `region_kit`, `facade_variant`, festés (2–3 palettaindex), **a ház neve**, **címer** (adatelemekből: mező, címerkép, 2 szín a palettáról; **feltöltött kép nincs**), opcionális **képviselő karakter** neve (9.9/2.), cégér (mesterség + F1–F4), `state` (aktív / elhanyagolt / alvó), `active_job_until` (kémény, ablakfény), krónikajel. Bináris formában ~64 B |
+| Hány hely? | negyedenként **8–12** ajtós házhely, ebből néhány **állandó NPC-háztartás** (T7 2.2); a helyek a `locations.json` `facade_slots` adatai |
+| Mi kerül egy helyre? | A zónaszerver a nézőnek küld egy `slot → house_id` listát, ha a negyed rácscellája a feliratkozási körzetébe (3×3, 2.1) ér. **Kiválasztási sorrend [J] (a World Designer javaslata, T7 2.2):** (1) a néző **saját háza**, mindig ugyanazon a helyen, ha a kapuja ebben a negyedben van; (2) **barátok és céhtársak** házai; (3) a **Házak tablójának** legjobbjai; (4) **véletlen nyitott** házak. Alvó és zárt ház nem kerül idegen nézőhöz. A listát a Nakama-modul állítja össze (barát, céh, tabló), a zónaszerver csak továbbítja |
+| Tartalék [J] | ha a néző szerinti megjelenítés a 9.7 vagy az M2 mérése szerint drága, a negyed csak negyedkaput és címerfalat kap (név, címer, kis homlokzat-kép a listában), a homlokzat-helyeken NPC-házak állnak (T7 2.2) |
+| Homlokzat-kártya | Kis, verziózott adatlap házanként (`house_card`): `house_id`, `card_version`, `tier_id`, `region_kit`, `facade_variant` (az udvarban álló homlokzat-elemből), festés (2–3 palettaindex), **a ház neve** és **címere** (fiókszintű, a házé; adatelemekből: mező, címerkép, 2 szín a palettáról; **feltöltött kép nincs**), opcionális **képviselő karakter** neve (T7 2.5, 9.9/2.), cégér (a műhelygazda fő mestersége + a fejlett műhely szintje: Mester / Ágcsúcs / Hírnév, 9.4.3), `state` (aktív / elhanyagolt / alvó), `active_job_until` (kémény, ablakfény), krónikajel. Bináris formában ~64 B |
 | Honnan jön? | Nakama-RPC (`house_cards(ids, known_versions)`), kötegelve. A kliens `(house_id, card_version)` szerint gyorsítótáraz, csak a változottat kéri le. A kártya **nem része** a 20 Hz-es snapshotnak |
 | Frissítés | A `card_version` eseményre nő (név, címer, homlokzat, fokozat, képviselő, új krónikabejegyzés), házanként legfeljebb percenként egyszer. A kémény és az ablakfény a kliensen az `active_job_until`-ből számolódik, ehhez nem kell push. Az állapot (aktív/elhanyagolt/alvó) a lekérdezéskor számolódik az időbélyegből, ütemezett feladat nélkül |
 | Sávszélesség | egy 16 helyes kapu ≈ 1 KB, kapulátogatásonként egyszer |
-| Szerverkrónika | A kártya krónikajele a `server_history`-ból (append-only, 4.2) olvasott összesítés: a **képviselő karakter** és az erre engedélyt adó karakterek bejegyzései (pl. „3 krónikabejegyzés, 1 szervertörténelmi első”). Új bejegyzés → `card_version` nő. A ház maga is lehet krónika-alany (pl. „az első Udvarház”) a `server_history.kind = 'house_*'` soraival [J] |
-| Adatvédelem | A kártya **soha nem listázza a fiók összes karakterét**: ez felfedné az alt karaktereket (`SOCIAL_HOUSING.md` 8.3: a játékos dönti el, mit látnak róla). Fióktörlés után a név a 6.4 szerint álnevesül |
+| Szerverkrónika | A kártya krónikajele a `server_history`-ból (append-only, 4.2) olvasott összesítés, **csak a képviselő karakter** bejegyzéseiből (pl. „3 krónikabejegyzés, 1 szervertörténelmi első”). A többi kijelölt karakter krónikalapjai a házon **belül**, a karakterfalakon látszanak (9.1.3). Új bejegyzés → `card_version` nő. A ház maga is lehet krónika-alany (pl. „az első Udvarház”) a `server_history.kind = 'house_*'` soraival [J] |
+| Adatvédelem | A kártya **soha nem listázza a fiók összes karakterét**, és nem árulja el, melyik fiókhoz tartozik a ház: ez felfedné az alt karaktereket (T7 2.5, 8.3: a játékos dönti el, mit látnak róla). Fióktörlés után a név a 6.4 szerint álnevesül |
+| Lámpás a kapuban | a „tetszik” (T7 2.4): heti egy házanként és fiókonként, `house_lantern (house_id, account_id, iso_week)` PK-val; ebből számolódik hetente a Házak tablója (a 3. kiválasztási szint) |
 | Moderálás | A ház neve szabad szöveg: ugyanaz a szűrő és bejelentés, mint a karakternévnél. A címer adatelemekből áll, nem kell moderálni |
 
 #### 9.1.6 Lakónegyed és NPC-háztartás
 
-Csak **zónatartalom** (`locations.json`, NPC-adat, propok): díszlet, NPC-k, kapuk és homlokzat-helyek. Nincs saját adatbázis-
-entitásuk, telkük vagy negyed-példányuk (a korábbi „E-C” utcamodell a D-044 után kikerült, 9.8).
+Csak **zónatartalom** (`locations.json`, NPC-adat, propok): díszlet, NPC-k, kapuk és homlokzat-helyek. A negyed a város része
+(zóna vagy zónarész, a szokásos csatornákkal, 3.3), nem saját instance (T7 2.3). Nincs saját adatbázis-entitásuk, telkük vagy
+negyed-példányuk (a korábbi „E-C” utcamodell a D-044 után kikerült, T7 2.6). A „költözés” (a kapu áthelyezése másik negyedbe) csak a
+`house.quarter_id` mezőt írja át; az instance és a berendezés változatlan.
 
 ### 9.2 Adatmodell (PostgreSQL `game` séma, a Nakama-modul írja – A-011)
 
@@ -489,40 +509,53 @@ entitásuk, telkük vagy negyed-példányuk (a korábbi „E-C” utcamodell a D
 
 | Tábla | Fő mezők | Kényszer, megjegyzés |
 |---|---|---|
-| `house` | `id`, `realm_id`, `account_id`, `tier_id`, `name`, `crest` (JSONB: adatindexek), `facade` (JSONB: `region_kit`, változat, festés), `representative_character_id` (NULL lehet), `permissions` (JSONB), `upkeep_paid_until`, `last_used_at`, `layout_version`, `card_version`, `created_at` | **[D] fiókonként egy ház:** `UNIQUE (realm_id, account_id)` **[J]**. Hogy a `realm_id` a kulcs része legyen-e: **[NY]** (9.9/1.). A képviselő karakter csak a fiók karaktere lehet (trigger). A Vándorkamra sora lustán, az első belépéskor jön létre (`INSERT … ON CONFLICT DO NOTHING`), díja 0 |
-| `house_tier` | **statikus adat**, nem tábla: `game/data/housing/house_tiers.json` (`id`, szintek és méretük cellában, berendezési keret rétegenként, munkaállomás-helyek, fény-keret, kert mérete, fenntartási díj) | A DB csak a `tier_id`-t tárolja; a szerver a betöltött adatból ellenőriz. A kliens–szerver kézfogás adat-hash-e (4.4) véd az eltérő tier-adat ellen |
-| `layout_level` | `container_kind` (`house`/`guild_hall`), `container_id`, `level_id` (`cellar`, `ground`, `upper`, `attic`, `garden`), `w`, `h`, `floor` (bytea: cellánként anyag + festés, 2 B), `walls` (bytea: élbitmaszk + ajtó/boltív fajtája), `ambient` (JSONB: napszak-mód, fény-preset), `version` | PK `(container_kind, container_id, level_id)`. A falak és a padló **felületadat, nem tárgy**. Hogy kerülnek-e anyagba, az tervezési kérdés (WD); ha igen, a fogyasztás a ledgeren megy |
+| `house` | `id`, `realm_id`, `account_id`, `tier_id`, `quarter_id` (a kapu negyede), `name`, `crest` (JSONB: adatindexek), `facade` (JSONB: `region_kit`, változat, festés), `representative_character_id` (NULL lehet), `showcase_character_ids` (uuid[], a **kijelölt karakterek**), `workshop_hosts` (JSONB: mesterség → műhelygazda karakter, 9.4.3), `permissions` (JSONB, benne `guild_scope`), `upkeep_paid_until`, `last_used_at`, `layout_version`, `card_version`, `created_at` | **[D] fiókonként egy ház:** `UNIQUE (realm_id, account_id)` **[J]**. Hogy a `realm_id` a kulcs része legyen-e: **[NY]** (9.9/1., T7 10/2.). A képviselő, a kijelölt és a műhelygazda karakter csak a fiók karaktere lehet (trigger). A `showcase_character_ids` alapértelmezése: csak a képviselő karakter (T7 2.5). A Vándorkamra sora lustán, az első belépéskor jön létre (`INSERT … ON CONFLICT DO NOTHING`), díja 0. Lakótárs (T7 2.5 [J], CD 10/3.): lásd 9.8 |
+| `house_tier` | **statikus adat**, nem tábla: `game/data/housing/house_tiers.json` (9.2.7) | A DB csak a `tier_id`-t tárolja; a szerver a betöltött adatból ellenőriz. A kliens–szerver kézfogás adat-hash-e (4.4) véd az eltérő tier-adat ellen |
+| `layout_level` | `container_kind` (`house`/`guild_hall`), `container_id`, `level_id` (`cellar`, `ground`, `upper`, `attic`, `yard`), `w`, `h`, `floor` (bytea: cellánként anyag + festés, 2 B), `walls` (bytea: élbitmaszk + ajtó/boltív fajtája), `ambient` (JSONB: napszak-mód, fény-preset), `version` | PK `(container_kind, container_id, level_id)`. A `yard` az udvar és a kert (T7 2.1), benne a homlokzat-elem. A belső fal, az ajtó, a boltív és a padló **felületadat, nem tárgy, és nem fogyaszt anyagot** (T7 5.3): a szabad átrendezés nem kerül pénzbe. Csak a **festés** fogyaszt: a mentés tranzakciója a felhasznált festéket a szokásos tárgymozgással vonja le (T7 5.4). Az építőanyagot a fokozat és a modul fogyasztja (T7 3.1–3.2) |
 | `layout_placement` | `item_id`, `container_kind`, `container_id`, `level_id`, `cell_x`, `cell_y`, `off_x`, `off_y`, `dir` (0–3), `flip`, `layer` (1–8), `socket_of` (NULL vagy másik `item_id`), `state`, `paint`, `placed_by_character`, `placed_at` | **PK `item_id`** → egy tárgy egyszerre csak egy helyen lehet. Összetett FK `(item_id, container_kind, container_id)` → `item_instance (id, owner_kind, owner_id)`, `DEFERRABLE INITIALLY DEFERRED`: egy elhelyezett bútor csak a ház tulajdonában lehet. `CHECK` az eltolásra, az irányra és a rétegre |
 | `garden_plot` | `house_id`, `level_id`, `cell_x`, `cell_y`, `plant_id`, `planted_at`, `watered_count`, `harvested_at` | A növekedési fázis időbélyegből és a `garden.json` adataiból számolódik (9.4.1) |
 | `craft_job` | `id`, `realm_id`, `account_id`, `character_id`, `station_kind` (`house`/`city`/`guild_hall`), `station_ref`, `recipe_id`, `started_at`, `completes_at`, `output_item_id`, `collected_at`, `tx_id` | `UNIQUE (tx_id)`. Házi állomáson `UNIQUE (station_ref) WHERE collected_at IS NULL` → állomásonként egy aktív munka (9.4) |
-| `house_yield` | `house_id`, `period` (ISO-hét), `yield_class`, `amount` | A házi termelés heti kerete (a `SOCIAL_HOUSING.md` 4.4 balanszszáma). Feltételes `UPDATE … WHERE amount + :x <= :cap` egy tranzakcióban. Ez **gazdasági balansz**, nem a D-040 védelme (9.4.4) |
+| `house_yield` | `house_id`, `period` (ISO-hét), `yield_class`, `amount` | A házi termelés heti kerete (a T7 4.6 balanszszáma: a gyűjtő mesterség heti mennyiségének 15–20%-a). Feltételes `UPDATE … WHERE amount + :x <= :cap` egy tranzakcióban. Ez **gazdasági balansz**, nem a D-040 védelme (9.4.4) |
 | `layout_revision` | `container_kind`, `container_id`, `version`, `diff` (bytea), `committed_by_character`, `ts` | Az utolsó **5** mentett változat [J]: „visszaállítás az előző mentésre” és ügyfélszolgálati vizsgálat (céhháznál a szerkesztők közötti vitához is) |
-| `layout_template` | `id`, `author_account_id`, `name`, `share_code`, `min_tier_id`, `container_kind`, `schema_version`, `payload` (bytea, tömörítve), `payload_sha256`, `visibility`, `created_at` | `UNIQUE (share_code)`; a `payload` mérete `CHECK`-kel legfeljebb 16 KB. Tárgy-azonosítót és tulajdonost **nem** tartalmaz (9.3.4) |
+| `layout_template` | `id`, `author_account_id`, `name`, `share_code`, `scope` (`room`/`house`), `min_tier_id`, `container_kind`, `schema_version`, `payload` (bytea, tömörítve), `payload_sha256`, `visibility` (`saved`/`shared`), `house_id` (a mentett elrendezésnél), `created_at` | `UNIQUE (share_code)`; a `payload` mérete `CHECK`-kel legfeljebb 16 KB. Tárgy-azonosítót és tulajdonost **nem** tartalmaz (9.3.4). Házanként legfeljebb **5 mentett elrendezés** (`visibility = 'saved'`, a számlálást a mentő Postgres-függvény ellenőrzi, T7 5.6) |
+| `house_lantern` | `house_id`, `account_id`, `iso_week` | PK mindhárom mezőre: heti egy lámpás házanként és fiókonként (T7 2.4); a Házak tablója hetente ebből számolódik |
+| `house_guestbook` | `id`, `house_id`, `author_character_id`, `text`, `ts`, `hidden` | moderálható szöveg; a tulajdonos törölheti (T7 2.4) |
 | `guild_hall` | lásd 9.5 | `UNIQUE (realm_id, guild_id)` |
 
 #### 9.2.2 Kapcsolat az `item_instance`-szel
 
 | `owner_kind` | `owner_id` | `slot` | Mikor |
 |---|---|---|---|
-| `house` | `house.id` | `placed` vagy `storage:<n>` | elhelyezett bútor, illetve a házi tárolóban lévő tárgy |
-| `guild_hall` | `guild_hall.id` | `placed` / `storage:<n>` | a céhházban (9.5) |
+| `house` | `house.id` | `placed` vagy `furniture_store` | elhelyezett bútor, illetve a **bútorraktárban** lévő, le nem rakott bútor (T7 4.7) |
+| `guild_hall` | `guild_hall.id` | `placed` / `furniture_store` | a céhházban (9.5); a céhbank külön, a T7 7. szerint |
 | `craft_escrow` | `craft_job.id` | – | a gyártás kimenete az átvételig (9.4.1) |
 
-- **Levétel = tárgymozgás:** a levett bútor a házi tárolóba vagy a levevő karakter táskájába kerül, **soha nem vész el**.
-  Fenntartási állapot és fokozatváltás nem mozgat tárgyat (ezt teszt őrzi, 9.4.3).
+- **Tároló (T7 4.7):** a házból a **fiók közös bankja** és a belépő karakter saját bankja érhető el, plusz a bútorraktár. Általános
+  plusz tárhelyet a ház nem ad, ezért a bútorraktár csak bútor-sablonú tárgyat fogad (`template_id` a `furniture.json`-ban),
+  ezt a Postgres-függvény ellenőrzi.
+- **Levétel = tárgymozgás:** a levett bútor a bútorraktárba vagy a levevő karakter táskájába kerül, **soha nem vész el**.
+  Fenntartási állapot és fokozatváltás nem mozgat tárgyat (ezt teszt őrzi, 9.4.3). Az egyetlen automatikus mozgatás a fejlett műhely
+  szunnyadása (9.4.3): ekkor a kiegészítők a bútorraktárba kerülnek, ugyanabban a házban.
 - **Kötött tárgy [J]:** a fiók minden karaktere hozzáfér a házhoz, ezért a **karakterhez kötött** tárgy elhelyezésekor a
   `placed_by_character` megmarad, és levenni csak az a karakter tudja. Így a ház nem kerülőút a kötött tárgyak karakterek közötti
   átadására. A fiókhoz kötött tárgyat bármelyik karakter leveheti.
 - **Fenntartási állapot:** nem tárolt, hanem számolt: `aktív`, ha `now <= upkeep_paid_until`; `elhanyagolt` 2 hét után; `alvó`
-  8 hét után (a küszöbök a `house_tiers.json`-ban, WD). **Nincs adósság [D]:** befizetéskor
+  8 hét után (a küszöbök a `house_tiers.json`-ban, 9.2.7). **Nincs adósság [D]:** befizetéskor
   `upkeep_paid_until = max(now, upkeep_paid_until) + hetek`, vagyis a múltra soha nem számolunk díjat. A Vándorkamra mindig aktív.
+  Az állapotok hatása (T7 3.4) [J]:
+
+| Állapot | Technikai hatás |
+|---|---|
+| Elhanyagolt | a `house_yield` kerete 0 (a kert és a modulok nem teremnek); a fokozat- és modulbővítő RPC elutasít; a munkaállomások **működnek** (9.4.1); a kártya `state` mezője „elhanyagolt” |
+| Alvó | mint az elhanyagolt, és: vendég nem kap belépőjegyet, a ház kikerül a homlokzat-helyekről és a listákról (9.1.3, 9.1.5). A fiók karakterei beléphetnek; **a ház sosem rosszabb a Vándorkamránál** (mind a 8 alapállomás, a tároló és a bútor elérhető) |
+| Újraélesztés | egy heti díj befizetése (a fenti képlettel); a ház pontosan úgy ébred, ahogy elaludt, mert semmi nem változott rajta |
 
 #### 9.2.3 Méretkorlátok és költség
 
 | Korlát | Érték [J] | Miért |
 |---|---|---|
 | Elhelyezett elem / ház | a fokozat kerete (`house_tiers.json`, WD), **technikai plafon: 1 000** (céhház: 2 000) | betöltési idő, kliens-draw call, DB-sorok |
-| Szintek | ≤ 5 (pince, földszint, emelet, padlás, kert) | egyszerű szintváltás |
+| Szintek | ≤ 5 (pince, földszint, emelet, padlás, udvar és kert) | egyszerű szintváltás |
 | Szint mérete | ≤ 32×24 cella (1 024×768 px; a képernyő 640×360, a kamera görget) | a foglaltsági rács ≤ 768 cella / szint |
 | Foglalat (socket) bútoronként | ≤ 4 | felület-réteg |
 | Fényforrás / szint | ≤ 32, egyszerre látható ≤ 16 (a 9.7 méri) | Compatibility renderer |
@@ -541,7 +574,9 @@ küldheti (9.3.5).
 ```json
 {"house": {"id": "uuid", "realm_id": 1, "account_id": "uuid", "tier_id": "cottage", "name": "Mohaköves Porta",
   "crest": {"field": 3, "charge": 12, "tinctures": [41, 7]}, "representative_character_id": "uuid",
-  "permissions": {"interior": "friends", "workshop": "guild", "storage": "owner"}, "layout_version": 41},
+  "showcase_character_ids": ["uuid"], "workshop_hosts": {"smith": "uuid"},
+  "permissions": {"interior": "friends", "workshop": "guild", "garden": "owner", "guild_scope": "all"},
+  "layout_version": 41},
  "levels": [{"level_id": "ground", "w": 14, "h": 6, "placements": [
    {"item_id": "uuid", "cell": [2, 1], "offset": [0, -3], "dir": 0, "flip": false, "layer": 4,
     "socket_of": null, "state": "idle", "paint": 0}]}]}
@@ -553,12 +588,38 @@ küldheti (9.3.5).
 - **Mentés után:** csak a különbség (`layout_diff(version, ops[])`) megy az instance minden kliensének.
 - **Interaktív állapot** (ajtó, kandalló, ülés, munkaállomás): külön esemény (`prop_state(local_idx, state, t)`), nem snapshot.
 - Az animációkat a kliens helyben futtatja; a szerver csak az állapotot és a kezdő időt küldi.
+- **Nézőfüggő szűrés (alt-adatvédelem, T7 2.5, 6.) [J]:** a karakterhez kötött kiállított tárgyat (trófea, krónikalap, címfal-elem)
+  a szerver csak akkor küldi el egy kliensnek, ha a néző a tulajdonos fiókjához tartozik, vagy az elhelyező karakter a
+  `showcase_character_ids` listán van. Különben a foglalat üresnek látszik. Ezért a karakterhez kötött kiállított tárgy csak
+  **ütközés nélküli** rétegen (3, 5, 6, 7) vagy egy bútor foglalatában állhat; a hordozó talapzat (bútor) mindenkinek látszik. Így
+  a szűrés soha nem okoz láthatatlan falat, és a szimuláció minden nézőnél azonos.
 
 #### 9.2.6 Bővítési pont: Unique kiállítása [NY]
 
 **Nincs véglegesként tervezve.** Ha a CD később engedi, a technikai minta ez lenne: a kiállított tárgy `owner_kind` értéke
 **nem változik** (a karakteré marad, D-040: nem adható át), csak egy `display_ref` sor köti egy kiállító bútorhoz. A
-`unique_item` kényszere (A-011) érintetlen marad. Most nem veszünk fel hozzá táblát, mezőt vagy kódot.
+`unique_item` kényszere (A-011) érintetlen marad. Most nem veszünk fel hozzá táblát, mezőt vagy kódot (a T7 6. és 10/11. szerint
+is nyitott).
+
+#### 9.2.7 `house_tiers.json` – a technikailag kötelező mezők [J]
+
+A tartalom a World Designeré (T7 3.1, 11.), a séma és a validátor a Lead Programmeré. Minden érték [J], a CD és a QA mérése
+után változhat. A validátor kötelezővé teszi a mezőket, és ellenőrzi a lent jelölt alsó korlátot.
+
+| Mező | Érték (javaslat) | Ellenőrzés a validátorban |
+|---|---|---|
+| `tiers[].id` | `wayfarer_room`, `cottage`, `house`, `manor` (a D-044 négy fokozata) | pontosan ez a négy, ebben a sorrendben |
+| `tiers[].levels` | szintenként `w`, `h` cellában (pl. Vándorkamra: `ground` 7×6, `yard` nincs) | ≤ 32×24 (9.2.3) |
+| `tiers[].placement_budget` | 60 / 200 / 450 / 900 (T7 3.1), rétegenként bontva | ≤ 1 000 (9.2.3) |
+| `tiers[].workstation_slots` | **Vándorkamra ≥ 8** (mind a 8 alapállomás, kompakt változattal); Kunyhótól 8 + legfeljebb 3 fejlett műhely | `wayfarer_room` ≥ 8 [D: mind a 8 mesterség a Vándorkamrában] |
+| `tiers[].light_budget` | szintenként ≤ 32 | ≤ 32 |
+| `tiers[].upkeep_per_week` | 0 / 60 / 300 / 600 (T7 3.5; a T2 120-as kunyhóértéke CD-döntésre vár, T7 10/5.) | `wayfarer_room` = 0 [D] |
+| `neglected_after_days` | **14** (2 hét) | > 0 |
+| `dormant_after_days` | **56** (8 hét) | > `neglected_after_days` |
+| `station_cold_after_days` | **14** | > 0 |
+| `placement_offset_px` | **±16** (alapérték; a CD csak „finom pixeleltolást” döntött el, T7 5.1) | egész, 0 < x ≤ 16 |
+| `visitor_cap` | 40 (céhház: 80, a `guild_hall_tiers.json`-ban) | > 0 |
+| `upkeep_prepay_max_weeks` | 12 (T7 3.4) | > 0 |
 
 ### 9.3 Szerkesztés
 
@@ -578,7 +639,7 @@ szerver** hozza.
 | Ütközés mentéskor | Postgres | ha egy tárgy közben máshová került (pl. a fiók másik munkamenetéből eladták), az egész mentés elutasítódik, a válasz megnevezi a hibás elemeket, a vázlat megmarad |
 | Elvetés, kapcsolat bontása | instance | a vázlat elvész [J]; a mentett állapot érintetlen |
 
-Ez feloldja a `SOCIAL_HOUSING.md` 5.8 belső ellentmondását („minden művelet tranzakció” kontra „a vázlat mód kliensoldali”), lásd 9.8.
+Ez a `SOCIAL_HOUSING.md` 2. változatának belső ellentmondását („minden művelet tranzakció” kontra „a vázlat mód kliensoldali”) oldotta fel; a T7 5.6 (3. változat) ezt a modellt vette át (9.8/2.).
 
 #### 9.3.3 Az 50 lépéses visszavonás [D: 50 lépés; J: a megvalósítás]
 
@@ -594,9 +655,10 @@ Ez feloldja a `SOCIAL_HOUSING.md` 5.8 belső ellentmondását („minden művele
 
 | Elem | Javaslat [J] |
 |---|---|
-| Export | Csak az elrendezés: `schema_version`, `container_kind`, `min_tier_id`, szintek (méret, padló, fal) és elhelyezések **def-azonosítóval** (tárgy-azonosító, tulajdonos és név nélkül). Bináris kódolás + tömörítés, legfeljebb 16 KB |
+| Két szint (T7 5.6) | **szoba-sablon** (`scope = room`: egy 7×6-os szoba, bármely fokozatba importálható) és **ház-sablon** (`scope = house`: a teljes elrendezés). Házanként legfeljebb 5 **mentett elrendezés** (`visibility = 'saved'`, nem nyilvános), ezek ugyanebben a formátumban vannak |
+| Export | Csak az elrendezés: `schema_version`, `scope`, `container_kind`, `min_tier_id`, szintek (méret, padló, fal) és elhelyezések **def-azonosítóval** (tárgy-azonosító, tulajdonos és név nélkül). Bináris kódolás + tömörítés, legfeljebb 16 KB |
 | Megosztás | (a) rövid kód a szerveren (`layout_template.share_code`, pl. `HZ-4K7P-9QDM`), a sablon neve moderált; (b) offline szövegkód (base64url) fórumra és Discordra |
-| Import | Csak a **vázlatba** kerül. A szerver a def-eket a fiók saját tárgyaira képezi le (házi tároló, a belépett karakter táskája, a fiók közös bankja), mohó illesztéssel. A hiányzó def-ekből **bevásárlólista** lesz (def → darab, forrás: mesterség, NPC, piac). Ami nem fér a fokozat keretébe vagy a rétegszabályba, kimarad, és a jelentés felsorolja |
+| Import | Csak a **vázlatba** kerül. A szerver a def-eket a fiók saját tárgyaira képezi le (bútorraktár, a belépett karakter táskája és bankja, a fiók közös bankja), mohó illesztéssel. A hiányzó def-ekből **bevásárlólista** lesz (def → darab, forrás: mesterség, NPC, piac). Ami nem fér a fokozat keretébe vagy a rétegszabályba, kimarad, és a jelentés felsorolja |
 | Garancia | **Az import soha nem hoz létre tárgyat**; csak a mentés mozgat tárgyat, a szokásos tranzakcióban |
 | Biztonság | Saját, explicit dekóder: mezőnként típus- és tartomány-ellenőrzés, méretkorlát a kibontás előtt és után. **Tilos** a `bytes_to_var_with_objects` / `str_to_var` használata külső adaton, mert objektumot vagy kódot is be tudna hozni |
 | Kategóriák között | A kisebb fokozatba importált sablon a keretre vágódik; a céhház- és a házsablon nem keverhető (`container_kind`) |
@@ -604,7 +666,7 @@ Ez feloldja a `SOCIAL_HOUSING.md` 5.8 belső ellentmondását („minden művele
 #### 9.3.5 Szerveroldali ellenőrzés (minden műveletre, ebben a sorrendben)
 
 1. **Jogosultság:** a fiók háza (bármelyik karaktere), illetve a céhháznál a rang joga a szintre vagy a szobára (9.5).
-2. **Tárgytulajdon:** az `item_id` a fiók elérhető helyén van (házi tároló, a belépett karakter táskája, a fiók bankja), nincs
+2. **Tárgytulajdon:** az `item_id` a fiók elérhető helyén van (bútorraktár, a belépett karakter táskája és bankja, a fiók közös bankja), nincs
    zárolva (piac, kereskedés), és nem egy másik karakterhez kötött.
 3. **Def a tárgyból:** a def a `template_id`-ből jön; a kliens def-et nem küldhet.
 4. **Rétegszabály** (`SOCIAL_HOUSING.md` 5.2): bútor csak padlócellára; felület csak egy bútor szabad foglalatába; fali elem csak
@@ -638,15 +700,23 @@ Ha egy entitás áll ott, ahová a mentés új ütközőt tesz, a szerver a legk
 
 #### 9.4.1 A munkaállomás-állapotok szerveroldali modellje
 
-Az állapot **időbélyegekből számolt érték**, nem futó időzítő [J]:
+Az állapot **időbélyegekből számolt érték**, nem futó időzítő [J]. A sorrend a T7 3.4 és 4.3 szerint: a nyitott munka mindig
+elsőbbséget kap, a „hideg” csak tétlen állomásra vonatkozik:
 
 ```
 state(now, station, job, house):
-  ha a ház elhanyagolt vagy alvó, vagy a now − station.last_used_at > hideg_napok  → hideg
-  különben, ha van nyitott munka és now <  job.completes_at                        → dolgozik
-  különben, ha van nyitott munka és now >= job.completes_at                        → kész   (átvételig)
-  különben                                                                          → tétlen
+  ha van nyitott munka és now <  job.completes_at                                   → dolgozik
+  különben, ha van nyitott munka és now >= job.completes_at                         → kész   (átvételig)
+  különben, ha a ház elhanyagolt vagy alvó,
+            vagy now − station.last_used_at > station_cold_after_days (14 nap)      → hideg
+  különben                                                                           → tétlen
 ```
+
+- **A hideg csak látvány:** a hideg állomás bármikor használható; munka indításakor rövid „felizzás” átmenettel azonnal
+  „dolgozik” lesz (T7 4.3). Elhanyagolt és alvó házban is működnek az állomások (T7 3.4), ezért a gyártás kódútja a
+  fenntartási állapotot **nem** ellenőrzi; csak a látvány és a `house_yield` kerete függ tőle.
+- Ezt a sorrendet egyetértéssel vettem át a T7 9/12. sorából: az előző változat (a ház állapota felülírja a nyitott munkát) egy
+  dolgozó állomást is hidegnek mutatott volna, ami ellentmond a „hideg csak látvány” elvnek.
 
 - **Munka indítása** (Nakama-RPC, kritikus gazdasági művelet, Postgres-függvény, A-012): egy tranzakcióban az alapanyag
   elfogy, a kimenet **letét-tárgyként** létrejön (`owner_kind = craft_escrow`; a minőséget a szerver a kezdéskor dobja), és
@@ -657,7 +727,7 @@ state(now, station, job, house):
   időben váltson.
 - **Azonnali recept:** `duration = 0` esetén a munka azonnal kész, ugyanazon a kódúton. **[NY]:** hogy a gyártás időigényes-e, az
   tervezési (T2/WD) kérdés. A modell mindkettőt kezeli.
-- A „hideg” küszöb (pl. 14 nap) adat; a hideg állomás bármikor újra használható, nincs büntetése.
+- A „hideg” küszöb (`station_cold_after_days`, 14 nap) adat (9.2.7); a hideg állomás bármikor újra használható, nincs büntetése.
 
 #### 9.4.2 Azonos alapfunkció a városi műhellyel: közös kódút [D: azonos alapfunkció; J: a megvalósítás]
 
@@ -665,7 +735,8 @@ state(now, station, job, house):
   különbség csak a `StationContext`: `station_kind` (`house`/`city`/`guild_hall`), a tulajdonos és a jogosultság, a padbér-szabály
   (városban: ledger-tétel, nyelő), és a felszerelt szerszámzat.
 - A minőségképlet „műhely (0/5/10)” tagja (ITEMS_ECONOMY 4.5) a **szerszámzat-tárgyból** jön, soha nem a helyszínből, a házból
-  vagy az állomás változatából (a hordozható szerszámzat: `SOCIAL_HOUSING.md` 4.2, a WD/CD erősítse meg). A céhház T2-es
+  vagy az állomás változatából (a hordozható szerszámzat: T7 4.2 [J]; a CD döntése: T7 10/6.). Mivel a bónusz a szerszámzaté, az elhanyagolt házban is
+ugyanannyi (T7 3.4). A céhház T2-es
   céh-bónusza (+3) a céhház kontextusa, külön teszttel (9.5).
 - **Paritásteszt [J]:** ugyanazokra a bemenetekre és ugyanarra a véletlenmagra a `CraftingService` a városi padon, a házi alap
   állomáson és a fejlett házi műhelyben **bájtra azonos** eredményt ad. Ez CI-kapu lesz, amikor a kód elkészül.
@@ -673,21 +744,32 @@ state(now, station, job, house):
 #### 9.4.3 A fejlett műhely mint adat
 
 - [D] A fejlett, személyre szabható műhely a **fiók mesterfokaihoz** igazodik: legfeljebb 3 (D-040, a Mesterpecsét fiókszintű
-  kerete, ITEMS_ECONOMY 4.3.3). A szerver a fiók pecsétjeiből számolja, melyik mesterség állomásán nyílnak a változatok; ha egy
-  pecsét átkerül egy másik karakterre, a változat követi a fiókot, és semmi nem vész el.
-- A `workstations.json` változatai (`F1`–`F4`, díszítő foglalatok, festhető csatornák) **csak látványmezőket** tartalmazhatnak.
+  kerete, ITEMS_ECONOMY 4.3.3). A szerver a fiók pecsétjeiből számolja, melyik mesterség állomásán nyílnak a változatok.
+- [J] (T7 4.4) **Mesterségenként egy műhely:** ha két saját karakter ugyanabban a mesterségben mesterfokú, egy műhely áll, mindkét
+  ág kiegészítőjével. A fejlett műhelyek száma = a fiók mesterfokú mesterségeinek száma (≤ 3). A **műhelygazda** (akinek a
+  mesterjele, cégére és hírneve látszik) a `house.workshop_hosts` mezőben van; csak az adott mesterségben mesterfokú saját
+  karakter lehet (trigger).
+- [J] **Szintek:** F1 = az alapállomás minden mesterségnek; F2 Mester, F3 Ágcsúcs, F4 Hírnév = a fejlett műhely szintjei, csak a
+  mesterfokú mesterségeknek (T7 4.4). A Vándorkamrában a fejlett műhely **mestersarok**: az alapállomás mester-kinézetet és 1–2
+  díszfoglalatot kap; a többelemes műhely a Kunyhótól fér el (a `house_tiers.json` állomás-helyei, 9.2.7).
+- [J] **Szunnyadás:** ha a pecsét másik mesterséghez kerül (T2 4.3.3), egy tranzakcióban a műhely kiegészítői a bútorraktárba
+  kerülnek, az elrendezésük egy `workshop_snapshot` mentett részsablonba (9.3.4 formátum), és a helyükön az alapállomás marad. A
+  mesterfok visszatértével a részsablon a szokásos ellenőrzéssel visszarakható („egy kattintás”). Semmi nem vész el.
+- A `workstations.json` változatai (alap- és kompakt kinézet, F2–F4 elemek, díszítő foglalatok, festhető csatornák, munkahely-cella,
+  munka-mozdulat) **csak látványmezőket** tartalmazhatnak.
   A `tools/data/validate_data.py` **engedélylistás sémával** utasít el minden gazdasági mezőt (szorzó, sebesség, minőség, hozam,
   tárolóhely) a változatokban [J]. A fejlett műhely tehát változat és díszítés, nem gazdasági szorzó.
 - D-033: a munkaállomás, a változat és a mesterfok-kinézet `shop_allowed = false`; ezt a validátor kötelezővé teszi.
-- **Teszt [J]:** fenntartási állapotváltás és fokozatváltás nem módosít `item_instance` sort, és nem mozgat tárgyat.
+- **Teszt [J]:** fenntartási állapotváltás és fokozatváltás nem módosít `item_instance` sort, és nem mozgat tárgyat; a szunnyadás
+  csak a házon belül mozgat (elhelyezve → bútorraktár), a tárgyak száma és tulajdonosa változatlan.
 
 #### 9.4.4 A D-040 védelme: a fiók egyetlen háza a kulcs
 
 **[D] Fiókonként egy ház van, és a ház termelése ehhez az egy házhoz kötődik, ezért a D-040 („a fizetős karakterhely semmilyen
 gazdasági vagy fejlődési előnyt nem biztosíthat”) külön fiókszintű plafon nélkül is teljesül.** Több karakterrel ugyanannyi ház,
-kert, termelőmodul, munkaállomás, párhuzamos házi munka, házi tároló és fejlett műhely (≤ 3) jár. A `house_yield` heti kerete
-(9.2.1) házanként, tehát fiókonként él. Ez a gazdasági balansz része (`SOCIAL_HOUSING.md` 4.4, QA-szimuláció), nem a D-040
-kiegészítése.
+kert, termelőmodul, munkaállomás, párhuzamos házi munka, bútorraktár és fejlett műhely (≤ 3) jár; általános plusz tárhelyet a ház
+nem ad (T7 4.7). A `house_yield` heti kerete (9.2.1) házanként, tehát fiókonként él. Ez a gazdasági balansz része (T7 4.6,
+QA-szimuláció), nem a D-040 kiegészítése; a T7 4.6 ugyanígy írja.
 
 Hogy ez **így is maradjon**, a technikai feltételek [J]:
 
@@ -698,6 +780,7 @@ Hogy ez **így is maradjon**, a technikai feltételek [J]:
 | 3 | A vendégként, más házában indított munka a vendég fiókját terheli (2. pont szerint), és nem ad neki saját házi termelőhelyet | a `craft_job.account_id` a munkát indító fiók |
 | 4 | A céhház termelése céhenként számít, nem tagonként; az alt-karakterek belépése nem növeli | 9.5 |
 | 5 | A Vándorkamra fiókonként jár, nem karakterenként | a `house` egyediségi kényszere |
+| 6 | Ha a CD elfogadja a lakótársat (T7 2.5, 10/3.), a közös ház egy termelőhely marad, és a két fiók mesterfokaiból is legfeljebb 3 fejlett műhely áll | 9.8, „Lakótárs” sor |
 
 ### 9.5 Céhház (`guild_hall`)
 
@@ -705,11 +788,12 @@ Hogy ez **így is maradjon**, a technikai feltételek [J]:
 
 | Mező | Megjegyzés |
 |---|---|
-| `id`, `realm_id`, `guild_id` (Nakama-csoport), `tier_id`, `name`, `crest`, `rank_permissions` (JSONB: rang → jog, `SOCIAL_HOUSING.md` 7.), `upkeep_paid_until`, `layout_version`, `card_version` | `UNIQUE (realm_id, guild_id)`; a fokozatok külön adatfájlban (`guild_hall_tiers.json`) |
+| `id`, `realm_id`, `guild_id` (Nakama-csoport), `tier_id`, `name`, `crest`, `rank_permissions` (JSONB: rang → jog, T7 7.), `upkeep_paid_until`, `layout_version`, `card_version` | `UNIQUE (realm_id, guild_id)`; a fokozatok (Céhterem → Céhház → Céhudvar, T7 7.) külön adatfájlban (`guild_hall_tiers.json`). Külön tábla, ezért **nem számít bele** a fiókonkénti egy házba (T7 7.) |
+| `guild_hall_invite`: `guild_hall_id`, `grantee_kind` (`account`/`guild`), `grantee_id`, `role` (`visitor`/`guest_master`/`ally`), `issued_by_character`, `expires_at` | a T7 7. vendégszintjei (látogató, vendégmester, szövetséges), **időkorlátos** meghívóval; a kiadás és a használat a céh naplójába kerül (append-only) |
 
 | Közös a házzal [J] | Nem közös |
 |---|---|
-| `LayoutModel` (szabályok, foglaltsági rács, inverz műveletek), `LayoutCodec`, a szerkesztési protokoll (9.3.2), `FurnitureDef`, a `layout_level`/`layout_placement`/`layout_revision` táblák (`container_kind`), a `WorkstationModel` és a `CraftingService`, az instance-életciklus és a bérlet, a homlokzat-kártya formátuma, a sablonformátum (`container_kind`-dal elválasztva) | **Tulajdon:** a betett tárgy `owner_kind = guild_hall`, `contributed_by_account` naplóval; karakterhez kötött tárgy nem tehető be; levétel ranggal, a céhbankba; a céh megszűnésekor postán vissza a betevőknek (`SOCIAL_HOUSING.md` 7.). **Jogosultság:** rangmátrix, nem fiók. **Párhuzamos szerkesztés:** több szerkesztő, **szintenkénti szerkesztési zár** [J], mentés a 9.3.2 szerint. **Gazdaság:** a T2 +3-as céh-bónusza a céhház-kontextus tulajdonsága, saját paritás-kivétellel és teszttel; fenntartás a céhbankból (ledger). **Méretek:** 2 000 elem, 80 látogató. **Kapuk:** Céhsor-kapu (WD) |
+| `LayoutModel` (szabályok, foglaltsági rács, inverz műveletek), `LayoutCodec`, a szerkesztési protokoll (9.3.2), `FurnitureDef`, a `layout_level`/`layout_placement`/`layout_revision` táblák (`container_kind`), a `WorkstationModel` és a `CraftingService`, az instance-életciklus és a bérlet, a homlokzat-kártya formátuma, a sablonformátum (`container_kind`-dal elválasztva) | **Tulajdon:** a betett tárgy `owner_kind = guild_hall`, `contributed_by_account` naplóval; karakterhez kötött tárgy nem tehető be; levétel ranggal, a céhbankba; a céh megszűnésekor postán vissza a betevőknek (T7 7.). **Jogosultság:** rangmátrix, nem fiók. **Párhuzamos szerkesztés:** több szerkesztő, **szintenkénti szerkesztési zár** [J], mentés a 9.3.2 szerint. **Gazdaság:** a T2 +3-as céh-bónusza a céhház-kontextus tulajdonsága, saját paritás-kivétellel és teszttel; fenntartás a céhbankból (ledger). **Méretek:** 2 000 elem, 80 látogató. **Kapuk:** Céhsor-kapu Mécsváron és Révhazán, néző szerinti homlokzat-helyekkel; a saját céh homlokzata mindig látszik (T7 7.); a Céhterem bejárata a Céhszövetség-csarnokban. **Közös műhely:** minden állomás mutatja, ki dolgozott rajta utoljára (a `craft_job` utolsó sora, csak a karakternév). **Trófeaterem:** a tagok ereklyéinek kiállítása [NY] (T7 10/11., 9.2.6) |
 
 ### 9.6 Asset- és Godot-oldal
 
@@ -742,8 +826,9 @@ alap. A bútor egy `FurnitureDef`, amely egy `PropDef`-et **tartalmaz** (kompoz�
  "paint_channels": ["wood_a", "metal_a"]}
 ```
 
-- **Irányok:** a forgatás 4 **előre rajzolt** irány (a PixelLab `create_8_direction_object` 4 irányát használjuk, `ART_AUDIO.md`
-  4.2, `SOCIAL_HOUSING.md` 5.7), a tükrözés `flip_h`. A lenyomat 90°-onként forog. Szabad szögű forgatás nincs (A-004).
+- **Irányok:** a forgatás 4 **előre rajzolt** irány (a PixelLab irányos objektum-eszközéből 4 irányt használunk; az eszközt az AD
+  választja, T7 5.7 [E]), a tükrözés `flip_h`. A lenyomat 90°-onként forog. Szabad szögű forgatás nincs (A-004). A „forgatás”
+  ilyen értelmezését a CD-nek meg kell erősítenie (T7 10/9.).
 - **Finom eltolás:** a pivot = a lenyomat-blokk alsó közepe (`anchor`) + `(off_x, off_y)` egész pixel. Az ütköző az eltolással
   mozog, de a saját cellákra vágódik.
 - **Validátor [J]:** minden állapot-sheet azonos kockaméretű és azonos pivotú (állapotváltáskor nincs ugrás); a méret 16
@@ -796,11 +881,16 @@ D-016 az assetekre vonatkozik, de az Art Bible-ben rögzíteni kell, hogy ez elf
 | V3 | Metrika | a `tools/qa/sprite_metrics.py` ma csak karakterre mér; a QA bővítse prop-módra: pivot a legalsó fedett soron ±1 px, állapotok közötti bbox-ugrás ≤ 1 px | 0 kemény hiba |
 | V4 | Y-sort | jelenetteszt a `test_props_scene.gd` mintájára, minden bútorra: karakter a pivot felett mögötte, alatta előtte; fali elem a fal előtt álló karakter mögött; felület a hordozó fölött; mennyezet átlátszik | 100% zöld |
 | V5 | Rács + eltolás + irány + tükrözés | `LayoutModel` unit tesztek; minden def `{−16, 0, +16}` eltolással, 4 iránnyal és tükrözve; az ütköző a saját cellákon belül; egész pixeles pozíció | 100% zöld; képernyőkép 2× és 3× skálán pixel-perfect (`screenshot_check`) |
-| V6 | 4 állapot | mind a 8 munkaállomás `idle`/`working`/`done`/`cold` sheettel; a 9.4.1 állapotgépe injektált órával (`completes_at` előtt, után, offline) | mind a 32 állapot megvan; az állapotgép-tesztek zöldek |
+| V6 | 4 állapot | mind a 8 munkaállomás `idle`/`working`/`done`/`cold` sheettel; a 9.4.1 állapotgépe injektált órával (`completes_at` előtt, után, offline; elhanyagolt ház nyitott munkával és anélkül) | mind a 32 állapot megvan; az állapotgép-tesztek zöldek; a hideg és a tétlen 640×360-on, 1× nagyításban megkülönböztethető (T7 P-5) |
 | V7 | Festés, fény, napszak | 3 festés × 4 napszak képernyőképe; a fények száma szerinti képidő | a review-lapon a CD és az AD elfogadja; a fény nem bontja a pixelrácsot |
 | V8 | Teljesítmény egy teljes házzal | szintetikus Udvarház-méretű szint 1 000 elhelyezéssel (a mintacsomag ismételve), 16 látható fény, 8 dolgozó állomás; kliens 1280×720 és 1920×1080, Compatibility renderer | kliens: képidő p99 ≤ 16,6 ms a referenciagépen [NY: a referenciagép, pl. integrált GPU-s laptop]; draw call-szám rögzítve (alapérték); betöltés ≤ 250 ms (kliens) |
 | V9 | Szerveroldal (headless) | ugyanaz a ház headless módban; elrendezés-kódolás | felépítés ≤ 100 ms; ≤ 5 MB RAM / ház; bináris elrendezés ≤ 14 KB |
 | V10 | Kert | egy kert 3–4 növekedési fázissal, időbélyegből számolva | a fázis a betöltéskor helyes (offline növekedés) |
+
+**Kapcsolat a T7 5.8 elfogadási feltételeivel:** a T7 P-11 a fenti V1–V10-re hivatkozik. A technikai P-feltételek forrása: P-1 → V1–V3,
+P-3 → V5, P-5 → V6, P-6 (Vándorkamra-próba: 8 kompakt alapállomás + ágy, láda, asztal egy 7×6-os szobában) → a `LayoutModel`
+elérhetőség-ellenőrzése (9.3.5/7.) a mintacsomag lenyomat-adatain, P-7 → V4, P-8 → V7, P-10 → V10. A T7 5.8 7. lépésének
+homlokzat-mockja (negyedkapu) a 9.1.5 homlokzat-helyeit használja: ugyanaz az asset az udvarban és a világban.
 
 A mérés eredménye a `docs/qa/reports/` alá kerül (QA), a döntés a CD-é.
 
@@ -835,31 +925,52 @@ A-módosítás. Részletesen:
 **A TECH_ARCHITECTURE többi része:** a 3.5 és a 4.2 régi „ház / céhház a `house` táblában, `owner_kind` (karakter/céh)” sora
 ellentmondott a D-044-nek (a céhház külön rendszer, a ház a fióké). Ebben a változatban **javítva** (3.5, 4.2 → 9.).
 
-**`SOCIAL_HOUSING.md` (World Designer, átdolgozás alatt; nem módosítottam). Eltérések és jelzések:**
+**`SOCIAL_HOUSING.md` (World Designer; nem módosítottam).** Az első táblázat a T7 2. változatával szemben talált eltérések
+állapota. A 3. változat (`70cb422`) mind a tízet feloldotta; a második táblázat a 3. változattal végzett új összevetés.
 
-| # | Hol | Mi | LP-javaslat |
+| # | Hol (2. változat) | Mi volt | Állapot |
 |---|---|---|---|
-| 1 | 0., 2.1–2.3, 5.8 „Instance” sor, 5.8 JSON (`district`, `district_instance`, `plot`) | Az „E-C” hibrid közös utcát, negyed-példányt és telket ír; a D-044 különálló instance-ot, kaput és külvilági homlokzatot | a negyed-példány és a telek kikerül; helyette kapu + homlokzat-hely (9.1.4–9.1.5) |
-| 2 | 5.8 „Mentés” sor | „minden művelet tranzakció” és „a vázlat mód kliensoldali, csak a mentés megy a szerverre”: a kettő ellentmond egymásnak, és a csak kliensoldali vázlatot a szerver nem tudja lépésenként ellenőrizni | szerveroldali vázlat + **egy** tranzakciós mentés (9.3.2) |
-| 3 | 2.4, 5.8 JSON `owner_kind: "account"` | A fiókszintű ház a CD módosított döntésével (fiókonként egy ház) **egyezik**; a JSON-ban az `account_id` és a `realm_id` legyen a kulcs | `UNIQUE (realm_id, account_id)` [J], a realm [NY] (9.9/1.) |
-| 4 | 4.4 „Plafon … fiókonként” | A fiókszintű termelési plafon a D-040 miatt **nem kell külön**: a ház egy van fiókonként. A 15–20%-os keret balanszszám, házanként | `house_yield` (9.2.1), 9.4.4 |
-| 5 | 4.1 „1 átalakítható munkapad” a Vándorkamrában; 3.1 „Munkaállomás-hely: 1 … + virágláda” | A D-044 szerint mind a 8 mesterségnek saját interaktív állomása van már a Vándorkamrában | a Vándorkamra kerete legalább 8 állomás-helyet adjon; a 7×6-os szobához kompakt (1×1-es) állomásváltozatok kellhetnek → WD + AD |
-| 6 | 4.3 „F2–F3 kinézet a mesterfokkal” | A fejlett műhely a **fiók** legfeljebb 3 mesterfokát követi (9.4.3), nem a belépett karakterét | a WD pontosítsa |
-| 7 | 3.4 „Elhanyagolt … a szerszámzat-bónusz szünetel” | Ha a bónusz a hordozható szerszámzaté (4.2), az elhanyagolt ház állomásán is ugyanannyi; különben a ház gazdasági előnyt adna (D-023) | a WD/CD döntse el; a kód a szerszámzatból számol (9.4.2) |
-| 8 | 6. „Ereklye-kiállítás” | A CD szerint nyitott kérdés | csak bővítési pont (9.2.6) |
-| 9 | 5.1 „±16 px-es eltolás” | A CD „finom pixeleltolást” döntött el, számot nem | a tartomány adat (9.3.5/9.), alapérték ±16 |
-| 10 | 2.4 „Karakterszoba”, 6. trófeák | Fiókházban a karakterhez kötött trófea megjelenítése felfedheti az alt karaktereket | csak a tulajdonos által kijelölt karakterek trófeái látszanak a vendégnek (9.1.5, adatvédelem) |
+| 1 | 0., 2.1–2.3, 5.8 | „E-C” közös utca, negyed-példány, telek | **feloldva (70cb422):** T7 2.1–2.3, 2.6; kapu + néző szerinti homlokzat-hely (9.1.4–9.1.5) |
+| 2 | 5.8 „Mentés” | „minden művelet tranzakció” kontra kliensoldali vázlat | **feloldva (70cb422):** T7 5.6 – szerveroldali vázlat, egytranzakciós mentés (9.3.2) |
+| 3 | 2.4, 5.8 JSON | a ház kulcsa | **feloldva (70cb422):** T7 2.5, 5.9 – `UNIQUE (realm_id, account_id)` [J]; a realm [NY] (T7 10/2., 9.9/1.) |
+| 4 | 4.4 | külön fiókszintű termelési plafon | **feloldva (70cb422):** T7 4.6 – házanként, a D-040 a fiók egy házával teljesül (9.4.4) |
+| 5 | 4.1, 3.1 | 1 átalakítható munkapad a Vándorkamrában | **feloldva (70cb422):** T7 4.1, 4.3 – 8 kompakt alapállomás; `workstation_slots` ≥ 8 (9.2.7) |
+| 6 | 4.3 | a fejlett műhely a belépett karakteré | **feloldva (70cb422):** T7 4.4 – a fiók mesterfokai, ≤ 3, műhelygazdával (9.4.3) |
+| 7 | 3.4 | elhanyagolt házban szünetel a szerszámzat-bónusz | **feloldva (70cb422):** T7 3.4 – ugyanannyi, mert a szerszámzaté; a CD döntése nyitott (T7 10/6.) |
+| 8 | 6. | Unique-kiállítás | **feloldva (70cb422):** T7 6., 10/11. – [NY], csak bővítési pont (9.2.6) |
+| 9 | 5.1 | ±16 px mint döntés | **feloldva (70cb422):** T7 5.1 – adat, alapérték ±16 (9.2.7) |
+| 10 | 2.4, 6. | alt karakterek felfedése a trófeákkal | **feloldva (70cb422):** T7 2.5, 6. – kijelölt karakterek; technikailag `showcase_character_ids` és nézőfüggő szűrés (9.1.3, 9.2.5) |
 
-**Más dokumentumok:** a `CHARACTER.md` 7.2 „Ház: a T7 dönti el” sora most „fiók (+ realm)”; az `ITEMS_ECONOMY.md` 4.5 a
-műhelybónuszt a házhoz köti (a 7. ponttal együtt kezelendő); az `ITEMS_ECONOMY.md` 6.6 „öszvér” ellenszere a fiókházzal teljesül,
-mert a házi tároló is fiókonként egy.
+**Összevetés a 3. változattal (a T7 9. és 11. pontjának átadásai is):**
+
+| # | T7 | Mi | Állapot / LP-javaslat |
+|---|---|---|---|
+| 11 | 3.4, 4.3, 9/12. | Elhanyagolt vagy alvó házban az állomás nem mindig „hideg”: nyitott munkánál „dolgozik” vagy „kész”, hideg csak tétlenül | **Ebben a változatban átvéve** (9.4.1). Egyetértek: a hideg csak látvány, és a gyártás kódútja nem függ a fenntartási állapottól |
+| 12 | 2.5, 6., 11. | „Kijelölt karakterek” lista a képviselő karakter mellett | **Átvéve:** `house.showcase_character_ids` (9.2.1), nézőfüggő szűrés (9.2.5) |
+| 13 | 2.2, 11. | A homlokzat-helyek kiválasztási sorrendje | **Átvéve:** saját → barátok/céh → Házak tablója → véletlen nyitott (9.1.5); hozzá a `house_lantern` tábla (9.2.1) |
+| 14 | 5.3, 11. | A fal és a padló felületadat, anyagfogyasztás nélkül; a festés festéket fogyaszt | **Átvéve** (9.2.1 `layout_level`) |
+| 15 | 3.1, 3.4, 5.1, 11. | `house_tiers.json` adatai | **Átvéve** [J] (9.2.7) |
+| 16 | 2.1, 2.2 | Az udvar az instance része, a homlokzat ott áll; a kilépés a belépés helyére visz; kapufajták | **Átvéve** (9.1.1, 9.1.4: `yard` szint, `gates.kind`) |
+| 17 | 2.4 | Céh-jogosultság a fiók kiválasztott karaktereinek céhére | **Átvéve:** `permissions.guild_scope` (9.1.3) |
+| 18 | 3.4 | Alvó ház: vendég nem léphet be; a ház sosem rosszabb a Vándorkamránál; elhanyagoltban nincs bővítés | **Átvéve** (9.1.3, 9.2.2) |
+| 19 | 4.4 | Mesterségenként egy fejlett műhely, műhelygazda, szunnyadás a pecsét áthelyezésekor | **Átvéve** (9.4.3: `workshop_hosts`, `workshop_snapshot`). A szunnyadás tárgyat mozgat a házon belül (bútorraktárba); ezért a 9.2.2 tesztszabálya pontosítva |
+| 20 | 4.7 | A ház a fiók bankját és a karakter bankját éri el, plusz bútorraktár; általános plusz tárhely nincs | **Átvéve:** `slot = furniture_store`, csak bútor-sablon (9.2.2) |
+| 21 | 5.6 | Szoba- és ház-sablon; házanként 5 mentett elrendezés | **Átvéve:** `layout_template.scope`, `visibility = 'saved'` (9.2.1, 9.3.4) |
+| 22 | 7. | Céhház-vendégszintek időkorlátos meghívóval és naplóval; a saját céh homlokzata mindig látszik | **Átvéve:** `guild_hall_invite` (9.5) |
+| 23 | 2.5, 10/3. | **Új eltérés – lakótárs:** két fiók egy házban, a lakótárs saját háza „alvó”. A fiókonkénti egy ház kényszere (`UNIQUE (realm_id, account_id)` a `house`-on) így nem tartható, mert a lakótárs fiókjának két háza lenne (egy alvó) | **[J], a CD 10/3. döntésétől függ:** ha elfogadja, az egyediség a `house_owner (realm_id, account_id)` PK-ra kerül (fiókonként egy **lakhely**), a lakótárs saját háza `parked` állapotú lesz: nem lakhely, nem látogatható, nem termel, nincs fejlett műhelye, a tárgyai érintetlenek, és kiköltözéskor újra lakhely lesz. A „fiókonként egy ház” így „fiókonként egy aktív lakhely”-re szűkülne: ezt a CD-nek kifejezetten jóvá kell hagynia (D-044 értelmezése). Termelőhely továbbra is egy marad (9.4.4/6.) |
+| 24 | 9/14., 4.2 | Időigényes-e a gyártás | **[NY], marad** (T2/WD). A 9.4.4/2. feltétel a városi padra ettől függ |
+| 25 | 9/13. | A `UI_UX.md` házszerkesztő-hivatkozásai a régi E-C szövegre mutatnak | nem ennek a dokumentumnak a része; a `UI_UX.md` gazdái (AD + LP) a T7 3. változatához igazítsák |
+
+**Más dokumentumok:** a `CHARACTER.md` 7.2 sora a `70cb422` szerint már „fiók (D-044), realmenként [J]”; az `ITEMS_ECONOMY.md`
+4.5 a műhelybónuszt [J]-ként jelöli, a CD döntéséig (T7 10/6.) nyitott; az `ITEMS_ECONOMY.md` 6.6 „öszvér” ellenszere a fiókházzal
+teljesül, mert a ház általános plusz tárhelyet nem ad (T7 4.7).
 
 ### 9.9 Döntésre vár (CD) – technikai kérdések
 
 | # | Kérdés | Javaslat (LP) |
 |---|---|---|
-| 1 | **A ház egyediségi kulcsa:** fiókonként egy (`account_id`), vagy fiókonként és realmenként egy (`realm_id, account_id`)? | **Realmenként egy** [J]: a realm külön közösség és gazdaság (3.1), a tárgyak realmon belül maradnak, és a D-040 Mesterpecsétje is realmenként értendő (javaslat). Így a fejlett műhelyek száma (≤ 3) és a ház ugyanarra a realmre vonatkozik |
-| 2 | **Kié a név és a címer a homlokzaton?** | A **ház neve és címere a fiók házáé** (a tulajdonos adja meg). Mellette opcionálisan egy **kiválasztott képviselő karakter** neve és krónikajele látszik. A fiók többi karaktere soha nem jelenik meg nyilvánosan (alt-adatvédelem). Ha nincs képviselő, csak a ház neve látszik [J] |
+| 1 | **A ház egyediségi kulcsa:** fiókonként egy (`account_id`), vagy fiókonként és realmenként egy (`realm_id, account_id`)? (= T7 10/2.) | **Realmenként egy** [J], a World Designerrel egyezően: a realm külön közösség és gazdaság (3.1), a tárgyak realmon belül maradnak, és a D-040 Mesterpecsétje is realmenként értendő (javaslat). Így a fejlett műhelyek száma (≤ 3) és a ház ugyanarra a realmre vonatkozik. Ha a CD a lakótársat is elfogadja (T7 10/3.), a kulcs „fiókonként egy aktív lakhely” lesz (9.8/23.) |
+| 2 | **Kié a név és a címer a homlokzaton?** | A **ház neve és címere a fiók házáé** (a tulajdonos adja meg). Mellette opcionálisan egy **kiválasztott képviselő karakter** neve és krónikajele látszik. A fiók többi karaktere soha nem jelenik meg nyilvánosan (alt-adatvédelem). Ha nincs képviselő, csak a ház neve látszik. A házon belül a vendég csak a **kijelölt karakterek** falait látja [J]; a T7 2.5 ugyanezt javasolja |
 | 3 | **Szerkesztési modell:** szerveroldali vázlat egy tranzakciós mentéssel, a visszavonás kliensoldali inverz parancsokkal (9.3.2–9.3.3) – elfogadható-e, hogy a nem mentett vázlat kapcsolatbontáskor elvész? | **Igen** [J]; a mentett állapot és az utolsó 5 mentés mindig visszaállítható |
-| 4 | **Homlokzat a külvilágban:** nézőfüggő homlokzat-helyek a kapuk körül, kártyaadattal (9.1.5), nem élő épület a zónában | **Elfogadás** [J]; hogy a néző mely házakat látja (saját, barátok, céh, „Nyitott kapuk”, véletlen), azt a World Designer javasolja |
+| 4 | **Homlokzat a külvilágban:** nézőfüggő homlokzat-helyek a kapuk körül, kártyaadattal (9.1.5), nem élő épület a zónában | **Elfogadás** [J], a World Designer kiválasztási sorrendjével (T7 2.2): saját ház → barátok és céhtársak → Házak tablója → véletlen nyitott ház; tartalékként csak negyedkapu és címerfal |
 | 5 | **A szűk technikai prototípus (9.7.2)** jóváhagyása és ütemezése | A **mintacsomag (9.7.1) után** vagy azzal párhuzamosan, helykitöltő grafikával, „helyi szerver” módban, Nakama és adatbázis nélkül; 3–5 agent-feladat. A CD külön indítsa el |
